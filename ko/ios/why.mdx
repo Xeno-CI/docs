@@ -1,19 +1,18 @@
 ---
 title: "실패 원인"
 description: "작업이 실패하면 box는 Mac에만 있는 증거, 즉 실패한 테스트나 크래시를 파일과 줄 번호와 함께 why.txt로 저장하고, 마지막 줄에서 그 위치를 알려 줘요"
-icon: "circle-question-mark"
+icon: "circle-question"
+sidebarTitle: "파일과 줄로 보는 실패"
 ---
-
-<Frame caption="실패한 테스트: XenoCI Box가 실패한 줄을 출력하고 why.txt를 저장해요">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-why-poster.webp" src="/media/docs/ios-why.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## 언제 쓰나요
+<Note>
+  **언제 쓰나요?**
 
-- build, test, exec 작업이 실패했고, 전체 로그를 읽기 전에 원인부터 알고 싶을 때
-- 에이전트가 잘린 로그로 추측하지 않고 정확한 줄을 고치게 하고 싶을 때
+  - build, test, exec 작업이 실패했고, 전체 로그를 읽기 전에 원인부터 알고 싶을 때
+  - 에이전트가 잘린 로그로 추측하지 않고 정확한 줄을 고치게 하고 싶을 때
+</Note>
 
 <span id="read" />
 
@@ -28,6 +27,10 @@ box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
 box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
 box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 ```
+
+<Frame caption="실패한 테스트: XenoCI Box가 실패한 줄을 출력하고 why.txt를 저장해요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-why-poster.webp" src="/media/docs/ios-why.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```bash
 cat .box/out/bj_aDxtZUJUe0bpuoFx/why.txt

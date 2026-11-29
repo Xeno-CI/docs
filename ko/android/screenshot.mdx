@@ -2,17 +2,14 @@
 title: "스크린샷"
 description: "명령 하나로 빌드, 설치, 실행하고 화면을 저장해요"
 icon: "camera"
+sidebarTitle: "화면 보기"
 ---
-
-<Frame caption="APK를 설치하고 화면을 저장하는 box screenshot --platform android">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-screenshot-poster.webp" src="/media/docs/android-screenshot.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## 언제 쓰나요
-
-에이전트가 화면을 바꿨고 그 결과를 봐야 할 때 써요. XenoCI Box 명령 하나로 빌드, 설치, 실행하고 첫 화면을 저장해요
+<Note>
+  **언제 쓰나요?** 에이전트가 화면을 바꿨고 그 결과를 봐야 할 때 써요. XenoCI Box 명령 하나로 빌드, 설치, 실행하고 첫 화면을 저장해요
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ icon: "camera"
 ```bash
 box screenshot --platform android
 ```
+
+<Frame caption="APK를 설치하고 화면을 저장하는 box screenshot --platform android">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-screenshot-poster.webp" src="/media/docs/android-screenshot.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 아래는 [android/compose-samples JetLagged](https://github.com/android/compose-samples/tree/main/JetLagged)(Apache 2.0)에서 실행한 결과예요. 에뮬레이터 부팅은 과금되지 않아요
 

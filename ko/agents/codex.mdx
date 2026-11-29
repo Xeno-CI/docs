@@ -2,54 +2,55 @@
 title: "Codex"
 description: "명령 하나로 모든 프로젝트의 Codex를 연결해요"
 icon: "code"
+sidebarTitle: "Codex"
 ---
 
+<Steps>
+<Step title="한 번만 연결하기">
 <span id="setup" />
-
-## 한 번만 연결하기
-
-```bash
-box setup
-```
-
-XenoCI Box 스킬을 `~/.agents/skills/box`에 설치하고, `~/.codex/AGENTS.md`에 짧은 box 섹션을 추가하고(파일의 나머지는 그대로 둬요), `~/.codex/config.toml`에 `[mcp_servers.box]`를 추가해요. 출력은 이랬어요
-
-```text
-$ box setup
-box: wrote ~/.claude/skills/box/SKILL.md
-box: wrote ~/.agents/skills/box/SKILL.md
-box: wrote ~/.claude/CLAUDE.md
-box: wrote ~/.codex/AGENTS.md
-box: wrote ~/.codex/config.toml
-box: mcp claude added: Claude Code, user scope
-box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
-box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
-box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
-```
-
-MCP 도구는 Codex를 다시 시작하면 불러와져요. 서버를 확인하세요
-
-```bash
-codex mcp get box
-```
-
 <span id="by-hand" />
-
-## MCP 서버를 직접 등록하기
-
-```bash
-codex mcp add box -- box mcp
-```
-
 <span id="plugin" />
 
-## 플러그인으로 쓰기
+<Tabs>
+  <Tab title="box setup" icon="square-terminal">
+    ```bash
+    box setup
+    ```
 
-같은 플러그인 저장소를 Codex에서도 쓸 수 있어요: [Xeno-CI/box-cli](https://github.com/Xeno-CI/box-cli)
+    XenoCI Box 스킬을 `~/.agents/skills/box`에 설치하고, `~/.codex/AGENTS.md`에 짧은 box 섹션을 추가하고(파일의 나머지는 그대로 둬요), `~/.codex/config.toml`에 `[mcp_servers.box]`를 추가해요. 출력은 이랬어요
 
+    ```text
+    $ box setup
+    box: wrote ~/.claude/skills/box/SKILL.md
+    box: wrote ~/.agents/skills/box/SKILL.md
+    box: wrote ~/.claude/CLAUDE.md
+    box: wrote ~/.codex/AGENTS.md
+    box: wrote ~/.codex/config.toml
+    box: mcp claude added: Claude Code, user scope
+    box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+    box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+    box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+    ```
+
+    MCP 도구는 Codex를 다시 시작하면 불러와져요. 서버를 확인하세요
+
+    ```bash
+    codex mcp get box
+    ```
+  </Tab>
+  <Tab title="MCP 서버 직접 등록" icon="plug">
+    ```bash
+    codex mcp add box -- box mcp
+    ```
+  </Tab>
+  <Tab title="플러그인" icon="puzzle-piece">
+    같은 플러그인 저장소를 Codex에서도 쓸 수 있어요: [Xeno-CI/box-cli](https://github.com/Xeno-CI/box-cli)
+  </Tab>
+</Tabs>
+
+</Step>
+<Step title="그다음엔 요청하세요">
 <span id="use" />
-
-## 그다음엔 요청하세요
 
 명령이 아니라 결과를 요청하세요. 예를 들어 *테스트를 돌리고 실패한 걸 고쳐 줘*라고요. 실패한 테스트는 파일과 줄 번호와 함께 돌아와요
 
@@ -65,3 +66,6 @@ box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 <Frame>
   <img src="/images/docs-agents-screen.png" alt="테스트를 실행한 예제 앱: 카운터가 있는 Hello from box" style={{ maxWidth: "320px" }} />
 </Frame>
+
+</Step>
+</Steps>

@@ -5,11 +5,9 @@ icon: "rocket"
 sidebarTitle: "Android 빠른 시작"
 ---
 
-XenoCI Box는 iOS와 같은 명령으로 Linux Android 에뮬레이터에서 Android 앱을 빌드하고 테스트하고 스크린샷을 찍어요. `--platform android`를 붙이거나, 프로젝트에서 box가 `settings.gradle`이나 `gradlew`를 찾게 두세요
-
-<Frame caption="Android: box build, box test, box screenshot을 차례로 실행하고, 작업이 저장한 화면으로 끝나요">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-quickstart-poster.webp" src="/media/docs/android-quickstart.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
+<Note>
+  XenoCI Box는 iOS와 같은 명령으로 Linux Android 에뮬레이터에서 Android 앱을 빌드하고 테스트하고 스크린샷을 찍어요. `--platform android`를 붙이거나, 프로젝트에서 box가 `settings.gradle`이나 `gradlew`를 찾게 두세요
+</Note>
 
 <Steps>
 <Step title="설치하고 로그인하기">
@@ -34,6 +32,10 @@ box login
 git clone https://github.com/android/compose-samples
 cd compose-samples/JetLagged
 ```
+
+<Frame caption="Android: box build, box test, box screenshot을 차례로 실행하고, 작업이 저장한 화면으로 끝나요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-quickstart-poster.webp" src="/media/docs/android-quickstart.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 $ box build --platform android
@@ -87,16 +89,16 @@ box가 저장한 이미지를 이 페이지에 맞게 줄였어요
 ## 다음에 볼 것
 
 <CardGroup cols={2}>
-  <Card title="테스트" icon="flask-conical" href="/ko/android/test">
+  <Card title="테스트" icon="flask-vial" href="/ko/android/test">
     JVM 유닛 테스트를 실행하고 실패한 내용을 읽어요
   </Card>
-  <Card title="실행하고 탭하기" icon="mouse-pointer-click" href="/ko/android/run">
+  <Card title="실행하고 탭하기" icon="hand-pointer" href="/ko/android/run">
     앱을 열어 두고 box ui로 조작해요
   </Card>
   <Card title="Exec" icon="terminal" href="/ko/android/exec">
     머신에서 어떤 Gradle 태스크나 셸 명령이든 실행해요
   </Card>
-  <Card title="요금" icon="wallet" href="/ko/reference/pricing">
+  <Card title="요금" icon="circle-dollar" href="/ko/reference/pricing">
     Android 1분의 비용
   </Card>
 </CardGroup>

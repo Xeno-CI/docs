@@ -1,18 +1,15 @@
 ---
 title: "실행하고 탭하기"
 description: "앱을 열어 두고, 화면을 읽고, 탭하고 입력해요"
-icon: "mouse-pointer-click"
+icon: "hand-pointer"
+sidebarTitle: "앱을 열어 두고 탭하기"
 ---
-
-<Frame caption="Android box run 세션에서 box ui 사용: describe, Increment 탭, 그리고 Count 1이 보이는 화면">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-run-poster.webp" src="/media/docs/android-run.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## 언제 쓰나요
-
-에이전트가 탭 뒤의 화면으로 가거나, 레이블을 확인하거나, 흐름을 따라가야 할 때 써요. XenoCI Box의 `box run`은 에뮬레이터에 앱을 열어 두고, `box ui`로 조작해요
+<Note>
+  **언제 쓰나요?** 에이전트가 탭 뒤의 화면으로 가거나, 레이블을 확인하거나, 흐름을 따라가야 할 때 써요. XenoCI Box의 `box run`은 에뮬레이터에 앱을 열어 두고, `box ui`로 조작해요
+</Note>
 
 <span id="run" />
 
@@ -24,6 +21,10 @@ box: queue: job bj_Qnms8eghutSBvzEE (run, android, $0.02/min) submitted
 box: live view: https://xenoci.com/live/bj_Qnms8eghutSBvzEE (sign in with this GitHub account; it closes when the session ends)
 bj_Qnms8eghutSBvzEE
 ```
+
+<Frame caption="Android box run 세션에서 box ui 사용: describe, Increment 탭, 그리고 Count 1이 보이는 화면">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-run-poster.webp" src="/media/docs/android-run.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 세션이 열려 있는 동안 라이브 뷰 링크로 브라우저에서 에뮬레이터를 볼 수 있어요
 

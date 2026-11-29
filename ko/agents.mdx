@@ -1,15 +1,11 @@
 ---
 title: "에이전트"
 description: "Claude Code, Codex, Cursor를 box에 연결해요"
-icon: "bot"
+icon: "robot"
 sidebarTitle: "개요"
 ---
 
 XenoCI Box는 코딩 에이전트가 직접 다루도록 만들어졌어요. 한 번만 연결하면 Claude Code, Codex, Cursor가 box를 통해 앱을 빌드하고 테스트하고 스크린샷을 찍어요
-
-<Frame caption="앱을 빌드하고 스크린샷을 보여 달라는 요청을 받은 Claude Code가 MCP로 box build와 box screenshot을 호출해요">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/agents-poster.webp" src="/media/docs/agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="easy" />
 
@@ -32,7 +28,7 @@ Set up box with https://xenoci.com/setup
   <Card title="Codex" icon="code" href="/ko/agents/codex">
     box setup 또는 codex mcp add
   </Card>
-  <Card title="Cursor" icon="mouse-pointer-click" href="/ko/agents/cursor">
+  <Card title="Cursor" icon="hand-pointer" href="/ko/agents/cursor">
     저장소마다 규칙 하나와 MCP 서버
   </Card>
   <Card title="클라우드 에이전트" icon="cloud" href="/ko/agents/cloud">
@@ -51,7 +47,7 @@ Set up box with https://xenoci.com/setup
   <Card title="스킬" icon="wrench" href="/ko/agents/skills">
     box 스킬과 box setup이 써 두는 안내
   </Card>
-  <Card title="에이전트 런북" icon="file-text" href="/ko/agents/runbook">
+  <Card title="에이전트 런북" icon="file-lines" href="/ko/agents/runbook">
     에이전트가 단계별로 따라가는 agent.md
   </Card>
 </CardGroup>
@@ -61,6 +57,10 @@ Set up box with https://xenoci.com/setup
 ## 에이전트가 돌려받는 것
 
 `screenshot` 도구는 아래 명령과 같은 작업을 실행하고 에이전트에게 이미지를 넘겨줘요. 실제 실행의 마지막 줄이에요
+
+<Frame caption="앱을 빌드하고 스크린샷을 보여 달라는 요청을 받은 Claude Code가 MCP로 box build와 box screenshot을 호출해요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/agents-poster.webp" src="/media/docs/agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 $ box screenshot screen.png

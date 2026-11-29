@@ -2,17 +2,14 @@
 title: "Exec"
 description: "Android 머신의 프로젝트 폴더에서 셸 명령 하나를 실행해요"
 icon: "terminal"
+sidebarTitle: "원하는 Gradle 작업 실행"
 ---
-
-<Frame caption="box exec --platform android -- ./gradlew projects">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-exec-poster.webp" src="/media/docs/android-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## 언제 쓰나요
-
-빌드, 테스트, 스크린샷이 아닌 모든 일에 써요: Gradle 태스크, lint 실행, 머신 상태 확인
+<Note>
+  **언제 쓰나요?** 빌드, 테스트, 스크린샷이 아닌 모든 일에 써요: Gradle 태스크, lint 실행, 머신 상태 확인
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ icon: "terminal"
 ```bash
 box exec --platform android -- ./gradlew projects
 ```
+
+<Frame caption="box exec --platform android -- ./gradlew projects">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-exec-poster.webp" src="/media/docs/android-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 `--` 뒤의 모든 내용은 Android 머신의 프로젝트 폴더에서 bash로 실행돼요. 아래는 [android/compose-samples JetLagged](https://github.com/android/compose-samples/tree/main/JetLagged)(Apache 2.0)에서 XenoCI Box로 실행한 결과예요
 
