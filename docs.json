@@ -203,7 +203,9 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/Xeno-CI"
+      "x": "https://x.com/xenoci_dev",
+      "threads": "https://www.threads.com/@xenoci_dev",
+      "instagram": "https://www.instagram.com/xenoci_dev"
     }
   },
   "redirects": [

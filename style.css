@@ -1,0 +1,27 @@
+:root {
+  --component-border: rgba(24, 24, 22, 0.1);
+  --component-surface: #fff;
+}
+
+.steps [data-component-part="step-number"] {
+  margin-left: -12px;
+}
+
+.steps [data-component-part="step-indicator"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--component-surface);
+  box-shadow: inset 0 0 0 1px var(--component-border);
+}
+
+.steps [data-component-part="step-line"] {
+  top: 2.5rem;
+  height: calc(100% - 2.5rem);
+  background-color: var(--component-border);
+}
+
+#content [data-component-part="step-title"] {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
