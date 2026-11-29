@@ -1,0 +1,2381 @@
+# XenoCI Box docs (/)
+XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Linux, WSL or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit
+
+Quickstart
+Install, sign in, build and get a screenshot in four steps
+
+Install and sign in
+Every way to install, sign in and connect your agent
+
+Commands
+Everything box can do, one line each
+
+Pricing
+What a minute costs and what is not billed
+
+## What works today (/#what-works-today)
+
+Build
+Xcode projects and workspaces, Swift packages, and the iOS side of Flutter, React Native and Expo
+
+Test
+Your tests on an iPhone simulator, with each failure and its line
+
+Screenshot
+A picture of the app's screen, in dark mode or another language
+
+Run and drive the app
+Keep it open on a simulator: tap, type, swipe, read the screen, watch it live
+
+Debug with LLDB
+Breakpoints with the stack and variables (box debug)
+
+Web pages in Safari
+A page in Safari on a Mac and on an iPhone simulator, both screens saved (box web)
+
+A shell on the Mac
+One command on the Mac, or an unsigned Release build for a device (box build --device-build)
+
+Android
+Android apps on a Linux emulator, with the same commands and --platform android
+
+Prepaid by the minute
+$0.05 an iOS minute, $0.02 an Android minute, $10 of credit at your first sign-in
+
+## What XenoCI Box is (/#what-xenoci-box-is)
+
+XenoCI Box is a command line tool and an MCP server. Your agent runs box build, box test or box screenshot in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
+
+box build, then box screenshot of the Tally example app, ending on the screen the job saved
+
+This is what one build of a small public app printed, from a Linux machine
+
+```
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
+```
+
+## Who it is for (/#who-it-is-for)
+
+- You write an iOS or Android app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
+- You work on Linux, in WSL on Windows, or on a Mac you don’t want to fill with Xcode and simulators
+- You want your tests to pass on a Mac before you push, instead of waiting for CI
+
+What does not work yet
+
+- Windows without WSL
+- Picking an Xcode or iOS version
+- Physical iPhones (simulators only)
+- Team or organization accounts
+
+# Quickstart (/quickstart)
+From nothing to a screenshot of your app in four steps. Every output below is what box printed for a real run
+
+Paste one line into your agent
+
+Open Claude Code, Codex or Cursor in your project and paste this. The agent installs XenoCI Box, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+XenoCI Box runs on Linux (x86_64), WSL or a Mac with Apple silicon. To install it by hand, pick one
+
+```
+npm i -g --prefix ~/.local @xenoci/box
+```
+
+```
+npx -y @xenoci/box@latest <command>
+```
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+```
+box 0.1.46 installed at ~/.local/bin/box (API https://xenoci.com/api)
+```
+
+Sign in with GitHub
+
+```
+box login
+```
+
+A sign-in page opens with the code your terminal shows. Press Continue with GitHub, approve on GitHub’s own page (box reads your email address only), and the terminal carries on by itself
+
+The box sign-in page: the code from the terminal and a Continue with GitHub button
+
+```
+box: signed in as hyeonsuju33-ops
+box: balance $2.21 (about 44 iOS or 110 Android build minutes)
+```
+
+That account had used part of its credit. Your first sign-in with a GitHub account adds $10
+
+Run your first build
+
+From the root of an iOS project. Here it is the public example app barreiro-max/TODOListMVVM (MIT)
+
+```
+git clone https://github.com/barreiro-max/TODOListMVVM
+cd TODOListMVVM
+box build
+```
+
+box build, then box screenshot of the Tally example app, ending on the screen the job saved
+
+```
+box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
+…
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
+```
+
+What if the build fails?
+A failed build prints each compile error as file:line:col with your local path and the lines around it, and exits 1. Why it failed shows where to read a failure first
+
+See the app
+
+```
+box screenshot app.png
+```
+
+```
+box: upload: 40 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fI2_p31QeIHfWFb0)
+box: queue: job bj_qMjtE9vhlbXZOd20 (screenshot, ios, $0.05/min) submitted
+box: build: done in 16s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, screen.png)
+box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
+```
+
+The file box saved, made smaller for this page
+The example app&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator
+
+Add --dark or --locale ja for dark mode or another language
+
+Test
+Run your tests on a simulator and read what failed
+
+Run the app
+Keep it open and drive it with box ui
+
+Test before every push
+A git hook that runs box test first
+
+Commands
+Debug, web pages, shell, jobs and usage
+
+# Install and sign in (/ios/install)
+Install the CLI, sign in with GitHub, then connect your agents once per machine
+
+Install
+
+XenoCI Box is one CLI for Linux (x86_64), WSL on Windows and a Mac with Apple silicon. Pick one way
+
+Your agent
+The easiest way is to paste one line into your agent. It installs box and walks you through the rest
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Install script
+To install it yourself on Linux (x86_64) or a Mac with Apple silicon, run this. On Windows, run it inside WSL. It checks the file against the server’s checksums and puts it at ~/.local/bin/box
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+Node
+Install it with npm, or run it without installing
+
+```
+npm i -g --prefix ~/.local @xenoci/box
+```
+
+```
+npx -y @xenoci/box@latest <command>
+```
+
+Installing box 0.1.46 with one curl line, then box login printing its sign-in link (the code is hidden)
+
+Sign in
+
+box signs you in with your personal GitHub account. It only learns who you are and gets no access to your repositories or organizations
+
+```
+box login
+```
+
+It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. box status shows your account, balance, about how many iOS or Android build minutes it buys and the minutes used today
+
+Your first sign-in with a GitHub account adds $10 (200 iOS build minutes) once
+
+Connect your agent
+
+Run it once per machine. Your agents then know about box in every project
+
+```
+box setup
+```
+
+box setup installs the box skill for Claude Code and Codex, adds a short box section to ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md and registers the MCP server for both. It writes nothing into your project. For Cursor, or to commit the notes for your team, run box setup --project in the repository. Your agent reads its own instructions at docs.xenoci.com/setup
+
+Which MCP tools does the server offer?
+buildtestscreenshotrundebugwebdevicesexecdescribefindtaptypeswipepress_buttonlookstopreport_problemreport_jobclaimsstatuswhyailogsusagelogintopup
+
+# iOS Build (/ios/build)
+box build builds your iOS app on a real Mac and sends the result back, with compile errors pointing at your own files
+
+When to use it.
+
+- You or your agent changed Swift code and want to know it compiles, without a Mac or Xcode on your machine
+- You need an app for a real iPhone, built in Release and unsigned, to sign on your own computer
+- Your release script makes an IPA, and you want that IPA back
+
+## Build for the simulator (/ios/build#build-for-the-simulator)
+
+From the root of the project (the folder with the .xcodeproj, .xcworkspace, Package.swift or XcodeGen project.yml)
+
+```
+box build
+```
+
+box build sending the project and building it for the iOS simulator
+
+XenoCI Box uploads only the files that changed, builds on the Mac and streams one line per step
+
+```
+box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, .env never sent (snapshot snap_qRcPvBjI2nTNdITg)
+box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+** BUILD SUCCEEDED **
+box: build: done in 6s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_IT3ANGI6EQ0D6NpQ/ (build.log)
+box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
+```
+
+Job bj_IT3ANGI6EQ0D6NpQ on the production Mac: 60 s billed, $0.05
+
+The whole log is in .box/out/<job>/build.log. When the build fails, each compile error comes as file:line:col with your local path and the lines around it, and box exits with 1. Add --scheme, --configuration or --workspace when the project has more than one
+
+A .box/setup script at the project root runs on the build machine before box build, box test and box run, once until its contents change. If it fails, the build does not start. Put framework downloads and .xcconfig copies there; it is not a place for secrets, and .env is never uploaded. box build --dry-run lists what would be sent and says whether it would run
+
+Each job prints one line per step, from your source to the results
+
+Upload
+box checks every file and sends only the new or changed ones. .gitignore is respected and .env is never sent
+
+box: upload: 70 files checked, 3 new (12 KB), .gitignore respected, .env never sent
+
+Mac
+The job waits for a free Mac (not billed), which unpacks your source next to the project's previous build
+
+box: machine: source unpacked
+
+Build
+xcodebuild compiles only what changed since that build
+
+box: build: done in 41s
+
+Test
+Your tests run on a simulator and are counted
+
+box: tests 3 passed, 0 failed
+
+Results
+Logs, the result bundle and screenshots come back to .box/out/<job>/, and the last line says what it cost
+
+box: bj_… succeeded, 120s billed, $0.10
+
+## Build for a device (/ios/build#build-for-a-device)
+
+```
+box build --device-build
+```
+
+An unsigned Release build for a real iPhone, saved as device-build.zip with the app inside Payload/. Sign it on your own computer; box keeps no certificates or profiles
+
+```
+box: build: xcodebuild build for a device (Release, unsigned)
+** BUILD SUCCEEDED **
+[box] 18:51:46 device build: box-out/device-build.zip (Payload/BoxDemo.app, unsigned)
+box: build: done in 4s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_uhnY5KdXm3RW3HOv/ (build.log, device-build.zip)
+box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.05
+```
+
+Job bj_uhnY5KdXm3RW3HOv on the production Mac: 60 s billed, $0.05
+
+## Get an IPA back (/ios/build#get-an-ipa-back)
+
+box has no IPA command of its own. Run your own archive script with [box exec](/ios/exec) and copy the IPA into $BOX_OUT; it comes back to .box/out/<job>/. The example on the Exec page does exactly this
+
+## Next (/ios/build#next)
+
+- Test: build and run your tests on a fresh simulator
+- Why it failed: where to read a failure first
+
+# iOS Test (/ios/test)
+box test builds your app and runs its tests on a fresh simulator on a real Mac, then prints how many passed and each failing test with its message
+
+When to use it.
+
+- Before you push, to know the tests pass on iOS
+- After your agent changed code, so it can see its own failing test and fix it
+
+## Run the tests (/ios/test#run-the-tests)
+
+```
+box test
+```
+
+box test running the Tally unit and UI tests on a fresh simulator
+
+```
+box: queue: job bj_NWidfRUrt0Hz0o0a (test, ios, $0.05/min) submitted
+box: status: running
+box: build: xcodebuild build-for-testing
+** TEST BUILD SUCCEEDED **
+box: build: done in 12s
+box: test: running the tests on the simulator
+** TEST EXECUTE SUCCEEDED **
+box: status: succeeded
+box: results: saved to ./.box/out/bj_NWidfRUrt0Hz0o0a/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_NWidfRUrt0Hz0o0a succeeded, 180s billed, $0.15
+```
+
+Job bj_NWidfRUrt0Hz0o0a on the production Mac: 180 s billed, $0.15
+
+## When a test fails (/ios/test#when-a-test-fails)
+
+Here one test expects the counter to start at 1 while the app starts it at 0. box prints the count, then each failing test with the assertion message, and exits with 1
+
+```
+box: test: running the tests on the simulator
+** TEST EXECUTE FAILED **
+box: status: failed
+box: results: saved to ./.box/out/bj_aDxtZUJUe0bpuoFx/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip, why.txt)
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+Job bj_aDxtZUJUe0bpuoFx on the production Mac: 180 s billed, $0.15
+
+The file and line of the failure are in why.txt; see Why it failed. test-summary.json holds the same counts for a script, and test.xcresult.zip opens in Xcode
+
+## Tests and a picture in one job (/ios/test#tests-and-a-picture-in-one-job)
+
+--screenshot launches the app after the tests in the same job and saves what the simulator showed
+
+```
+box test --screenshot out.png
+```
+
+```
+box: test: running the tests on the simulator
+box: status: succeeded
+box: results: saved to ./.box/out/bj_19x_hL2PNV9uyDUY/ (destinations.txt, screen.png, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_19x_hL2PNV9uyDUY succeeded, 60s billed, $0.05
+```
+
+The example app on an iPhone simulator after the tests: Hello from box, Count: 0, and the minus and Add buttons
+
+This is out.png from that job, made smaller for this page
+
+Job bj_19x_hL2PNV9uyDUY on the production Mac: 60 s billed, $0.05
+
+## Run one test (/ios/test#run-one-test)
+
+```
+box test --only-testing BoxDemoTests/BoxDemoTests/testAddition
+```
+
+When the test runner never started on the Mac (a simulator problem on our side), box exits with 3, not 1: your code did not fail
+
+# Test before every push (/ios/pre-push)
+box setup --pre-push adds a git hook to one repository, so every git push runs box test first and stops when the tests fail
+
+When to use it.
+
+- You want a broken push to stop on your machine, before it starts a CI run
+- Your agent pushes on its own and you want its tests checked every time
+
+## Turn it on (/ios/pre-push#turn-it-on)
+
+From the root of the git repository
+
+```
+box setup --pre-push
+```
+
+box setup --pre-push, then a git push stopped because a test fails
+
+```
+box: installed ./.git/hooks/pre-push
+box: every git push from this repository now runs `box test` first and stops when the tests fail; skip once: git push --no-verify; turn off: box setup --pre-push --off
+```
+
+## What a push looks like (/ios/pre-push#what-a-push-looks-like)
+
+```
+box: pre-push: running box test before the push (skip once: git push --no-verify)
+box: queue: job bj_n7nWHXFKLvrVHlyS (test, ios, $0.05/min) submitted
+box: status: running
+box: build: xcodebuild build-for-testing
+box: build: done in 9s
+box: test: running the tests on the simulator
+box: status: succeeded
+box: tests 1 passed, 0 failed
+box: bj_n7nWHXFKLvrVHlyS succeeded, 60s billed, $0.05
+ * [new branch]      HEAD -> main
+```
+
+Job bj_n7nWHXFKLvrVHlyS on the production Mac: 60 s billed, $0.05
+
+With a failing test the push stops after the FAIL lines shown on the Test page, with this line, and nothing reaches the remote
+
+```
+box: pre-push: the tests failed, so the push was stopped. Fix them and push again, or push anyway with: git push --no-verify
+```
+
+## How it behaves (/ios/pre-push#how-it-behaves)
+
+- Failing tests stop the push (exit 1). Fix them and push again
+- git push --no-verify skips the hook once
+- A push that only deletes branches runs nothing
+- The hook lives in this repository’s .git/hooks only, never in your git config. A pre-push hook that is not box’s is left alone; with husky or lefthook, add box test to their pre-push hook instead
+
+```
+box setup --pre-push --off  # remove the hook
+```
+
+# iOS Why it failed (/ios/why)
+When a job fails, box saves the evidence only the Mac has, the failing test or crash with its file and line, as why.txt, and its last line tells you where
+
+When to use it.
+
+- A build, test or exec job failed and you want the cause before reading the whole log
+- Your agent should fix the right line instead of guessing from a cut log
+
+## Read why.txt (/ios/why#read-why-txt)
+
+The failing test from the Test page ended like this
+
+```
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+A failing test: box prints the failing line and saves why.txt
+
+```
+cat .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+```
+FAIL BoxDemoTests/testCountStartsAtOne() at /Users/admin/xenoci-box/src/BoxDemoTests/BoxDemoTests.swift:7: XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+```
+
+/Users/admin/xenoci-box/src/ is your project folder on the Mac, so the line to fix is BoxDemoTests/BoxDemoTests.swift:7 in your copy
+
+## A failing UI test (/ios/why#a-failing-ui-test)
+
+A UI test taps Add once and expects the counter to show 2. It saves the screen before the check with XCTAttachment(screenshot:)
+
+```
+box test
+```
+
+```
+box: tests 1 passed, 1 failed
+box: bj_KISeZPAtJ5ZsWr3C failed, 60s billed, $0.05
+box: why: FAIL BoxDemoUITests/testAddTwiceShowsTwo(): XCTAssertEqual failed: ("Count: 1") is not equal to ("Count: 2") - two taps on Add should show 2
+box: details: .box/out/bj_KISeZPAtJ5ZsWr3C/why.txt
+```
+
+```
+FAIL BoxDemoUITests/testAddTwiceShowsTwo() at /Users/admin/xenoci-box/src/BoxDemoUITests/BoxDemoUITests.swift:11: XCTAssertEqual failed: ("Count: 1") is not equal to ("Count: 2") - two taps on Add should show 2
+```
+
+The example app at the moment the UI test failed: Count: 1 after one tap on Add
+
+The screen the test saved, from test.xcresult.zip of that job (open it in Xcode), made smaller for this page. It shows Count: 1, so the test, not the app, is wrong
+
+Job bj_KISeZPAtJ5ZsWr3C on the production Mac: 60 s billed, $0.05
+
+## The lines to look for (/ios/why#the-lines-to-look-for)
+
+- box: why: the cause in one line
+- box: details: where why.txt was saved
+- box: looks like our side appears only when the Mac, a time limit or a lost connection ended the job. Then run box report <job> --reason "..." for a refund. Your own compile or test errors never show it
+
+## Exit codes (/ios/why#exit-codes)
+
+- 1: your build or tests failed. Fix the code and run it again
+- 3: our side or your account (signed out, an outage). Do not retry it in a loop
+
+# iOS Exec (/ios/exec)
+box exec runs a shell command in your project folder on the Mac. Files the command writes to $BOX_OUT come back to .box/out/<job>/
+
+When to use it.
+
+- Your project has its own build or release script (an archive, fastlane, a code generator)
+- You need a file only the Mac can make, such as an IPA or an .xcarchive
+- You want to see what is on the Mac: xcodebuild -version, xcrun simctl list
+
+## Run a command and get a file back (/ios/exec#run-a-command-and-get-a-file-back)
+
+BoxDemo keeps an archive script in scripts/archive.sh that makes an unsigned build/BoxDemo.ipa. Copying it into $BOX_OUT brings it back
+
+```
+box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
+```
+
+box exec running xcodebuild -showsdks on the Mac
+
+```
+box: queue: job bj_STF4GX2ZsG8dmBWM (exec, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+** ARCHIVE SUCCEEDED **
+IPA: build/BoxDemo.ipa
+box: status: succeeded
+box: results: saved to ./.box/out/bj_STF4GX2ZsG8dmBWM/ (BoxDemo.ipa, exec.log)
+box: bj_STF4GX2ZsG8dmBWM succeeded, 60s billed, $0.05
+```
+
+Job bj_STF4GX2ZsG8dmBWM on the production Mac: 60 s billed, $0.05
+
+```
+    0  Payload/
+    0  Payload/BoxDemo.app/
+79800  Payload/BoxDemo.app/BoxDemo
+  761  Payload/BoxDemo.app/Info.plist
+    8  Payload/BoxDemo.app/PkgInfo
+```
+
+## Good to know (/ios/exec#good-to-know)
+
+- The command runs in a copy of your project on the Mac. A file written anywhere else does not come back; write it to $BOX_OUT. A box-out/ folder inside the project comes back too
+- The command’s whole output is saved as exec.log
+- The command’s own exit code decides the job: anything but 0 is a failed job and box exits with 1
+- box keeps no signing files and has no secrets option; the command sees only your project folder. .env is never uploaded
+- Add --platform android to run it on the Android machine instead
+
+# iOS Screenshot (/ios/screenshot)
+box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen
+
+When to use it. Your agent changed a screen and needs to see it, or you want the first screen in dark mode or another language before you push. One job builds the app, launches it on an iPhone simulator, waits for the screen to settle and saves a PNG
+
+## Run it (/ios/screenshot#run-it)
+
+```
+box screenshot shot.png
+```
+
+The Tally example app as box screenshot saved it
+
+This is what box printed for the public example app SwiftieDev/SwiftUI-ToDos-App (MIT)
+
+```
+box: queue: job bj__qsH_OZzl_1nb7G8 (screenshot, ios, $0.05/min) submitted
+box: build: done in 22s
+box: status: succeeded
+box: bj__qsH_OZzl_1nb7G8 succeeded, 120s billed, $0.10
+```
+
+The ToDos example app on an iPhone simulator: Reminders, My Lists and No Reminders, as box saved it
+
+The picture box saved, made smaller for this page
+
+## Options (/ios/screenshot#options)
+
+- --dark for dark appearance, --locale ja (or ko_KR, ar) for another language and region
+- --device "iPhone 17 Pro" for another simulator from box devices
+- --record also saves a video of the screen from launch to the picture, as screen.mp4
+- --compare last compares with the last screenshot that succeeded and saves a diff picture per changed screen
+
+# iOS Run the app (/ios/run)
+box run builds the app and keeps it open on an iPhone simulator until you stop it
+
+When to use it. You want the app to stay open after the build, so you can watch it or have your agent act on it with box ui. One job builds the app, installs it on an iPhone simulator, launches it and keeps it open with a live view in your browser
+
+## Run it (/ios/run#run-it)
+
+```
+box run --detach
+```
+
+The live view of a box run session while items are added
+
+--detach returns the job id right away so your agent can go on; without it box follows the log. This is what box printed for SwiftieDev/SwiftUI-ToDos-App (MIT); the Xcode lines between are left out
+
+```
+box: queue: job bj_4Dp-laBEjRH8View (run, ios, $0.05/min) submitted
+box: live view: https://xenoci.com/live/bj_4Dp-laBEjRH8View (sign in with this GitHub account; it closes when the session ends)
+[box] 19:14:01 simulator boot C2224F16-C641-430A-9B04-01C206C62A10
+[box] BOX_BUILD_SECONDS=24 rc=0
+[box] 19:14:25 simulator ready (waited 0s)
+[box] 19:14:33 install com.swiftiedev.ToDos
+[box] 19:14:50 launch com.swiftiedev.ToDos (appearance light)
+[box] 19:15:11 BOX_SESSION_READY live view is on; it ends after 10 minutes without a screen change, 30 minutes in all, or box stop
+```
+
+When BOX_SESSION_READY appears the app is open. Open the live view address while signed in with the same GitHub account to watch the simulator screen
+
+The ToDos example app open on an iPhone simulator, as box saved it
+
+The first screen of the same app, saved by box screenshot, made smaller for this page
+
+## How it ends (/ios/run#how-it-ends)
+
+- box stop closes the session and the billing stops
+- It also ends after 10 minutes without a screen change, after 30 minutes in all, or at the next box build, box test or box run in this folder
+- Two folders can keep a session open at once; a third waits
+
+Options: --device, --dark and --locale as for screenshots
+
+# iOS Tap and type (/ios/ui)
+box ui reads the elements on the simulator screen and taps, types and swipes in the app
+
+When to use it. Your agent has to reach a screen behind a button, fill a field or check what is on screen without reading pixels. box ui lists what is on the simulator screen and taps, types and swipes in the app
+
+## Run it (/ios/ui#run-it)
+
+```
+box ui describe
+```
+
+box ui describe lists the screen, box ui tap --id add presses Add, box ui find shows 4 items
+
+Each line is one element: its role, label, value and the ref tap --id takes. This is what box printed for SwiftieDev/SwiftUI-ToDos-App (MIT); the lines without a label are left out
+
+```
+box: queue: job bj_Wgh5VhLfo5ld5SQm (ui, ios, $0.05/min) submitted
+[box] 19:21:38 launch com.swiftiedev.ToDos (appearance light)
+[box] 19:21:44 app screen ready (4s)
+[box] 19:22:02 ui describe rc=0
+box: bj_Wgh5VhLfo5ld5SQm succeeded, 120s billed, $0.10
+AXApplication "ToDos"
+AXGroup ref=Reminders
+AXButton "Add Section"
+AXHeading "Reminders"
+AXHeading "My Lists"
+AXStaticText "No Reminders"
+AXImage "Bulleted List In A Portrait Rectangle" ref=list.bullet.rectangle.portrait
+AXStaticText "Start adding reminders to see your list."
+AXButton "Add Reminder"
+AXGroup "Toolbar" ref=Toolbar
+```
+
+The ToDos home screen box described: Reminders, My Lists, No Reminders and the Add Reminder button
+
+The screen box saved with that job, made smaller for this page. Then tap an element by its label
+
+```
+box ui tap --label "Add Reminder"
+```
+
+```
+box: queue: job bj_Ijt9MjfkE6ycfPwK (ui, ios, $0.05/min) submitted
+[box] 19:24:11 app screen ready (11s)
+[box] 19:24:19 ui tap rc=0
+[box] 19:24:21 screenshot box-out/screen.png
+box: bj_Ijt9MjfkE6ycfPwK succeeded, 120s billed, $0.10
+```
+
+## Commands (/ios/ui#commands)
+
+- box ui describe lists the elements, --tree nests them under their parent, --json prints all fields
+- box ui find TEXT prints the one element whose label, value or ref contains TEXT
+- box ui tap --label TEXT, --id REF or a point X Y
+- box ui type "text" types into the focused field
+- box ui swipe X1 Y1 X2 Y2, box ui button home (or lock, side, siri)
+- box ui screen out.png saves a picture of the screen
+
+Start with [box run](/ios/run) to keep the app open between commands
+
+# iOS Debug (/ios/debug)
+box debug runs the app under LLDB, stops at your breakpoints and prints the stack and variables
+
+When to use it. A value is wrong and the log does not say why. XenoCI Box launches the app under LLDB on the Mac, stops at the line you name and prints the stack and the variables, so your agent reads the state instead of guessing. It is iOS only
+
+## Run it (/ios/debug#run-it)
+
+```
+box debug --break HomeView.swift:21
+```
+
+box debug stopping at a breakpoint in TallyApp.swift and printing a variable
+
+Name the file without its folder. This is what box printed for SwiftieDev/SwiftUI-ToDos-App (MIT), stopping in the home screen's body when the app first draws it
+
+```
+box: queue: job bj_n8XhFGBQTBE0479Z (debug, ios, $0.05/min) submitted
+box: build: done in 18s
+debug: attached to com.swiftiedev.ToDos pid 4722
+breakpoint 1: HomeView.swift:21 (pending until the code loads)
+
+== stop 1: thread 1, breakpoint 1.1
+stack:
+  #0 closure #1 in closure #1 in HomeView.body.getter at HomeView.swift:21
+  #1 partial apply for closure #1 in VStack.init(alignment:spacing:content:) at SwiftUICore
+  #2 _VariadicView.Tree.init(_:content:) at SwiftUICore
+  #3 VStack.init(alignment:spacing:content:) at SwiftUICore
+  #4 closure #1 in HomeView.body.getter at HomeView.swift:20
+  #5 NavigationStack.init<>(path:root:) at SwiftUI
+  #6 HomeView.body.getter at HomeView.swift:19
+…
+box: status: succeeded
+box: results: saved to ./.box/out/bj_n8XhFGBQTBE0479Z/ (build.log, debug.txt, list.json)
+box: bj_n8XhFGBQTBE0479Z succeeded, 120s billed, $0.10
+```
+
+The stack runs 15 frames deep in the saved debug.txt; it is cut here after frame 6
+
+## Options (/ios/debug#options)
+
+- --print VAR shows a variable at each stop, for example --print self.items.count (default: all locals). Inside a SwiftUI body, properties of the view need self.
+- --break up to 10 times, as File.swift:42 or a function name; --stops records more than one stop
+- --tap-label "Save" or --tap-id taps a control after launch to reach code behind it; --wait is how long to wait for a stop (default 60 s)
+
+# iOS Web in Safari (/ios/web)
+box web opens a page in Safari on a Mac and on an iPhone simulator and saves both screens
+
+When to use it. You build a web app and want to see it in Safari, on a Mac and on an iPhone, without owning either. One job opens the page in both and brings back two pictures with the page errors and failed requests
+
+## Run it (/ios/web#run-it)
+
+```
+box web https://example.com
+```
+
+box web opening a page in Safari and saving its screenshot
+
+```
+box: queue: job bj_GPIQBJRaG9yUE0PL (web, ios, $0.05/min) submitted
+box: status: succeeded
+box: results: saved to ./.box/out/bj_GPIQBJRaG9yUE0PL/ (safari-ios.png, safari-mac.png, web.json)
+Safari (Mac): "Example Domain" safari-mac.png, 0 error(s), 0 failed request(s)
+Safari (iPhone simulator): "" safari-ios.png, 0 error(s), 0 failed request(s)
+box: bj_GPIQBJRaG9yUE0PL succeeded, 120s billed, $0.10
+```
+
+example.com in Safari on a Mac, as box saved it
+
+example.com in Safari on an iPhone simulator, as box saved it
+
+Safari on the Mac, then Safari on the iPhone simulator, made smaller for this page. web.json lists the errors, the failed requests and the load times
+
+## Options (/ios/web#options)
+
+- --serve "npm run dev" --port 3000 uploads this folder and starts your dev server on the Mac first, then opens the path you give (default /)
+- --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
+- --wait-for "#app" waits for a CSS selector before the pictures
+
+# Android emulator quickstart (/android/quickstart)
+The same commands as iOS, with --platform android
+
+XenoCI Box builds, tests and screenshots Android apps on a Linux Android emulator with the same commands as iOS. Add --platform android, or let box find settings.gradle or gradlew in your project
+
+Install and sign in
+
+The same CLI and the same account as iOS. If box is already set up, skip to the next step
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+Every way to install and sign in is on Install and sign in
+
+Build
+
+From the folder with settings.gradle or gradlew. Here it is the public sample android/compose-samples JetLagged (Apache 2.0)
+
+```
+git clone https://github.com/android/compose-samples
+cd compose-samples/JetLagged
+```
+
+Android: box build, box test and box screenshot, ending on the screen the job saved
+
+```
+$ box build --platform android
+box: upload: 74 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fi48kxrK-WMRe3F3)
+box: queue: job bj__ad3mDX3BXh16XQO (build, android, $0.02/min) submitted
+box: status: queued
+box: machine: assigned, starting its VM (billed from when the VM is ready)
+box: status: running
+[box] kind=build platform=android project=jetlagged
+…
+BUILD SUCCESSFUL in 11s
+37 actionable tasks: 37 up-to-date
+[box] BOX_BUILD_SECONDS=12 rc=0
+box: build: done in 12s
+box: status: succeeded
+box: results: saved to ./.box/out/bj__ad3mDX3BXh16XQO/ (app-debug.apk, build.log)
+box: bj__ad3mDX3BXh16XQO succeeded, 60s billed, $0.02
+```
+
+See the app
+
+```
+$ box screenshot --platform android
+box: queue: job bj_62GxzEFVpVFdUKgf (screenshot, android, $0.02/min) submitted
+…
+box: build: done in 11s
+[box] emulator ready (4.5s)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.example.jetlagged/.MainActivity }
+…
+[box] screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_62GxzEFVpVFdUKgf/ (app-debug.apk, build.log, emulator.log, screen.png)
+box: bj_62GxzEFVpVFdUKgf succeeded, 60s billed, $0.02
+```
+
+The JetLagged sample on an Android emulator: the Sleep chart for the week, as box saved it
+
+The picture box saved, made smaller for this page
+
+## What to look at next (/android/quickstart#what-to-look-at-next)
+
+Test
+Run your JVM unit tests and read what failed
+
+Run and tap
+Keep the app open and drive it with box ui
+
+Exec
+Any Gradle task or shell command on the machine
+
+Pricing
+What an Android minute costs
+
+## How it differs from iOS (/android/quickstart#how-it-differs-from-ios)
+
+- Every job command takes --platform ios or --platform android, and so does every MCP job tool (platform)
+- Without it, box looks at the project folder: an Xcode project, project.yml, Package.swift or an ios/ folder means iOS; settings.gradle, gradlew or an android/ folder means Android
+- When both are there (Flutter, React Native, Expo), box picks neither and exits 2 asking for --platform, so no job runs on the platform you did not mean
+- To fix the choice for a project, put platform = "android" (or "ios") in .box.toml. --platform still wins
+- Android has one size: 4 vCPU / 16 GB. It runs on a Linux Android emulator, and the emulator boot time is not billed
+- --xcode is for iOS only; with --platform android it exits 2
+- box debug and box build --device-build are iOS only and exit 2 on Android. box test runs every unit test (Gradle testDebugUnitTest), so --only-testing is not used
+- The debug APK is saved as .box/out/<job>/app-debug.apk. The Gradle cache stays between jobs of the same project, so the next build is incremental
+
+Android costs $0.02 per minute on the one Android size (4 vCPU / 16 GB), from the same US dollar balance as the Mac. The emulator boot time is not billed. The current rate is at xenoci.com/api/v1/pricing, and every job prints its rate when it is submitted
+
+# Android Build (/android/build)
+Gradle assembleDebug on a Linux machine; the debug APK comes back
+
+When to use it. Your agent changed Kotlin or Gradle files and you want to know they compile, without an Android SDK on your machine
+
+## Run it (/android/build#run-it)
+
+```
+box build --platform android
+```
+
+box build --platform android running Gradle and saving the APK
+
+XenoCI Box uploads the changed files, runs Gradle assembleDebug and saves the debug APK. Here on android/compose-samples JetLagged (Apache 2.0)
+
+```
+$ box build --platform android
+box: upload: 74 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fi48kxrK-WMRe3F3)
+box: queue: job bj__ad3mDX3BXh16XQO (build, android, $0.02/min) submitted
+box: status: queued
+box: machine: assigned, starting its VM (billed from when the VM is ready)
+box: status: running
+[box] kind=build platform=android project=jetlagged
+…
+BUILD SUCCESSFUL in 11s
+37 actionable tasks: 37 up-to-date
+[box] BOX_BUILD_SECONDS=12 rc=0
+box: build: done in 12s
+box: status: succeeded
+box: results: saved to ./.box/out/bj__ad3mDX3BXh16XQO/ (app-debug.apk, build.log)
+box: bj__ad3mDX3BXh16XQO succeeded, 60s billed, $0.02
+```
+
+Job bj__ad3mDX3BXh16XQO on a production Android machine: 60s billed, $0.02
+
+The JetLagged build running on an Android emulator
+
+## What you get (/android/build#what-you-get)
+
+- .box/out/<job>/app-debug.apk, the debug APK, and build.log, the whole Gradle log
+- The Gradle cache stays between jobs of the same project, so the next build is incremental (the run above: 37 tasks up to date)
+- A failed build exits 1 and prints Gradle’s errors; box why reads the log for the cause
+
+box build --device-build is iOS only and exits 2 with --platform android
+
+# Android Test (/android/test)
+Your JVM unit tests on a clean machine, each failure by name
+
+When to use it. Before you push, run the project’s unit tests on a clean machine and get the failing test by name
+
+## Run it (/android/test#run-it)
+
+```
+box test --platform android
+```
+
+box test --platform android: 1 passed, 0 failed
+
+XenoCI Box runs Gradle testDebugUnitTest: every JVM unit test under src/test. Instrumented tests under src/androidTest do not run, and --only-testing is not used on Android
+
+JetLagged ships only instrumented tests, so for this page we added one test file to the sample, with one test that fails on purpose (and testImplementation(libs.junit) in app/build.gradle.kts)
+
+```
+package com.example.jetlagged
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class SleepMathTest {
+    @Test
+    fun hoursAddUp() {
+        assertEquals(8, 7 + 1)
+    }
+
+    @Test
+    fun weekHasSevenDays() {
+        assertEquals(7, listOf("Fri", "Sat", "Sun", "Mon", "Tue", "Wed").size)
+    }
+}
+```
+
+```
+$ box test --platform android
+box: upload: 75 files checked, 2 new (6 KB), .gitignore respected, .env never sent (snapshot snap_tiQkLXWoiPBpBJ4o)
+box: queue: job bj_n-iRg8tpNO0S3RD5 (test, android, $0.02/min) submitted
+…
+SleepMathTest > weekHasSevenDays FAILED
+    java.lang.AssertionError at SleepMathTest.kt:14
+2 tests completed, 1 failed
+…
+box: status: failed
+box: results: saved to ./.box/out/bj_n-iRg8tpNO0S3RD5/ (test.log, test-summary.json)
+box: tests 1 passed, 1 failed
+  FAIL com.example.jetlagged.SleepMathTest/weekHasSevenDays
+box: bj_n-iRg8tpNO0S3RD5 failed, 60s billed, $0.02
+```
+
+Job bj_n-iRg8tpNO0S3RD5 on a production Android machine: 60s billed, $0.02
+
+## What you get (/android/test#what-you-get)
+
+- One line per failing test (FAIL class/test) and a count; the job exits 1 when a test fails
+- .box/out/<job>/test.log, the Gradle log, and test-summary.json, the counts and the failing test names
+- --json prints one JSON event per line, so an agent reads the result without parsing text
+
+The JetLagged sample the tests ran against, open on an Android emulator
+
+# Android Exec (/android/exec)
+One shell command in your project folder on the Android machine
+
+When to use it. For anything that is not a build, test or screenshot: a Gradle task, a lint run, a look at the machine
+
+## Run it (/android/exec#run-it)
+
+```
+box exec --platform android -- ./gradlew projects
+```
+
+box exec --platform android -- ./gradlew projects
+
+Everything after -- runs with bash in the project folder on the Android machine. Here on android/compose-samples JetLagged (Apache 2.0)
+
+```
+$ box exec --platform android -- ./gradlew projects
+box: queue: job bj_347PSgyO24qq1FWb (exec, android, $0.02/min) submitted
+…
+[box] kind=exec platform=android project=jetlagged
+Projects:
+------------------------------------------------------------
+Root project 'JetLagged'
+------------------------------------------------------------
+Location: /home/runner/xenoci-box-android/src
+Project hierarchy:
+Root project 'JetLagged'
+\--- Project ':app'
+…
+box: status: succeeded
+box: results: saved to ./.box/out/bj_347PSgyO24qq1FWb/ (exec.log)
+box: bj_347PSgyO24qq1FWb succeeded, 60s billed, $0.02
+```
+
+Job bj_347PSgyO24qq1FWb on a production Android machine: 60s billed, $0.02
+
+The output is also saved as .box/out/<job>/exec.log. The command’s exit code is the job’s
+
+The JetLagged sample on an Android emulator
+
+# Android Screenshot (/android/screenshot)
+Build, install, launch and save the screen in one command
+
+When to use it. Your agent changed a screen and needs to see it. One command builds, installs, launches and saves the first screen
+
+## Run it (/android/screenshot#run-it)
+
+```
+box screenshot --platform android
+```
+
+box screenshot --platform android installing the APK and saving the screen
+
+Here on android/compose-samples JetLagged (Apache 2.0). The emulator boot is not billed
+
+```
+$ box screenshot --platform android
+box: queue: job bj_62GxzEFVpVFdUKgf (screenshot, android, $0.02/min) submitted
+…
+box: build: done in 11s
+[box] emulator ready (4.5s)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.example.jetlagged/.MainActivity }
+…
+[box] screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_62GxzEFVpVFdUKgf/ (app-debug.apk, build.log, emulator.log, screen.png)
+box: bj_62GxzEFVpVFdUKgf succeeded, 60s billed, $0.02
+```
+
+Job bj_62GxzEFVpVFdUKgf on a production Android machine: 60s billed, $0.02
+
+The JetLagged sample on an Android emulator: the Sleep chart for the week, as box saved it
+
+The picture box saved, made smaller for this page. Pass a file name (box screenshot --platform android out.png) to save it somewhere else too
+
+# Android Run and tap (/android/run)
+Keep the app open, read the screen, tap and type
+
+When to use it. Your agent needs to reach a screen behind a tap, check a label or follow a flow. box run keeps the app open on an emulator; box ui drives it
+
+## Open the app (/android/run#open-the-app)
+
+```
+$ box run --platform android
+box: queue: job bj_Qnms8eghutSBvzEE (run, android, $0.02/min) submitted
+box: live view: https://xenoci.com/live/bj_Qnms8eghutSBvzEE (sign in with this GitHub account; it closes when the session ends)
+bj_Qnms8eghutSBvzEE
+```
+
+box ui on an Android box run session: describe, tap Increment, then the screen showing Count 1
+
+The live view link shows the emulator in your browser while the session is open
+
+## Read the screen (/android/run#read-the-screen)
+
+```
+$ box ui describe --platform android
+box: queue: job bj_wamBRW8mDzPeqqVD (ui, android, $0.02/min) submitted
+[box] waiting for the app session bj_dNZMc4UDgCTt9_4K to open (VM, build, simulator, launch; usually 1-4 minutes); this action runs in it then. Do not cancel the session.
+[box] ui describe rc=0
+box: bj_wamBRW8mDzPeqqVD succeeded, 0s billed, $0.00
+…
+android.widget.TextView "JetLagged"
+android.widget.TextView "Sleep"
+android.widget.TextView "Day"
+android.widget.TextView "Week"
+android.widget.TextView "Month"
+android.widget.TextView "6M"
+…
+android.widget.TextView "AVE TIME IN BED"
+android.widget.TextView "8h42min"
+```
+
+JetLagged open on an Android emulator: the Sleep chart for the week
+
+## Tap and look (/android/run#tap-and-look)
+
+```
+$ box ui tap --platform android --label Month
+box: queue: job bj_oM0xWBt00WSw692G (ui, android, $0.02/min) submitted
+[box] ui tap rc=0
+[box] screenshot box-out/screen.png
+box: results: saved to ./.box/out/bj_oM0xWBt00WSw692G/ (screen.png)
+box: bj_oM0xWBt00WSw692G succeeded, 0s billed, $0.00
+```
+
+JetLagged after box ui tap --label Month: the Month range is selected
+
+The picture saved after the tap, made smaller for this page: Month is selected. Actions in an open session are not billed again; the session is billed from when it opens until box stop
+
+## Every action (/android/run#every-action)
+
+| Command | What it does |
+| box ui describe | Every element on screen, one line each: class, label and the ref tap --id takes |
+| box ui find --text T | The one element whose label or value contains T |
+| box ui tap --label T, --id REF or X Y | Tap an element or a point |
+| box ui type TEXT | Type into the focused field; single-line ASCII text on Android |
+| box ui swipe X1 Y1 X2 Y2 | Swipe from one point to another |
+| box ui button home | Press a hardware button |
+| box ui screen out.png | A picture of the screen now |
+
+## Close it (/android/run#close-it)
+
+```
+$ box stop
+bj_Qnms8eghutSBvzEE succeeded
+```
+
+box debug (LLDB breakpoints) is iOS only and exits 2 on Android
+
+# Agents (/agents)
+Connect Claude Code, Codex or Cursor to box
+
+XenoCI Box is made to be driven by a coding agent. Connect it once and Claude Code, Codex or Cursor build, test and screenshot your app through box
+
+## The easy way (/agents#the-easy-way)
+
+Paste this line into your agent. It installs box, signs you in and connects itself
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+## Pick your agent (/agents#pick-your-agent)
+
+Claude Code
+box setup, the MCP server or the plugin
+
+Codex
+box setup or codex mcp add
+
+Cursor
+A rule and the MCP server per repository
+
+Cloud agents
+No browser: an API key as BOX_API_KEY
+
+## What your agent uses (/agents#what-your-agent-uses)
+
+MCP tools
+26 tools, from build to topup
+
+Skills
+The box skill and the note box setup writes
+
+Agent runbook
+The short setup steps your agent follows
+
+## What your agent gets back (/agents#what-your-agent-gets-back)
+
+The screenshot tool runs the same job as this command and hands the agent the picture. The last lines of a real run
+
+Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP
+
+```
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+The example app&#x27;s first screen, Hello from box with a counter, as box saved it from an iPhone simulator
+
+# Claude Code (/agents/claude-code)
+One command connects Claude Code in every project
+
+Connect it once
+
+box setup
+Run this once per machine. It is for Claude Code and Codex together
+
+```
+box setup
+```
+
+It installs the XenoCI Box skill, adds a short box section to ~/.claude/CLAUDE.md (the rest of the file is kept) and registers the box MCP server for Claude Code in user scope. It writes nothing into your project, and running it again changes nothing. What it printed
+
+```
+$ box setup
+box: wrote ~/.claude/skills/box/SKILL.md
+box: wrote ~/.agents/skills/box/SKILL.md
+box: wrote ~/.claude/CLAUDE.md
+box: wrote ~/.codex/AGENTS.md
+box: wrote ~/.codex/config.toml
+box: mcp claude added: Claude Code, user scope
+box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+```
+
+The MCP tools load when Claude Code restarts. Check the server
+
+```
+claude mcp get box
+```
+
+MCP server by hand
+```
+claude mcp add --scope user box -- box mcp
+```
+
+Plugin
+The plugin adds the skill and the MCP server together
+
+```
+claude plugin marketplace add Xeno-CI/box-cli
+claude plugin install box@xenoci
+```
+
+Then ask
+
+In your app project, ask for what you want: *build it and show me the first screen*. Claude Code calls the box tools and shows you the picture
+
+Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP
+
+```
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+The picture Claude Code got back from box: Hello from box with a counter
+
+# Codex (/agents/codex)
+One command connects Codex in every project
+
+Connect it once
+
+box setup
+```
+box setup
+```
+
+It installs the XenoCI Box skill in ~/.agents/skills/box, adds a short box section to ~/.codex/AGENTS.md (the rest of the file is kept) and adds [mcp_servers.box] to ~/.codex/config.toml. What it printed
+
+```
+$ box setup
+box: wrote ~/.claude/skills/box/SKILL.md
+box: wrote ~/.agents/skills/box/SKILL.md
+box: wrote ~/.claude/CLAUDE.md
+box: wrote ~/.codex/AGENTS.md
+box: wrote ~/.codex/config.toml
+box: mcp claude added: Claude Code, user scope
+box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+```
+
+The MCP tools load when Codex restarts. Check the server
+
+```
+codex mcp get box
+```
+
+MCP server by hand
+```
+codex mcp add box -- box mcp
+```
+
+Plugin
+The same plugin repository works for Codex: Xeno-CI/box-cli
+
+Then ask
+
+Ask for the result, not the command: *run the tests and fix what fails*. A failed test comes back with its file and line
+
+```
+$ box test
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+The example app the tests ran against: Hello from box with a counter
+
+# Cursor (/agents/cursor)
+A rule and the MCP server, per repository
+
+Connect a repository
+
+Cursor keeps user rules only in its settings screen, not in a file, so XenoCI Box connects it per repository. From the repository root
+
+```
+box setup --project
+```
+
+```
+$ box setup --project
+box: wrote ./CLAUDE.md
+box: wrote ./AGENTS.md
+box: wrote ./.claude/skills/box/SKILL.md
+box: wrote ./.agents/skills/box/SKILL.md
+box: wrote ./.cursor/rules/box.mdc
+box: next: claude mcp add box -- box mcp   /   codex mcp add box -- box mcp
+```
+
+.cursor/rules/box.mdc tells Cursor when to use box. Commit those files and everyone on the team, and every agent, finds box in that repository
+
+The MCP server
+
+Add box to .cursor/mcp.json in the repository (or ~/.cursor/mcp.json for every project)
+
+```
+{
+  "mcpServers": {
+    "box": { "command": "box", "args": ["mcp"] }
+  }
+}
+```
+
+Without box installed, npx -y @xenoci/box mcp downloads the latest CLI and checks it against the server’s checksums first
+
+Then ask
+
+```
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+The picture box returned: Hello from box with a counter
+
+# Cloud agents (/agents/cloud)
+No browser, no box login: an API key in the environment
+
+When to use it. A cloud agent, a CI job or any machine where no browser can open for box login
+
+Make a key
+
+On a machine where you are signed in
+
+```
+box key create --name cloud-agent
+```
+
+The key is shown only once. Save it as a secret named BOX_API_KEY (or BOX_TOKEN) in the cloud agent’s environment settings; box reads either one and then needs no box login. Never paste a key into the chat or commit it
+
+Install in the cloud machine
+
+Add this to the agent’s setup script, or let it run it
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+box status
+```
+
+Keys you have
+
+```
+$ box key list
+box: no API keys (box key create makes one)
+```
+
+box key list shows ids and names, never the values. box key delete <id> turns a key off; anything still using it stops working
+
+What a run looks like
+
+The same as on your machine
+
+```
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+The picture box returned to the agent: Hello from box with a counter
+
+# MCP tools (/agents/mcp)
+The 26 tools of box mcp
+
+box mcp runs XenoCI Box as a local MCP server over stdio. box setup registers it for Claude Code and Codex; any other client starts it with
+
+```
+box mcp
+npx -y @xenoci/box mcp
+```
+
+Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP
+
+## The tools (/agents/mcp#the-tools)
+
+What box mcp 0.1.46 answered to tools/list, in that order, with the first line of each description
+
+| Tool | What it does |
+| build | Build an iOS project on a Mac or an Android project on Linux. |
+| test | Build and run tests on the selected platform's simulator or emulator. |
+| screenshot | Build, launch on a simulator and return a screenshot (PNG). |
+| run | Build the app and keep it open on a simulator for this folder (no separate build before it). |
+| debug | Build and launch the app on a simulator under LLDB, stop at the breakpoints and return the stack and variables at each stop. |
+| web | Open a web page in Safari on a Mac and in Safari on an iPhone simulator and return both pictures (safari-mac.png, safari-ios.png) with the page's JavaScript errors, console.error lines and failed requests (web.json). |
+| devices | The simulators (iOS: name, runtime, udid) or emulator profiles (Android) a build machine has, for the device argument of test, run, screenshot and web. |
+| exec | Run a shell command in the project folder on the selected platform (bash). |
+| describe | List the elements on the simulator screen, one short line each: role, label, value and the ref that tap's id takes. |
+| find | Print the one element whose label, value or ref contains text, in the same line describe prints. |
+| tap | Tap an element by id or label, or a point x,y. |
+| type | Type text into the focused field (any language, Korean included). |
+| swipe | Swipe from one point to another. |
+| press_button | Press a hardware button: home, lock, side or siri. |
+| look | A picture of the simulator screen right now (PNG). |
+| stop | Stop a job or the open app session (default: the last job). |
+| report_problem | Tell the box team about a problem with box itself (not your app), with a job attached (default: the last job). |
+| report_job | Report one job for a refund. |
+| claims | Your job reports and their results: open, refunded with the amount, or declined with the reason. |
+| status | Balance in US dollars, iOS and Android build minutes left at the configured per-started-minute rates, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
+| why | Why a failed job failed (default: the last job): three lines, where (file:line), why and fix, read by AI from what only the Mac has (crash reports symbolicated with the build's dSYM, failing tests with their locations, the log). |
+| ai | box AI for this account: state on, off or status (default status). |
+| logs | The log of a job (default: the last one) as text. |
+| usage | Usage rows for a date range (YYYY-MM-DD). |
+| login | Sign in. |
+| topup | The top-up link for the account wallet (opens nothing; give it to the user). |
+
+Job tools take platform (ios or android) like --platform. topup only makes a link: the tool tells the agent to ask you first
+
+A picture the screenshot tool returned: Hello from box with a counter
+
+# Skills (/agents/skills)
+What box setup writes so your agent knows when to use box
+
+A skill is a short instruction file the agent reads when the work matches it. XenoCI Box writes one, and a short note in the file your agent reads in every project
+
+## Where box writes them (/agents/skills#where-box-writes-them)
+
+| Command | Files |
+| box setup | ~/.claude/skills/box/SKILL.md, ~/.agents/skills/box/SKILL.md, a box section in ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md |
+| box setup --project | ./CLAUDE.md, ./AGENTS.md, ./.claude/skills/box/SKILL.md, ./.agents/skills/box/SKILL.md, ./.cursor/rules/box.mdc |
+
+```
+$ box setup
+box: wrote ~/.claude/skills/box/SKILL.md
+box: wrote ~/.agents/skills/box/SKILL.md
+box: wrote ~/.claude/CLAUDE.md
+box: wrote ~/.codex/AGENTS.md
+box: wrote ~/.codex/config.toml
+box: mcp claude added: Claude Code, user scope
+box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+```
+
+## Other ways to get it (/agents/skills#other-ways-to-get-it)
+
+```
+npx skills add Xeno-CI/box-cli
+claude plugin marketplace add Xeno-CI/box-cli
+```
+
+## What the skill says (/agents/skills#what-the-skill-says)
+
+Check box status and sign in, build with --dry-run first, test and screenshot, open the app with box run and drive it with box ui, read exit codes (1: fix the app; 3: box’s side, do not retry in a loop), and use BOX_API_KEY in cloud agents. Running box setup again brings an old skill up to date
+
+The picture an agent got after following the skill: Hello from box with a counter
+
+# Agent runbook (/agents/runbook)
+The setup steps your agent follows, as plain markdown
+
+The agent runbook is the plain markdown file an agent follows from step 1 to set XenoCI Box up: install, sign in with GitHub, connect, then the first build, test and screenshot. The setup line points the agent to it
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+## Read it (/agents/runbook#read-it)
+
+- Agent setup in your browser, or curl https://docs.xenoci.com/setup.md for the markdown
+- llms.txt, the short index of these docs for agents
+
+## What it covers (/agents/runbook#what-it-covers)
+
+1. Install the CLI, or use it through npx
+2. Sign in: a link and a code for you to open, or BOX_API_KEY where there is no browser
+3. Connect: box setup
+4. The first build, test and screenshot, and what to do with each exit code
+
+The box sign-in page the runbook sends you to: the code from the terminal and a Continue with GitHub button
+
+# Commands (/reference/commands)
+Every command and option of the box CLI
+
+Every command of the XenoCI Box CLI, box, and its options, as box --help and box <command> --help print them for box 0.1.46. box --version prints the version you have
+
+## Options every job command takes (/reference/commands#options-every-job-command-takes)
+
+build, test, screenshot, run, debug, web, devices, exec, purge and every box ui command
+
+| option | what it does |
+| --path PATH | The project folder (default: the current folder) |
+| --project NAME | The project name on box (default: the folder name). Jobs of the same project share a workspace and build cache |
+| --platform ios\|android | Which platform to run on (default: .box.toml, else what the folder holds) |
+| --xcode VERSION | iOS only; exits 2 with --platform android. Picking a version is not available yet, see Not available yet |
+| --timeout MINUTES | End the job after this many minutes, from 1 to 360 |
+| --detach | Put the job in and print its id without following the log; box logs follows it later |
+| --json | One JSON event per line instead of text, ending with a result that has billed_seconds |
+
+build, test, screenshot, run and debug also take
+
+| option | what it does |
+| --scheme NAME | The Xcode scheme (default: the one box finds) |
+| --configuration NAME | Debug or Release, or your own configuration |
+| --destination SPEC | An xcodebuild destination instead of the default simulator |
+| --workspace PATH | The .xcworkspace or .xcodeproj inside the project |
+| --dry-run | List the files that would be sent and stop. No job, no charge |
+
+test, screenshot, run, debug and every box ui command also take (test only --device)
+
+| option | what it does |
+| --device NAME\|UDID | A simulator from box devices (default iPhone 17 on the newest runtime); on Android an emulator profile |
+| --bundle-id ID | The app to launch when box can not tell it from the project |
+| --dark | Dark appearance (the same as --appearance dark) |
+| --appearance light\|dark | Light (default) or dark |
+| --locale LANG | The app language and region, for example ko_KR, ja, ar (right to left), zh-Hans |
+
+What --dry-run printed for a small SwiftUI app
+
+```
+$ box build --dry-run
+         7  .gitignore
+       986  BoxDemo/BoxDemoApp.swift
+       108  BoxDemoTests/BoxDemoTests.swift
+       790  project.yml
+       427  scripts/archive.sh
+box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
+```
+
+## Account (/reference/commands#account)
+
+## box login (/reference/commands#box-login)
+
+Sign in with your personal GitHub account. Prints a link, opens it in the browser and waits until you press Continue with GitHub
+
+| option | what it does |
+| --no-browser | Only print the link and return; run box login --no-browser --wait to wait for it |
+| --wait | With --no-browser: stay until the sign-in finishes |
+| --timeout SECONDS | Stop waiting after this many seconds (default 110, under the 2-minute limit many agent shells have). The same link stays good; run it again |
+| --token box_… | Sign in with a token instead. BOX_API_KEY in the environment does the same |
+
+## box key create (/reference/commands#box-key-create)
+
+Make an API key for a place without a browser (CI, a cloud agent) and use it as BOX_API_KEY. Its value is shown only this once
+
+| option | what it does |
+| --name NAME | A name to tell keys apart, for example the CI it is for |
+
+## box key list (/reference/commands#box-key-list)
+
+Your API keys: ids and names, never the values
+
+## box key delete ID (/reference/commands#box-key-delete-id)
+
+Delete an API key. Anything still using it stops working
+
+## box logout (/reference/commands#box-logout)
+
+Forget the saved sign-in
+
+## box status (/reference/commands#box-status)
+
+Account, balance (and about how many build minutes it buys), held amount, minutes used today, running jobs and the last job
+
+## Set up your agents (/reference/commands#set-up-your-agents)
+
+## box setup (/reference/commands#box-setup)
+
+Once per machine: the box skill for Claude Code and Codex, a short box section in ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md, and the MCP server for both. Nothing is written into your project. See Agents
+
+| option | what it does |
+| --project | Write into one repository instead (CLAUDE.md, AGENTS.md, skill files and .cursor/rules/box.mdc), to commit for a team or for Cursor |
+| --path PATH | With --project: the repository folder (default: the current folder) |
+| --pre-push | Add a git pre-push hook to this repository that runs box test and stops the push when the tests fail. Only this repository’s .git/hooks; no git config is changed |
+| --off | With --pre-push: remove the hook again |
+
+## box mcp (/reference/commands#box-mcp)
+
+Run box as a local MCP server over stdio. box setup registers it; you rarely run it yourself
+
+| option | what it does |
+| --path PATH | The project folder the tools act on (default: the current folder) |
+
+## Jobs (/reference/commands#jobs)
+
+## box build (/reference/commands#box-build)
+
+Build for the simulator. Takes the options above and
+
+| option | what it does |
+| --device-build | An unsigned Release build for a device, saved as device-build.zip (Android: app-release-unsigned.apk and app-release.aab) |
+
+## box test (/reference/commands#box-test)
+
+Build and run the tests on a fresh simulator. Takes the options above, --device and
+
+| option | what it does |
+| --only-testing TEST | Run one target, class or test, for example AppTests/LoginTests (iOS) |
+| --screenshot [OUT] | After the tests, launch the app in the same job and save a picture (one Mac job instead of two). Default .box/out/<job>/screen.png |
+
+## box screenshot [OUT] (/reference/commands#box-screenshot-out)
+
+Launch the app and save a picture (default .box/out/<job>/). Takes the options above, the app options and
+
+| option | what it does |
+| --wait SECONDS | Extra time after the screen settles before the picture |
+| --record | Also save a video of the screen from launch to the picture (screen.mp4) |
+| --compare last | Compare with this project’s last succeeded screenshot: a diff picture per changed screen and one line, intended or broken |
+
+## box run (/reference/commands#box-run)
+
+Build the app and keep it open on a simulator for box ui, until the next build, test, run or stop. Two folders run at once; a third waits. Takes the options above and the app options
+
+## box debug --break FILE:LINE (/reference/commands#box-debug-break-fileline)
+
+Launch the app under LLDB, stop at breakpoints and print the stack and variables (iOS only; ends the open run session). Takes the options above, the app options and
+
+| option | what it does |
+| -b, --break FILE:LINE\|FUNCTION | A breakpoint, for example ContentView.swift:42 or increment. Up to 10 |
+| -p, --print VAR | A variable to show at each stop, for example count (default: all locals) |
+| --stops N | How many breakpoint stops to record (default 1) |
+| --tap-id ID | Tap this element after launch to reach the code |
+| --tap-label LABEL | Tap the element with this label after launch |
+| --wait SECONDS | How long to wait for a breakpoint (default 60) |
+
+## box web [URL] (/reference/commands#box-web-url)
+
+Open a page in Safari on a Mac and in Safari on an iPhone simulator: safari-mac.png, safari-ios.png and web.json with page errors and failed requests. Takes the common options and
+
+| option | what it does |
+| --serve COMMAND | Start your dev server on the Mac first (uploads this folder), for example "npm run dev"; URL is then a path on it (default /) |
+| --port PORT | The port the --serve server listens on |
+| --width PIXELS | Mac window width (default 1280) |
+| --dark | Dark appearance on the iPhone simulator (Safari on the Mac stays light) |
+| --wait-for SELECTOR | Wait until this CSS selector is on the page before the pictures |
+| --device NAME\|UDID | The iPhone simulator (default iPhone 17) |
+
+## box devices (/reference/commands#box-devices)
+
+List the simulators (iOS: name, runtime, udid) or emulator profiles (Android) that --device takes. A short job, billed like any other
+
+## box exec -- COMMAND (/reference/commands#box-exec-command)
+
+Run one shell command in the project folder on the Mac (or the Android machine). Files it puts in $BOX_OUT or box-out/ come back to .box/out/<job>/
+
+## box purge --yes (/reference/commands#box-purge-yes)
+
+Empty this project’s workspace on the selected platform (build cache and source copy). Nothing is removed without --yes
+
+## Drive the running app (/reference/commands#drive-the-running-app)
+
+## box ui describe (/reference/commands#box-ui-describe)
+
+The elements on screen, one line each: role, label, value and the ref tap --id takes
+
+| option | what it does |
+| --tree | Indent children under their parent instead of the flat list |
+
+## box ui find --text TEXT (/reference/commands#box-ui-find-text-text)
+
+The one element whose label, value or ref contains TEXT
+
+## box ui tap (/reference/commands#box-ui-tap)
+
+Tap an element by --id ID or --label LABEL, or a point X Y
+
+## box ui type TEXT (/reference/commands#box-ui-type-text)
+
+Type into the focused field
+
+## box ui swipe X1 Y1 X2 Y2 (/reference/commands#box-ui-swipe-x1-y1-x2-y2)
+
+Swipe from one point to another
+
+## box ui button NAME (/reference/commands#box-ui-button-name)
+
+Press a hardware button: home, lock, side or siri
+
+## box ui screen [OUT] (/reference/commands#box-ui-screen-out)
+
+Save a picture of the screen now
+
+## Follow and stop jobs (/reference/commands#follow-and-stop-jobs)
+
+## box jobs (/reference/commands#box-jobs)
+
+Your recent jobs, newest first
+
+| option | what it does |
+| --limit N | How many (default 10) |
+| --project NAME | Only this project |
+
+## box logs [JOB] (/reference/commands#box-logs-job)
+
+Follow a job’s output again (default: the last one)
+
+| option | what it does |
+| --no-follow | Print what is there and exit |
+
+## box results [JOB] (/reference/commands#box-results-job)
+
+Download a finished job’s results again into .box/out/<job>/ (screen.png, logs, test results) without running it again (default: the last job). Also box get. Comes in the version after 0.1.46; 0.1.46 does not have it yet
+
+| option | what it does |
+| --path PATH | The project folder; the results land in its .box/out/<job>/ (default: the current folder) |
+| --json | Print JSON instead of text |
+
+## box stop [JOB] (/reference/commands#box-stop-job)
+
+Stop a job or the open app session (default: the last job)
+
+## box cancel [JOB] (/reference/commands#box-cancel-job)
+
+Cancel the job running now (default: the last one). The command that was following it exits 130
+
+## box why [JOB] (/reference/commands#box-why-job)
+
+Why a failed job failed: the file:line, the cause and the fix direction, read by AI from the crash reports, failing tests and log (default: the last job)
+
+## Money (/reference/commands#money)
+
+## box usage (/reference/commands#box-usage)
+
+Your jobs and what each cost
+
+| option | what it does |
+| --from YYYY-MM-DD | First day in KST (UTC+9); default 29 days before --to, at most 92 days back |
+| --to YYYY-MM-DD | Last day in KST, included; default today. One request covers at most 92 days |
+| --csv | Save an Excel-ready file |
+| -o, --output FILE | The CSV file to write (default box-usage-<from>-<to>.csv) |
+
+## box balance (/reference/commands#box-balance)
+
+Every balance change (top-ups, the signup credit, job charges) with the balance after each. Takes the same --from, --to, --csv and -o (default box-balance-<from>-<to>.csv)
+
+## box topup (/reference/commands#box-topup)
+
+Open the wallet top-up page
+
+| option | what it does |
+| --print | Print the link only |
+| --wait | After the link, stay until the balance goes up |
+| --timeout SECONDS | With --wait: give up after this many seconds (default 110); run it again to keep waiting |
+
+## box report [JOB] --reason "..." (/reference/commands#box-report-job-reason--)
+
+Report a job that failed on our side (the Mac, a time limit, a lost connection) or was charged wrong, for a refund (default: your last failed job). Not for your app’s own compile or test errors. Also box bug
+
+## box claims (/reference/commands#box-claims)
+
+Your job reports and their results: refunded, or declined with the reason
+
+## Settings and feedback (/reference/commands#settings-and-feedback)
+
+## box ai [on|off|status] (/reference/commands#box-ai-on|off|status)
+
+box AI for your account (on by default). Off: no failed job’s log, test results or screens go to the AI models from then on, and box why and the ai: line stop
+
+## box telemetry [on|off|status] (/reference/commands#box-telemetry-on|off|status)
+
+Error reports to the box team. BOX_TELEMETRY=0 or DO_NOT_TRACK=1 also turn them off
+
+## box feedback "TEXT" (/reference/commands#box-feedback-text)
+
+Send a note about box to the team, with your last job attached
+
+| option | what it does |
+| --job JOB | The job to attach instead of the last one |
+
+## Example: the simulators on the Mac (/reference/commands#example-the-simulators-on-the-mac)
+
+What box devices printed, shortened to the first lines and the end
+
+```
+$ box devices
+box: queue: job bj_ugo_q7pQwtSalUN4 (devices, ios, $0.05/min) submitted
+[box] device iPhone 18 Pro                iOS 27.2   7E1520E8-8B30-4DE7-89CE-008848B269E6
+[box] device iPhone 18 Pro Max            iOS 27.2   8086DD0D-0F7A-4450-96A2-DC69BAB7CA63
+[box] device iPhone 17e                   iOS 27.2   954D8824-CC52-4540-B646-BD646893AF23
+[box] device iPhone Air                   iOS 27.2   A5A4D257-EB39-4F4D-93DF-5ACCE67A2A55
+[box] device iPhone 17                    iOS 27.2   C2224F16-C641-430A-9B04-01C206C62A10
+…
+[box] 45 simulators; pass one with --device "<name or udid>" (default iPhone 17, newest runtime)
+box: bj_ugo_q7pQwtSalUN4 succeeded, 60s billed, $0.05
+```
+
+## Environment (/reference/commands#environment)
+
+| variable | what it does |
+| BOX_API_KEY | An API key from box key create; box then needs no box login |
+| BOX_TOKEN | A sign-in token for a cloud agent with no saved home folder |
+| BOX_API | The box server to use (default: the one box was installed from, else https://xenoci.com/api). The setup, terms and top-up pages follow it |
+| BOX_TELEMETRY=0 | No error reports, like box telemetry off. DO_NOT_TRACK=1 does the same |
+| BOX_VERSION | For the installer: install this version instead of the latest |
+
+# Exit codes (/reference/exit-codes)
+What each box exit code means and what to do next
+
+Every box command ends with one of these codes, so an agent or a script can tell what to do next without reading the text
+
+| code | meaning | what to do |
+| 0 | Done | Carry on |
+| 1 | The build or the tests failed | Read the errors (file:line:col with your local paths, and .box/out/<job>/why.txt), change the code, run again |
+| 2 | Wrong usage or a problem on your machine | Fix the command or the local setup. Nothing was sent or billed |
+| 3 | The account or box itself: not signed in, no balance, not invited, our outage, a Mac problem | Read the message and show it to the person. Don’t retry it in a loop |
+| 130 | The job was cancelled with box cancel | Nothing to fix |
+
+## What each looks like (/reference/exit-codes#what-each-looks-like)
+
+Exit 2, a value the option does not take. It stops before anything is uploaded
+
+```
+$ box build --platform windows
+error: invalid value 'windows' for '--platform <PLATFORM>'
+  [possible values: ios, android]
+
+For more information, try '--help'.
+```
+
+Exit 2, a command the platform does not have
+
+```
+$ box debug --platform android --break x
+box: debug is only available for ios; an Android build returns app-debug.apk
+```
+
+Exit 3, not signed in
+
+```
+$ box status
+box: You are not signed in. Run `box login`.
+```
+
+Exit 1, a test failed. The last lines of a real box test run
+
+```
+$ box test
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+With --json, the last line is a result event that has the same outcome and billed_seconds
+
+# What gets sent (/reference/what-gets-sent)
+What leaves your machine when box runs a job, and what never does
+
+XenoCI Box sends your project folder to the Mac so it can build it. This page is what goes, what never goes and how to check before anything leaves
+
+## What is sent (/reference/what-gets-sent#what-is-sent)
+
+- The project folder (--path, default the current folder) and nothing outside it
+- Only files whose content changed since the last job: each file is checked by its SHA-256, and the Mac already has the rest
+- A .box/setup script, even when .gitignore leaves out .box/, so it can run on the Mac before the build
+
+## What is never sent (/reference/what-gets-sent#what-is-never-sent)
+
+- Anything .gitignore or a .boxignore file leaves out
+- .env and .env.* files (.env.example, .env.sample and .env.template are kept), even when they are not in .gitignore
+- .git, node_modules, Pods, DerivedData, .build, .swiftpm, xcuserdata, .DS_Store, .box (your job results) and box-out
+- Your environment variables, keychain, signing files outside the folder and anything else on your machine
+
+A single file over 512 MiB, or more than 200,000 files, stops the job before upload with a message to add them to .gitignore or .boxignore
+
+## Check before you send (/reference/what-gets-sent#check-before-you-send)
+
+```
+box build --dry-run
+```
+
+It lists every file that would go with its size and sends nothing. Here the folder has a .env and a build/ folder that .gitignore lists; neither is in the list
+
+```
+$ box build --dry-run
+         7  .gitignore
+       986  BoxDemo/BoxDemoApp.swift
+       108  BoxDemoTests/BoxDemoTests.swift
+       790  project.yml
+       427  scripts/archive.sh
+box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
+```
+
+On a real job the upload line says the same
+
+```
+box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, .env never sent (snapshot snap_VTGWj0R2Esc7IrfQ)
+```
+
+## How long it is kept (/reference/what-gets-sent#how-long-it-is-kept)
+
+- The workspace on the Mac or Android machine is kept between jobs of the same project, so the next build is incremental
+- A workspace that goes unused for 7 days is deleted. box purge --yes empties it now
+- Results come back to .box/out/<job>/ on your machine
+
+## Error reports (/reference/what-gets-sent#error-reports)
+
+When a command fails, box sends the team an error report: the command name, exit code, step times, box version, OS, CPU, our error code and message (with paths, addresses, tokens and e-mails removed) and the job id. No code, file contents, environment values or paths. Turn it off with box telemetry off, BOX_TELEMETRY=0 or DO_NOT_TRACK=1
+
+```
+$ box telemetry status
+error reports on: a failed command sends its name, exit code, step times, box version, OS, error code and job id (no code, paths, tokens or file contents)
+```
+
+## AI features (/reference/what-gets-sent#ai-features)
+
+When a build or test fails, box sends its evidence (the end of the log, test results, crash stacks, and for --compare the changed screens) to an AI model on Microsoft Azure, or Anthropic when Azure does not answer, for the ai: line, box why and the --compare verdict. Tokens, keys, passwords and user folder paths are masked first. Source files and environment values are not sent, and neither uses it for training. box ai off stops it for your account. The Terms and the Privacy Policy have the details
+
+```
+$ box ai status
+box AI on: a failed job's log tail, test results and crash stacks, and changed screens, go to Microsoft Azure or Anthropic for the ai: line, box why and --compare (not used for training). `box ai off` stops it (this server has the AI features switched off right now, so nothing is sent)
+```
+
+# Pricing (/reference/pricing)
+Prepaid in US dollars, per started minute of build and test time
+
+XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran, by the started minute. No subscription, no card on file, no automatic charges
+
+iOS
+$0.05 / min
+Build, test and screenshot on a real Mac
+
+Android
+$0.02 / min
+One size, 4 vCPU / 16 GB, on a Linux emulator
+
+First GitHub sign-in
+$10 credit
+Once per GitHub account, valid for 1 year
+
+## How much will it cost (/reference/pricing#how-much-will-it-cost)
+
+A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
+
+A 5 minute iOS build
+$0.25
+5 minutes x $0.05
+
+A 90 second iOS screenshot
+$0.10
+90 s rounds up to 2 minutes x $0.05
+
+A 10 minute Android test run
+$0.20
+10 minutes x $0.02
+
+What the $10 credit buys
+200 or 500 min
+200 iOS minutes, or 500 Android minutes
+
+## What is billed and what is not (/reference/pricing#what-is-billed-and-what-is-not)
+
+Billed
+- The minutes a job runs on the Mac or the Android machine, each started minute rounded up
+
+Not billed
+- Upload, time in the queue and the Mac or VM starting up
+- The Android emulator boot
+- A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see Support
+- The workspace and the build cache kept between jobs
+
+There is no daily usage limit. One account holds at most $300 at a time, the signup credit and every top-up included. The signup credit is used before your top-ups and is never paid out as cash
+
+## Top up and check your balance (/reference/pricing#top-up-and-check-your-balance)
+
+See what is left
+box status prints your balance and about how many iOS or Android build minutes it buys
+
+```
+box status
+```
+
+Open the top-up page
+box topup opens the wallet top-up page in your browser. --print prints the link only, --wait stays until the balance goes up
+
+```
+box topup
+```
+
+Pay for the credit you want
+A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won, PayPal in dollars. A top-up can be used for 1 year from the day you pay
+
+Check every balance change
+box balance lists each top-up, the signup credit and each job charge with the balance after it. box usage lists your jobs. Add --csv to save a file that opens in Excel
+
+```
+box balance --csv
+box usage --csv
+```
+
+When the balance runs out, a job stops with exit code 3 and box shows the top-up link. Your agent asks you before it makes one and never tops up by itself. The full terms are at xenoci.com/terms
+
+# Not available yet (/reference/not-available-yet)
+What XenoCI Box does not do today
+
+What XenoCI Box does not do today, so you can tell before you start
+
+- Windows without WSL. On Windows, install and run box inside WSL
+- Intel Macs. box runs on Linux (x86_64), WSL and Macs with Apple silicon
+- Picking an Xcode or iOS version. Jobs use the Xcode on the Mac; box devices lists the simulators and runtimes you can pick with --device
+- Physical iPhones (simulators only). box build --device-build makes an unsigned Release build you can sign yourself
+- Team or organization accounts. box signs you in with your personal GitHub account
+- box debug on Android. An Android build returns app-debug.apk instead
+
+Missing something you need? box feedback "..." sends it to the team
+
+# Support (/support)
+From the terminal, for a refund, or by mail
+
+Four ways to reach the XenoCI Box team, fastest first
+
+From the terminal
+box feedback sends a note with your last job attached
+
+A job failed on our side
+box report asks for the charge back
+
+Mail
+play@xenoci.com, with the job id if there is one
+
+Is box up
+The build machines and recent incidents
+
+## Tell us from the terminal (/support#tell-us-from-the-terminal)
+
+The fastest way: a note goes to the box team with your last job attached, so we see what you saw
+
+```
+box feedback "the screenshot is black after the splash screen"
+box feedback --job bj_... "this build took 9 minutes"
+```
+
+Your agent can do the same with the MCP tool report_problem
+
+## A job failed on our side (/support#a-job-failed-on-our-side)
+
+When a job ends with box: looks like our side (the machine failed, a time limit, a lost connection) or was charged wrong, ask for the charge back
+
+```
+box report bj_... --reason "the simulator never booted"
+box claims
+```
+
+box claims shows each report: refunded with the amount, or declined with the reason. Not for your app’s own compile errors or failing tests: Why it failed reads those
+
+## Mail (/support#mail)
+
+play@xenoci.com. Put the job id (bj_...) in the mail if there is one
+
+## Is box up (/support#is-box-up)
+
+Status shows the build machines and recent incidents
+
+The box sign-in page, where your account and its jobs start
+
+# Guides (/guides)
+Step by step guides for building, testing and debugging iOS apps from Linux, Windows or a cloud agent
+
+Take iOS simulator screenshots from Codex or Cursor
+Build an iOS app from Linux with Claude Code
+Cut GitHub Actions macOS minutes with a test before you push
+Build an Expo iOS app without waiting in the build queue
+Test a Flutter iOS app from Windows
+Debug an iOS app with LLDB from a cloud sandbox
+Fix &quot;xcodebuild: command not found&quot; on Linux CI
+Run XCTest without a Mac
+
+# Take iOS simulator screenshots from Codex or Cursor (/guides/agent-simulator-screenshots)
+Codex and Cursor run on Linux, where there is no iOS simulator to take a picture of. box launches the app on a simulator on a real Mac and saves the picture next to the project.
+
+## Run it (/guides/agent-simulator-screenshots#run-it)
+
+```
+box screenshot
+```
+
+A real run, job bj_FPl9JQhoF98_IT2E:
+
+```
+[box] 03:07:16 screenshot box-out/screen.png
+box: saved ./.box/out/bj_FPl9JQhoF98_IT2E/screen.png
+box: bj_FPl9JQhoF98_IT2E succeeded, 120s billed, $0.10
+```
+
+The PNG shows the app as it launched. Add --dark for a dark appearance or --locale ko_KR for another language.
+
+## What it costs (/guides/agent-simulator-screenshots#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute. The run above was two minutes.
+
+## How else people do this (/guides/agent-simulator-screenshots#how-else-people-do-this)
+
+Taking the screenshot in Xcode needs a Mac. GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing) and are built for a workflow file, not for an agent that wants one picture.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Build an iOS app from Linux with Claude Code (/guides/build-ios-from-linux)
+Claude Code on Linux has no Xcode, so an iOS build stops before it starts. box runs the build on a real Mac and streams the log back into the same session.
+
+## Run it (/guides/build-ios-from-linux#run-it)
+
+From the project folder:
+
+```
+box build
+```
+
+A real run of a small SwiftUI app, job bj_QBEvaDCprIfgfmKE:
+
+```
+** BUILD SUCCEEDED **
+[box] BOX_BUILD_SECONDS=6 rc=0
+box: bj_QBEvaDCprIfgfmKE succeeded, 60s billed, $0.05
+```
+
+## What it costs (/guides/build-ios-from-linux#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute. Upload, queue and Mac start are not billed. The run above was one minute.
+
+## How else people do this (/guides/build-ios-from-linux#how-else-people-do-this)
+
+GitHub-hosted macOS runners are billed at 10 times the per-minute rate of Linux runners (https://docs.github.com/en/billing/reference/actions-runner-pricing). box charges for the minutes the build spends on the Mac, not for a runner that stays up between jobs.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Cut GitHub Actions macOS minutes with a test before you push (/guides/cut-macos-minutes)
+GitHub bills macOS minutes at 10 times the Linux rate (https://docs.github.com/en/billing/reference/actions-runner-pricing), and an agent that pushes on every change spends those minutes on builds that fail. Running the tests before the push means a failing change never reaches the runner.
+
+## Run it (/guides/cut-macos-minutes#run-it)
+
+```
+box setup --pre-push
+```
+
+This writes .git/hooks/pre-push in the repository. The hook runs box test and stops the push when the tests fail. Its own words, from the CLI source:
+
+```
+box: pre-push: running box test before the push (skip once: git push --no-verify)
+box: pre-push: the tests failed, so the push was stopped. Fix them and push again, or push anyway with: git push --no-verify
+```
+
+What that test run prints, from job bj_FsKyhQhqbroz8BoM:
+
+```
+Test Suite 'All tests' passed at 2026-11-28 03:05:14.925.
+** TEST EXECUTE SUCCEEDED **
+box: tests 1 passed, 0 failed
+box: bj_FsKyhQhqbroz8BoM succeeded, 120s billed, $0.10
+```
+
+## What it costs (/guides/cut-macos-minutes#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute, and only when a push runs the tests.
+
+## How else people do this (/guides/cut-macos-minutes#how-else-people-do-this)
+
+GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing). A pre-push test does not replace the runner. It stops failed pushes from using it.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Build an Expo iOS app without waiting in the build queue (/guides/expo-ios-without-eas)
+Expo's free plan builds iOS apps on a low-priority queue, behind other builds. Running the build on a Mac you start yourself skips that queue.
+
+## Run it (/guides/expo-ios-without-eas#run-it)
+
+```
+box screenshot --platform ios out.png
+```
+
+The job installs the app's packages on the Mac, runs npx expo prebuild --platform ios when the project has no ios/ folder, runs pod install, builds the app and saves a picture of it running on a simulator. box build --platform ios and box test --platform ios do the same steps. A project with its own .box/setup script runs that instead, and box exec --platform ios -- <command> runs any other command in the project folder on the Mac.
+
+## What it costs (/guides/expo-ios-without-eas#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute.
+
+## How else people do this (/guides/expo-ios-without-eas#how-else-people-do-this)
+
+Expo's free plan includes 15 iOS builds a month on a low-priority queue. The Starter plan is $19 a month plus usage and includes $45 of build credit on a high-priority queue (https://expo.dev/pricing). The build still needs a Mac, which is what box provides.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Test a Flutter iOS app from Windows (/guides/flutter-ios-from-windows)
+Flutter builds an iOS app only where Xcode is installed, so flutter build ios on Windows stops with a message that iOS builds need a Mac. box runs the command on a real Mac.
+
+## Run it (/guides/flutter-ios-from-windows#run-it)
+
+```
+box exec --platform ios -- flutter build ios --simulator
+```
+
+Flutter is not on the Mac image. box exec runs in the project folder on the Mac, and the home directory is fresh for every job, so installing Flutter is part of the command each time.
+
+A real run, job bj_TeBd-t2pDkXnYTDL, installed Flutter and then built. The folder had no Flutter project, so the build stopped at the project check:
+
+```
+Target file "lib/main.dart" not found.
+box: bj_TeBd-t2pDkXnYTDL failed, 120s billed, $0.10
+```
+
+## What it costs (/guides/flutter-ios-from-windows#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute. The minutes the command spends downloading Flutter count, because the command is running on the Mac. The run above was two minutes.
+
+## How else people do this (/guides/flutter-ios-from-windows#how-else-people-do-this)
+
+Codemagic prices its macOS build minutes at $0.095 a minute for a Mac mini M2 and $0.114 a minute for a Mac mini M4 (https://codemagic.io/pricing/). GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Debug an iOS app with LLDB from a cloud sandbox (/guides/lldb-from-a-sandbox)
+A cloud sandbox has no iOS simulator, so a crash cannot be stopped under LLDB there. box launches the app under LLDB on a real Mac, sets the breakpoints you name, and prints the stack at each stop.
+
+## Run it (/guides/lldb-from-a-sandbox#run-it)
+
+```
+box debug -b ContentView.addOne --tap-id add
+```
+
+The breakpoint has to be on code the app actually runs. A SwiftUI View.body is not a reliable place to stop, and a line that never executes at launch will not be hit. Put the code you care about in a method and break on the method, then use --tap-id or --tap-label to reach it.
+
+A real run, job bj_jsMui92dcp91HZzY, attached, set the breakpoint and stopped there:
+
+```
+debug: attached to com.xenoci.box.BoxDemo pid 3484
+breakpoint 1: ContentView.addOne (pending until the code loads)
+tap {"id": "add"} try 1 rc=0
+
+== stop 1: thread 1, breakpoint 1.1
+stack:
+  #0 ContentView.addOne() at BoxDemoApp.swift:36
+  #1 closure #2 in closure #1 in closure #1 in ContentView.body.getter at BoxDemoApp.swift:27
+box: bj_jsMui92dcp91HZzY succeeded, 180s billed, $0.15
+```
+
+The tap landed and the breakpoint stopped inside ContentView.addOne. The report box writes is .box/out/<job>/debug.txt.
+
+## What it costs (/guides/lldb-from-a-sandbox#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute. The run above was three minutes. A run that ends because the Mac could not be prepared costs nothing.
+
+## How else people do this (/guides/lldb-from-a-sandbox#how-else-people-do-this)
+
+Debugging in Xcode needs a Mac. GitHub-hosted macOS runners cost 10 times the Linux per-minute rate and do not give you an LLDB session (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Fix "xcodebuild: command not found" on Linux CI (/guides/xcodebuild-not-found)
+
+xcodebuild ships with Xcode, and Xcode only runs on a Mac. On a Linux machine the shell says so directly:
+
+```
+bash: xcodebuild: command not found
+```
+
+Nothing installs Xcode on Linux. The build has to run on a Mac. XenoCI Box does that and returns the log.
+
+## Run it (/guides/xcodebuild-not-found#run-it)
+
+```
+box build
+```
+
+The same project that fails on Linux builds on the Mac, job bj_QBEvaDCprIfgfmKE:
+
+```
+** BUILD SUCCEEDED **
+[box] BOX_BUILD_SECONDS=6 rc=0
+box: bj_QBEvaDCprIfgfmKE succeeded, 60s billed, $0.05
+```
+
+To see the Xcode version the Mac is using, run box exec -- xcodebuild -version. A real run, job bj_r2K_CdYLlqz3PWGZ:
+
+```
+Xcode 27.2
+Build version 27B52
+box: bj_r2K_CdYLlqz3PWGZ succeeded, 60s billed, $0.05
+```
+
+## What it costs (/guides/xcodebuild-not-found#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute. A job that fails because of box costs nothing.
+
+## How else people do this (/guides/xcodebuild-not-found#how-else-people-do-this)
+
+GitHub-hosted macOS runners include Xcode and cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Run XCTest without a Mac (/guides/xctest-without-a-mac)
+XCTest runs inside the iOS simulator, and the simulator only runs on a Mac. From Linux the test command fails before a single test starts. box runs the tests on a simulator on a real Mac.
+
+## Run it (/guides/xctest-without-a-mac#run-it)
+
+```
+box test
+```
+
+A real run, job bj_FsKyhQhqbroz8BoM:
+
+```
+Test Case '-[BoxDemoTests.CountTests testStartsAtZero]' passed (0.004 seconds).
+Test Suite 'All tests' passed at 2026-11-28 03:05:14.925.
+** TEST EXECUTE SUCCEEDED **
+box: tests 1 passed, 0 failed
+box: bj_FsKyhQhqbroz8BoM succeeded, 120s billed, $0.10
+```
+
+The result bundle is saved at .box/out/bj_FsKyhQhqbroz8BoM/test.xcresult.zip.
+
+## What it costs (/guides/xctest-without-a-mac#what-it-costs)
+
+$0.05 per minute of build and test time on iOS, every started minute. The run above was two minutes, which includes booting the simulator.
+
+## How else people do this (/guides/xctest-without-a-mac#how-else-people-do-this)
+
+Xcode Cloud runs tests on Apple's Macs and is billed in compute hours (https://developer.apple.com/xcode-cloud/). GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.

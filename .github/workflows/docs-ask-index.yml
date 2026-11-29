@@ -1,8 +1,8 @@
 name: docs-ask-index
 
 # The docs assistant (box's POST /v1/docs/ask) reads docs-ask-index.json, the passages of every page in this repository,
-# from https://raw.githubusercontent.com/Xeno-CI/docs/main/docs-ask-index.json and re-reads it every ten minutes. This
-# workflow keeps that file current: a push to main that changes a page, the navigation or the generator rebuilds it and
+# and docs-ask-full.txt, the whole docs it answers from, from https://raw.githubusercontent.com/Xeno-CI/docs/main/ and
+# re-reads both every ten minutes. This workflow keeps them current: a push to main that changes a page, the navigation or the generator rebuilds it and
 # commits it. The generated file is not a trigger (it is not in `paths`), so the commit this workflow makes cannot start
 # another run.
 on:
@@ -48,16 +48,19 @@ jobs:
           assert not bad, f'{len(bad)} rows without u/t/b'
           pages = {r['u'] for r in rows}
           print(f'{len(pages)} pages, {len(rows)} passages')
+          full = pathlib.Path('docs-ask-full.txt').read_text(encoding='utf-8')
+          assert sum(line.startswith('# ') for line in full.splitlines()) == len(pages), 'docs-ask-full.txt misses a page'
+          print(f'docs-ask-full.txt: {len(full)} characters')
           PY
 
       - name: Commit the index if it changed
         run: |
-          git add docs-ask-index.json
+          git add docs-ask-index.json docs-ask-full.txt
           if git diff --cached --quiet; then
-            echo "docs-ask-index.json is current; nothing to commit"
+            echo "docs-ask-index.json and docs-ask-full.txt are current; nothing to commit"
             exit 0
           fi
           git config user.name 'xeno-dev-ai[bot]'
           git config user.email '343822398+xeno-dev-ai[bot]@users.noreply.github.com'
-          git commit -m 'docs: rebuild the docs-ask index'
+          git commit -m 'docs: rebuild the docs-ask index and full text'
           git push

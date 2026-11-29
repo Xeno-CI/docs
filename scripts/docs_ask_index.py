@@ -1,4 +1,5 @@
-"""The docs-ask index: the passages the docs assistant searches, made from this Mintlify source.
+"""The docs-ask index and full text: the passages the docs assistant cites and the whole docs it answers from, made from
+this Mintlify source.
 
 Written by scripts/docs_ask_index.py and read by the box server (`DOCS_ASK_INDEX`), which re-reads it every ten minutes:
 {"v": 1, "r": [{"u": page url, "t": page title, "tab": tab, "g": group, "b": passage text, "l": lede,
@@ -13,8 +14,8 @@ folded into its `b`.
 
 Python standard library only, and not a .js file: Mintlify injects every .js file of the repository into every page.
 
-Rebuild: `python3 scripts/docs_ask_index.py` writes docs-ask-index.json at the repository root, byte for byte the same for
-the same source. .github/workflows/docs-ask-index.yml runs it on every push to main that touches a page, docs.json or this
+Rebuild: `python3 scripts/docs_ask_index.py` writes docs-ask-index.json and docs-ask-full.txt (see build_full) at the
+repository root, byte for byte the same for the same source. .github/workflows/docs-ask-index.yml runs it on every push to main that touches a page, docs.json or this
 script, and commits the result; production then picks it up from
 https://raw.githubusercontent.com/Xeno-CI/docs/main/docs-ask-index.json within ten minutes.
 """
@@ -274,6 +275,78 @@ def build(root=ROOT):
     return {'v': 1, 'r': rows}
 
 
+# The whole docs as one text for the assistant's prompt (docs-ask-full.txt). Every page in navigation order: a "# title
+# (url)" line, its description, then its words as the reader sees them, line by line, with fenced code kept as code and
+# each h2/h3 as "## heading (url#anchor)", the same anchor its index record has, so an answer can name the exact section.
+FULL_OUT = ROOT / 'docs-ask-full.txt'
+WRAPPED = re.compile(r'\{"([^"{}]*)"\}')
+
+
+def page_full(page, title, description, lines, start, records):
+    # Paths, not whole addresses: the site is the same for every page and every token here is in every question.
+    path = page_url(page)[len(SITE):] or '/'
+    anchors = iter([r['a'] for r in records if r.get('a')])
+    out = [f'# {title} ({path})', squash(description), '']
+    fence = None
+    block = []
+    comment = False
+    for line in lines[start:]:
+        if comment:
+            if '*/}' not in line:
+                continue
+            line = line.split('*/}', 1)[1]
+            comment = False
+        while '{/*' in line:
+            head, _, rest = line.partition('{/*')
+            if '*/}' in rest:
+                line = head + rest.split('*/}', 1)[1]
+                continue
+            line = head
+            comment = True
+            break
+        if fence:
+            if line.strip().startswith(fence):
+                pad = min((len(b) - len(b.lstrip()) for b in block if b.strip()), default=0)
+                out += ['```'] + [b[pad:].rstrip() for b in block] + ['```']
+                fence, block = None, []
+            else:
+                block.append(line)
+            continue
+        m = FENCE.match(line)
+        if m:
+            fence = m.group(1)[:3]
+            continue
+        if line.startswith('import ') or SPAN_ID.match(line):
+            continue
+        m = HEADING.match(line)
+        if m:
+            raw = CUSTOM_ID.sub('', m.group(2))
+            out += ['', f'## {squash(visible(raw))} ({path}#{next(anchors, "")})']
+            continue
+        stripped = line.strip()
+        if stripped.startswith('|') and re.fullmatch(r'\|?[\s:|-]+\|?', stripped) and '-' in stripped:
+            continue
+        text = squash(WRAPPED.sub(r'\1', visible(line)).replace('{}', ''))
+        if text or (out and out[-1]):
+            out.append(text)
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).strip()
+
+
+def build_full(root=ROOT, index=None):
+    """docs-ask-full.txt: every page in navigation order, the same bytes for the same source."""
+    index = index or build(root)
+    docs = json.loads((root / 'docs.json').read_text(encoding='utf-8'))
+    pages = []
+    for page, _tab, _group in navigation(docs):
+        lines = (root / f'{page}.mdx').read_text(encoding='utf-8').splitlines()
+        meta, start = frontmatter(lines)
+        url = page_url(page)
+        records = [r for r in index['r'] if r['u'] == url]
+        title = records[0]['t'] if records else squash(meta.get('title', '')) or page
+        pages.append(page_full(page, title, meta.get('description', ''), lines, start, records))
+    return '\n\n'.join(pages) + '\n'
+
+
 def write(data, path=OUT):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     return path
@@ -284,6 +357,8 @@ def main():
     path = write(data)
     pages = len({r['u'] for r in data['r']})
     print(f'{path.name}: {pages} pages, {len(data["r"])} passages, {path.stat().st_size} bytes')
+    FULL_OUT.write_text(build_full(index=data), encoding='utf-8')
+    print(f'{FULL_OUT.name}: {FULL_OUT.stat().st_size} bytes')
     return 0
 
 
