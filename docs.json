@@ -22,9 +22,6 @@
     "family": "IBM Plex Sans"
   },
   "favicon": "/favicon.svg",
-  "icons": {
-    "library": "lucide"
-  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/light.svg",
@@ -38,7 +35,7 @@
         "tabs": [
           {
             "tab": "iOS",
-            "icon": "smartphone",
+            "icon": "apple",
             "groups": [
               {
                 "group": "Get started",
@@ -72,7 +69,7 @@
           },
           {
             "tab": "Android",
-            "icon": "tablet-smartphone",
+            "icon": "android",
             "groups": [
               {
                 "group": "Get started",
@@ -99,7 +96,7 @@
           },
           {
             "tab": "Agents",
-            "icon": "bot",
+            "icon": "robot",
             "groups": [
               {
                 "group": "Connect your agent",
@@ -123,7 +120,7 @@
           },
           {
             "tab": "Reference",
-            "icon": "library",
+            "icon": "book",
             "groups": [
               {
                 "group": "Reference",
@@ -163,22 +160,22 @@
           "anchors": [
             {
               "anchor": "Status",
-              "icon": "activity",
+              "icon": "signal-bars",
               "href": "https://xenoci.com/status"
             },
             {
               "anchor": "Pricing",
-              "icon": "badge-dollar-sign",
+              "icon": "dollar-sign",
               "href": "/reference/pricing"
             },
             {
               "anchor": "Agent setup",
-              "icon": "key-round",
+              "icon": "square-terminal",
               "href": "https://xenoci.com/setup"
             },
             {
               "anchor": "Support",
-              "icon": "life-buoy",
+              "icon": "bell-concierge",
               "href": "/support"
             }
           ]
@@ -189,7 +186,7 @@
         "tabs": [
           {
             "tab": "iOS",
-            "icon": "smartphone",
+            "icon": "apple",
             "groups": [
               {
                 "group": "시작하기",
@@ -223,7 +220,7 @@
           },
           {
             "tab": "Android",
-            "icon": "tablet-smartphone",
+            "icon": "android",
             "groups": [
               {
                 "group": "시작하기",
@@ -250,7 +247,7 @@
           },
           {
             "tab": "에이전트",
-            "icon": "bot",
+            "icon": "robot",
             "groups": [
               {
                 "group": "에이전트 연결",
@@ -274,7 +271,7 @@
           },
           {
             "tab": "참고",
-            "icon": "library",
+            "icon": "book",
             "groups": [
               {
                 "group": "참고",
@@ -314,22 +311,22 @@
           "anchors": [
             {
               "anchor": "상태",
-              "icon": "activity",
+              "icon": "signal-bars",
               "href": "https://xenoci.com/status"
             },
             {
               "anchor": "가격",
-              "icon": "badge-dollar-sign",
+              "icon": "dollar-sign",
               "href": "/ko/reference/pricing"
             },
             {
               "anchor": "에이전트 설정",
-              "icon": "key-round",
+              "icon": "square-terminal",
               "href": "https://xenoci.com/setup"
             },
             {
               "anchor": "지원",
-              "icon": "life-buoy",
+              "icon": "bell-concierge",
               "href": "/ko/support"
             }
           ]
@@ -338,12 +335,6 @@
     ]
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Status",
-        "href": "https://xenoci.com/status"
-      }
-    ],
     "primary": {
       "type": "button",
       "label": "Agent setup",
@@ -363,40 +354,14 @@
   "contextual": {
     "options": [
       "copy",
-      "view",
-      "chatgpt",
-      "claude",
       "cursor",
-      "mcp"
+      "claude"
     ]
   },
   "footer": {
     "socials": {
       "github": "https://github.com/Xeno-CI"
-    },
-    "links": [
-      {
-        "header": "XenoCI",
-        "items": [
-          {
-            "label": "xenoci.com",
-            "href": "https://xenoci.com"
-          },
-          {
-            "label": "Status",
-            "href": "https://xenoci.com/status"
-          },
-          {
-            "label": "Terms of Service",
-            "href": "https://xenoci.com/terms"
-          },
-          {
-            "label": "Privacy Policy",
-            "href": "https://xenoci.com/privacy?lang=en"
-          }
-        ]
-      }
-    ]
+    }
   },
   "redirects": [
     {
@@ -594,5 +559,8 @@
       "destination": "/guides",
       "permanent": true
     }
-  ]
+  ],
+  "styling": {
+    "codeblocks": "system"
+  }
 }
