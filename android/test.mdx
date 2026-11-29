@@ -19,8 +19,8 @@ sidebarTitle: "Unit tests on a clean machine"
 box test --platform android
 ```
 
-<Frame caption="box test --platform android on Transportr: 6 passed, 0 failed, 1 skipped">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/tr-android-test-poster.webp" src="/media/docs/tr-android-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+<Frame caption="box test --platform android: 1 passed, 0 failed">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-test-poster.webp" src="/media/docs/android-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
 XenoCI Box runs Gradle `testDebugUnitTest`: every JVM unit test under `src/test`. Instrumented tests under `src/androidTest` do not run, and `--only-testing` is not used on Android
@@ -75,5 +75,5 @@ box: bj_n-iRg8tpNO0S3RD5 failed, 60s billed, $0.02
 - `--json` prints one JSON event per line, so an agent reads the result without parsing text
 
 <Frame>
-  <img src="/images/docs-android-run.png" alt="Transportr open on an Android emulator: the Choose Area screen" style={{ maxWidth: "320px" }} />
+  <img src="/images/docs-android-run.png" alt="The JetLagged sample the tests ran against, open on an Android emulator" style={{ maxWidth: "320px" }} />
 </Frame>
