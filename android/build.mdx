@@ -2,17 +2,14 @@
 title: "Build"
 description: "Gradle assembleDebug on a Linux machine; the debug APK comes back"
 icon: "hammer"
+sidebarTitle: "Build without an SDK"
 ---
-
-<Frame caption="box build --platform android running Gradle and saving the APK">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-build-poster.webp" src="/media/docs/android-build.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-Your agent changed Kotlin or Gradle files and you want to know they compile, without an Android SDK on your machine
+<Note>
+  **When to use it.** Your agent changed Kotlin or Gradle files and you want to know they compile, without an Android SDK on your machine
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ Your agent changed Kotlin or Gradle files and you want to know they compile, wit
 ```bash
 box build --platform android
 ```
+
+<Frame caption="box build --platform android running Gradle and saving the APK">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-build-poster.webp" src="/media/docs/android-build.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 XenoCI Box uploads the changed files, runs Gradle `assembleDebug` and saves the debug APK. Here on [android/compose-samples JetLagged](https://github.com/android/compose-samples/tree/main/JetLagged) (Apache 2.0)
 

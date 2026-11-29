@@ -2,11 +2,12 @@
 title: "Cursor"
 description: "A rule and the MCP server, per repository"
 icon: "hand-pointer"
+sidebarTitle: "Cursor"
 ---
 
+<Steps>
+<Step title="Connect a repository">
 <span id="setup" />
-
-## Connect a repository
 
 Cursor keeps user rules only in its settings screen, not in a file, so XenoCI Box connects it per repository. From the repository root
 
@@ -26,9 +27,9 @@ box: next: claude mcp add box -- box mcp   /   codex mcp add box -- box mcp
 
 `.cursor/rules/box.mdc` tells Cursor when to use box. Commit those files and everyone on the team, and every agent, finds box in that repository
 
+</Step>
+<Step title="The MCP server">
 <span id="mcp" />
-
-## The MCP server
 
 Add box to `.cursor/mcp.json` in the repository (or `~/.cursor/mcp.json` for every project)
 
@@ -42,9 +43,9 @@ Add box to `.cursor/mcp.json` in the repository (or `~/.cursor/mcp.json` for eve
 
 Without box installed, `npx -y @xenoci/box mcp` downloads the latest CLI and checks it against the server’s checksums first
 
+</Step>
+<Step title="Then ask">
 <span id="use" />
-
-## Then ask
 
 ```text
 $ box screenshot screen.png
@@ -59,3 +60,6 @@ box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
 <Frame>
   <img src="/images/docs-agents-screen.png" alt="The picture box returned: Hello from box with a counter" style={{ maxWidth: "320px" }} />
 </Frame>
+
+</Step>
+</Steps>

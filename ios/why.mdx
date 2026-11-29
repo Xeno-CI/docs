@@ -2,18 +2,17 @@
 title: "Why it failed"
 description: "When a job fails, box saves the evidence only the Mac has, the failing test or crash with its file and line, as why.txt, and its last line tells you where"
 icon: "circle-question"
+sidebarTitle: "Failures with file and line"
 ---
-
-<Frame caption="A failing test: box prints the failing line and saves why.txt">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-why-poster.webp" src="/media/docs/ios-why.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
+<Note>
+  **When to use it.**
 
-- A build, test or exec job failed and you want the cause before reading the whole log
-- Your agent should fix the right line instead of guessing from a cut log
+  - A build, test or exec job failed and you want the cause before reading the whole log
+  - Your agent should fix the right line instead of guessing from a cut log
+</Note>
 
 <span id="read" />
 
@@ -28,6 +27,10 @@ box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
 box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
 box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 ```
+
+<Frame caption="A failing test: box prints the failing line and saves why.txt">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-why-poster.webp" src="/media/docs/ios-why.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```bash
 cat .box/out/bj_aDxtZUJUe0bpuoFx/why.txt

@@ -5,11 +5,9 @@ icon: "rocket"
 sidebarTitle: "Android quickstart"
 ---
 
-XenoCI Box builds, tests and screenshots Android apps on a Linux Android emulator with the same commands as iOS. Add `--platform android`, or let box find `settings.gradle` or `gradlew` in your project
-
-<Frame caption="Android: box build, box test and box screenshot, ending on the screen the job saved">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-quickstart-poster.webp" src="/media/docs/android-quickstart.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
+<Note>
+  XenoCI Box builds, tests and screenshots Android apps on a Linux Android emulator with the same commands as iOS. Add `--platform android`, or let box find `settings.gradle` or `gradlew` in your project
+</Note>
 
 <Steps>
 <Step title="Install and sign in">
@@ -34,6 +32,10 @@ From the folder with `settings.gradle` or `gradlew`. Here it is the public sampl
 git clone https://github.com/android/compose-samples
 cd compose-samples/JetLagged
 ```
+
+<Frame caption="Android: box build, box test and box screenshot, ending on the screen the job saved">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-quickstart-poster.webp" src="/media/docs/android-quickstart.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 $ box build --platform android

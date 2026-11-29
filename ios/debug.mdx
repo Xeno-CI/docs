@@ -2,17 +2,14 @@
 title: "Debug"
 description: "box debug runs the app under LLDB, stops at your breakpoints and prints the stack and variables"
 icon: "bug"
+sidebarTitle: "Breakpoints with LLDB"
 ---
-
-<Frame caption="box debug stopping at a breakpoint in TallyApp.swift and printing a variable">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-debug-poster.webp" src="/media/docs/ios-debug.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-A value is wrong and the log does not say why. XenoCI Box launches the app under LLDB on the Mac, stops at the line you name and prints the stack and the variables, so your agent reads the state instead of guessing. It is iOS only
+<Note>
+  **When to use it.** A value is wrong and the log does not say why. XenoCI Box launches the app under LLDB on the Mac, stops at the line you name and prints the stack and the variables, so your agent reads the state instead of guessing. It is iOS only
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ A value is wrong and the log does not say why. XenoCI Box launches the app under
 ```bash
 box debug --break HomeView.swift:21
 ```
+
+<Frame caption="box debug stopping at a breakpoint in TallyApp.swift and printing a variable">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-debug-poster.webp" src="/media/docs/ios-debug.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 Name the file without its folder. This is what box printed for [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT), stopping in the home screen's body when the app first draws it
 

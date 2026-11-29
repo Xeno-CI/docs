@@ -2,19 +2,18 @@
 title: "Exec"
 description: "box exec runs a shell command in your project folder on the Mac. Files the command writes to $BOX_OUT come back to .box/out/<job>/"
 icon: "terminal"
+sidebarTitle: "A shell on the Mac"
 ---
-
-<Frame caption="box exec running xcodebuild -showsdks on the Mac">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-exec-poster.webp" src="/media/docs/ios-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
+<Note>
+  **When to use it.**
 
-- Your project has its own build or release script (an archive, fastlane, a code generator)
-- You need a file only the Mac can make, such as an IPA or an `.xcarchive`
-- You want to see what is on the Mac: `xcodebuild -version`, `xcrun simctl list`
+  - Your project has its own build or release script (an archive, fastlane, a code generator)
+  - You need a file only the Mac can make, such as an IPA or an `.xcarchive`
+  - You want to see what is on the Mac: `xcodebuild -version`, `xcrun simctl list`
+</Note>
 
 <span id="run" />
 
@@ -25,6 +24,10 @@ BoxDemo keeps an archive script in `scripts/archive.sh` that makes an unsigned `
 ```bash
 box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
 ```
+
+<Frame caption="box exec running xcodebuild -showsdks on the Mac">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-exec-poster.webp" src="/media/docs/ios-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 box: queue: job bj_STF4GX2ZsG8dmBWM (exec, ios, $0.05/min) submitted

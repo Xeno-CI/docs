@@ -2,17 +2,14 @@
 title: "Web in Safari"
 description: "box web opens a page in Safari on a Mac and on an iPhone simulator and saves both screens"
 icon: "globe"
+sidebarTitle: "Safari on Mac and iPhone"
 ---
-
-<Frame caption="box web opening a page in Safari and saving its screenshot">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-web-poster.webp" src="/media/docs/ios-web.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-You build a web app and want to see it in Safari, on a Mac and on an iPhone, without owning either. One job opens the page in both and brings back two pictures with the page errors and failed requests
+<Note>
+  **When to use it.** You build a web app and want to see it in Safari, on a Mac and on an iPhone, without owning either. One job opens the page in both and brings back two pictures with the page errors and failed requests
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ You build a web app and want to see it in Safari, on a Mac and on an iPhone, wit
 ```bash
 box web https://example.com
 ```
+
+<Frame caption="box web opening a page in Safari and saving its screenshot">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-web-poster.webp" src="/media/docs/ios-web.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 box: queue: job bj_GPIQBJRaG9yUE0PL (web, ios, $0.05/min) submitted

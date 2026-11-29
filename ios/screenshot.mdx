@@ -2,17 +2,14 @@
 title: "Screenshot"
 description: "box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen"
 icon: "camera"
+sidebarTitle: "See the screen"
 ---
-
-<Frame>
-  <img src="/media/docs/ios-screenshot.webp" alt="The Tally example app as box screenshot saved it" />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-Your agent changed a screen and needs to see it, or you want the first screen in dark mode or another language before you push. One job builds the app, launches it on an iPhone simulator, waits for the screen to settle and saves a PNG
+<Note>
+  **When to use it.** Your agent changed a screen and needs to see it, or you want the first screen in dark mode or another language before you push. One job builds the app, launches it on an iPhone simulator, waits for the screen to settle and saves a PNG
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ Your agent changed a screen and needs to see it, or you want the first screen in
 ```bash
 box screenshot shot.png
 ```
+
+<Frame>
+  <img src="/media/docs/ios-screenshot.webp" alt="The Tally example app as box screenshot saved it" />
+</Frame>
 
 This is what box printed for the public example app [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT)
 

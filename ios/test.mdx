@@ -2,18 +2,17 @@
 title: "Test"
 description: "box test builds your app and runs its tests on a fresh simulator on a real Mac, then prints how many passed and each failing test with its message"
 icon: "flask-vial"
+sidebarTitle: "Tests on a fresh simulator"
 ---
-
-<Frame caption="box test running the Tally unit and UI tests on a fresh simulator">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-test-poster.webp" src="/media/docs/ios-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
+<Note>
+  **When to use it.**
 
-- Before you push, to know the tests pass on iOS
-- After your agent changed code, so it can see its own failing test and fix it
+  - Before you push, to know the tests pass on iOS
+  - After your agent changed code, so it can see its own failing test and fix it
+</Note>
 
 <span id="run" />
 
@@ -22,6 +21,10 @@ icon: "flask-vial"
 ```bash
 box test
 ```
+
+<Frame caption="box test running the Tally unit and UI tests on a fresh simulator">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-test-poster.webp" src="/media/docs/ios-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 box: queue: job bj_NWidfRUrt0Hz0o0a (test, ios, $0.05/min) submitted

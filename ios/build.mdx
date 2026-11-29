@@ -2,19 +2,18 @@
 title: "Build"
 description: "box build builds your iOS app on a real Mac and sends the result back, with compile errors pointing at your own files"
 icon: "hammer"
+sidebarTitle: "Build on a real Mac"
 ---
-
-<Frame caption="box build sending the project and building it for the iOS simulator">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-build-poster.webp" src="/media/docs/ios-build.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
+<Note>
+  **When to use it.**
 
-- You or your agent changed Swift code and want to know it compiles, without a Mac or Xcode on your machine
-- You need an app for a real iPhone, built in Release and unsigned, to sign on your own computer
-- Your release script makes an IPA, and you want that IPA back
+  - You or your agent changed Swift code and want to know it compiles, without a Mac or Xcode on your machine
+  - You need an app for a real iPhone, built in Release and unsigned, to sign on your own computer
+  - Your release script makes an IPA, and you want that IPA back
+</Note>
 
 <span id="try" />
 
@@ -25,6 +24,10 @@ From the root of the project (the folder with the `.xcodeproj`, `.xcworkspace`, 
 ```bash
 box build
 ```
+
+<Frame caption="box build sending the project and building it for the iOS simulator">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-build-poster.webp" src="/media/docs/ios-build.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 XenoCI Box uploads only the files that changed, builds on the Mac and streams one line per step
 

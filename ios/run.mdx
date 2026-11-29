@@ -2,17 +2,14 @@
 title: "Run the app"
 description: "box run builds the app and keeps it open on an iPhone simulator until you stop it"
 icon: "play"
+sidebarTitle: "Keep the app open"
 ---
-
-<Frame caption="The live view of a box run session while items are added">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-run-poster.webp" src="/media/docs/ios-run.mp4" width="1280" height="712" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-You want the app to stay open after the build, so you can watch it or have your agent act on it with `box ui`. One job builds the app, installs it on an iPhone simulator, launches it and keeps it open with a live view in your browser
+<Note>
+  **When to use it.** You want the app to stay open after the build, so you can watch it or have your agent act on it with `box ui`. One job builds the app, installs it on an iPhone simulator, launches it and keeps it open with a live view in your browser
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ You want the app to stay open after the build, so you can watch it or have your 
 ```bash
 box run --detach
 ```
+
+<Frame caption="The live view of a box run session while items are added">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-run-poster.webp" src="/media/docs/ios-run.mp4" width="1280" height="712" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 `--detach` returns the job id right away so your agent can go on; without it box follows the log. This is what box printed for [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT); the Xcode lines between are left out
 

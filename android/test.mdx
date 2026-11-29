@@ -2,17 +2,14 @@
 title: "Test"
 description: "Your JVM unit tests on a clean machine, each failure by name"
 icon: "flask-vial"
+sidebarTitle: "Unit tests on a clean machine"
 ---
-
-<Frame caption="box test --platform android: 1 passed, 0 failed">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-test-poster.webp" src="/media/docs/android-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-Before you push, run the project’s unit tests on a clean machine and get the failing test by name
+<Note>
+  **When to use it.** Before you push, run the project’s unit tests on a clean machine and get the failing test by name
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ Before you push, run the project’s unit tests on a clean machine and get the f
 ```bash
 box test --platform android
 ```
+
+<Frame caption="box test --platform android: 1 passed, 0 failed">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-test-poster.webp" src="/media/docs/android-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 XenoCI Box runs Gradle `testDebugUnitTest`: every JVM unit test under `src/test`. Instrumented tests under `src/androidTest` do not run, and `--only-testing` is not used on Android
 

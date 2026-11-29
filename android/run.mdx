@@ -2,17 +2,14 @@
 title: "Run and tap"
 description: "Keep the app open, read the screen, tap and type"
 icon: "hand-pointer"
+sidebarTitle: "Keep the app open and tap"
 ---
-
-<Frame caption="box ui on an Android box run session: describe, tap Increment, then the screen showing Count 1">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-run-poster.webp" src="/media/docs/android-run.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-Your agent needs to reach a screen behind a tap, check a label or follow a flow. `box run` keeps the app open on an emulator; `box ui` drives it
+<Note>
+  **When to use it.** Your agent needs to reach a screen behind a tap, check a label or follow a flow. `box run` keeps the app open on an emulator; `box ui` drives it
+</Note>
 
 <span id="run" />
 
@@ -24,6 +21,10 @@ box: queue: job bj_Qnms8eghutSBvzEE (run, android, $0.02/min) submitted
 box: live view: https://xenoci.com/live/bj_Qnms8eghutSBvzEE (sign in with this GitHub account; it closes when the session ends)
 bj_Qnms8eghutSBvzEE
 ```
+
+<Frame caption="box ui on an Android box run session: describe, tap Increment, then the screen showing Count 1">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-run-poster.webp" src="/media/docs/android-run.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 The live view link shows the emulator in your browser while the session is open
 

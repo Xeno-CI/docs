@@ -2,6 +2,7 @@
 title: "Pricing"
 description: "Prepaid in US dollars, per started minute of build and test time"
 icon: "circle-dollar"
+sidebarTitle: "Pay only for minutes used"
 ---
 
 <span id="price" />
@@ -10,15 +11,15 @@ XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it
 
 <CardGroup cols={3}>
   <Card title="iOS" icon="apple">
-    <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$0.05 / min"}</div>
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.05 / min"}</div>
     Build, test and screenshot on a real Mac
   </Card>
   <Card title="Android" icon="android">
-    <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$0.02 / min"}</div>
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.02 / min"}</div>
     One size, 4 vCPU / 16 GB, on a Linux emulator
   </Card>
   <Card title="First GitHub sign-in" icon="gift">
-    <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$10 credit"}</div>
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$10 credit"}</div>
     Once per GitHub account, valid for 1 year
   </Card>
 </CardGroup>
@@ -54,18 +55,21 @@ A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 
 
 ## What is billed and what is not
 
-**Billed**
+<CardGroup cols={2}>
+  <Card title="Billed" icon="check">
+    - The minutes a job runs on the Mac or the Android machine, each started minute rounded up
+  </Card>
+  <Card title="Not billed" icon="xmark">
+    - Upload, time in the queue and the Mac or VM starting up
+    - The Android emulator boot
+    - A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see [Support](/support#refund)
+    - The workspace and the build cache kept between jobs
+  </Card>
+</CardGroup>
 
-- The minutes a job runs on the Mac or the Android machine, each started minute rounded up
-
-**Not billed**
-
-- Upload, time in the queue and the Mac or VM starting up
-- The Android emulator boot
-- A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see [Support](/support#refund)
-- The workspace and the build cache kept between jobs
-
-There is no daily usage limit. One account holds at most $300 at a time, the signup credit and every top-up included. The signup credit is used before your top-ups and is never paid out as cash
+<Note>
+  There is no daily usage limit. One account holds at most $300 at a time, the signup credit and every top-up included. The signup credit is used before your top-ups and is never paid out as cash
+</Note>
 
 <span id="topup" />
 

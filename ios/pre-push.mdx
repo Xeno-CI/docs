@@ -2,18 +2,17 @@
 title: "Test before every push"
 description: "box setup --pre-push adds a git hook to one repository, so every git push runs box test first and stops when the tests fail"
 icon: "code-branch"
+sidebarTitle: "Test before every push"
 ---
-
-<Frame caption="box setup --pre-push, then a git push stopped because a test fails">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-pre-push-poster.webp" src="/media/docs/ios-pre-push.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
+<Note>
+  **When to use it.**
 
-- You want a broken push to stop on your machine, before it starts a CI run
-- Your agent pushes on its own and you want its tests checked every time
+  - You want a broken push to stop on your machine, before it starts a CI run
+  - Your agent pushes on its own and you want its tests checked every time
+</Note>
 
 <span id="prepush" />
 
@@ -24,6 +23,10 @@ From the root of the git repository
 ```bash
 box setup --pre-push
 ```
+
+<Frame caption="box setup --pre-push, then a git push stopped because a test fails">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-pre-push-poster.webp" src="/media/docs/ios-pre-push.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 box: installed ./.git/hooks/pre-push

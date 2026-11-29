@@ -2,11 +2,8 @@
 title: "MCP tools"
 description: "The 26 tools of box mcp"
 icon: "plug"
+sidebarTitle: "MCP tools"
 ---
-
-<Frame caption="Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/agents-poster.webp" src="/media/docs/agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 `box mcp` runs XenoCI Box as a local MCP server over stdio. `box setup` registers it for Claude Code and Codex; any other client starts it with
 
@@ -14,6 +11,10 @@ icon: "plug"
 box mcp
 npx -y @xenoci/box mcp
 ```
+
+<Frame caption="Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/agents-poster.webp" src="/media/docs/agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 <span id="tools" />
 

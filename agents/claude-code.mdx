@@ -2,67 +2,68 @@
 title: "Claude Code"
 description: "One command connects Claude Code in every project"
 icon: "sparkles"
+sidebarTitle: "Claude Code"
 ---
+
+<Steps>
+<Step title="Connect it once">
+<span id="setup" />
+<span id="by-hand" />
+<span id="plugin" />
+
+<Tabs>
+  <Tab title="box setup" icon="square-terminal">
+    Run this once per machine. It is for Claude Code and Codex together
+
+    ```bash
+    box setup
+    ```
+
+    It installs the XenoCI Box skill, adds a short box section to `~/.claude/CLAUDE.md` (the rest of the file is kept) and registers the box MCP server for Claude Code in user scope. It writes nothing into your project, and running it again changes nothing. What it printed
+
+    ```text
+    $ box setup
+    box: wrote ~/.claude/skills/box/SKILL.md
+    box: wrote ~/.agents/skills/box/SKILL.md
+    box: wrote ~/.claude/CLAUDE.md
+    box: wrote ~/.codex/AGENTS.md
+    box: wrote ~/.codex/config.toml
+    box: mcp claude added: Claude Code, user scope
+    box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+    box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+    box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+    ```
+
+    The MCP tools load when Claude Code restarts. Check the server
+
+    ```bash
+    claude mcp get box
+    ```
+  </Tab>
+  <Tab title="MCP server by hand" icon="plug">
+    ```bash
+    claude mcp add --scope user box -- box mcp
+    ```
+  </Tab>
+  <Tab title="Plugin" icon="puzzle-piece">
+    The plugin adds the skill and the MCP server together
+
+    ```bash
+    claude plugin marketplace add Xeno-CI/box-cli
+    claude plugin install box@xenoci
+    ```
+  </Tab>
+</Tabs>
+
+</Step>
+<Step title="Then ask">
+<span id="use" />
+
+In your app project, ask for what you want: *build it and show me the first screen*. Claude Code calls the box tools and shows you the picture
 
 <Frame caption="Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/agents-poster.webp" src="/media/docs/agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
 </Frame>
-
-<span id="setup" />
-
-## Connect it once
-
-Run this once per machine. It is for Claude Code and Codex together
-
-```bash
-box setup
-```
-
-It installs the XenoCI Box skill, adds a short box section to `~/.claude/CLAUDE.md` (the rest of the file is kept) and registers the box MCP server for Claude Code in user scope. It writes nothing into your project, and running it again changes nothing. What it printed
-
-```text
-$ box setup
-box: wrote ~/.claude/skills/box/SKILL.md
-box: wrote ~/.agents/skills/box/SKILL.md
-box: wrote ~/.claude/CLAUDE.md
-box: wrote ~/.codex/AGENTS.md
-box: wrote ~/.codex/config.toml
-box: mcp claude added: Claude Code, user scope
-box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
-box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
-box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
-```
-
-The MCP tools load when Claude Code restarts. Check the server
-
-```bash
-claude mcp get box
-```
-
-<span id="by-hand" />
-
-## The MCP server by hand
-
-```bash
-claude mcp add --scope user box -- box mcp
-```
-
-<span id="plugin" />
-
-## As a plugin
-
-The plugin adds the skill and the MCP server together
-
-```bash
-claude plugin marketplace add Xeno-CI/box-cli
-claude plugin install box@xenoci
-```
-
-<span id="use" />
-
-## Then ask
-
-In your app project, ask for what you want: *build it and show me the first screen*. Claude Code calls the box tools and shows you the picture
 
 ```text
 $ box screenshot screen.png
@@ -77,3 +78,6 @@ box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
 <Frame>
   <img src="/images/docs-agents-screen.png" alt="The picture Claude Code got back from box: Hello from box with a counter" style={{ maxWidth: "320px" }} />
 </Frame>
+
+</Step>
+</Steps>

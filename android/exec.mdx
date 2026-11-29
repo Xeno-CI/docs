@@ -2,17 +2,14 @@
 title: "Exec"
 description: "One shell command in your project folder on the Android machine"
 icon: "terminal"
+sidebarTitle: "Any Gradle task"
 ---
-
-<Frame caption="box exec --platform android -- ./gradlew projects">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-exec-poster.webp" src="/media/docs/android-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-For anything that is not a build, test or screenshot: a Gradle task, a lint run, a look at the machine
+<Note>
+  **When to use it.** For anything that is not a build, test or screenshot: a Gradle task, a lint run, a look at the machine
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ For anything that is not a build, test or screenshot: a Gradle task, a lint run,
 ```bash
 box exec --platform android -- ./gradlew projects
 ```
+
+<Frame caption="box exec --platform android -- ./gradlew projects">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-exec-poster.webp" src="/media/docs/android-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 Everything after `--` runs with bash in the project folder on the Android machine. Here on [android/compose-samples JetLagged](https://github.com/android/compose-samples/tree/main/JetLagged) (Apache 2.0)
 

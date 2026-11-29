@@ -2,17 +2,14 @@
 title: "Tap and type"
 description: "box ui reads the elements on the simulator screen and taps, types and swipes in the app"
 icon: "hand-pointer"
+sidebarTitle: "Tap and type in the app"
 ---
-
-<Frame caption="box ui describe lists the screen, box ui tap --id add presses Add, box ui find shows 4 items">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-ui-poster.webp" src="/media/docs/ios-ui.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <span id="when" />
 
-## When to use it
-
-Your agent has to reach a screen behind a button, fill a field or check what is on screen without reading pixels. `box ui` lists what is on the simulator screen and taps, types and swipes in the app
+<Note>
+  **When to use it.** Your agent has to reach a screen behind a button, fill a field or check what is on screen without reading pixels. `box ui` lists what is on the simulator screen and taps, types and swipes in the app
+</Note>
 
 <span id="run" />
 
@@ -21,6 +18,10 @@ Your agent has to reach a screen behind a button, fill a field or check what is 
 ```bash
 box ui describe
 ```
+
+<Frame caption="box ui describe lists the screen, box ui tap --id add presses Add, box ui find shows 4 items">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-ui-poster.webp" src="/media/docs/ios-ui.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 Each line is one element: its role, label, value and the ref `tap --id` takes. This is what box printed for [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT); the lines without a label are left out
 

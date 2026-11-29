@@ -2,13 +2,12 @@
 title: "Install and sign in"
 description: "Install the CLI, sign in with GitHub, then connect your agents once per machine"
 icon: "download"
+sidebarTitle: "Install and sign in"
 ---
 
-<Frame caption="Installing box 0.1.46 with one curl line, then box login printing its sign-in link (the code is hidden)">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-install-poster.webp" src="/media/docs/ios-install.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
-
-## Install
+<Steps>
+<Step title="Install">
+<span id="install" />
 
 XenoCI Box is one CLI for Linux (x86_64, arm64), WSL on Windows and a Mac with Apple silicon. Pick one way
 
@@ -28,13 +27,29 @@ XenoCI Box is one CLI for Linux (x86_64, arm64), WSL on Windows and a Mac with A
     ```
   </Tab>
   <Tab title="Node" icon="box">
-    With Node: `npm i -g --prefix ~/.local @xenoci/box` (or run it without installing: `npx -y @xenoci/box@latest <command>`)
+    Install it with npm, or run it without installing
+
+    <CodeGroup>
+
+    ```bash npm
+    npm i -g --prefix ~/.local @xenoci/box
+    ```
+
+    ```bash npx (no install)
+    npx -y @xenoci/box@latest <command>
+    ```
+
+    </CodeGroup>
   </Tab>
 </Tabs>
 
-<span id="login" />
+<Frame caption="Installing box 0.1.46 with one curl line, then box login printing its sign-in link (the code is hidden)">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-install-poster.webp" src="/media/docs/ios-install.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
-## Sign in
+</Step>
+<Step title="Sign in">
+<span id="login" />
 
 box signs you in with your personal GitHub account. It only learns who you are and gets no access to your repositories or organizations
 
@@ -42,11 +57,15 @@ box signs you in with your personal GitHub account. It only learns who you are a
 box login
 ```
 
-It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. `box status` shows your account, balance, about how many iOS or Android build minutes it buys and the minutes used today. Your first sign-in with a GitHub account adds $10 (200 iOS build minutes) once
+It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. `box status` shows your account, balance, about how many iOS or Android build minutes it buys and the minutes used today
 
+<Note>
+  Your first sign-in with a GitHub account adds $10 (200 iOS build minutes) once
+</Note>
+
+</Step>
+<Step title="Connect your agent">
 <span id="connect" />
-
-## Connect your agent
 
 Run it once per machine. Your agents then know about box in every project
 
@@ -56,6 +75,9 @@ box setup
 
 `box setup` installs the box skill for Claude Code and Codex, adds a short box section to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` and registers the MCP server for both. It writes nothing into your project. For Cursor, or to commit the notes for your team, run `box setup --project` in the repository. Your agent reads its own instructions at [xenoci.com/setup](https://xenoci.com/setup)
 
-The MCP server offers these tools
+<Accordion title="Which MCP tools does the server offer?">
+  `build``test``screenshot``run``debug``web``devices``exec``describe``find``tap``type``swipe``press_button``look``stop``report_problem``report_job``claims``status``why``ai``logs``usage``login``topup`
+</Accordion>
 
-`build``test``screenshot``run``debug``web``devices``exec``describe``find``tap``type``swipe``press_button``look``stop``report_problem``report_job``claims``status``why``ai``logs``usage``login``topup`
+</Step>
+</Steps>
