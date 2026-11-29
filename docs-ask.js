@@ -112,6 +112,10 @@ body.dask-open .dask-fab{display:none}
 @media (prefers-reduced-motion:reduce){.dask{transition:none}}
 html.xask-docked{padding-right:var(--xask-w,368px)}
 html.xask-docked [data-layout-item="side-panel"]{display:none}
+html.xask-docked [data-layout-item="search-entry"]{min-width:0;overflow:hidden}
+html.xask-docked [data-layout-item="search-entry"] *{min-width:0}
+html.xask-docked [data-search-item="trigger-hint"]{display:none}
+html.xask-docked [data-search-item="trigger-label"]{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);transition:none}
 `;
 
