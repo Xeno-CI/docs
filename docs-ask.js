@@ -1,5 +1,5 @@
 window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';
-// The docs assistant (docs-ask 11-29): the "Ask XenoCI" button of a docs page opens a panel on the right where a
+// The docs assistant (docs-ask 11-29): the "Ask Assistant" button of a docs page opens a panel on the right where a
 // question about box is answered from the docs, with the pages it came from under the answer.
 //
 // Works on its own: it needs only the places docs_shell.py puts on every docs page (#docs-ask-open, #docs-ask-bar,
@@ -7,9 +7,12 @@ window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';
 // Nothing shows until GET /api/v1/docs/ask/status answers 200: with the server switch off that is a 404 and the buttons
 // stay hidden. No cookie, no storage, no outside script.
 //
-// Mintlify (Xeno-CI/docs, every .js at the repo root runs on every page): the page has none of the places above, so the
-// script makes its own floating button, lays the panel over the page and uses Mintlify's colours (.dask-mint). The API
-// is on another origin there, set by window.XENOCI_DOCS_ASK_API before this file runs. The docs repo copy is this file
+// Mintlify (Xeno-CI/docs, every .js at the repo root runs on every page): the page has none of the places above, and
+// docs.xenoci.com's Mintlify plan draws no assistant of its own, so the script draws the one Mintlify shows on a plan that
+// has it (idealab-6f159854.mintlify.site): the "Ask Assistant Ctrl+I" button right of the search bar, the "Ask a
+// question" bar under the page and the Assistant panel docked on the right, from the same markup and the Tailwind
+// classes the page already ships (mintChrome). Questions still go to our API only. The API is on another origin there,
+// set by window.XENOCI_DOCS_ASK_API before this file runs. The docs repo copy is this file
 // with that one line in front; regenerate it from the box checkout with:
 //   { echo "window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';"; cat box/web/docs-ask.js; } > ../docs/docs-ask.js
 (() => {
@@ -20,6 +23,8 @@ window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';
   let open = document.getElementById('docs-ask-open');
   const bar = document.getElementById('docs-ask-bar');
   const mint = !open && !bar;
+  // Mintlify's own "Ask a question" bar is drawn but inert on this plan: never leave it on the page, even with ours off.
+  if (mint) document.head.append(Object.assign(document.createElement('style'), { textContent: '[data-assistant-bar]{display:none!important}' }));
 
   // On docs.xenoci.com a docs page is /<slug>, not /docs/<slug> (box/server/pages.js docsHostHtml). Absolute links
   // (the Mintlify index: https://docs.xenoci.com/ios/build#signing) stay as they are.
@@ -27,14 +32,6 @@ window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';
   const pageUrl = (u) => (/^https?:/.test(u) || !(docsHost || mint) ? u : u.replace(/^\/docs(?=\/|$)/, '') || '/');
 
   const CSS = `
-.xask-entry{flex:none;display:none;align-items:center;gap:6px;height:36px;padding:0 14px 0 12px;margin-left:10px;border-radius:12px;border:0;
-  background:rgb(var(--background-light,245 245 245));color:rgb(113 113 111);font:inherit;font-size:14px;cursor:pointer;
-  box-shadow:0 0 0 1px rgb(156 163 175 / .3);transition:box-shadow .15s ease,color .15s ease}
-.xask-entry:hover{box-shadow:0 0 0 1px rgb(75 85 99 / .3);color:rgb(55 65 81)}
-.xask-entry:focus-visible{outline:2px solid rgb(var(--primary,57 60 0));outline-offset:2px}
-@media (min-width:1024px){.xask-entry{display:flex}}
-.xask-ico{width:16px;height:16px;flex:none}
-.xask-key{font:inherit;font-size:12px;font-weight:600;color:rgb(113 113 111)}
 .dask{position:fixed;top:0;right:0;bottom:0;z-index:60;width:400px;max-width:100%;display:flex;flex-direction:column;
   background:var(--panel,#0f1115);color:var(--tx,#eef1f6);border-left:1px solid var(--line-2,#ffffff22);
   font-family:var(--sans,system-ui,sans-serif);font-size:14px;line-height:1.55;transform:translateX(100%);
@@ -90,30 +87,109 @@ body.dask-docked.dask-wide{padding-right:720px}
   border-radius:14px;background:var(--panel,#0f1115);box-shadow:0 8px 30px #0005}
 .dask-bar input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--tx,#eef1f6);font:inherit;font-size:14px;height:30px}
 body.dask-open .dask-bar{display:none}
-.dask-mint{--panel:#0f1117;--panel-2:#1b1e26;--bg:#0b0d11;--tx:#f3f4f6;--tx2:#a1a7b3;--tx3:#6b7280;
-  --line:#ffffff14;--line-2:#ffffff26;--blue:#60a5fa;--btn:#2563eb;--btn-2:#1d4ed8;--btn-ink:#fff;--amber:#f2b84b;
-  --sans:system-ui,-apple-system,'Segoe UI',sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
-html:not(.dark) .dask-mint{--panel:#fff;--panel-2:#f3f4f6;--bg:#f9fafb;--tx:#111827;--tx2:#4b5563;--tx3:#6b7280;
-  --line:#0000000f;--line-2:#0000001f;--blue:#2563eb}
-.dask.dask-mint{z-index:2147483000;box-shadow:-12px 0 40px #0000004d}
-.dask-fab{position:fixed;right:24px;bottom:24px;z-index:2147482999;display:flex;align-items:center;gap:8px;height:40px;
-  padding:0 16px 0 14px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:500 14px/1 var(--sans);
-  cursor:pointer;box-shadow:0 4px 16px #2563eb59,0 1px 3px #0000004d;transition:transform .15s ease,background .15s ease}
-.dask-fab:hover{background:var(--btn-2);transform:translateY(-1px)}
-.dask-fab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.dask-fab svg{width:16px;height:16px}
-.dask-fab kbd{font:inherit;font-size:12px;opacity:.7}
-body.dask-open .dask-fab{display:none}
 @media (max-width:1100px){body.dask-docked,body.dask-docked.dask-wide{padding-right:0}}
-@media (max-width:760px){.dask-fab{right:16px;bottom:16px}.dask-fab kbd{display:none}}
-/* Mintlify's own "Ask a question" bar sits under the content column; below xl that column reaches the right edge. */
-@media (max-width:1279px){body:has([data-assistant-bar]:not(.invisible)) .dask-fab{bottom:104px}}
 @media (max-width:760px){.dask,.dask.wide{width:100%;border-left:0}.dask-wide-btn{display:none}}
-@media (prefers-reduced-motion:reduce){.dask{transition:none}}
-html.xask-docked{padding-right:var(--xask-w,368px)}
-html.xask-docked [data-layout-item="side-panel"]{display:none}
-html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);transition:none}
-`;
+@media (prefers-reduced-motion:reduce){.dask{transition:none}}`;
+
+  // Mintlify: what its Tailwind build lacks for the cloned assistant. Colours are the page's own (--primary, --gray-*,
+  // --background-*), so the theme in docs.json and html.dark carry over. Like Mintlify's, the panel opens without
+  // animation on a wide screen and slides up as a sheet on a narrow one. Mintlify's own bar (inert on this plan) is hidden
+  // so only ours shows.
+  const MINT_CSS = `
+.dask-m{width:0;overflow:hidden;visibility:hidden;pointer-events:none;
+  --panel:rgb(var(--background-light));--panel-2:rgb(var(--gray-100));--bg:rgb(var(--gray-50));--tx:rgb(var(--gray-800));
+  --tx2:rgb(var(--gray-600));--tx3:rgb(var(--gray-400));--line:rgb(var(--gray-200));--line-2:rgb(var(--gray-300));
+  --blue:rgb(var(--primary));--sans:inherit}
+html.dark .dask-m{--panel:rgb(var(--background-dark));--panel-2:rgb(255 255 255/.05);--bg:rgb(var(--background-dark));
+  --tx:rgb(var(--gray-200));--tx2:rgb(var(--gray-400));--tx3:rgb(var(--gray-500));--line:rgb(255 255 255/.1);
+  --line-2:rgb(255 255 255/.15);--blue:rgb(var(--primary-light))}
+.dask-m.on{width:368px;min-width:368px;max-width:576px;overflow:visible;visibility:visible;pointer-events:auto}
+.dask-m.on.wide{width:576px}
+body.dask-open .dask-bar-m{visibility:hidden}
+.dask-m textarea{height:50px!important;max-height:none}
+.dask-bar-m textarea{height:60px!important}
+.dask-send-m{border:0;cursor:pointer;background:rgb(var(--primary))}
+html.dark .dask-send-m{background:rgb(var(--primary-dark))}
+.dask-send-m:disabled{cursor:default;background:rgb(var(--primary)/.3)}
+html.dark .dask-send-m:disabled{background:rgb(var(--primary-dark)/.3)}
+.dask-m .ico-collapse,.dask-m.wide .ico-expand{display:none}
+.dask-m.wide .ico-collapse{display:block}
+.dask-m:not(:has(.dask-qm)) [data-act=new],.dask-m:has(.dask-qm) .dask-empty{display:none}
+.dask-m .dask-a{color:var(--tx);line-height:1.5rem}
+.dask-m .dask-a>p{margin:0 0 .75rem}
+.dask-m .dask-a :where(ul,ol){margin:0 0 .75rem}
+.dask-m .dask-a :where(a){color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgb(var(--primary))}
+html.dark .dask-m .dask-a :where(a){border-color:rgb(var(--gray-400))}
+.dask-m .dask-a sup a{border:0;font-weight:500;color:rgb(var(--primary))}
+html.dark .dask-m .dask-a sup a{color:rgb(var(--gray-300))}
+.dask-m .dask-src{margin:.25rem 0 .5rem;padding:0;list-style:none;font-size:.8125rem;line-height:1.25rem}
+.dask-m .dask-src li{margin:0;padding:.125rem 0}
+.dask-m .dask-src li::marker{content:none}
+.dask-m .dask-src a{font-weight:500;color:var(--tx2);border-bottom:1px solid var(--line-2)}
+.dask-m .dask-src a:hover{color:var(--tx);border-color:rgb(var(--primary))}
+.dask-m .dask-src b{font-weight:500;color:var(--tx3);margin-right:.5rem}
+.dask-m .dask-rate button{display:inline-grid;place-items:center;padding:.375rem;border:0;border-radius:.5rem;color:var(--tx3)}
+.dask-m .dask-rate button:hover{background:var(--panel-2);color:var(--tx)}
+.dask-m .dask-rate button[aria-pressed=true]{background:none;color:rgb(var(--primary))}
+html.dark .dask-m .dask-rate button[aria-pressed=true]{color:rgb(var(--gray-100))}
+.dask-m .dask-pre pre{background:var(--panel-2);border-color:var(--line)}
+.dask-m .dask-copy{background:var(--panel);border-color:var(--line-2)}
+.dask-grab,.dask-scrim{display:none}
+@media (max-width:1023px){
+  .dask-m{position:fixed;left:0;right:0;bottom:0;top:15dvh;height:auto;margin:0;width:auto;min-width:0;max-width:none;z-index:40;
+    border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+  .dask-m.on,.dask-m.on.wide{width:auto;min-width:0;max-width:none;overflow:hidden;transform:none;
+    transition:transform .45s cubic-bezier(.32,.72,0,1)}
+  .dask-m .dask-wide-btn,.dask-m [data-act=new]{display:none!important}
+  .dask-m .lg\\:pt-3{padding-top:0}
+  .dask-m form{border-radius:1rem}
+  .dask-m textarea{height:58px!important;font-size:16px}
+  .dask-m .dask-send-m{width:1.75rem;height:1.75rem}
+  .dask-grab{display:block;width:48px;height:4px;margin:12px auto 0;flex:none;border-radius:999px;background:rgb(var(--gray-300))}
+  html.dark .dask-grab{background:rgb(var(--gray-600))}
+  .dask-scrim{display:block;position:fixed;inset:0;z-index:39;background:rgb(0 0 0/.4);opacity:0;visibility:hidden;
+    transition:opacity .45s,visibility 0s .45s}
+  body.dask-open .dask-scrim{opacity:1;visibility:visible;transition:opacity .45s}
+}
+@media (prefers-reduced-motion:reduce){.dask-m,.dask-scrim{transition:none!important}}`;
+
+  // Mintlify's icons (its mi-mint-1-* symbols; the page ships only the ones its own UI uses, so they are inlined).
+  const MP = {
+    sparkle: '<path d="M5.65799 2.99L4.39499 2.569L3.97399 1.306C3.83699 0.898 3.16199 0.898 3.02499 1.306L2.60399 2.569L1.34099 2.99C1.13699 3.058 0.998993 3.249 0.998993 3.464C0.998993 3.679 1.13699 3.87 1.34099 3.938L2.60399 4.359L3.02499 5.622C3.09299 5.826 3.28499 5.964 3.49999 5.964C3.71499 5.964 3.90599 5.826 3.97499 5.622L4.39599 4.359L5.65899 3.938C5.86299 3.87 6.00099 3.679 6.00099 3.464C6.00099 3.249 5.86199 3.058 5.65799 2.99Z" fill="currentColor" stroke="none"/><path d="M9.5 2.75L11.412 7.587L16.25 9.5L11.412 11.413L9.5 16.25L7.587 11.413L2.75 9.5L7.587 7.587L9.5 2.75Z"/>',
+    expand: '<path d="M10.75 2.75H15.25V7.25"/><path d="M15.25 2.75L10.75 7.25"/><path d="M2.75 10.75V15.25H7.25"/><path d="M2.75 15.25L7.25 10.75"/>',
+    collapse: '<path d="M15.25 7.25H10.75V2.75"/><path d="M10.75 7.25L15.25 2.75"/><path d="M7.25 15.25V10.75H2.75"/><path d="M7.25 10.75L2.75 15.25"/>',
+    trash: '<path d="M3 4.75H15"/><path d="M6.75 4.75V3.25C6.75 2.698 7.198 2.25 7.75 2.25H10.25C10.802 2.25 11.25 2.698 11.25 3.25V4.75"/><path d="M13.75 4.75L13.15 13.85C13.098 14.64 12.442 15.25 11.65 15.25H6.35C5.558 15.25 4.902 14.64 4.85 13.85L4.25 4.75"/>',
+    close: '<path d="M14 4L4 14"/><path d="M4 4L14 14"/>',
+    attach: '<path d="M7.75 5V11.75C7.75 12.578 8.422 13.25 9.25 13.25C10.078 13.25 10.75 12.578 10.75 11.75V4.75C10.75 3.093 9.407 1.75 7.75 1.75C6.093 1.75 4.75 3.093 4.75 4.75V11.75C4.75 14.235 6.765 16.25 9.25 16.25C11.735 16.25 13.75 14.235 13.75 11.75V5"/>',
+    up: '<path d="M5.25 8.25L8.25 2.25C9.078 2.25 9.75 2.922 9.75 3.75V6.75H14.012C14.93 6.75 15.632 7.567 15.495 8.475L14.67 13.725C14.558 14.459 13.927 15 13.185 15H5.25"/><path d="M2.25 8.25H5.25V15H2.25z"/>',
+    down: '<path d="M12.75 9.75L9.75 15.75C8.922 15.75 8.25 15.078 8.25 14.25V11.25H3.988C3.07 11.25 2.368 10.433 2.505 9.525L3.33 4.275C3.442 3.541 4.073 3 4.815 3H12.75"/><path d="M15.75 9.75H12.75V3H15.75z"/>',
+    send: '<path d="M9 1.5754L9 16.4171"/><path d="M2.2563 8.319L9 1.5754L15.7435 8.3191"/>',
+  };
+  const mi = (name, cls, width = 1.5) => `<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="${cls}">${MP[name]}</svg>`;
+  const MINT_ICO_BTN = 'group hover:bg-gray-100 dark:hover:bg-white/10 p-1.5 rounded-lg';
+  const MINT_ICO = 'size-4 sm:size-3.5 text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300 shrink-0';
+  const MINT_FIELD = 'flex flex-col w-full pointer-events-auto bg-background-light dark:bg-background-dark border border-gray-200 dark:border-white/10 focus-within:border-primary dark:focus-within:border-primary-light transition-colors';
+  const MINT_INPUT = 'chat-assistant-input w-full bg-transparent border-0 peer/input text-gray-900 dark:text-gray-100 placeholder-gray-600 dark:placeholder-gray-300 outline-hidden! focus:outline-hidden! focus:ring-0 py-2.5 pl-3.5 pr-10 font-bodyWeight text-sm';
+  const MINT_SEND = `dask-send-m chat-assistant-send-button flex justify-center items-center rounded-full p-1 size-6`;
+  const MINT_SEND_ICO = mi('send', 'size-2.5 shrink-0 text-white dark:text-white', 2);
+  const MINT_PANEL = `<div class="absolute left-0 top-0 bottom-0 w-px z-10 bg-gray-100 dark:bg-gray-800"></div>
+<div id="chat-assistant-sheet" class="flex flex-col overflow-hidden shrink-0 relative h-full bg-background-light dark:bg-background-dark chat-assistant-sheet"><div class="dask-grab"></div>
+<div class="w-full flex flex-col flex-1 min-h-0 lg:pt-3">
+<div class="chat-assistant-sheet-header flex items-center justify-between pb-3 px-4">
+<div class="flex items-center gap-2">${mi('sparkle', 'size-5 text-primary dark:text-primary-light shrink-0')}<span class="font-medium text-gray-900 dark:text-gray-100">Assistant</span></div>
+<div class="flex items-center gap-1">
+<button type="button" class="dask-wide-btn ${MINT_ICO_BTN}" data-act="wide" aria-label="Maximize assistant panel" aria-pressed="false">${mi('expand', `ico-expand ${MINT_ICO}`, 2)}${mi('collapse', `ico-collapse ${MINT_ICO}`, 2)}</button>
+<button type="button" class="${MINT_ICO_BTN}" data-act="new" aria-label="Clear chat">${mi('trash', MINT_ICO, 2)}</button>
+<button type="button" class="${MINT_ICO_BTN}" data-act="close" aria-label="Close assistant panel">${mi('close', 'size-[20px] sm:size-4 text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300 shrink-0', 2)}</button>
+</div></div>
+<div class="dask-scroll chat-assistant-sheet-content flex flex-col-reverse flex-1 overflow-y-auto relative px-5 min-h-0">
+<div class="grow"></div>
+<div class="dask-log-m flex flex-col gap-3 mb-2" aria-live="polite"></div>
+<div class="dask-empty mt-4 flex flex-col items-center text-sm"><div class="mx-8 text-center text-gray-400 dark:text-gray-600 text-xs chat-assistant-disclaimer-text">Responses are generated using AI and may contain mistakes.</div></div>
+</div>
+<div class="px-4 pb-4 shrink-0"><form class="${MINT_FIELD} rounded-3xl"><div class="relative flex items-end"><textarea aria-label="Ask a question" autocomplete="off" placeholder="Ask a question" class="${MINT_INPUT} pb-0!" style="resize:none"></textarea></div>
+<div class="flex items-center justify-between px-2 pb-2"><span class="p-1 text-gray-500 dark:text-gray-400" aria-hidden="true">${mi('attach', 'size-3.5 shrink-0')}</span><button type="submit" class="${MINT_SEND}" aria-label="Send message" disabled>${MINT_SEND_ICO}</button></div></form></div>
+</div></div>`;
 
   const SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
   const ICONS = {
@@ -169,6 +245,7 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
 
   let panel;
   let log;
+  let scroller;
   let input;
   let sendBtn;
   let history = [];
@@ -179,25 +256,54 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
   function addStyle() {
     if (document.getElementById('dask-style')) return;
     const style = el('style', { id: 'dask-style' });
-    style.textContent = CSS;
+    style.textContent = mint ? CSS + MINT_CSS : CSS;
     document.head.append(style);
   }
 
   function build() {
     addStyle();
-    panel = el('aside', { class: mint ? 'dask dask-mint' : 'dask', 'aria-label': 'Ask XenoCI', 'aria-hidden': 'true' });
-    panel.innerHTML = `<div class="dask-top"><h2>${SPARK}Ask XenoCI</h2>
+    if (mint) {
+      // Mintlify's sheet container: a sticky flex item next to the page column, which narrows the page as it opens.
+      panel = el('div', {
+        class: 'dask-m sticky shrink-0 z-22 bg-background-light dark:bg-background-dark mt-(--banner-height,0px) top-(--banner-height,0px) h-[calc(100vh-var(--banner-height,0px))] lg:order-last print:hidden',
+        role: 'complementary', 'aria-label': 'Assistant', 'aria-hidden': 'true',
+      }, MINT_PANEL);
+      placePanel();
+      const scrim = el('div', { class: 'dask-scrim' });
+      scrim.addEventListener('click', () => hide());
+      document.body.append(scrim);
+      log = panel.querySelector('.dask-log-m');
+      scroller = panel.querySelector('.dask-scroll');
+      sendBtn = panel.querySelector('.dask-send-m');
+    } else {
+      buildPanel();
+      log = panel.querySelector('.dask-log');
+      scroller = log;
+      sendBtn = panel.querySelector('.dask-send');
+    }
+    input = panel.querySelector('textarea');
+    wire();
+  }
+
+  function placePanel() {
+    const page = document.getElementById('navbar')?.closest('.lg\\:flex-1');
+    (page?.parentElement || document.body).append(panel);
+  }
+
+  function buildPanel() {
+    panel = el('aside', { class: 'dask', 'aria-label': 'Assistant', 'aria-hidden': 'true' });
+    panel.innerHTML = `<div class="dask-top"><h2>${SPARK}Assistant</h2>
 <button type="button" class="dask-ico" data-act="new" aria-label="New chat" title="New chat">${ICONS.new}</button>
 <button type="button" class="dask-ico dask-wide-btn" data-act="wide" aria-label="Expand" aria-pressed="false" title="Expand">${ICONS.wide}</button>
 <button type="button" class="dask-ico" data-act="close" aria-label="Close" title="Close (Esc)">${ICONS.close}</button></div>
-<p class="dask-note">Answers come from the XenoCI Box docs and can be wrong. Check the linked page.</p>
+<p class="dask-note">Responses are generated using AI and may contain mistakes.</p>
 <div class="dask-log" aria-live="polite"></div>
 <form class="dask-form"><textarea rows="1" placeholder="Ask a question" aria-label="Ask a question"></textarea>
 <button type="submit" class="dask-send" aria-label="Send">${ICONS.send}</button></form>`;
     (document.getElementById('docs-overlay-root') || document.body).append(panel);
-    log = panel.querySelector('.dask-log');
-    input = panel.querySelector('textarea');
-    sendBtn = panel.querySelector('.dask-send');
+  }
+
+  function wire() {
     input.maxLength = maxQuestion;
     panel.querySelector('form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -212,6 +318,8 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
     input.addEventListener('input', () => {
       input.style.height = 'auto';
       input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+      // Mintlify's send button stays disabled until there is something to send.
+      if (mint) sendBtn.disabled = !!busy || !input.value.trim();
     });
     panel.addEventListener('click', (e) => {
       const act = e.target.closest('[data-act]')?.dataset.act;
@@ -220,7 +328,6 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
       else if (act === 'wide') {
         const on = panel.classList.toggle('wide');
         document.body.classList.toggle('dask-wide', on);
-        document.documentElement.style.setProperty('--xask-w', on ? '720px' : '368px');
         e.target.closest('button').setAttribute('aria-pressed', String(on));
       }
       const copy = e.target.closest('.dask-copy');
@@ -242,12 +349,15 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
     panel.classList.add('on');
     panel.setAttribute('aria-hidden', 'false');
     document.body.classList.add('dask-open');
-    // Mintlify's header and sidebars are fixed, so padding the body would not move them: there the panel lies over the page.
+    // Mintlify's own rules for an open assistant (the page column gives up the table of contents to the panel).
+    if (mint) document.documentElement.dataset.assistantState = 'open';
+    // On Mintlify the panel is a flex item beside the page and narrows it by itself.
     if (!mint && innerWidth > 1100) document.body.classList.add('dask-docked');
-    if (mint && innerWidth >= 1024) document.documentElement.classList.add('xask-docked');
     open?.setAttribute('aria-expanded', 'true');
     if (question) ask(question);
-    else input.focus();
+    // Mintlify's sheet on a phone opens without raising the keyboard.
+    else if (!mint || matchMedia('(min-width:1024px)').matches) input.focus();
+    if (mint) sendBtn.disabled = !!busy || !input.value.trim();
   }
 
   function hide() {
@@ -255,7 +365,7 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
     panel.classList.remove('on');
     panel.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('dask-open', 'dask-docked');
-    document.documentElement.classList.remove('xask-docked');
+    if (mint) document.documentElement.dataset.assistantState = 'closed';
     open?.setAttribute('aria-expanded', 'false');
     if (opener && document.contains(opener)) opener.focus();
   }
@@ -271,7 +381,7 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
 
   function sourceList(sources) {
     if (!sources.length) return null;
-    const ul = el('ul', { class: 'dask-src', 'aria-label': 'Sources' });
+    const ul = el('ul', { class: mint ? 'dask-src not-prose' : 'dask-src', 'aria-label': 'Sources' });
     sources.forEach((s, i) => {
       const li = el('li');
       const where = s.heading ? `${s.title} > ${s.heading}` : s.title;
@@ -283,7 +393,8 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
 
   function rating(id) {
     const box = el('div', { class: 'dask-rate', role: 'group', 'aria-label': 'Was this answer helpful?' });
-    for (const [good, label, face] of [[true, 'Helpful', '👍'], [false, 'Not helpful', '👎']]) {
+    const faces = mint ? [mi('up', 'size-3.5'), mi('down', 'size-3.5')] : ['👍', '👎'];
+    for (const [good, label, face] of [[true, 'Helpful', faces[0]], [false, 'Not helpful', faces[1]]]) {
       const b = el('button', { type: 'button', 'aria-label': label, 'aria-pressed': 'false', title: label }, face);
       b.addEventListener('click', () => {
         box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -299,10 +410,14 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
     if (!question || busy) return;
     input.value = '';
     input.style.height = '';
-    log.append(el('div', { class: 'dask-q' }, esc(question)));
-    const answer = el('div', { class: 'dask-a' }, '<p class="dask-wait">Reading the docs...</p>');
+    log.append(mint
+      ? el('div', { class: 'dask-qm flex justify-end items-end w-full flex-col gap-2' }, `<div class="flex px-3 py-2 items-start gap-4 w-fit max-w-[min(100%,36rem)] rounded-2xl bg-gray-100 dark:bg-white/5"><div class="hyphens-auto whitespace-pre-wrap [overflow-wrap:anywhere] text-base lg:text-sm text-gray-800 dark:text-gray-200">${esc(question)}</div></div>`)
+      : el('div', { class: 'dask-q' }, esc(question)));
+    const answer = mint
+      ? el('div', { class: 'dask-a text-sm prose prose-sm prose-gray dark:prose-invert max-w-none' }, `<div class="flex gap-0.5 items-end h-3 py-2" aria-label="Reading the docs">${[0, 0.2, 0.4].map((d) => `<span class="size-1 bg-zinc-400 dark:bg-zinc-500 rounded-full" style="animation:dotBounce 1.4s ease-in-out ${d}s infinite"></span>`).join('')}</div>`)
+      : el('div', { class: 'dask-a' }, '<p class="dask-wait">Reading the docs...</p>');
     log.append(answer);
-    answer.scrollIntoView({ block: 'end' });
+    scroller.scrollTop = scroller.scrollHeight;
     const ctrl = new AbortController();
     busy = ctrl;
     sendBtn.disabled = true;
@@ -339,7 +454,7 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
           else if (name === 'delta') {
             text += v.t;
             answer.innerHTML = render(text, sources);
-            log.scrollTop = log.scrollHeight;
+            scroller.scrollTop = scroller.scrollHeight;
           } else if (name === 'replace') {
             // The server took back what it had shown: only this text stays, with no sources.
             text = v.t;
@@ -363,8 +478,8 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
       }
     } finally {
       if (busy === ctrl) busy = null;
-      sendBtn.disabled = false;
-      log.scrollTop = log.scrollHeight;
+      sendBtn.disabled = mint && !input.value.trim();
+      scroller.scrollTop = scroller.scrollHeight;
     }
   }
 
@@ -385,42 +500,76 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
     bar.hidden = false;
   }
 
+  // Mintlify: the header button (wide screens), the sparkle in the mobile header and the "Ask a question" bar under the
+  // page, as Mintlify draws them. Mintlify re-renders its header and page on client-side navigation and when the layout
+  // changes, so they are put back whenever the page changes under them.
+  function mintChrome() {
+    const kbd = /Mac|iP/.test(navigator.platform) ? '⌘I' : 'Ctrl+I';
+    open = el('button', {
+      type: 'button', id: 'assistant-entry', 'data-layout-item': 'assistant-entry', 'aria-label': 'Ask Assistant', 'aria-keyshortcuts': 'Control+I Meta+I',
+      class: 'group/ai flex-none hidden lg:flex items-center justify-center gap-1.5 pl-3 pr-3.5 h-9 rounded-xl bg-background-light dark:bg-background-dark dark:brightness-[1.1] dark:ring-1 dark:hover:brightness-[1.25] ring-1 ring-gray-400/30 hover:ring-gray-600/30 dark:ring-gray-600/30 dark:hover:ring-gray-500/30',
+    }, `${mi('sparkle', 'size-4 shrink-0 text-gray-700 group-hover/ai:text-gray-800 dark:text-gray-400 dark:group-hover/ai:text-gray-200')}<span class="text-sm text-gray-500 dark:text-white/50 whitespace-nowrap">Ask Assistant</span><span class="flex-none text-xs font-semibold">${kbd}</span>`);
+    const mobile = el('button', { type: 'button', id: 'assistant-entry-mobile', 'data-layout-item': 'assistant-entry', 'aria-label': 'Toggle assistant panel' },
+      mi('sparkle', 'size-4.5 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'));
+    const strip = el('div', { class: 'dask-bar-m left-0 right-0 sticky bottom-0 w-full overflow-hidden z-20 pointer-events-none print:hidden' },
+      `<div class="chat-assistant-floating-input w-full relative before:content-[&quot;&quot;] before:absolute before:left-0 before:right-0 before:top-[calc(50%-0.5rem)] sm:before:top-[calc(50%-0.75rem)] before:h-[200px] before:bg-background-light dark:before:bg-background-dark"><div class="relative pb-4 sm:pb-6"><form class="${MINT_FIELD} rounded-2xl"><div class="relative flex items-end"><textarea aria-label="Ask a question" autocomplete="off" placeholder="Ask a question" maxlength="${maxQuestion}" class="${MINT_INPUT}" style="resize:none"></textarea><button type="submit" class="${MINT_SEND} absolute right-2.5 bottom-2" aria-label="Send message" disabled>${MINT_SEND_ICO}</button></div></form></div></div>`);
+    const field = strip.querySelector('textarea');
+    const send = strip.querySelector('button');
+    const go = () => {
+      const q = field.value;
+      field.value = '';
+      send.disabled = true;
+      if (q.trim()) show(q);
+    };
+    field.addEventListener('input', () => { send.disabled = !field.value.trim(); });
+    field.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        go();
+      }
+    });
+    strip.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      go();
+    });
+    mobile.addEventListener('click', () => (panel?.classList.contains('on') ? hide() : show()));
+
+    const mount = () => {
+      const search = document.getElementById('search-bar-entry');
+      if (search && open.previousElementSibling !== search) {
+        search.after(open);
+        // The search slot as Mintlify lays it out when it has the assistant: the two side by side, 10px apart.
+        search.parentElement.classList.remove('justify-center');
+        search.parentElement.classList.add('gap-2.5');
+      }
+      const searchMobile = document.getElementById('search-bar-entry-mobile');
+      if (searchMobile && mobile.previousElementSibling !== searchMobile) searchMobile.after(mobile);
+      const own = document.querySelector('[data-assistant-bar]');
+      if (own ? strip.previousElementSibling !== own : !strip.isConnected) {
+        if (own) own.after(strip);
+        else document.getElementById('content-area')?.append(strip);
+      }
+      if (panel && !panel.isConnected) placePanel();
+    };
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => {
+        queued = false;
+        mount();
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+    mount();
+  }
+
   fetch(`${API}/status`, { headers: { accept: 'application/json' } })
     .then((r) => (r.ok ? r.json() : null))
-    .then(async (s) => {
+    .then((s) => {
       if (!s?.on || s.open === false) return;
       maxQuestion = s.max_question || maxQuestion;
       addStyle();
-      if (mint) {
-        // The same entry Mintlify draws in its header when its own assistant is on: next to the search button,
-        // same classes, sparkle icon and shortcut label. Only the answers come from our API.
-        const key = /Mac|iP/.test(navigator.platform) ? '⌘J' : 'Ctrl+J';
-        const make = () => {
-          const b = el('button', { type: 'button', id: 'xenoci-ask-entry', 'aria-label': 'Ask XenoCI', 'aria-keyshortcuts': 'Control+J Meta+J',
-            class: 'xask-entry' },
-            `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="xask-ico"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span class="xask-label">Ask XenoCI</span><kbd class="xask-key">${key}</kbd>`);
-          return b;
-        };
-        const place = () => {
-          if (document.getElementById('xenoci-ask-entry')) return document.getElementById('xenoci-ask-entry');
-          const search = document.querySelector('[data-layout-item="search-entry"]');
-          if (!search || !search.parentElement) return null;
-          const b = make();
-          search.parentElement.insertBefore(b, search.nextSibling);
-          return b;
-        };
-        open = place();
-        if (!open) {
-          // The header renders after this script on some pages: try for a few seconds, then fall back to a floating button.
-          for (let i = 0; i < 20 && !open; i++) { await new Promise((r) => setTimeout(r, 150)); open = place(); }
-        }
-        if (!open) {
-          open = el('button', { type: 'button', class: 'dask-fab dask-mint', 'aria-keyshortcuts': 'Control+I Meta+I' }, `${SPARK}<span>Ask XenoCI</span><kbd>${key}</kbd>`);
-          document.body.append(open);
-        }
-        // Mintlify re-renders its header on navigation: put the entry back when it disappears.
-        new MutationObserver(() => { if (!document.getElementById('xenoci-ask-entry') && document.querySelector('[data-layout-item="search-entry"]')) { const b = place(); if (b && b !== open) { open = b; b.addEventListener('click', () => (panel?.classList.contains('on') ? hide() : show())); } } }).observe(document.body, { childList: true, subtree: true });
-      }
+      if (mint) mintChrome();
       if (open) {
         open.hidden = false;
         open.setAttribute('aria-expanded', 'false');
@@ -429,8 +578,9 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
       barField();
       // Capture on window so Mintlify's own Ctrl+I (its assistant) does not take the key first.
       window.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'j') {
+        if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'i') {
           e.preventDefault();
+          if (mint) e.stopImmediatePropagation();
           if (panel?.classList.contains('on')) hide();
           else show();
         }
