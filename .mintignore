@@ -1,1 +1,6 @@
 README.md
+
+# The docs assistant index: a machine file built by scripts/docs_ask_index.py and read from raw.githubusercontent.com.
+# Neither it nor the generator is a docs page.
+docs-ask-index.json
+scripts/
