@@ -1,17 +1,102 @@
 ---
 title: "Pricing"
-description: "Prepaid, per started minute of build and test time"
+description: "Prepaid in US dollars, per started minute of build and test time"
 icon: "wallet"
 ---
 
 <span id="price" />
 
-## Pricing
+XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran, by the started minute. No subscription, no card on file, no automatic charges
 
-- $0.05 per minute of iOS build and test time, prepaid in US dollars. $10 of credit when you first sign up, to use within 1 year
-- Android: $0.02 per minute on the one Android size (4 vCPU / 16 GB), from the same US dollar balance as the Mac. The emulator boot time is free. The current rate is at [xenoci.com/api/v1/pricing](https://xenoci.com/api/v1/pricing), and every job prints its rate when it is submitted. Rounding and everything below work the same way
-- Each job pays for every started minute it ran on the Mac, rounded up: 1 to 60 s is one minute ($0.05), 61 to 120 s two ($0.10), so 90 s = 2 minutes = $0.10. Upload, queue and Mac start are not counted
-- No daily usage limit
-- Jobs that fail because of us cost nothing
-- The workspace and build cache are included
-- `box usage --csv` and `box balance --csv` save your jobs and balance changes as CSV files that open in Excel. When the balance runs out, box shows the top-up link
+<CardGroup cols={3}>
+  <Card title="iOS" icon="smartphone">
+    <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$0.05 / min"}</div>
+    Build, test and screenshot on a real Mac
+  </Card>
+  <Card title="Android" icon="tablet-smartphone">
+    <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$0.02 / min"}</div>
+    One size, 4 vCPU / 16 GB, on a Linux emulator
+  </Card>
+  <Card title="First GitHub sign-in" icon="gift">
+    <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$10 credit"}</div>
+    Once per GitHub account, valid for 1 year
+  </Card>
+</CardGroup>
+
+The current rates are also at [xenoci.com/api/v1/pricing](https://xenoci.com/api/v1/pricing), and every job prints its rate when it is submitted
+
+<span id="examples" />
+
+## How much will it cost
+
+A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
+
+<CardGroup cols={2}>
+  <Card title="A 5 minute iOS build" icon="hammer">
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.25"}</div>
+    5 minutes x {"$0.05"}
+  </Card>
+  <Card title="A 90 second iOS screenshot" icon="camera">
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.10"}</div>
+    90 s rounds up to 2 minutes x {"$0.05"}
+  </Card>
+  <Card title="A 10 minute Android test run" icon="flask-conical">
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.20"}</div>
+    10 minutes x {"$0.02"}
+  </Card>
+  <Card title="What the $10 credit buys" icon="calculator">
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"200 or 500 min"}</div>
+    200 iOS minutes, or 500 Android minutes
+  </Card>
+</CardGroup>
+
+<span id="billed" />
+
+## What is billed and what is not
+
+**Billed**
+
+- The minutes a job runs on the Mac or the Android machine, each started minute rounded up
+
+**Not billed**
+
+- Upload, time in the queue and the Mac or VM starting up
+- The Android emulator boot
+- A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see [Support](/support#refund)
+- The workspace and the build cache kept between jobs
+
+There is no daily usage limit. One account holds at most $300 at a time, the signup credit and every top-up included. The signup credit is used before your top-ups and is never paid out as cash
+
+<span id="topup" />
+
+## Top up and check your balance
+
+<Steps>
+  <Step title="See what is left">
+    `box status` prints your balance and about how many iOS or Android build minutes it buys
+
+    ```bash
+    box status
+    ```
+  </Step>
+  <Step title="Open the top-up page">
+    `box topup` opens the wallet top-up page in your browser. `--print` prints the link only, `--wait` stays until the balance goes up
+
+    ```bash
+    box topup
+    ```
+  </Step>
+  <Step title="Pay for the credit you want">
+    A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won, PayPal in dollars. A top-up can be used for 1 year from the day you pay
+  </Step>
+  <Step title="Check every balance change">
+    `box balance` lists each top-up, the signup credit and each job charge with the balance after it. `box usage` lists your jobs. Add `--csv` to save a file that opens in Excel
+
+    ```bash
+    box balance --csv
+    box usage --csv
+    ```
+  </Step>
+</Steps>
+
+When the balance runs out, a job stops with exit code 3 and box shows the top-up link. Your agent asks you before it makes one and never tops up by itself. The full terms are at [xenoci.com/terms](https://xenoci.com/terms)

@@ -1,6 +1,6 @@
 ---
-title: "box docs"
-description: "box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Linux, WSL or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit"
+title: "XenoCI Box docs"
+description: "XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Linux, WSL or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit"
 icon: "house"
 sidebarTitle: "Introduction"
 ---
@@ -11,9 +11,9 @@ sidebarTitle: "Introduction"
 
 <span id="what" />
 
-## What box is
+## What XenoCI Box is
 
-box is a command line tool and an MCP server. Your agent runs `box build`, `box test` or `box screenshot` in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
+XenoCI Box is a command line tool and an MCP server. Your agent runs `box build`, `box test` or `box screenshot` in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
 
 This is what one build of a small public app printed, from a Linux machine
 
@@ -42,12 +42,35 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
 
 ## What works today
 
-- Simulator builds, tests and screenshots of iOS apps: Xcode projects and workspaces, Swift packages, and the iOS side of Flutter, React Native and Expo
-- Keeping the app open on a simulator and driving it: tap, type, swipe, read the screen, watch it live in your browser
-- LLDB breakpoints with the stack and variables (`box debug`), web pages in Safari (`box web`), one shell command on the Mac (`box exec`)
-- An unsigned Release build for a device (`box build --device-build`)
-- Android apps on a Linux emulator, with the same commands and `--platform android`
-- Prepaid billing per started minute of build and test time, with $10 of credit at your first sign-in
+<CardGroup cols={2}>
+  <Card title="Build" icon="hammer" href="/ios/build">
+    Xcode projects and workspaces, Swift packages, and the iOS side of Flutter, React Native and Expo
+  </Card>
+  <Card title="Test" icon="flask-conical" href="/ios/test">
+    Your tests on an iPhone simulator, with each failure and its line
+  </Card>
+  <Card title="Screenshot" icon="camera" href="/ios/screenshot">
+    A picture of the app's screen, in dark mode or another language
+  </Card>
+  <Card title="Run and drive the app" icon="mouse-pointer-click" href="/ios/ui">
+    Keep it open on a simulator: tap, type, swipe, read the screen, watch it live
+  </Card>
+  <Card title="Debug with LLDB" icon="bug" href="/ios/debug">
+    Breakpoints with the stack and variables (`box debug`)
+  </Card>
+  <Card title="Web pages in Safari" icon="globe" href="/ios/web">
+    A page in Safari on a Mac and on an iPhone simulator, both screens saved (`box web`)
+  </Card>
+  <Card title="A shell on the Mac" icon="terminal" href="/ios/exec">
+    One command on the Mac, or an unsigned Release build for a device (`box build --device-build`)
+  </Card>
+  <Card title="Android" icon="tablet-smartphone" href="/android/quickstart">
+    Android apps on a Linux emulator, with the same commands and `--platform android`
+  </Card>
+  <Card title="Prepaid by the minute" icon="wallet" href="/reference/pricing">
+    $0.05 an iOS minute, $0.02 an Android minute, $10 of credit at your first sign-in
+  </Card>
+</CardGroup>
 
 <span id="not-yet" />
 
@@ -64,7 +87,7 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Install, sign in, build and get a screenshot in five steps
+    Install, sign in, build and get a screenshot in four steps
   </Card>
   <Card title="Install and sign in" icon="download" href="/ios/install">
     Every way to install, sign in and connect your agent
@@ -73,6 +96,6 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
     Everything box can do, one line each
   </Card>
   <Card title="Pricing" icon="wallet" href="/reference/pricing">
-    What a minute costs and what is free
+    What a minute costs and what is not billed
   </Card>
 </CardGroup>

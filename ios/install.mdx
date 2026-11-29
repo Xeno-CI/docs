@@ -10,19 +10,27 @@ icon: "download"
 
 ## Install
 
-The easiest way is to paste one line into your agent. It installs box and walks you through the rest
+XenoCI Box is one CLI for Linux (x86_64, arm64), WSL on Windows and a Mac with Apple silicon. Pick one way
 
-```bash
-Set up box with https://xenoci.com/setup
-```
+<Tabs>
+  <Tab title="Your agent" icon="bot">
+    The easiest way is to paste one line into your agent. It installs box and walks you through the rest
 
-With Node: `npm i -g --prefix ~/.local @xenoci/box` (or run it without installing: `npx -y @xenoci/box@latest <command>`)
+    ```bash
+    Set up box with https://xenoci.com/setup
+    ```
+  </Tab>
+  <Tab title="Install script" icon="square-terminal">
+    To install it yourself on Linux (x86_64, arm64) or a Mac with Apple silicon, run this. On Windows, run it inside WSL. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
 
-To install it yourself on Linux (x86_64, arm64) or a Mac with Apple silicon, run this. On Windows, run it inside WSL. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
-
-```bash
-curl -fsSL https://xenoci.com/install.sh | sh
-```
+    ```bash
+    curl -fsSL https://xenoci.com/install.sh | sh
+    ```
+  </Tab>
+  <Tab title="Node" icon="package">
+    With Node: `npm i -g --prefix ~/.local @xenoci/box` (or run it without installing: `npx -y @xenoci/box@latest <command>`)
+  </Tab>
+</Tabs>
 
 <span id="login" />
 

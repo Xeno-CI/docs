@@ -22,7 +22,7 @@ Before you push, run the project’s unit tests on a clean machine and get the f
 box test --platform android
 ```
 
-box runs Gradle `testDebugUnitTest`: every JVM unit test under `src/test`. Instrumented tests under `src/androidTest` do not run, and `--only-testing` is not used on Android
+XenoCI Box runs Gradle `testDebugUnitTest`: every JVM unit test under `src/test`. Instrumented tests under `src/androidTest` do not run, and `--only-testing` is not used on Android
 
 JetLagged ships only instrumented tests, so for this page we added one test file to the sample, with one test that fails on purpose (and `testImplementation(libs.junit)` in `app/build.gradle.kts`)
 

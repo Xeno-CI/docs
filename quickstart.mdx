@@ -1,6 +1,6 @@
 ---
 title: "Quickstart"
-description: "From nothing to a screenshot of your app in five steps. Every output below is what box printed for a real run"
+description: "From nothing to a screenshot of your app in four steps. Every output below is what box printed for a real run"
 icon: "rocket"
 ---
 
@@ -8,11 +8,11 @@ icon: "rocket"
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-hero-poster.webp" src="/media/docs/ios-hero.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
+<Steps>
+<Step title="Paste one line into your agent">
 <span id="paste" />
 
-## 1. Paste one line into your agent
-
-Open Claude Code, Codex or Cursor in your project and paste this. The agent installs box, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
+Open Claude Code, Codex or Cursor in your project and paste this. The agent installs XenoCI Box, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
 
 ```bash
 Set up box with https://xenoci.com/setup
@@ -30,9 +30,9 @@ curl -fsSL https://xenoci.com/install.sh | sh
 box 0.1.46 installed at ~/.local/bin/box (API https://xenoci.com/api)
 ```
 
+</Step>
+<Step title="Sign in with GitHub">
 <span id="sign-in" />
-
-## 2. Sign in with GitHub
 
 ```bash
 box login
@@ -51,9 +51,9 @@ box: balance $2.21 (about 44 iOS or 110 Android build minutes)
 
 That account had used part of its credit. Your first sign-in with a GitHub account adds $10
 
+</Step>
+<Step title="Run your first build">
 <span id="build" />
-
-## 3. Run your first build
 
 From the root of an iOS project. Here it is the public example app [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM) (MIT)
 
@@ -80,9 +80,9 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
 
 A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1
 
+</Step>
+<Step title="See the app">
 <span id="screenshot" />
-
-## 4. See the app
 
 ```bash
 box screenshot app.png
@@ -103,9 +103,12 @@ box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
 
 This picture is the file box saved, made smaller for this page. Add `--dark` or `--locale ja` for dark mode or another language
 
+</Step>
+</Steps>
+
 <span id="next" />
 
-## 5. What to look at next
+## What to look at next
 
 <CardGroup cols={2}>
   <Card title="Test" icon="flask-conical" href="/ios/test">
