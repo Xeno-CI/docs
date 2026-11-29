@@ -372,14 +372,39 @@ body.dask-open .dask-fab{display:none}
 
   fetch(`${API}/status`, { headers: { accept: 'application/json' } })
     .then((r) => (r.ok ? r.json() : null))
-    .then((s) => {
+    .then(async (s) => {
       if (!s?.on || s.open === false) return;
       maxQuestion = s.max_question || maxQuestion;
       addStyle();
       if (mint) {
-        open = el('button', { type: 'button', class: 'dask-fab dask-mint', 'aria-keyshortcuts': 'Control+I Meta+I' },
-          `${SPARK}<span>Ask box</span><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘I' : 'Ctrl+I'}</kbd>`);
-        document.body.append(open);
+        // The same entry Mintlify draws in its header when its own assistant is on: next to the search button,
+        // same classes, sparkle icon and shortcut label. Only the answers come from our API.
+        const key = /Mac|iP/.test(navigator.platform) ? '⌘I' : 'Ctrl+I';
+        const make = () => {
+          const b = el('button', { type: 'button', id: 'assistant-entry', 'data-layout-item': 'assistant-entry', 'aria-label': 'Ask Assistant', 'aria-keyshortcuts': 'Control+I Meta+I',
+            class: 'group/ai flex-none hidden lg:flex items-center justify-center gap-1.5 pl-3 pr-3.5 h-9 rounded-xl bg-background-light dark:bg-background-dark dark:brightness-[1.1] dark:ring-1 dark:hover:brightness-[1.25] ring-1 ring-gray-400/30 hover:ring-gray-600/30 dark:ring-gray-600/30 dark:hover:ring-gray-500/30' },
+            `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-4 shrink-0 text-gray-700 group-hover/ai:text-gray-800 dark:text-gray-400 dark:group-hover/ai:text-gray-200"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span class="text-sm text-gray-500 dark:text-white/50 whitespace-nowrap">Ask Assistant</span><span class="flex-none text-xs font-semibold">${key}</span>`);
+          return b;
+        };
+        const place = () => {
+          if (document.getElementById('assistant-entry')) return document.getElementById('assistant-entry');
+          const search = document.querySelector('[data-layout-item="search-entry"]');
+          if (!search || !search.parentElement) return null;
+          const b = make();
+          search.parentElement.insertBefore(b, search.nextSibling);
+          return b;
+        };
+        open = place();
+        if (!open) {
+          // The header renders after this script on some pages: try for a few seconds, then fall back to a floating button.
+          for (let i = 0; i < 20 && !open; i++) { await new Promise((r) => setTimeout(r, 150)); open = place(); }
+        }
+        if (!open) {
+          open = el('button', { type: 'button', class: 'dask-fab dask-mint', 'aria-keyshortcuts': 'Control+I Meta+I' }, `${SPARK}<span>Ask Assistant</span><kbd>${key}</kbd>`);
+          document.body.append(open);
+        }
+        // Mintlify re-renders its header on navigation: put the entry back when it disappears.
+        new MutationObserver(() => { if (!document.getElementById('assistant-entry') && document.querySelector('[data-layout-item="search-entry"]')) { const b = place(); if (b && b !== open) { open = b; b.addEventListener('click', () => (panel?.classList.contains('on') ? hide() : show())); } } }).observe(document.body, { childList: true, subtree: true });
       }
       if (open) {
         open.hidden = false;
