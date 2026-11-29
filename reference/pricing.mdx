@@ -1,7 +1,7 @@
 ---
 title: "Pricing"
 description: "Prepaid in US dollars, per started minute of build and test time"
-icon: "wallet"
+icon: "circle-dollar"
 ---
 
 <span id="price" />
@@ -9,11 +9,11 @@ icon: "wallet"
 XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran, by the started minute. No subscription, no card on file, no automatic charges
 
 <CardGroup cols={3}>
-  <Card title="iOS" icon="smartphone">
+  <Card title="iOS" icon="apple">
     <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$0.05 / min"}</div>
     Build, test and screenshot on a real Mac
   </Card>
-  <Card title="Android" icon="tablet-smartphone">
+  <Card title="Android" icon="android">
     <div style={{ fontSize: "2rem", fontWeight: 700, lineHeight: 1.2 }}>{"$0.02 / min"}</div>
     One size, 4 vCPU / 16 GB, on a Linux emulator
   </Card>
@@ -40,7 +40,7 @@ A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.10"}</div>
     90 s rounds up to 2 minutes x {"$0.05"}
   </Card>
-  <Card title="A 10 minute Android test run" icon="flask-conical">
+  <Card title="A 10 minute Android test run" icon="flask-vial">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.20"}</div>
     10 minutes x {"$0.02"}
   </Card>

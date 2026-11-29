@@ -1,12 +1,9 @@
 ---
 title: "Quickstart"
 description: "From nothing to a screenshot of your app in four steps. Every output below is what box printed for a real run"
-icon: "rocket"
+icon: "play"
+sidebarTitle: "Quickstart"
 ---
-
-<Frame caption="box build, then box screenshot of the Tally example app, ending on the screen the job saved">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-hero-poster.webp" src="/media/docs/ios-hero.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
-</Frame>
 
 <Steps>
 <Step title="Paste one line into your agent">
@@ -18,13 +15,25 @@ Open Claude Code, Codex or Cursor in your project and paste this. The agent inst
 Set up box with https://xenoci.com/setup
 ```
 
-With Node: `npm i -g --prefix ~/.local @xenoci/box` (or run it without installing: `npx -y @xenoci/box@latest <command>`)
+<Note>
+  XenoCI Box runs on Linux (x86_64, arm64), WSL or a Mac with Apple silicon. To install it by hand, pick one
+</Note>
 
-To install by hand on Linux (x86_64, arm64), WSL or a Mac with Apple silicon
+<CodeGroup>
 
-```bash
+```bash Install script
 curl -fsSL https://xenoci.com/install.sh | sh
 ```
+
+```bash npm
+npm i -g --prefix ~/.local @xenoci/box
+```
+
+```bash npx (no install)
+npx -y @xenoci/box@latest <command>
+```
+
+</CodeGroup>
 
 ```bash
 box 0.1.46 installed at ~/.local/bin/box (API https://xenoci.com/api)
@@ -49,7 +58,9 @@ box: signed in as hyeonsuju33-ops
 box: balance $2.21 (about 44 iOS or 110 Android build minutes)
 ```
 
-That account had used part of its credit. Your first sign-in with a GitHub account adds $10
+<Note>
+  That account had used part of its credit. Your first sign-in with a GitHub account adds $10
+</Note>
 
 </Step>
 <Step title="Run your first build">
@@ -62,6 +73,10 @@ git clone https://github.com/barreiro-max/TODOListMVVM
 cd TODOListMVVM
 box build
 ```
+
+<Frame caption="box build, then box screenshot of the Tally example app, ending on the screen the job saved">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-hero-poster.webp" src="/media/docs/ios-hero.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ```text
 box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
@@ -78,7 +93,9 @@ box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
 box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
 ```
 
-A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1
+<Accordion title="What if the build fails?">
+  A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1. [Why it failed](/ios/why) shows where to read a failure first
+</Accordion>
 
 </Step>
 <Step title="See the app">
@@ -97,27 +114,27 @@ box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, sc
 box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
 ```
 
-<Frame>
+<Frame caption="The file box saved, made smaller for this page">
   <img src="/images/docs-screenshot.png" alt="The example app&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator" style={{ maxWidth: "320px" }} />
 </Frame>
 
-This picture is the file box saved, made smaller for this page. Add `--dark` or `--locale ja` for dark mode or another language
+<Note>
+  Add `--dark` or `--locale ja` for dark mode or another language
+</Note>
 
 </Step>
 </Steps>
 
 <span id="next" />
 
-## What to look at next
-
 <CardGroup cols={2}>
-  <Card title="Test" icon="flask-conical" href="/ios/test">
+  <Card title="Test" icon="flask-vial" href="/ios/test">
     Run your tests on a simulator and read what failed
   </Card>
   <Card title="Run the app" icon="play" href="/ios/run">
     Keep it open and drive it with box ui
   </Card>
-  <Card title="Test before every push" icon="git-branch" href="/ios/pre-push">
+  <Card title="Test before every push" icon="code-branch" href="/ios/pre-push">
     A git hook that runs box test first
   </Card>
   <Card title="Commands" icon="square-terminal" href="/reference/commands">
