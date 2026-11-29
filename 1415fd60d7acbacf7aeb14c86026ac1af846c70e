@@ -1,0 +1,56 @@
+agents.mdx
+  h_e90f0321dd544b 8
+agents/claude-code.mdx
+  h_e90f0321dd544b 21
+agents/codex.mdx
+  h_e90f0321dd544b 15
+agents/cursor.mdx
+  h_e90f0321dd544b 11
+agents/mcp.mdx
+  h_e90f0321dd544b 11
+agents/runbook.mdx
+  h_e90f0321dd544b 7
+agents/skills.mdx
+  h_e90f0321dd544b 7
+android/build.mdx
+  h_e90f0321dd544b 25
+android/quickstart.mdx
+  h_e90f0321dd544b 8,14-15,18,27-28,56-57,82-84,87,117
+android/test.mdx
+  h_e90f0321dd544b 25
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 25
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 12
+index.mdx
+  h_e90f0321dd544b 2-3,14,16,45-73,90,99
+ios/build.mdx
+  h_e90f0321dd544b 29
+ios/debug.mdx
+  h_e90f0321dd544b 15
+ios/install.mdx
+  h_e90f0321dd544b 13-33
+quickstart.mdx
+  h_e90f0321dd544b 3,11-12,15,33-34,54-55,83-84,106-108,111
+reference/commands.mdx
+  h_e90f0321dd544b 7
+reference/not-available-yet.mdx
+  h_e90f0321dd544b 3,7
+reference/pricing.mdx
+  h_e90f0321dd544b 3,9,11-102
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 7
+support.mdx
+  h_e90f0321dd544b 7-23,50-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1415fd60d7acbacf7aeb14c86026ac1af846c70e",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
