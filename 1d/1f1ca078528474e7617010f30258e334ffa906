@@ -1,0 +1,14 @@
+docs.json
+  h_e90f0321dd544b 38,72,99,123,163,168,173,178,189,223,250,274,314,319,324,329,358,364,562-565
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1d1f1ca078528474e7617010f30258e334ffa906",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
