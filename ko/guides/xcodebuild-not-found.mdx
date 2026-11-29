@@ -1,0 +1,44 @@
+---
+title: "Linux CI에서 \"xcodebuild: command not found\" 해결하기"
+icon: "book-open"
+---
+
+`xcodebuild`는 Xcode와 함께 설치되고, Xcode는 Mac에서만 실행돼요. Linux 머신에서는 셸이 바로 이렇게 알려 줘요:
+
+```text
+bash: xcodebuild: command not found
+```
+
+Linux에 Xcode를 설치할 방법은 없어요. 빌드는 Mac에서 실행해야 해요. XenoCI Box가 그 일을 하고 로그를 돌려줘요.
+
+## 실행하기
+
+```text
+box build
+```
+
+Linux에서 실패하는 같은 프로젝트가 Mac에서는 빌드돼요. 작업 bj_QBEvaDCprIfgfmKE:
+
+```text
+** BUILD SUCCEEDED **
+[box] BOX_BUILD_SECONDS=6 rc=0
+box: bj_QBEvaDCprIfgfmKE succeeded, 60s billed, $0.05
+```
+
+Mac이 쓰는 Xcode 버전을 보려면 `box exec -- xcodebuild -version`을 실행하세요. 실제 실행, 작업 bj_r2K_CdYLlqz3PWGZ:
+
+```text
+Xcode 27.2
+Build version 27B52
+box: bj_r2K_CdYLlqz3PWGZ succeeded, 60s billed, $0.05
+```
+
+## 비용
+
+iOS 빌드와 테스트 시간 1분마다 $0.05이고, 시작한 분 단위로 과금돼요. box 때문에 실패한 작업은 과금되지 않아요.
+
+## 다른 방법
+
+GitHub 호스팅 macOS 러너에는 Xcode가 들어 있고, 요금은 Linux 분당 요금의 10배예요([https://docs.github.com/en/billing/reference/actions-runner-pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift, SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 Apple Inc.의 후원 또는 보증을 받지 않아요.

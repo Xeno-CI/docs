@@ -1,0 +1,116 @@
+---
+title: "빌드"
+description: "box build는 실제 Mac에서 iOS 앱을 빌드하고 결과를 돌려줘요. 컴파일 오류는 내 파일을 가리켜요"
+icon: "hammer"
+---
+
+<Frame caption="프로젝트를 보내고 iOS 시뮬레이터용으로 빌드하는 box build">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-build-poster.webp" src="/media/docs/ios-build.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## 언제 쓰나요
+
+- 내가 또는 에이전트가 Swift 코드를 바꿨고, 내 머신에 Mac이나 Xcode 없이 컴파일되는지 확인하고 싶을 때
+- 실제 iPhone용 앱을 서명 없이 Release로 빌드해서 내 컴퓨터에서 서명하고 싶을 때
+- 릴리스 스크립트가 IPA를 만들고, 그 IPA를 돌려받고 싶을 때
+
+<span id="try" />
+
+## 시뮬레이터용으로 빌드하기
+
+프로젝트 루트(`.xcodeproj`, `.xcworkspace`, `Package.swift`, XcodeGen `project.yml`이 있는 폴더)에서 실행하세요
+
+```bash
+box build
+```
+
+XenoCI Box는 바뀐 파일만 업로드하고, Mac에서 빌드하면서 단계마다 한 줄씩 출력해요
+
+```text
+box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, .env never sent (snapshot snap_qRcPvBjI2nTNdITg)
+box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+** BUILD SUCCEEDED **
+box: build: done in 6s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_IT3ANGI6EQ0D6NpQ/ (build.log)
+box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
+```
+
+<Note>
+  프로덕션 Mac에서 실행한 작업 `bj_IT3ANGI6EQ0D6NpQ`: 60초 과금, $0.05
+</Note>
+
+전체 로그는 `.box/out/<job>/build.log`에 있어요. 빌드가 실패하면 컴파일 오류마다 로컬 경로가 붙은 `file:line:col`과 주변 줄이 함께 나오고, box는 1로 종료해요. 프로젝트에 여러 개가 있다면 `--scheme`, `--configuration`, `--workspace`를 붙이세요
+
+프로젝트 루트의 `.box/setup` 스크립트는 `box build`, `box test`, `box run` 전에 빌드 머신에서 실행돼요. 내용이 바뀌기 전까지는 한 번만 실행해요. 실패하면 빌드는 시작되지 않아요. 프레임워크 다운로드나 `.xcconfig` 복사를 여기에 두세요. 시크릿을 둘 곳은 아니고, `.env`는 절대 업로드되지 않아요. `box build --dry-run`은 무엇을 보낼지 나열하고 실행될지 알려 줘요
+
+작업마다 소스에서 결과까지 단계별로 한 줄씩 출력해요
+
+<Steps>
+  <Step title="업로드">
+    box는 모든 파일을 확인하고 새로 생겼거나 바뀐 파일만 보내요. `.gitignore`를 따르고, `.env`는 절대 보내지 않아요
+
+    `box: upload: 70 files checked, 3 new (12 KB), .gitignore respected, .env never sent`
+  </Step>
+  <Step title="Mac">
+    작업은 비어 있는 Mac을 기다리고(과금되지 않아요), Mac은 프로젝트의 이전 빌드 옆에 소스를 풀어요
+
+    `box: machine: source unpacked`
+  </Step>
+  <Step title="빌드">
+    xcodebuild는 이전 빌드 이후 바뀐 부분만 컴파일해요
+
+    `box: build: done in 41s`
+  </Step>
+  <Step title="테스트">
+    테스트가 시뮬레이터에서 실행되고 개수가 집계돼요
+
+    `box: tests 3 passed, 0 failed`
+  </Step>
+  <Step title="결과">
+    로그, result bundle, 스크린샷이 `.box/out/<job>/`으로 돌아오고, 마지막 줄에 비용이 나와요
+
+    `box: bj_… succeeded, 120s billed, $0.10`
+  </Step>
+</Steps>
+
+<span id="device" />
+
+## 기기용으로 빌드하기
+
+```bash
+box build --device-build
+```
+
+실제 iPhone용으로 서명 없이 Release 빌드를 해서 `device-build.zip`으로 저장해요. 앱은 `Payload/` 안에 있어요. 서명은 내 컴퓨터에서 하세요. box는 인증서나 프로필을 보관하지 않아요
+
+```text
+box: build: xcodebuild build for a device (Release, unsigned)
+** BUILD SUCCEEDED **
+[box] 18:51:46 device build: box-out/device-build.zip (Payload/BoxDemo.app, unsigned)
+box: build: done in 4s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_uhnY5KdXm3RW3HOv/ (build.log, device-build.zip)
+box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.05
+```
+
+<Note>
+  프로덕션 Mac에서 실행한 작업 `bj_uhnY5KdXm3RW3HOv`: 60초 과금, $0.05
+</Note>
+
+<span id="ipa" />
+
+## IPA 돌려받기
+
+box에는 IPA 전용 명령이 없어요. [`box exec`](/ko/ios/exec)로 직접 만든 archive 스크립트를 실행하고 IPA를 `$BOX_OUT`에 복사하세요. 그러면 `.box/out/<job>/`으로 돌아와요. [Exec](/ko/ios/exec) 페이지의 예제가 바로 이렇게 해요
+
+## 다음
+
+- [테스트](/ko/ios/test): 새 시뮬레이터에서 빌드하고 테스트 실행하기
+- [실패 원인](/ko/ios/why): 실패했을 때 먼저 읽을 곳

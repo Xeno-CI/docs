@@ -1,0 +1,51 @@
+---
+title: "스크린샷"
+description: "명령 하나로 빌드, 설치, 실행하고 화면을 저장해요"
+icon: "camera"
+---
+
+<Frame caption="APK를 설치하고 화면을 저장하는 box screenshot --platform android">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/android-screenshot-poster.webp" src="/media/docs/android-screenshot.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## 언제 쓰나요
+
+에이전트가 화면을 바꿨고 그 결과를 봐야 할 때 써요. XenoCI Box 명령 하나로 빌드, 설치, 실행하고 첫 화면을 저장해요
+
+<span id="run" />
+
+## 실행하기
+
+```bash
+box screenshot --platform android
+```
+
+아래는 [android/compose-samples JetLagged](https://github.com/android/compose-samples/tree/main/JetLagged)(Apache 2.0)에서 실행한 결과예요. 에뮬레이터 부팅은 과금되지 않아요
+
+```text
+$ box screenshot --platform android
+box: queue: job bj_62GxzEFVpVFdUKgf (screenshot, android, $0.02/min) submitted
+…
+box: build: done in 11s
+[box] emulator ready (4.5s)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.example.jetlagged/.MainActivity }
+…
+[box] screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_62GxzEFVpVFdUKgf/ (app-debug.apk, build.log, emulator.log, screen.png)
+box: bj_62GxzEFVpVFdUKgf succeeded, 60s billed, $0.02
+```
+
+<Note>
+  프로덕션 Android 머신에서 실행한 작업 `bj_62GxzEFVpVFdUKgf`: 60초 과금, $0.02
+</Note>
+
+<Frame>
+  <img src="/images/docs-feature-android.png" alt="box가 저장한, Android 에뮬레이터의 JetLagged 샘플: 한 주의 Sleep 차트" style={{ maxWidth: "320px" }} />
+</Frame>
+
+box가 저장한 이미지를 이 페이지에 맞게 줄였어요. 파일 이름을 넘기면(`box screenshot --platform android out.png`) 다른 곳에도 저장해요

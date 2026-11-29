@@ -1,0 +1,37 @@
+---
+title: "푸시 전 테스트로 GitHub Actions macOS 사용 시간 줄이기"
+description: "GitHub은 macOS 사용 시간을 Linux 요금의 10배로 청구하고(https://docs.github.com/en/billing/reference/actions-runner-pricing), 변경할 때마다 푸시하는 에이전트는 실패할 빌드에 그 시간을 써 버려요. 푸시 전에 테스트를 돌리면 실패하는 변경은 러너까지 가지 않아요."
+icon: "book-open"
+---
+
+## 실행하기
+
+```text
+box setup --pre-push
+```
+
+XenoCI Box의 이 명령은 저장소에 `.git/hooks/pre-push`를 써요. hook은 `box test`를 실행하고, 테스트가 실패하면 푸시를 멈춰요. CLI 소스에 있는 hook의 메시지는 이래요:
+
+```text
+box: pre-push: running box test before the push (skip once: git push --no-verify)
+box: pre-push: the tests failed, so the push was stopped. Fix them and push again, or push anyway with: git push --no-verify
+```
+
+그 테스트 실행이 출력하는 내용, 작업 bj_FsKyhQhqbroz8BoM:
+
+```text
+Test Suite 'All tests' passed at 2026-11-28 03:05:14.925.
+** TEST EXECUTE SUCCEEDED **
+box: tests 1 passed, 0 failed
+box: bj_FsKyhQhqbroz8BoM succeeded, 120s billed, $0.10
+```
+
+## 비용
+
+iOS 빌드와 테스트 시간 1분마다 $0.05이고, 시작한 분 단위로 과금돼요. 푸시가 테스트를 실행할 때만 과금돼요.
+
+## 다른 방법
+
+GitHub 호스팅 macOS 러너는 Linux 분당 요금의 10배예요([https://docs.github.com/en/billing/reference/actions-runner-pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)). 푸시 전 테스트가 러너를 대신하지는 않아요. 실패한 푸시가 러너를 쓰지 못하게 막아 줄 뿐이에요.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift, SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 Apple Inc.의 후원 또는 보증을 받지 않아요.

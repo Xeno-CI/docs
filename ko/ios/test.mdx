@@ -1,0 +1,104 @@
+---
+title: "테스트"
+description: "box test는 실제 Mac의 새 시뮬레이터에서 앱을 빌드하고 테스트를 실행한 뒤, 통과한 개수와 실패한 테스트별 메시지를 출력해요"
+icon: "flask-conical"
+---
+
+<Frame caption="새 시뮬레이터에서 Tally의 유닛 테스트와 UI 테스트를 실행하는 box test">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-test-poster.webp" src="/media/docs/ios-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## 언제 쓰나요
+
+- 푸시하기 전에 iOS에서 테스트가 통과하는지 확인할 때
+- 에이전트가 코드를 바꾼 뒤, 실패한 테스트를 직접 보고 고치게 할 때
+
+<span id="run" />
+
+## 테스트 실행하기
+
+```bash
+box test
+```
+
+```text
+box: queue: job bj_NWidfRUrt0Hz0o0a (test, ios, $0.05/min) submitted
+box: status: running
+box: build: xcodebuild build-for-testing
+** TEST BUILD SUCCEEDED **
+box: build: done in 12s
+box: test: running the tests on the simulator
+** TEST EXECUTE SUCCEEDED **
+box: status: succeeded
+box: results: saved to ./.box/out/bj_NWidfRUrt0Hz0o0a/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_NWidfRUrt0Hz0o0a succeeded, 180s billed, $0.15
+```
+
+<Note>
+  프로덕션 Mac에서 실행한 작업 `bj_NWidfRUrt0Hz0o0a`: 180초 과금, $0.15
+</Note>
+
+<span id="fail" />
+
+## 테스트가 실패하면
+
+여기서는 테스트 하나가 카운터가 1에서 시작하길 기대하는데, 앱은 0에서 시작해요. XenoCI Box는 개수를 출력하고, 실패한 테스트마다 assertion 메시지를 보여 준 뒤 1로 종료해요
+
+```text
+box: test: running the tests on the simulator
+** TEST EXECUTE FAILED **
+box: status: failed
+box: results: saved to ./.box/out/bj_aDxtZUJUe0bpuoFx/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip, why.txt)
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+<Note>
+  프로덕션 Mac에서 실행한 작업 `bj_aDxtZUJUe0bpuoFx`: 180초 과금, $0.15
+</Note>
+
+실패한 파일과 줄은 `why.txt`에 있어요. [실패 원인](/ko/ios/why)을 참고하세요. `test-summary.json`에는 스크립트용으로 같은 개수가 들어 있고, `test.xcresult.zip`은 Xcode에서 열 수 있어요
+
+<span id="screenshot" />
+
+## 작업 하나로 테스트와 이미지 모두 받기
+
+`--screenshot`은 같은 작업 안에서 테스트가 끝난 뒤 앱을 실행하고, 시뮬레이터에 보인 화면을 저장해요
+
+```bash
+box test --screenshot out.png
+```
+
+```text
+box: test: running the tests on the simulator
+box: status: succeeded
+box: results: saved to ./.box/out/bj_19x_hL2PNV9uyDUY/ (destinations.txt, screen.png, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_19x_hL2PNV9uyDUY succeeded, 60s billed, $0.05
+```
+
+<Frame>
+  <img src="/images/docs-test-screen.png" alt="테스트 후 iPhone 시뮬레이터의 예제 앱: Hello from box, Count: 0, 빼기 버튼과 Add 버튼" style={{ maxWidth: "320px" }} />
+</Frame>
+
+그 작업에서 나온 `out.png`를 이 페이지에 맞게 줄였어요
+
+<Note>
+  프로덕션 Mac에서 실행한 작업 `bj_19x_hL2PNV9uyDUY`: 60초 과금, $0.05
+</Note>
+
+<span id="options" />
+
+## 테스트 하나만 실행하기
+
+```bash
+box test --only-testing BoxDemoTests/BoxDemoTests/testAddition
+```
+
+Mac에서 테스트 러너가 아예 시작되지 않았다면(저희 쪽 시뮬레이터 문제), box는 1이 아니라 3으로 종료해요. 코드가 실패한 게 아니라는 뜻이에요

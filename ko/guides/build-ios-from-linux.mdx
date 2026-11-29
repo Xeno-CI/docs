@@ -1,0 +1,31 @@
+---
+title: "Linux에서 Claude Code로 iOS 앱 빌드하기"
+description: "Linux의 Claude Code에는 Xcode가 없어서 iOS 빌드가 시작도 못 하고 멈춰요. XenoCI Box는 실제 Mac에서 빌드를 실행하고 같은 세션으로 로그를 실시간으로 보내 줘요."
+icon: "book-open"
+---
+
+## 실행하기
+
+프로젝트 폴더에서:
+
+```text
+box build
+```
+
+작은 SwiftUI 앱의 실제 실행, 작업 bj_QBEvaDCprIfgfmKE:
+
+```text
+** BUILD SUCCEEDED **
+[box] BOX_BUILD_SECONDS=6 rc=0
+box: bj_QBEvaDCprIfgfmKE succeeded, 60s billed, $0.05
+```
+
+## 비용
+
+iOS 빌드와 테스트 시간 1분마다 $0.05이고, 시작한 분 단위로 과금돼요. 업로드, 대기, Mac 시작은 과금되지 않아요. 위 실행은 1분이었어요.
+
+## 다른 방법
+
+GitHub 호스팅 macOS 러너는 Linux 러너 분당 요금의 10배로 과금돼요([https://docs.github.com/en/billing/reference/actions-runner-pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)). box는 작업 사이에 켜져 있는 러너가 아니라, 빌드가 Mac에서 쓴 시간만큼만 청구해요.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift, SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 Apple Inc.의 후원 또는 보증을 받지 않아요.

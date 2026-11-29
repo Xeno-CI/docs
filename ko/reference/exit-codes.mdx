@@ -1,0 +1,56 @@
+---
+title: "종료 코드"
+description: "box 종료 코드마다 뜻과 다음에 할 일"
+icon: "list-ordered"
+---
+
+모든 `box` 명령은 아래 코드 중 하나로 끝나요. 그래서 에이전트나 스크립트가 출력 텍스트를 읽지 않고도 다음에 할 일을 알 수 있어요
+
+| 코드 | 뜻 | 할 일 |
+|---|---|---|
+| 0 | 완료 | 계속 진행하세요 |
+| 1 | 빌드나 테스트가 실패했어요 | 오류(로컬 경로가 붙은 `file:line:col`, 그리고 `.box/out/<job>/why.txt`)를 읽고, 코드를 고치고, 다시 실행하세요 |
+| 2 | 사용법이 틀렸거나 내 머신에 문제가 있어요 | 명령이나 로컬 설정을 고치세요. 아무것도 전송되거나 과금되지 않았어요 |
+| 3 | 계정이나 XenoCI Box 자체의 문제예요: 로그인 안 됨, 잔액 없음, 초대 안 됨, 저희 쪽 장애, Mac 문제 | 메시지를 읽고 사람에게 보여 주세요. 반복해서 재시도하지 마세요 |
+| 130 | `box cancel`로 작업이 취소됐어요 | 고칠 건 없어요 |
+
+<span id="examples" />
+
+## 코드별 출력 예시
+
+종료 코드 2, 옵션이 받지 않는 값이에요. 아무것도 업로드하기 전에 멈춰요
+
+```text
+$ box build --platform windows
+error: invalid value 'windows' for '--platform <PLATFORM>'
+  [possible values: ios, android]
+
+For more information, try '--help'.
+```
+
+종료 코드 2, 해당 플랫폼에 없는 명령이에요
+
+```text
+$ box debug --platform android --break x
+box: debug is only available for ios; an Android build returns app-debug.apk
+```
+
+종료 코드 3, 로그인하지 않았어요
+
+```text
+$ box status
+box: You are not signed in. Run `box login`.
+```
+
+종료 코드 1, 테스트가 실패했어요. 실제 `box test` 실행의 마지막 줄이에요
+
+```text
+$ box test
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+`--json`을 쓰면 마지막 줄은 같은 결과와 `billed_seconds`를 담은 `result` 이벤트예요

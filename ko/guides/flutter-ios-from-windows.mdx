@@ -1,0 +1,30 @@
+---
+title: "Windows에서 Flutter iOS 앱 테스트하기"
+description: "Flutter는 Xcode가 설치된 곳에서만 iOS 앱을 빌드해요. 그래서 Windows에서 flutter build ios를 실행하면 iOS 빌드에는 Mac이 필요하다는 메시지와 함께 멈춰요. XenoCI Box는 이 명령을 실제 Mac에서 실행해요."
+icon: "book-open"
+---
+
+## 실행하기
+
+```text
+box exec --platform ios -- flutter build ios --simulator
+```
+
+Mac 이미지에는 Flutter가 없어요. `box exec`는 Mac의 프로젝트 폴더에서 실행되고 홈 디렉터리는 작업마다 새로 만들어지니, 매번 명령에 Flutter 설치를 포함해야 해요.
+
+실제 실행인 작업 bj_TeBd-t2pDkXnYTDL은 Flutter를 설치한 다음 빌드했어요. 폴더에 Flutter 프로젝트가 없어서 프로젝트 확인 단계에서 빌드가 멈췄어요:
+
+```text
+Target file "lib/main.dart" not found.
+box: bj_TeBd-t2pDkXnYTDL failed, 120s billed, $0.10
+```
+
+## 비용
+
+iOS 빌드와 테스트 시간 1분마다 $0.05이고, 시작한 분 단위로 과금돼요. 명령이 Mac에서 실행 중이므로 Flutter를 내려받는 시간도 포함돼요. 위 실행은 2분이었어요.
+
+## 다른 방법
+
+Codemagic의 macOS 빌드 요금은 Mac mini M2가 분당 $0.095, Mac mini M4가 분당 $0.114예요([https://codemagic.io/pricing/](https://codemagic.io/pricing/)). GitHub 호스팅 macOS 러너는 Linux 분당 요금의 10배예요([https://docs.github.com/en/billing/reference/actions-runner-pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift, SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 Apple Inc.의 후원 또는 보증을 받지 않아요.

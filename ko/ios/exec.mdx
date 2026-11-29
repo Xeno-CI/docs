@@ -1,0 +1,60 @@
+---
+title: "Exec"
+description: "box exec는 Mac의 프로젝트 폴더에서 셸 명령을 실행해요. 명령이 $BOX_OUT에 쓴 파일은 .box/out/<job>/으로 돌아와요"
+icon: "terminal"
+---
+
+<Frame caption="Mac에서 xcodebuild -showsdks를 실행하는 box exec">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-exec-poster.webp" src="/media/docs/ios-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## 언제 쓰나요
+
+- 프로젝트에 자체 빌드나 릴리스 스크립트(archive, fastlane, 코드 생성기)가 있을 때
+- IPA나 `.xcarchive`처럼 Mac에서만 만들 수 있는 파일이 필요할 때
+- Mac에 뭐가 있는지 보고 싶을 때: `xcodebuild -version`, `xcrun simctl list`
+
+<span id="run" />
+
+## 명령을 실행하고 파일 돌려받기
+
+BoxDemo에는 서명되지 않은 `build/BoxDemo.ipa`를 만드는 archive 스크립트가 `scripts/archive.sh`에 있어요. 이 파일을 `$BOX_OUT`에 복사하면 내 컴퓨터로 돌아와요
+
+```bash
+box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
+```
+
+```text
+box: queue: job bj_STF4GX2ZsG8dmBWM (exec, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+** ARCHIVE SUCCEEDED **
+IPA: build/BoxDemo.ipa
+box: status: succeeded
+box: results: saved to ./.box/out/bj_STF4GX2ZsG8dmBWM/ (BoxDemo.ipa, exec.log)
+box: bj_STF4GX2ZsG8dmBWM succeeded, 60s billed, $0.05
+```
+
+<Note>
+  프로덕션 Mac에서 실행한 작업 `bj_STF4GX2ZsG8dmBWM`: 60초 과금, $0.05
+</Note>
+
+```bash
+        0  Payload/
+        0  Payload/BoxDemo.app/
+    79800  Payload/BoxDemo.app/BoxDemo
+      761  Payload/BoxDemo.app/Info.plist
+        8  Payload/BoxDemo.app/PkgInfo
+```
+
+<span id="rules" />
+
+## 알아 두면 좋은 점
+
+- 명령은 Mac에 있는 프로젝트 복사본에서 실행돼요. 다른 곳에 쓴 파일은 돌아오지 않으니 `$BOX_OUT`에 쓰세요. 프로젝트 안의 `box-out/` 폴더도 돌아와요
+- 명령의 전체 출력은 `exec.log`로 저장돼요
+- 작업의 성패는 명령 자체의 종료 코드로 정해져요. 0이 아니면 실패한 작업이고, XenoCI Box는 1로 종료해요
+- box는 서명 파일을 보관하지 않고 시크릿 옵션도 없어요. 명령은 프로젝트 폴더만 볼 수 있어요. `.env`는 절대 업로드되지 않아요
+- Android 머신에서 실행하려면 `--platform android`를 붙이세요

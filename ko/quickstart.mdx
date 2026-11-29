@@ -1,0 +1,126 @@
+---
+title: "빠른 시작"
+description: "아무것도 없는 상태에서 앱 스크린샷까지 네 단계예요. 아래의 모든 출력은 실제 실행에서 box가 출력한 그대로예요"
+icon: "rocket"
+---
+
+<Frame caption="Tally 예제 앱을 box build로 빌드하고 box screenshot으로 찍은 다음, 작업이 저장한 화면으로 끝나요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-hero-poster.webp" src="/media/docs/ios-hero.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<Steps>
+<Step title="에이전트에 한 줄 붙여 넣기">
+<span id="paste" />
+
+프로젝트에서 Claude Code, Codex, Cursor를 열고 이 줄을 붙여 넣으세요. 에이전트가 XenoCI Box를 설치하고, 로그인시키고, 첫 빌드를 실행해요. 아래 단계는 에이전트가 하는 일이라서 직접 실행해도 돼요
+
+```bash
+Set up box with https://xenoci.com/setup
+```
+
+Node가 있다면: `npm i -g --prefix ~/.local @xenoci/box`(설치하지 않고 실행하려면 `npx -y @xenoci/box@latest <command>`)
+
+Linux(x86_64, arm64), WSL, Apple silicon Mac에 직접 설치하려면
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+```bash
+box 0.1.46 installed at ~/.local/bin/box (API https://xenoci.com/api)
+```
+
+</Step>
+<Step title="GitHub로 로그인하기">
+<span id="sign-in" />
+
+```bash
+box login
+```
+
+터미널에 나온 코드와 함께 로그인 페이지가 열려요. Continue with GitHub를 누르고 GitHub 페이지에서 승인하면(box는 이메일 주소만 읽어요) 터미널이 알아서 이어서 진행해요
+
+<Frame>
+  <img src="/images/docs-login.png" alt="box 로그인 페이지: 터미널의 코드와 Continue with GitHub 버튼" style={{ maxWidth: "480px" }} />
+</Frame>
+
+```text
+box: signed in as hyeonsuju33-ops
+box: balance $2.21 (about 44 iOS or 110 Android build minutes)
+```
+
+이 계정은 크레딧을 일부 쓴 상태였어요. GitHub 계정으로 처음 로그인하면 $10가 충전돼요
+
+</Step>
+<Step title="첫 빌드 실행하기">
+<span id="build" />
+
+iOS 프로젝트의 루트에서 실행하세요. 여기서는 공개 예제 앱 [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM)(MIT)을 써요
+
+```bash
+git clone https://github.com/barreiro-max/TODOListMVVM
+cd TODOListMVVM
+box build
+```
+
+```text
+box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
+…
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
+```
+
+빌드가 실패하면 컴파일 오류마다 로컬 경로가 붙은 `file:line:col`과 주변 줄을 출력하고 1로 종료해요
+
+</Step>
+<Step title="앱 확인하기">
+<span id="screenshot" />
+
+```bash
+box screenshot app.png
+```
+
+```text
+box: upload: 40 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fI2_p31QeIHfWFb0)
+box: queue: job bj_qMjtE9vhlbXZOd20 (screenshot, ios, $0.05/min) submitted
+box: build: done in 16s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, screen.png)
+box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-screenshot.png" alt="box가 iPhone 시뮬레이터에서 저장한 예제 앱의 첫 화면, My TODOList" style={{ maxWidth: "320px" }} />
+</Frame>
+
+box가 저장한 파일을 이 페이지에 맞게 줄였어요. 다크 모드나 다른 언어로 보려면 `--dark`나 `--locale ja`를 붙이세요
+
+</Step>
+</Steps>
+
+<span id="next" />
+
+## 다음에 볼 것
+
+<CardGroup cols={2}>
+  <Card title="테스트" icon="flask-conical" href="/ko/ios/test">
+    시뮬레이터에서 테스트를 실행하고 실패한 내용을 읽어요
+  </Card>
+  <Card title="앱 실행하기" icon="play" href="/ko/ios/run">
+    앱을 열어 두고 box ui로 조작해요
+  </Card>
+  <Card title="푸시 전마다 테스트하기" icon="git-branch" href="/ko/ios/pre-push">
+    먼저 box test를 실행하는 git hook
+  </Card>
+  <Card title="명령" icon="square-terminal" href="/ko/reference/commands">
+    디버그, 웹 페이지, 셸, 작업, 사용량
+  </Card>
+</CardGroup>

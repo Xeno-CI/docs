@@ -1,0 +1,82 @@
+---
+title: "전송되는 것"
+description: "box가 작업을 실행할 때 내 머신에서 나가는 것과 절대 나가지 않는 것"
+icon: "send"
+---
+
+XenoCI Box는 빌드를 위해 프로젝트 폴더를 Mac으로 보내요. 이 페이지에서는 무엇이 가고, 무엇이 절대 가지 않는지, 그리고 무언가 나가기 전에 확인하는 방법을 설명해요
+
+<span id="sent" />
+
+## 전송되는 것
+
+- 프로젝트 폴더(`--path`, 기본값은 현재 폴더)만 보내고, 그 밖의 것은 보내지 않아요
+- 마지막 작업 이후 내용이 바뀐 파일만 보내요. 파일마다 SHA-256으로 확인하고, 나머지는 Mac에 이미 있어요
+- `.box/setup` 스크립트는 `.gitignore`가 `.box/`를 제외해도 보내요. 빌드 전에 Mac에서 실행해야 하니까요
+
+<span id="not-sent" />
+
+## 절대 전송되지 않는 것
+
+- `.gitignore`나 `.boxignore` 파일이 제외하는 모든 것
+- `.env`와 `.env.*` 파일. `.gitignore`에 없어도 보내지 않아요(`.env.example`, `.env.sample`, `.env.template`은 보내요)
+- `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `.swiftpm`, `xcuserdata`, `.DS_Store`, `.box`(작업 결과), `box-out`
+- 환경 변수, 키체인, 폴더 밖의 서명 파일, 그 밖에 내 머신에 있는 모든 것
+
+512 MiB가 넘는 파일이 하나라도 있거나 파일이 200,000개를 넘으면, 업로드 전에 작업이 멈추고 `.gitignore`나 `.boxignore`에 추가하라는 메시지가 나와요
+
+<span id="check" />
+
+## 보내기 전에 확인하기
+
+```bash
+box build --dry-run
+```
+
+보낼 파일을 크기와 함께 모두 나열하고, 아무것도 보내지 않아요. 여기서는 폴더에 `.env`와 `.gitignore`에 들어 있는 `build/` 폴더가 있는데, 둘 다 목록에 없어요
+
+```text
+$ box build --dry-run
+         7  .gitignore
+       986  BoxDemo/BoxDemoApp.swift
+       108  BoxDemoTests/BoxDemoTests.swift
+       790  project.yml
+       427  scripts/archive.sh
+box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
+```
+
+실제 작업에서도 업로드 줄이 같은 내용을 알려 줘요
+
+```text
+box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, .env never sent (snapshot snap_VTGWj0R2Esc7IrfQ)
+```
+
+<span id="kept" />
+
+## 보관 기간
+
+- Mac이나 Android 머신의 작업 공간은 같은 프로젝트의 작업끼리 유지돼서 다음 빌드는 증분 빌드예요
+- 7일 동안 쓰지 않은 작업 공간은 삭제돼요. `box purge --yes`로 지금 바로 비울 수 있어요
+- 결과는 내 머신의 `.box/out/<job>/`으로 돌아와요
+
+<span id="reports" />
+
+## 오류 리포트
+
+명령이 실패하면 box는 팀에 오류 리포트를 보내요. 명령 이름, 종료 코드, 단계별 시간, box 버전, OS, CPU, 저희 오류 코드와 메시지(경로, 주소, 토큰, 이메일은 지워요), 작업 ID가 들어가요. 코드, 파일 내용, 환경 변수 값, 경로는 들어가지 않아요. `box telemetry off`, `BOX_TELEMETRY=0`, `DO_NOT_TRACK=1` 중 하나로 끌 수 있어요
+
+```text
+$ box telemetry status
+error reports on: a failed command sends its name, exit code, step times, box version, OS, error code and job id (no code, paths, tokens or file contents)
+```
+
+<span id="ai" />
+
+## AI 기능
+
+빌드나 테스트가 실패하면, box는 `ai:` 줄, `box why`, `--compare` 판정을 위해 증거(로그 끝부분, 테스트 결과, 크래시 스택, `--compare`라면 바뀐 화면)를 Microsoft Azure의 AI 모델로 보내요. Azure가 응답하지 않으면 Anthropic으로 보내요. 토큰, 키, 비밀번호, 사용자 폴더 경로는 먼저 가려요. 소스 파일과 환경 변수 값은 보내지 않고, 두 곳 모두 이 데이터를 학습에 쓰지 않아요. `box ai off`로 계정에서 끌 수 있어요. 자세한 내용은 [이용약관](https://xenoci.com/terms#ai)과 [개인정보 처리방침](https://xenoci.com/privacy)에 있어요
+
+```text
+$ box ai status
+box AI on: a failed job's log tail, test results and crash stacks, and changed screens, go to Microsoft Azure or Anthropic for the ai: line, box why and --compare (not used for training). `box ai off` stops it (this server has the AI features switched off right now, so nothing is sent)
+```

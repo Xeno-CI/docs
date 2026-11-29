@@ -1,0 +1,23 @@
+---
+title: "빌드 대기열 없이 Expo iOS 앱 빌드하기"
+description: "Expo 무료 플랜은 iOS 앱을 우선순위가 낮은 대기열에서, 다른 빌드 뒤에 빌드해요. 직접 시작한 Mac에서 XenoCI Box로 빌드하면 그 대기열을 건너뛸 수 있어요."
+icon: "book-open"
+---
+
+## 실행하기
+
+```text
+box screenshot --platform ios out.png
+```
+
+작업은 Mac에서 앱의 패키지를 설치하고, 프로젝트에 `ios/` 폴더가 없으면 `npx expo prebuild --platform ios`를 실행하고, `pod install`을 실행하고, 앱을 빌드한 뒤 시뮬레이터에서 실행 중인 모습을 이미지로 저장해요. `box build --platform ios`와 `box test --platform ios`도 같은 단계를 거쳐요. 프로젝트에 자체 `.box/setup` 스크립트가 있으면 대신 그걸 실행하고, `box exec --platform ios -- <command>`는 Mac의 프로젝트 폴더에서 다른 어떤 명령이든 실행해요.
+
+## 비용
+
+iOS 빌드와 테스트 시간 1분마다 $0.05이고, 시작한 분 단위로 과금돼요.
+
+## 다른 방법
+
+Expo 무료 플랜은 우선순위가 낮은 대기열에서 한 달에 iOS 빌드 15회를 제공해요. Starter 플랜은 월 $19에 사용량 요금이 붙고, 우선순위가 높은 대기열에서 쓸 수 있는 $45어치 빌드 크레딧이 들어 있어요([https://expo.dev/pricing](https://expo.dev/pricing)). 어느 쪽이든 빌드에는 Mac이 필요하고, box가 그 Mac을 제공해요.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift, SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 Apple Inc.의 후원 또는 보증을 받지 않아요.

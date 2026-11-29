@@ -1,0 +1,340 @@
+---
+title: "명령"
+description: "box CLI의 모든 명령과 옵션"
+icon: "square-terminal"
+---
+
+XenoCI Box `box` CLI의 모든 명령과 옵션을, box 0.1.46의 `box --help`와 `box <command> --help` 출력 그대로 정리했어요. 설치된 버전은 `box --version`으로 확인하세요
+
+<span id="every-job" />
+
+## 모든 작업 명령이 받는 옵션
+
+`build`, `test`, `screenshot`, `run`, `debug`, `web`, `devices`, `exec`, `purge`, 그리고 모든 `box ui` 명령
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--path PATH` | 프로젝트 폴더(기본값: 현재 폴더) |
+| `--project NAME` | box에서 쓰는 프로젝트 이름(기본값: 폴더 이름). 같은 프로젝트의 작업은 작업 공간과 빌드 캐시를 함께 써요 |
+| `--platform ios\|android` | 실행할 플랫폼(기본값: `.box.toml`, 없으면 폴더 내용으로 판단) |
+| `--xcode VERSION` | iOS 전용이라 `--platform android`와 함께 쓰면 2로 종료해요. 버전 선택은 아직 지원하지 않아요. [아직 지원하지 않는 기능](/ko/reference/not-available-yet)을 참고하세요 |
+| `--timeout MINUTES` | 이 시간(분)이 지나면 작업을 끝내요. 1부터 360까지 |
+| `--detach` | 작업을 넣고 로그를 따라가지 않은 채 ID만 출력해요. 나중에 `box logs`로 따라갈 수 있어요 |
+| `--json` | 텍스트 대신 한 줄에 JSON 이벤트 하나씩 출력하고, `billed_seconds`가 담긴 `result`로 끝나요 |
+
+`build`, `test`, `screenshot`, `run`, `debug`는 다음 옵션도 받아요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--scheme NAME` | Xcode scheme(기본값: box가 찾은 것) |
+| `--configuration NAME` | Debug, Release, 또는 직접 만든 configuration |
+| `--destination SPEC` | 기본 시뮬레이터 대신 쓸 xcodebuild destination |
+| `--workspace PATH` | 프로젝트 안의 `.xcworkspace`나 `.xcodeproj` |
+| `--dry-run` | 보낼 파일을 나열하고 멈춰요. 작업도 과금도 없어요 |
+
+`test`, `screenshot`, `run`, `debug`, 그리고 모든 `box ui` 명령은 다음 옵션도 받아요(`test`는 `--device`만)
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--device NAME\|UDID` | `box devices`에 있는 시뮬레이터(기본값: 최신 런타임의 iPhone 17). Android에서는 에뮬레이터 프로필 |
+| `--bundle-id ID` | box가 프로젝트에서 알아내지 못할 때 실행할 앱 |
+| `--dark` | 다크 모드(`--appearance dark`와 같아요) |
+| `--appearance light\|dark` | 라이트(기본값) 또는 다크 |
+| `--locale LANG` | 앱의 언어와 지역. 예: `ko_KR`, `ja`, `ar`(오른쪽에서 왼쪽), `zh-Hans` |
+
+작은 SwiftUI 앱에서 `--dry-run`이 출력한 내용
+
+```text
+$ box build --dry-run
+         7  .gitignore
+       986  BoxDemo/BoxDemoApp.swift
+       108  BoxDemoTests/BoxDemoTests.swift
+       790  project.yml
+       427  scripts/archive.sh
+box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
+```
+
+## 계정
+
+### `box login`
+
+개인 GitHub 계정으로 로그인해요. 링크를 출력하고 브라우저에서 연 다음, Continue with GitHub를 누를 때까지 기다려요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--no-browser` | 링크만 출력하고 돌아와요. 기다리려면 `box login --no-browser --wait`를 실행하세요 |
+| `--wait` | `--no-browser`와 함께: 로그인이 끝날 때까지 기다려요 |
+| `--timeout SECONDS` | 이 시간(초)이 지나면 기다리기를 멈춰요(기본값 110, 많은 에이전트 셸의 2분 제한보다 짧아요). 같은 링크는 계속 유효하니 다시 실행하세요 |
+| `--token box_…` | 대신 토큰으로 로그인해요. 환경 변수 `BOX_API_KEY`도 같은 역할을 해요 |
+
+### `box key create`
+
+브라우저가 없는 곳(CI, 클라우드 에이전트)을 위한 API 키를 만들어 `BOX_API_KEY`로 써요. 값은 이때 한 번만 보여요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--name NAME` | 키를 구분할 이름. 예를 들어 어느 CI용인지 |
+
+### `box key list`
+
+API 키 목록이에요. ID와 이름만 보여 주고 값은 절대 보여 주지 않아요
+
+### `box key delete ID`
+
+API 키를 삭제해요. 그 키를 아직 쓰는 곳은 모두 동작을 멈춰요
+
+### `box logout`
+
+저장된 로그인 정보를 지워요
+
+### `box status`
+
+계정, 잔액(그리고 그 잔액으로 쓸 수 있는 대략적인 빌드 시간), 보류 금액, 오늘 쓴 시간, 실행 중인 작업, 마지막 작업을 보여 줘요
+
+## 에이전트 설정
+
+### `box setup`
+
+머신마다 한 번: Claude Code와 Codex용 box 스킬, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`의 짧은 box 섹션, 그리고 두 에이전트용 MCP 서버를 설정해요. 프로젝트에는 아무것도 쓰지 않아요. [에이전트](/ko/agents)를 참고하세요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--project` | 대신 저장소 하나에 써요(`CLAUDE.md`, `AGENTS.md`, 스킬 파일, `.cursor/rules/box.mdc`). 팀과 공유하려고 커밋하거나 Cursor에서 쓸 때 |
+| `--path PATH` | `--project`와 함께: 저장소 폴더(기본값: 현재 폴더) |
+| `--pre-push` | 이 저장소에 `box test`를 실행하고 테스트가 실패하면 푸시를 멈추는 git pre-push hook을 추가해요. 이 저장소의 `.git/hooks`에만 쓰고, git 설정은 바꾸지 않아요 |
+| `--off` | `--pre-push`와 함께: hook을 다시 제거해요 |
+
+### `box mcp`
+
+box를 stdio 위의 로컬 MCP 서버로 실행해요. `box setup`이 등록해 주니 직접 실행할 일은 드물어요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--path PATH` | 도구가 다룰 프로젝트 폴더(기본값: 현재 폴더) |
+
+## 작업
+
+### `box build`
+
+시뮬레이터용으로 빌드해요. 위의 옵션과 함께 다음을 받아요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--device-build` | 기기용으로 서명 없이 Release 빌드를 해서 `device-build.zip`으로 저장해요(Android: `app-release-unsigned.apk`와 `app-release.aab`) |
+
+### `box test`
+
+새 시뮬레이터에서 빌드하고 테스트를 실행해요. 위의 옵션, `--device`, 그리고 다음을 받아요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--only-testing TEST` | 타깃, 클래스, 테스트 하나만 실행해요. 예: `AppTests/LoginTests`(iOS) |
+| `--screenshot [OUT]` | 테스트가 끝난 뒤 같은 작업에서 앱을 실행하고 이미지를 저장해요(Mac 작업 두 번 대신 한 번). 기본값 `.box/out/<job>/screen.png` |
+
+### `box screenshot [OUT]`
+
+앱을 실행하고 이미지를 저장해요(기본값 `.box/out/<job>/`). 위의 옵션, 앱 옵션, 그리고 다음을 받아요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--wait SECONDS` | 화면이 안정된 뒤 촬영 전까지 추가로 기다리는 시간 |
+| `--record` | 실행부터 촬영까지의 화면 영상도 저장해요(`screen.mp4`) |
+| `--compare last` | 이 프로젝트에서 마지막으로 성공한 스크린샷과 비교해요. 바뀐 화면마다 차이 이미지를 만들고, 의도한 변경인지 망가진 건지 한 줄로 알려 줘요 |
+
+### `box run`
+
+앱을 빌드하고, 다음 build, test, run, stop 전까지 `box ui`용 시뮬레이터에 열어 둬요. 두 폴더까지 동시에 실행되고 세 번째는 기다려요. 위의 옵션과 앱 옵션을 받아요
+
+### `box debug --break FILE:LINE`
+
+앱을 LLDB로 실행하고 중단점에서 멈춰 스택과 변수를 출력해요(iOS 전용, 열린 run 세션은 끝나요). 위의 옵션, 앱 옵션, 그리고 다음을 받아요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `-b, --break FILE:LINE\|FUNCTION` | 중단점. 예: `ContentView.swift:42` 또는 `increment`. 최대 10개 |
+| `-p, --print VAR` | 멈출 때마다 보여 줄 변수. 예: `count`(기본값: 모든 지역 변수) |
+| `--stops N` | 기록할 중단점 정지 횟수(기본값 1) |
+| `--tap-id ID` | 실행 후 이 요소를 탭해서 해당 코드까지 가요 |
+| `--tap-label LABEL` | 실행 후 이 레이블의 요소를 탭해요 |
+| `--wait SECONDS` | 중단점을 기다리는 시간(기본값 60) |
+
+### `box web [URL]`
+
+Mac의 Safari와 iPhone 시뮬레이터의 Safari에서 페이지를 열어요. 결과는 `safari-mac.png`, `safari-ios.png`, 그리고 페이지 오류와 실패한 요청이 담긴 `web.json`이에요. 공통 옵션과 함께 다음을 받아요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--serve COMMAND` | 먼저 Mac에서 개발 서버를 띄워요(이 폴더를 업로드해요). 예: `"npm run dev"`. 이때 URL은 그 서버의 경로예요(기본값 `/`) |
+| `--port PORT` | `--serve` 서버가 듣는 포트 |
+| `--width PIXELS` | Mac 창 너비(기본값 1280) |
+| `--dark` | iPhone 시뮬레이터의 다크 모드(Mac의 Safari는 라이트로 유지돼요) |
+| `--wait-for SELECTOR` | 촬영 전에 이 CSS 선택자가 페이지에 나타날 때까지 기다려요 |
+| `--device NAME\|UDID` | iPhone 시뮬레이터(기본값 iPhone 17) |
+
+### `box devices`
+
+`--device`가 받는 시뮬레이터(iOS: 이름, 런타임, udid)나 에뮬레이터 프로필(Android) 목록이에요. 짧은 작업이고, 다른 작업처럼 과금돼요
+
+### `box exec -- COMMAND`
+
+Mac(또는 Android 머신)의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT`이나 `box-out/`에 넣은 파일은 `.box/out/<job>/`으로 돌아와요
+
+### `box purge --yes`
+
+선택한 플랫폼에서 이 프로젝트의 작업 공간(빌드 캐시와 소스 복사본)을 비워요. `--yes` 없이는 아무것도 지우지 않아요
+
+## 실행 중인 앱 조작하기
+
+### `box ui describe`
+
+화면의 요소를 한 줄씩 보여 줘요: 역할, 레이블, 값, 그리고 `tap --id`에 넣는 ref
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--tree` | 평평한 목록 대신 자식을 부모 아래로 들여 써요 |
+
+### `box ui find --text TEXT`
+
+레이블, 값, ref에 TEXT가 들어 있는 요소 하나
+
+### `box ui tap`
+
+`--id ID`나 `--label LABEL`로 요소를 탭하거나, 좌표 `X Y`를 탭해요
+
+### `box ui type TEXT`
+
+포커스된 입력란에 입력해요
+
+### `box ui swipe X1 Y1 X2 Y2`
+
+한 점에서 다른 점으로 스와이프해요
+
+### `box ui button NAME`
+
+하드웨어 버튼을 눌러요: `home`, `lock`, `side`, `siri`
+
+### `box ui screen [OUT]`
+
+지금 화면을 이미지로 저장해요
+
+## 작업 따라가기와 멈추기
+
+### `box jobs`
+
+최근 작업 목록이에요. 최신순이에요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--limit N` | 몇 개를 보여 줄지(기본값 10) |
+| `--project NAME` | 이 프로젝트만 |
+
+### `box logs [JOB]`
+
+작업의 출력을 다시 따라가요(기본값: 마지막 작업)
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--no-follow` | 지금 있는 내용만 출력하고 끝내요 |
+
+### `box results [JOB]`
+
+끝난 작업의 결과(screen.png, 로그, 테스트 결과)를 다시 실행하지 않고 `.box/out/<job>/`으로 다시 내려받아요(기본값: 마지막 작업). `box get`으로도 써요. 0.1.46 다음 버전에 들어가고, 0.1.46에는 아직 없어요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--path PATH` | 프로젝트 폴더. 결과는 그 폴더의 `.box/out/<job>/`에 저장돼요(기본값: 현재 폴더) |
+| `--json` | 텍스트 대신 JSON을 출력해요 |
+
+### `box stop [JOB]`
+
+작업이나 열린 앱 세션을 멈춰요(기본값: 마지막 작업)
+
+### `box cancel [JOB]`
+
+지금 실행 중인 작업을 취소해요(기본값: 마지막 작업). 그 작업을 따라가던 명령은 130으로 종료해요
+
+### `box why [JOB]`
+
+실패한 작업이 왜 실패했는지 알려 줘요. 크래시 리포트, 실패한 테스트, 로그를 AI가 읽고 file:line, 원인, 고칠 방향을 정리해요(기본값: 마지막 작업)
+
+## 비용
+
+### `box usage`
+
+작업 목록과 작업별 비용이에요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--from YYYY-MM-DD` | KST(UTC+9) 기준 첫날. 기본값은 `--to`의 29일 전이고, 최대 92일 전까지예요 |
+| `--to YYYY-MM-DD` | KST 기준 마지막 날(포함). 기본값은 오늘이에요. 한 번에 최대 92일까지 조회해요 |
+| `--csv` | Excel에서 바로 열 수 있는 파일로 저장해요 |
+| `-o, --output FILE` | 저장할 CSV 파일(기본값 `box-usage-<from>-<to>.csv`) |
+
+### `box balance`
+
+모든 잔액 변동(충전, 가입 크레딧, 작업 요금)과 변동 후 잔액이에요. 같은 `--from`, `--to`, `--csv`, `-o`를 받아요(기본값 `box-balance-<from>-<to>.csv`)
+
+### `box topup`
+
+지갑 충전 페이지를 열어요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--print` | 링크만 출력해요 |
+| `--wait` | 링크를 출력한 뒤 잔액이 늘어날 때까지 기다려요 |
+| `--timeout SECONDS` | `--wait`와 함께: 이 시간(초)이 지나면 포기해요(기본값 110). 계속 기다리려면 다시 실행하세요 |
+
+### `box report [JOB] --reason "..."`
+
+저희 쪽 문제(Mac, 시간 제한, 연결 끊김)로 실패했거나 요금이 잘못 청구된 작업을 신고해 환불을 요청해요(기본값: 마지막으로 실패한 작업). 앱 자체의 컴파일 오류나 테스트 오류는 해당하지 않아요. `box bug`로도 써요
+
+### `box claims`
+
+작업 신고 내역과 결과예요: 환불됨, 또는 거절됨(사유 포함)
+
+## 설정과 피드백
+
+### `box ai [on|off|status]`
+
+계정의 box AI예요(기본값 켜짐). 끄면 그때부터 실패한 작업의 로그, 테스트 결과, 화면이 AI 모델로 가지 않고, `box why`와 `ai:` 줄도 멈춰요
+
+### `box telemetry [on|off|status]`
+
+box 팀으로 가는 오류 리포트예요. `BOX_TELEMETRY=0`이나 `DO_NOT_TRACK=1`로도 끌 수 있어요
+
+### `box feedback "TEXT"`
+
+마지막 작업을 첨부해서 box에 관한 메모를 팀에 보내요
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--job JOB` | 마지막 작업 대신 첨부할 작업 |
+
+<span id="example" />
+
+## 예시: Mac의 시뮬레이터 목록
+
+`box devices`가 출력한 내용을 앞부분과 끝부분만 남기고 줄였어요
+
+```text
+$ box devices
+box: queue: job bj_ugo_q7pQwtSalUN4 (devices, ios, $0.05/min) submitted
+[box] device iPhone 18 Pro                iOS 27.2   7E1520E8-8B30-4DE7-89CE-008848B269E6
+[box] device iPhone 18 Pro Max            iOS 27.2   8086DD0D-0F7A-4450-96A2-DC69BAB7CA63
+[box] device iPhone 17e                   iOS 27.2   954D8824-CC52-4540-B646-BD646893AF23
+[box] device iPhone Air                   iOS 27.2   A5A4D257-EB39-4F4D-93DF-5ACCE67A2A55
+[box] device iPhone 17                    iOS 27.2   C2224F16-C641-430A-9B04-01C206C62A10
+…
+[box] 45 simulators; pass one with --device "<name or udid>" (default iPhone 17, newest runtime)
+box: bj_ugo_q7pQwtSalUN4 succeeded, 60s billed, $0.05
+```
+
+## 환경 변수
+
+| 변수 | 하는 일 |
+|---|---|
+| `BOX_API_KEY` | `box key create`로 만든 API 키. 있으면 `box login`이 필요 없어요 |
+| `BOX_TOKEN` | 저장된 홈 폴더가 없는 클라우드 에이전트용 로그인 토큰 |
+| `BOX_API` | 사용할 box 서버(기본값: box를 설치한 서버, 없으면 `https://xenoci.com/api`). 설정, 약관, 충전 페이지도 이 값을 따라가요 |
+| `BOX_TELEMETRY=0` | `box telemetry off`처럼 오류 리포트를 보내지 않아요. `DO_NOT_TRACK=1`도 같아요 |
+| `BOX_VERSION` | 설치 스크립트용: 최신 버전 대신 이 버전을 설치해요 |
