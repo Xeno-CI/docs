@@ -29,6 +29,7 @@ OUT = ROOT / 'docs-ask-index.json'
 
 # The opening of a section is what a search matches; cutting there keeps the file small (docs_search.py, BODY_CHARS).
 BODY_CHARS = 1200
+PLATFORM_TABS = ('iOS', 'Android')
 # A box command with up to two words, or a long flag (docs_search.py, CMD).
 CMD = re.compile(r'\bbox(?: (?!--)[a-z][a-z-]*){1,2}|--[a-z][a-z0-9-]+')
 FENCE = re.compile(r'^\s*(`{3,}|~{3,})')
@@ -213,6 +214,10 @@ def cmds_of(lines):
 def page_records(page, title, description, tab, group, secs):
     """One page as its records: the page (title, lede, opening text), then one per h2/h3, in source order."""
     url = page_url(page)
+    # The assistant's search weighs the title most and reads neither tab nor group, so a platform page whose title is one
+    # word (Build, Test, Run) carries its platform in the title: "iOS build" then finds iOS > Build first.
+    if tab in PLATFORM_TABS and tab.lower() not in title.lower() and len(title.split()) <= 3 and group != 'Get started':
+        title = f'{tab} {title}'
     base = {'u': url, 't': title, 'tab': tab, 'g': group}
     lede = squash(description)
     body = squash(f'{lede} {squash(" ".join(secs[0][3]))}')[:BODY_CHARS]
