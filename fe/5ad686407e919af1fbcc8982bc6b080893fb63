@@ -1,0 +1,24 @@
+android/build.mdx
+  h_e90f0321dd544b 23
+android/exec.mdx
+  h_e90f0321dd544b 23
+android/quickstart.mdx
+  h_e90f0321dd544b 37
+android/run.mdx
+  h_e90f0321dd544b 26
+android/screenshot.mdx
+  h_e90f0321dd544b 23
+android/test.mdx
+  h_e90f0321dd544b 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe5ad686407e919af1fbcc8982bc6b080893fb63",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
