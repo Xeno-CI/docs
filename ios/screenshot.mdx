@@ -1,0 +1,45 @@
+---
+title: "Screenshot"
+description: "box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen"
+icon: "camera"
+---
+
+<Frame>
+  <img src="/media/docs/ios-screenshot.webp" alt="The Tally example app as box screenshot saved it" />
+</Frame>
+
+<span id="when" />
+
+## When to use it
+
+Your agent changed a screen and needs to see it, or you want the first screen in dark mode or another language before you push. One job builds the app, launches it on an iPhone simulator, waits for the screen to settle and saves a PNG
+
+<span id="run" />
+
+## Run it
+
+```bash
+box screenshot shot.png
+```
+
+This is what box printed for the public example app [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT)
+
+```text
+box: queue: job bj__qsH_OZzl_1nb7G8 (screenshot, ios, $0.05/min) submitted
+box: build: done in 22s
+box: status: succeeded
+box: bj__qsH_OZzl_1nb7G8 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-feature-screenshot.png" alt="The ToDos example app on an iPhone simulator: Reminders, My Lists and No Reminders, as box saved it" style={{ maxWidth: "320px" }} />
+</Frame>
+
+The picture box saved, made smaller for this page
+
+## Options
+
+- `--dark` for dark appearance, `--locale ja` (or `ko_KR`, `ar`) for another language and region
+- `--device "iPhone 17 Pro"` for another simulator from `box devices`
+- `--record` also saves a video of the screen from launch to the picture, as `screen.mp4`
+- `--compare last` compares with the last screenshot that succeeded and saves a diff picture per changed screen

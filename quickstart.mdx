@@ -1,0 +1,121 @@
+---
+title: "Quickstart"
+description: "From nothing to a screenshot of your app in five steps. Every output below is what box printed for a real run"
+icon: "rocket"
+---
+
+<Frame caption="box build, then box screenshot of the Tally example app, ending on the screen the job saved">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-hero-poster.webp" src="/media/docs/ios-hero.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="paste" />
+
+## 1. Paste one line into your agent
+
+Open Claude Code, Codex or Cursor in your project and paste this. The agent installs box, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
+
+```bash
+Set up box with https://xenoci.com/setup
+```
+
+To install by hand on Linux (x86_64, arm64), WSL or a Mac with Apple silicon
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+```bash
+box 0.1.46 installed at ~/.local/bin/box (API https://xenoci.com/api)
+```
+
+<span id="sign-in" />
+
+## 2. Sign in with GitHub
+
+```bash
+box login
+```
+
+A sign-in page opens with the code your terminal shows. Press Continue with GitHub, approve on GitHub’s own page (box reads your email address only), and the terminal carries on by itself
+
+<Frame>
+  <img src="/images/docs-login.png" alt="The box sign-in page: the code from the terminal and a Continue with GitHub button" style={{ maxWidth: "480px" }} />
+</Frame>
+
+```text
+box: signed in as hyeonsuju33-ops
+box: balance $2.21 (about 44 iOS or 110 Android build minutes)
+```
+
+That account had used part of its credit. Your first sign-in with a GitHub account adds $10
+
+<span id="build" />
+
+## 3. Run your first build
+
+From the root of an iOS project. Here it is the public example app [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM) (MIT)
+
+```bash
+git clone https://github.com/barreiro-max/TODOListMVVM
+cd TODOListMVVM
+box build
+```
+
+```text
+box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
+…
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
+```
+
+A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1
+
+<span id="screenshot" />
+
+## 4. See the app
+
+```bash
+box screenshot app.png
+```
+
+```text
+box: upload: 40 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fI2_p31QeIHfWFb0)
+box: queue: job bj_qMjtE9vhlbXZOd20 (screenshot, ios, $0.05/min) submitted
+box: build: done in 16s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, screen.png)
+box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-screenshot.png" alt="The example app&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator" style={{ maxWidth: "320px" }} />
+</Frame>
+
+This picture is the file box saved, made smaller for this page. Add `--dark` or `--locale ja` for dark mode or another language
+
+<span id="next" />
+
+## 5. What to look at next
+
+<CardGroup cols={2}>
+  <Card title="Test" icon="flask-conical" href="/ios/test">
+    Run your tests on a simulator and read what failed
+  </Card>
+  <Card title="Run the app" icon="play" href="/ios/run">
+    Keep it open and drive it with box ui
+  </Card>
+  <Card title="Test before every push" icon="git-branch" href="/ios/pre-push">
+    A git hook that runs box test first
+  </Card>
+  <Card title="Commands" icon="square-terminal" href="/reference/commands">
+    Debug, web pages, shell, jobs and usage
+  </Card>
+</CardGroup>

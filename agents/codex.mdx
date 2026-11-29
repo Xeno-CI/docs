@@ -1,0 +1,67 @@
+---
+title: "Codex"
+description: "One command connects Codex in every project"
+icon: "code"
+---
+
+<span id="setup" />
+
+## Connect it once
+
+```bash
+box setup
+```
+
+It installs the box skill in `~/.agents/skills/box`, adds a short box section to `~/.codex/AGENTS.md` (the rest of the file is kept) and adds `[mcp_servers.box]` to `~/.codex/config.toml`. What it printed
+
+```text
+$ box setup
+box: wrote ~/.claude/skills/box/SKILL.md
+box: wrote ~/.agents/skills/box/SKILL.md
+box: wrote ~/.claude/CLAUDE.md
+box: wrote ~/.codex/AGENTS.md
+box: wrote ~/.codex/config.toml
+box: mcp claude added: Claude Code, user scope
+box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+```
+
+The MCP tools load when Codex restarts. Check the server
+
+```bash
+codex mcp get box
+```
+
+<span id="by-hand" />
+
+## The MCP server by hand
+
+```bash
+codex mcp add box -- box mcp
+```
+
+<span id="plugin" />
+
+## As a plugin
+
+The same plugin repository works for Codex: [Xeno-CI/box-cli](https://github.com/Xeno-CI/box-cli)
+
+<span id="use" />
+
+## Then ask
+
+Ask for the result, not the command: *run the tests and fix what fails*. A failed test comes back with its file and line
+
+```text
+$ box test
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+<Frame>
+  <img src="/images/docs-agents-screen.png" alt="The example app the tests ran against: Hello from box with a counter" style={{ maxWidth: "320px" }} />
+</Frame>

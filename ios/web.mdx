@@ -1,0 +1,48 @@
+---
+title: "Web in Safari"
+description: "box web opens a page in Safari on a Mac and on an iPhone simulator and saves both screens"
+icon: "globe"
+---
+
+<Frame caption="box web opening a page in Safari and saving its screenshot">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-web-poster.webp" src="/media/docs/ios-web.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## When to use it
+
+You build a web app and want to see it in Safari, on a Mac and on an iPhone, without owning either. One job opens the page in both and brings back two pictures with the page errors and failed requests
+
+<span id="run" />
+
+## Run it
+
+```bash
+box web https://example.com
+```
+
+```text
+box: queue: job bj_GPIQBJRaG9yUE0PL (web, ios, $0.05/min) submitted
+box: status: succeeded
+box: results: saved to ./.box/out/bj_GPIQBJRaG9yUE0PL/ (safari-ios.png, safari-mac.png, web.json)
+Safari (Mac): "Example Domain" safari-mac.png, 0 error(s), 0 failed request(s)
+Safari (iPhone simulator): "" safari-ios.png, 0 error(s), 0 failed request(s)
+box: bj_GPIQBJRaG9yUE0PL succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-feature-web-mac.png" alt="example.com in Safari on a Mac, as box saved it" />
+</Frame>
+
+<Frame>
+  <img src="/images/docs-feature-web-ios.png" alt="example.com in Safari on an iPhone simulator, as box saved it" style={{ maxWidth: "320px" }} />
+</Frame>
+
+Safari on the Mac, then Safari on the iPhone simulator, made smaller for this page. `web.json` lists the errors, the failed requests and the load times
+
+## Options
+
+- `--serve "npm run dev" --port 3000` uploads this folder and starts your dev server on the Mac first, then opens the path you give (default `/`)
+- `--width` sets the Mac window width (default 1280), `--dark` the iPhone appearance, `--device` the simulator
+- `--wait-for "#app"` waits for a CSS selector before the pictures

@@ -1,0 +1,17 @@
+---
+title: "Pricing"
+description: "Prepaid, per started minute of build and test time"
+icon: "wallet"
+---
+
+<span id="price" />
+
+## Pricing
+
+- $0.05 per minute of iOS build and test time, prepaid in US dollars. $10 of credit when you first sign up, to use within 1 year
+- Android: $0.02 per minute on the one Android size (4 vCPU / 16 GB), from the same US dollar balance as the Mac. The emulator boot time is free. The current rate is at [xenoci.com/api/v1/pricing](https://xenoci.com/api/v1/pricing), and every job prints its rate when it is submitted. Rounding and everything below work the same way
+- Each job pays for every started minute it ran on the Mac, rounded up: 1 to 60 s is one minute ($0.05), 61 to 120 s two ($0.10), so 90 s = 2 minutes = $0.10. Upload, queue and Mac start are not counted
+- No daily usage limit
+- Jobs that fail because of us cost nothing
+- The workspace and build cache are included
+- `box usage --csv` and `box balance --csv` save your jobs and balance changes as CSV files that open in Excel. When the balance runs out, box shows the top-up link

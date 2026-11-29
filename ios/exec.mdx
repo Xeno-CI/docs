@@ -1,0 +1,60 @@
+---
+title: "Exec"
+description: "box exec runs a shell command in your project folder on the Mac. Files the command writes to $BOX_OUT come back to .box/out/<job>/"
+icon: "terminal"
+---
+
+<Frame caption="box exec running xcodebuild -showsdks on the Mac">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-exec-poster.webp" src="/media/docs/ios-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## When to use it
+
+- Your project has its own build or release script (an archive, fastlane, a code generator)
+- You need a file only the Mac can make, such as an IPA or an `.xcarchive`
+- You want to see what is on the Mac: `xcodebuild -version`, `xcrun simctl list`
+
+<span id="run" />
+
+## Run a command and get a file back
+
+BoxDemo keeps an archive script in `scripts/archive.sh` that makes an unsigned `build/BoxDemo.ipa`. Copying it into `$BOX_OUT` brings it back
+
+```bash
+box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
+```
+
+```text
+box: queue: job bj_STF4GX2ZsG8dmBWM (exec, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+** ARCHIVE SUCCEEDED **
+IPA: build/BoxDemo.ipa
+box: status: succeeded
+box: results: saved to ./.box/out/bj_STF4GX2ZsG8dmBWM/ (BoxDemo.ipa, exec.log)
+box: bj_STF4GX2ZsG8dmBWM succeeded, 60s billed, $0.05
+```
+
+<Note>
+  Job `bj_STF4GX2ZsG8dmBWM` on the production Mac: 60 s billed, $0.05
+</Note>
+
+```bash
+        0  Payload/
+        0  Payload/BoxDemo.app/
+    79800  Payload/BoxDemo.app/BoxDemo
+      761  Payload/BoxDemo.app/Info.plist
+        8  Payload/BoxDemo.app/PkgInfo
+```
+
+<span id="rules" />
+
+## Good to know
+
+- The command runs in a copy of your project on the Mac. A file written anywhere else does not come back; write it to `$BOX_OUT`. A `box-out/` folder inside the project comes back too
+- The command’s whole output is saved as `exec.log`
+- The command’s own exit code decides the job: anything but 0 is a failed job and box exits with 1
+- box keeps no signing files and has no secrets option; the command sees only your project folder. `.env` is never uploaded
+- Add `--platform android` to run it on the Android machine instead

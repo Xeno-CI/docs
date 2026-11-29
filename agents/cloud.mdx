@@ -1,0 +1,65 @@
+---
+title: "Cloud agents"
+description: "No browser, no box login: an API key in the environment"
+icon: "cloud"
+---
+
+<span id="when" />
+
+## When to use it
+
+A cloud agent, a CI job or any machine where no browser can open for `box login`
+
+<span id="key" />
+
+## Make a key
+
+On a machine where you are signed in
+
+```bash
+box key create --name cloud-agent
+```
+
+The key is shown only once. Save it as a secret named `BOX_API_KEY` (or `BOX_TOKEN`) in the cloud agent’s environment settings; box reads either one and then needs no `box login`. Never paste a key into the chat or commit it
+
+<span id="install" />
+
+## Install in the cloud machine
+
+Add this to the agent’s setup script, or let it run it
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+box status
+```
+
+<span id="manage" />
+
+## Keys you have
+
+```text
+$ box key list
+box: no API keys (box key create makes one)
+```
+
+`box key list` shows ids and names, never the values. `box key delete <id>` turns a key off; anything still using it stops working
+
+<span id="runs" />
+
+## What a run looks like
+
+The same as on your machine
+
+```text
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-agents-screen.png" alt="The picture box returned to the agent: Hello from box with a counter" style={{ maxWidth: "320px" }} />
+</Frame>

@@ -1,0 +1,23 @@
+---
+title: "Build an Expo iOS app without waiting in the build queue"
+description: "Expo's free plan builds iOS apps on a low-priority queue, behind other builds. Running the build on a Mac you start yourself skips that queue."
+icon: "book-open"
+---
+
+## Run it
+
+```text
+box screenshot --platform ios out.png
+```
+
+The job installs the app's packages on the Mac, runs `npx expo prebuild --platform ios` when the project has no `ios/` folder, runs `pod install`, builds the app and saves a picture of it running on a simulator. `box build --platform ios` and `box test --platform ios` do the same steps. A project with its own `.box/setup` script runs that instead, and `box exec --platform ios -- <command>` runs any other command in the project folder on the Mac.
+
+## What it costs
+
+$0.05 per minute of build and test time on iOS, every started minute.
+
+## How else people do this
+
+Expo's free plan includes 15 iOS builds a month on a low-priority queue. The Starter plan is $19 a month plus usage and includes $45 of build credit on a high-priority queue ([https://expo.dev/pricing](https://expo.dev/pricing)). The build still needs a Mac, which is what box provides.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.

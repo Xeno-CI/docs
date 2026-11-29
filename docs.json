@@ -1,0 +1,332 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "XenoCI box",
+  "description": "box runs the iOS and Android builds, tests and screenshots of your coding agent on real machines",
+  "colors": {
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "favicon": "/favicon.svg",
+  "icons": {
+    "library": "lucide"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://xenoci.com"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "iOS",
+        "icon": "smartphone",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart",
+              "ios/install"
+            ]
+          },
+          {
+            "group": "Build and test",
+            "pages": [
+              "ios/build",
+              "ios/test",
+              "ios/pre-push",
+              "ios/why",
+              "ios/exec"
+            ]
+          },
+          {
+            "group": "Drive the app",
+            "pages": [
+              "ios/screenshot",
+              "ios/run",
+              "ios/ui",
+              "ios/debug",
+              "ios/web"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Android",
+        "icon": "tablet-smartphone",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "android/quickstart"
+            ]
+          },
+          {
+            "group": "Build and test",
+            "pages": [
+              "android/build",
+              "android/test",
+              "android/exec"
+            ]
+          },
+          {
+            "group": "Drive the app",
+            "pages": [
+              "android/screenshot",
+              "android/run"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agents",
+        "icon": "bot",
+        "groups": [
+          {
+            "group": "Connect your agent",
+            "pages": [
+              "agents",
+              "agents/claude-code",
+              "agents/codex",
+              "agents/cursor",
+              "agents/cloud"
+            ]
+          },
+          {
+            "group": "What your agent uses",
+            "pages": [
+              "agents/mcp",
+              "agents/skills",
+              "agents/runbook"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "icon": "library",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/commands",
+              "reference/exit-codes",
+              "reference/what-gets-sent",
+              "reference/pricing",
+              "reference/not-available-yet",
+              "support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/index",
+              "guides/agent-simulator-screenshots",
+              "guides/build-ios-from-linux",
+              "guides/cut-macos-minutes",
+              "guides/expo-ios-without-eas",
+              "guides/flutter-ios-from-windows",
+              "guides/lldb-from-a-sandbox",
+              "guides/xcodebuild-not-found",
+              "guides/xctest-without-a-mac"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Status",
+          "icon": "activity",
+          "href": "https://xenoci.com/status"
+        },
+        {
+          "anchor": "Pricing",
+          "icon": "badge-dollar-sign",
+          "href": "/reference/pricing"
+        },
+        {
+          "anchor": "Agent setup",
+          "icon": "key-round",
+          "href": "https://xenoci.com/setup"
+        },
+        {
+          "anchor": "Support",
+          "icon": "life-buoy",
+          "href": "/support"
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Status",
+        "href": "https://xenoci.com/status"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Agent setup",
+      "href": "https://xenoci.com/setup"
+    }
+  },
+  "search": {
+    "prompt": "Search the box docs"
+  },
+  "seo": {
+    "metatags": {
+      "og:image": "/og.png"
+    },
+    "indexing": "navigable"
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor",
+      "mcp"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Xeno-CI"
+    },
+    "links": [
+      {
+        "header": "XenoCI",
+        "items": [
+          {
+            "label": "xenoci.com",
+            "href": "https://xenoci.com"
+          },
+          {
+            "label": "Status",
+            "href": "https://xenoci.com/status"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "https://xenoci.com/terms"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "https://xenoci.com/privacy?lang=en"
+          }
+        ]
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/install",
+      "destination": "/ios/install",
+      "permanent": true
+    },
+    {
+      "source": "/build",
+      "destination": "/ios/build",
+      "permanent": true
+    },
+    {
+      "source": "/test",
+      "destination": "/ios/test",
+      "permanent": true
+    },
+    {
+      "source": "/pre-push",
+      "destination": "/ios/pre-push",
+      "permanent": true
+    },
+    {
+      "source": "/exec",
+      "destination": "/ios/exec",
+      "permanent": true
+    },
+    {
+      "source": "/why",
+      "destination": "/ios/why",
+      "permanent": true
+    },
+    {
+      "source": "/screenshot",
+      "destination": "/ios/screenshot",
+      "permanent": true
+    },
+    {
+      "source": "/run",
+      "destination": "/ios/run",
+      "permanent": true
+    },
+    {
+      "source": "/ui",
+      "destination": "/ios/ui",
+      "permanent": true
+    },
+    {
+      "source": "/debug",
+      "destination": "/ios/debug",
+      "permanent": true
+    },
+    {
+      "source": "/web",
+      "destination": "/ios/web",
+      "permanent": true
+    },
+    {
+      "source": "/android",
+      "destination": "/android/quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/commands",
+      "destination": "/reference/commands",
+      "permanent": true
+    },
+    {
+      "source": "/exit-codes",
+      "destination": "/reference/exit-codes",
+      "permanent": true
+    },
+    {
+      "source": "/what-gets-sent",
+      "destination": "/reference/what-gets-sent",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/reference/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/not-available-yet",
+      "destination": "/reference/not-available-yet",
+      "permanent": true
+    },
+    {
+      "source": "/docs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/:slug*",
+      "destination": "/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/guides/",
+      "destination": "/guides",
+      "permanent": true
+    }
+  ]
+}

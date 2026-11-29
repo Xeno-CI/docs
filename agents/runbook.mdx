@@ -1,0 +1,31 @@
+---
+title: "Agent runbook"
+description: "The setup steps your agent follows, as plain markdown"
+icon: "file-text"
+---
+
+The agent runbook is the plain markdown file an agent follows from step 1 to set box up: install, sign in with GitHub, connect, then the first build, test and screenshot. The setup line points the agent to it
+
+```bash
+Set up box with https://xenoci.com/setup
+```
+
+<span id="read" />
+
+## Read it
+
+- [agent.md](https://xenoci.com/agent.md) in your browser, or `curl https://xenoci.com/agent.md` for the markdown byte for byte
+- [llms.txt](https://xenoci.com/llms.txt), the short index of these docs for agents
+
+<span id="steps" />
+
+## What it covers
+
+1. Install the CLI, or use it through npx
+2. Sign in: a link and a code for you to open, or `BOX_API_KEY` where there is no browser
+3. Connect: `box setup`
+4. The first build, test and screenshot, and what to do with each exit code
+
+<Frame>
+  <img src="/images/docs-login.png" alt="The box sign-in page the runbook sends you to: the code from the terminal and a Continue with GitHub button" style={{ maxWidth: "480px" }} />
+</Frame>

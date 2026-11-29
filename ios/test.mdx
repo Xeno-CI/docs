@@ -1,0 +1,104 @@
+---
+title: "Test"
+description: "box test builds your app and runs its tests on a fresh simulator on a real Mac, then prints how many passed and each failing test with its message"
+icon: "flask-conical"
+---
+
+<Frame caption="box test running the Tally unit and UI tests on a fresh simulator">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-test-poster.webp" src="/media/docs/ios-test.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## When to use it
+
+- Before you push, to know the tests pass on iOS
+- After your agent changed code, so it can see its own failing test and fix it
+
+<span id="run" />
+
+## Run the tests
+
+```bash
+box test
+```
+
+```text
+box: queue: job bj_NWidfRUrt0Hz0o0a (test, ios, $0.05/min) submitted
+box: status: running
+box: build: xcodebuild build-for-testing
+** TEST BUILD SUCCEEDED **
+box: build: done in 12s
+box: test: running the tests on the simulator
+** TEST EXECUTE SUCCEEDED **
+box: status: succeeded
+box: results: saved to ./.box/out/bj_NWidfRUrt0Hz0o0a/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_NWidfRUrt0Hz0o0a succeeded, 180s billed, $0.15
+```
+
+<Note>
+  Job `bj_NWidfRUrt0Hz0o0a` on the production Mac: 180 s billed, $0.15
+</Note>
+
+<span id="fail" />
+
+## When a test fails
+
+Here one test expects the counter to start at 1 while the app starts it at 0. box prints the count, then each failing test with the assertion message, and exits with 1
+
+```text
+box: test: running the tests on the simulator
+** TEST EXECUTE FAILED **
+box: status: failed
+box: results: saved to ./.box/out/bj_aDxtZUJUe0bpuoFx/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip, why.txt)
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+<Note>
+  Job `bj_aDxtZUJUe0bpuoFx` on the production Mac: 180 s billed, $0.15
+</Note>
+
+The file and line of the failure are in `why.txt`; see [Why it failed](/ios/why). `test-summary.json` holds the same counts for a script, and `test.xcresult.zip` opens in Xcode
+
+<span id="screenshot" />
+
+## Tests and a picture in one job
+
+`--screenshot` launches the app after the tests in the same job and saves what the simulator showed
+
+```bash
+box test --screenshot out.png
+```
+
+```text
+box: test: running the tests on the simulator
+box: status: succeeded
+box: results: saved to ./.box/out/bj_19x_hL2PNV9uyDUY/ (destinations.txt, screen.png, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_19x_hL2PNV9uyDUY succeeded, 60s billed, $0.05
+```
+
+<Frame>
+  <img src="/images/docs-test-screen.png" alt="The example app on an iPhone simulator after the tests: Hello from box, Count: 0, and the minus and Add buttons" style={{ maxWidth: "320px" }} />
+</Frame>
+
+This is `out.png` from that job, made smaller for this page
+
+<Note>
+  Job `bj_19x_hL2PNV9uyDUY` on the production Mac: 60 s billed, $0.05
+</Note>
+
+<span id="options" />
+
+## Run one test
+
+```bash
+box test --only-testing BoxDemoTests/BoxDemoTests/testAddition
+```
+
+When the test runner never started on the Mac (a simulator problem on our side), box exits with 3, not 1: your code did not fail

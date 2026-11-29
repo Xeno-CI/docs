@@ -1,0 +1,72 @@
+---
+title: "Tap and type"
+description: "box ui reads the elements on the simulator screen and taps, types and swipes in the app"
+icon: "mouse-pointer-click"
+---
+
+<Frame caption="box ui describe lists the screen, box ui tap --id add presses Add, box ui find shows 4 items">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-ui-poster.webp" src="/media/docs/ios-ui.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="when" />
+
+## When to use it
+
+Your agent has to reach a screen behind a button, fill a field or check what is on screen without reading pixels. `box ui` lists what is on the simulator screen and taps, types and swipes in the app
+
+<span id="run" />
+
+## Run it
+
+```bash
+box ui describe
+```
+
+Each line is one element: its role, label, value and the ref `tap --id` takes. This is what box printed for [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT); the lines without a label are left out
+
+```text
+box: queue: job bj_Wgh5VhLfo5ld5SQm (ui, ios, $0.05/min) submitted
+[box] 19:21:38 launch com.swiftiedev.ToDos (appearance light)
+[box] 19:21:44 app screen ready (4s)
+[box] 19:22:02 ui describe rc=0
+box: bj_Wgh5VhLfo5ld5SQm succeeded, 120s billed, $0.10
+AXApplication "ToDos"
+AXGroup ref=Reminders
+AXButton "Add Section"
+AXHeading "Reminders"
+AXHeading "My Lists"
+AXStaticText "No Reminders"
+AXImage "Bulleted List In A Portrait Rectangle" ref=list.bullet.rectangle.portrait
+AXStaticText "Start adding reminders to see your list."
+AXButton "Add Reminder"
+AXGroup "Toolbar" ref=Toolbar
+```
+
+<Frame>
+  <img src="/images/docs-feature-ui.png" alt="The ToDos home screen box described: Reminders, My Lists, No Reminders and the Add Reminder button" style={{ maxWidth: "320px" }} />
+</Frame>
+
+The screen box saved with that job, made smaller for this page. Then tap an element by its label
+
+```bash
+box ui tap --label "Add Reminder"
+```
+
+```text
+box: queue: job bj_Ijt9MjfkE6ycfPwK (ui, ios, $0.05/min) submitted
+[box] 19:24:11 app screen ready (11s)
+[box] 19:24:19 ui tap rc=0
+[box] 19:24:21 screenshot box-out/screen.png
+box: bj_Ijt9MjfkE6ycfPwK succeeded, 120s billed, $0.10
+```
+
+## Commands
+
+- `box ui describe` lists the elements, `--tree` nests them under their parent, `--json` prints all fields
+- `box ui find TEXT` prints the one element whose label, value or ref contains TEXT
+- `box ui tap --label TEXT`, `--id REF` or a point `X Y`
+- `box ui type "text"` types into the focused field
+- `box ui swipe X1 Y1 X2 Y2`, `box ui button home` (or lock, side, siri)
+- `box ui screen out.png` saves a picture of the screen
+
+Start with [`box run`](/ios/run) to keep the app open between commands

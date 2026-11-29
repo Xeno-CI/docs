@@ -1,0 +1,45 @@
+---
+title: "Support"
+description: "From the terminal, for a refund, or by mail"
+icon: "life-buoy"
+---
+
+<span id="feedback" />
+
+## Tell us from the terminal
+
+The fastest way: a note goes to the box team with your last job attached, so we see what you saw
+
+```bash
+box feedback "the screenshot is black after the splash screen"
+box feedback --job bj_... "this build took 9 minutes"
+```
+
+Your agent can do the same with the MCP tool `report_problem`
+
+<span id="refund" />
+
+## A job failed on our side
+
+When a job ends with `box: looks like our side` (the machine failed, a time limit, a lost connection) or was charged wrong, ask for the charge back
+
+```bash
+box report bj_... --reason "the simulator never booted"
+box claims
+```
+
+`box claims` shows each report: refunded with the amount, or declined with the reason. Not for your app’s own compile errors or failing tests: [Why it failed](/ios/why) reads those
+
+## Mail
+
+[play@xenoci.com](mailto:play@xenoci.com). Put the job id (`bj_...`) in the mail if there is one
+
+<span id="status" />
+
+## Is box up
+
+[Status](https://xenoci.com/status) shows the build machines and recent incidents
+
+<Frame>
+  <img src="/images/docs-login.png" alt="The box sign-in page, where your account and its jobs start" style={{ maxWidth: "480px" }} />
+</Frame>

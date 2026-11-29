@@ -1,0 +1,78 @@
+---
+title: "box docs"
+description: "box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Linux, WSL or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit"
+icon: "house"
+sidebarTitle: "Introduction"
+---
+
+<Frame caption="box build, then box screenshot of the Tally example app, ending on the screen the job saved">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-hero-poster.webp" src="/media/docs/ios-hero.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="what" />
+
+## What box is
+
+box is a command line tool and an MCP server. Your agent runs `box build`, `box test` or `box screenshot` in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
+
+This is what one build of a small public app printed, from a Linux machine
+
+```text
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
+```
+
+<span id="who" />
+
+## Who it is for
+
+- You write an iOS or Android app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
+- You work on Linux, in WSL on Windows, or on a Mac you don’t want to fill with Xcode and simulators
+- You want your tests to pass on a Mac before you push, instead of waiting for CI
+
+<span id="works" />
+
+## What works today
+
+- Simulator builds, tests and screenshots of iOS apps: Xcode projects and workspaces, Swift packages, and the iOS side of Flutter, React Native and Expo
+- Keeping the app open on a simulator and driving it: tap, type, swipe, read the screen, watch it live in your browser
+- LLDB breakpoints with the stack and variables (`box debug`), web pages in Safari (`box web`), one shell command on the Mac (`box exec`)
+- An unsigned Release build for a device (`box build --device-build`)
+- Android apps on a Linux emulator, with the same commands and `--platform android`
+- Prepaid billing per started minute of build and test time, with $10 of credit at your first sign-in
+
+<span id="not-yet" />
+
+## What does not work yet
+
+- Windows without WSL
+- Picking an Xcode or iOS version
+- Physical iPhones (simulators only)
+- Team or organization accounts
+
+<span id="next" />
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install, sign in, build and get a screenshot in five steps
+  </Card>
+  <Card title="Install and sign in" icon="download" href="/ios/install">
+    Every way to install, sign in and connect your agent
+  </Card>
+  <Card title="Commands" icon="square-terminal" href="/reference/commands">
+    Everything box can do, one line each
+  </Card>
+  <Card title="Pricing" icon="wallet" href="/reference/pricing">
+    What a minute costs and what is free
+  </Card>
+</CardGroup>

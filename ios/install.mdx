@@ -1,0 +1,51 @@
+---
+title: "Install and sign in"
+description: "Install the CLI, sign in with GitHub, then connect your agents once per machine"
+icon: "download"
+---
+
+<Frame caption="Installing box 0.1.46 with one curl line, then box login printing its sign-in link (the code is hidden)">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-install-poster.webp" src="/media/docs/ios-install.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+## Install
+
+The easiest way is to paste one line into your agent. It installs box and walks you through the rest
+
+```bash
+Set up box with https://xenoci.com/setup
+```
+
+To install it yourself on Linux (x86_64, arm64) or a Mac with Apple silicon, run this. On Windows, run it inside WSL. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+<span id="login" />
+
+## Sign in
+
+box signs you in with your personal GitHub account. It only learns who you are and gets no access to your repositories or organizations
+
+```bash
+box login
+```
+
+It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. `box status` shows your account, balance, about how many iOS or Android build minutes it buys and the minutes used today. Your first sign-in with a GitHub account adds $10 (200 iOS build minutes) once
+
+<span id="connect" />
+
+## Connect your agent
+
+Run it once per machine. Your agents then know about box in every project
+
+```bash
+box setup
+```
+
+`box setup` installs the box skill for Claude Code and Codex, adds a short box section to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` and registers the MCP server for both. It writes nothing into your project. For Cursor, or to commit the notes for your team, run `box setup --project` in the repository. Your agent reads its own instructions at [xenoci.com/setup](https://xenoci.com/setup)
+
+The MCP server offers these tools
+
+`build``test``screenshot``run``debug``web``devices``exec``describe``find``tap``type``swipe``press_button``look``stop``report_problem``report_job``claims``status``why``ai``logs``usage``login``topup`

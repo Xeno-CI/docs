@@ -1,0 +1,77 @@
+---
+title: "Agents"
+description: "Connect Claude Code, Codex or Cursor to box"
+icon: "bot"
+sidebarTitle: "Overview"
+---
+
+box is made to be driven by a coding agent. Connect it once and Claude Code, Codex or Cursor build, test and screenshot your app through box
+
+<Frame caption="Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/agents-poster.webp" src="/media/docs/agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+<span id="easy" />
+
+## The easy way
+
+Paste this line into your agent. It installs box, signs you in and connects itself
+
+```bash
+Set up box with https://xenoci.com/setup
+```
+
+<span id="pick" />
+
+## Pick your agent
+
+<CardGroup cols={2}>
+  <Card title="Claude Code" icon="sparkles" href="/agents/claude-code">
+    box setup, the MCP server or the plugin
+  </Card>
+  <Card title="Codex" icon="code" href="/agents/codex">
+    box setup or codex mcp add
+  </Card>
+  <Card title="Cursor" icon="mouse-pointer-click" href="/agents/cursor">
+    A rule and the MCP server per repository
+  </Card>
+  <Card title="Cloud agents" icon="cloud" href="/agents/cloud">
+    No browser: an API key as BOX_API_KEY
+  </Card>
+</CardGroup>
+
+<span id="uses" />
+
+## What your agent uses
+
+<CardGroup cols={2}>
+  <Card title="MCP tools" icon="plug" href="/agents/mcp">
+    26 tools, from build to topup
+  </Card>
+  <Card title="Skills" icon="wrench" href="/agents/skills">
+    The box skill and the note box setup writes
+  </Card>
+  <Card title="Agent runbook" icon="file-text" href="/agents/runbook">
+    The step by step agent.md your agent follows
+  </Card>
+</CardGroup>
+
+<span id="result" />
+
+## What your agent gets back
+
+The `screenshot` tool runs the same job as this command and hands the agent the picture. The last lines of a real run
+
+```text
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-agents-screen.png" alt="The example app&#x27;s first screen, Hello from box with a counter, as box saved it from an iPhone simulator" style={{ maxWidth: "320px" }} />
+</Frame>

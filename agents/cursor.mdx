@@ -1,0 +1,61 @@
+---
+title: "Cursor"
+description: "A rule and the MCP server, per repository"
+icon: "mouse-pointer-click"
+---
+
+<span id="setup" />
+
+## Connect a repository
+
+Cursor keeps user rules only in its settings screen, not in a file, so box connects it per repository. From the repository root
+
+```bash
+box setup --project
+```
+
+```text
+$ box setup --project
+box: wrote ./CLAUDE.md
+box: wrote ./AGENTS.md
+box: wrote ./.claude/skills/box/SKILL.md
+box: wrote ./.agents/skills/box/SKILL.md
+box: wrote ./.cursor/rules/box.mdc
+box: next: claude mcp add box -- box mcp   /   codex mcp add box -- box mcp
+```
+
+`.cursor/rules/box.mdc` tells Cursor when to use box. Commit those files and everyone on the team, and every agent, finds box in that repository
+
+<span id="mcp" />
+
+## The MCP server
+
+Add box to `.cursor/mcp.json` in the repository (or `~/.cursor/mcp.json` for every project)
+
+```bash
+{
+  "mcpServers": {
+    "box": { "command": "box", "args": ["mcp"] }
+  }
+}
+```
+
+Without box installed, `npx -y @xenoci/box mcp` downloads the latest CLI and checks it against the server’s checksums first
+
+<span id="use" />
+
+## Then ask
+
+```text
+$ box screenshot screen.png
+box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+…
+[box] 19:21:40 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
+box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-agents-screen.png" alt="The picture box returned: Hello from box with a counter" style={{ maxWidth: "320px" }} />
+</Frame>
