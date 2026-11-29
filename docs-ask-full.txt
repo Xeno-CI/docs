@@ -46,7 +46,7 @@ $0.05 an iOS minute, $0.02 an Android minute, $10 of credit at your first sign-i
 
 XenoCI Box is a command line tool and an MCP server. Your agent runs box build, box test or box screenshot in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
 
-box build, then box screenshot of the Tally example app, ending on the screen the job saved
+Claude Code builds the Shelf example app on a real Mac with one box job and checks its first screen
 
 This is what one build of a small public app printed, from a Linux machine
 
@@ -132,7 +132,7 @@ cd TODOListMVVM
 box build
 ```
 
-box build, then box screenshot of the Tally example app, ending on the screen the job saved
+Claude Code builds the Shelf example app on a real Mac with one box job and checks its first screen
 
 ```
 box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
@@ -216,7 +216,7 @@ npm i -g --prefix ~/.local @xenoci/box
 npx -y @xenoci/box@latest <command>
 ```
 
-Installing box 0.1.46 with one curl line, then box login printing its sign-in link (the code is hidden)
+Installing box with one curl line in a clean home and checking the version
 
 Sign in
 
@@ -260,7 +260,7 @@ From the root of the project (the folder with the .xcodeproj, .xcworkspace, Pack
 box build
 ```
 
-box build sending the project and building it for the iOS simulator
+box build compiling the Shelf example app on a real Mac, no local Xcode
 
 XenoCI Box uploads only the files that changed, builds on the Mac and streams one line per step
 
@@ -354,7 +354,7 @@ When to use it.
 box test
 ```
 
-box test running the Tally unit and UI tests on a fresh simulator
+box test running Shelf's tests on a real Mac, with a screenshot
 
 ```
 box: queue: job bj_NWidfRUrt0Hz0o0a (test, ios, $0.05/min) submitted
@@ -403,12 +403,12 @@ box test --screenshot out.png
 ```
 box: test: running the tests on the simulator
 box: status: succeeded
-box: results: saved to ./.box/out/bj_19x_hL2PNV9uyDUY/ (destinations.txt, screen.png, test.log, test-summary.json, test.xcresult.zip)
-box: tests 1 passed, 0 failed
-box: bj_19x_hL2PNV9uyDUY succeeded, 60s billed, $0.05
+box: results: saved to ./.box/out/bj_HrUdpDTTNUz5Sfy0/ (destinations.txt, screen.png, test-summary.json, test.log, test.xcresult.zip)
+box: tests 3 passed, 0 failed
+box: bj_HrUdpDTTNUz5Sfy0 succeeded, 60s billed, $0.05
 ```
 
-The example app on an iPhone simulator after the tests: Hello from box, Count: 0, and the minus and Add buttons
+Shelf on an iPhone simulator after its 3 tests passed: the Library screen with five books
 
 This is out.png from that job, made smaller for this page
 
@@ -438,7 +438,7 @@ From the root of the git repository
 box setup --pre-push
 ```
 
-box setup --pre-push, then a git push stopped because a test fails
+A git push in the Shelf repo: the box pre-push hook runs box test first and the push goes through
 
 ```
 box: installed ./.git/hooks/pre-push
@@ -499,7 +499,7 @@ box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0")
 box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 ```
 
-A failing test: box prints the failing line and saves why.txt
+A Shelf test fails on box, the why.txt it saves names the file, line and cause, and the fix passes
 
 ```
 cat .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
@@ -564,7 +564,7 @@ BoxDemo keeps an archive script in scripts/archive.sh that makes an unsigned bui
 box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
 ```
 
-box exec running xcodebuild -showsdks on the Mac
+box exec running a command on the Mac
 
 ```
 box: queue: job bj_STF4GX2ZsG8dmBWM (exec, ios, $0.05/min) submitted
@@ -608,18 +608,20 @@ box screenshot shot.png
 
 The Tally example app as box screenshot saved it
 
-This is what box printed for the public example app SwiftieDev/SwiftUI-ToDos-App (MIT)
+This is what box printed for Shelf, a small SwiftUI reading app
 
 ```
-box: queue: job bj__qsH_OZzl_1nb7G8 (screenshot, ios, $0.05/min) submitted
-box: build: done in 22s
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
+box: build: done in 3s
 box: status: succeeded
-box: bj__qsH_OZzl_1nb7G8 succeeded, 120s billed, $0.10
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 ```
 
-The ToDos example app on an iPhone simulator: Reminders, My Lists and No Reminders, as box saved it
+Shelf's Library screen on an iPhone simulator: Good evening, Alex and five books with reading progress, as box saved it
 
 The picture box saved, made smaller for this page
+
+box screenshot saving Shelf's screen in dark mode and in another language
 
 ## Options (/ios/screenshot#options)
 
@@ -627,6 +629,10 @@ The picture box saved, made smaller for this page
 - --device "iPhone 17 Pro" for another simulator from box devices
 - --record also saves a video of the screen from launch to the picture, as screen.mp4
 - --compare last compares with the last screenshot that succeeded and saves a diff picture per changed screen
+
+Shelf in Korean, saved by box screenshot screenshots/iphone-17-pro-max-ko.png --device "iPhone 17 Pro Max" --locale ko_KR (job bj_yITUKcMh15Owix6B, 120 s billed, $0.10)
+
+Shelf's Library screen in Korean on an iPhone 17 Pro Max, as box saved it
 
 # iOS Run the app (/ios/run)
 box run builds the app and keeps it open on an iPhone simulator until you stop it
@@ -639,24 +645,23 @@ When to use it. You want the app to stay open after the build, so you can watch 
 box run --detach
 ```
 
-The live view of a box run session while items are added
+box run keeps Shelf open on a simulator; box ui saves the screen and lists its elements
 
---detach returns the job id right away so your agent can go on; without it box follows the log. This is what box printed for SwiftieDev/SwiftUI-ToDos-App (MIT); the Xcode lines between are left out
+--detach returns the job id right away so your agent can go on; without it box follows the log. This is what box printed for Shelf, a small SwiftUI reading app; the Xcode lines and the live view line between are left out
 
 ```
-box: queue: job bj_4Dp-laBEjRH8View (run, ios, $0.05/min) submitted
-box: live view: https://xenoci.com/live/bj_4Dp-laBEjRH8View (sign in with this GitHub account; it closes when the session ends)
-[box] 19:14:01 simulator boot C2224F16-C641-430A-9B04-01C206C62A10
-[box] BOX_BUILD_SECONDS=24 rc=0
-[box] 19:14:25 simulator ready (waited 0s)
-[box] 19:14:33 install com.swiftiedev.ToDos
-[box] 19:14:50 launch com.swiftiedev.ToDos (appearance light)
-[box] 19:15:11 BOX_SESSION_READY live view is on; it ends after 10 minutes without a screen change, 30 minutes in all, or box stop
+box: queue: job bj_GSq1Kg-IOiDUFmPW (run, ios, $0.05/min) submitted
+[box] 04:46:29 simulator boot C2224F16-C641-430A-9B04-01C206C62A10
+[box] BOX_BUILD_SECONDS=2 rc=0
+[box] 04:47:11 simulator ready (waited 40s)
+[box] 04:47:12 install com.example.shelf
+[box] 04:47:40 launch com.example.shelf (appearance light)
+[box] 04:48:13 BOX_SESSION_READY live view is on; it ends after 10 minutes without a screen change, 30 minutes in all, or box stop
 ```
 
 When BOX_SESSION_READY appears the app is open. Open the live view address while signed in with the same GitHub account to watch the simulator screen
 
-The ToDos example app open on an iPhone simulator, as box saved it
+Shelf open on an iPhone simulator: the Library screen with five books, as box saved it
 
 The first screen of the same app, saved by box screenshot, made smaller for this page
 
@@ -679,43 +684,39 @@ When to use it. Your agent has to reach a screen behind a button, fill a field o
 box ui describe
 ```
 
-box ui describe lists the screen, box ui tap --id add presses Add, box ui find shows 4 items
+box ui finds an element in Shelf, taps it and saves the new screen
 
-Each line is one element: its role, label, value and the ref tap --id takes. This is what box printed for SwiftieDev/SwiftUI-ToDos-App (MIT); the lines without a label are left out
-
-```
-box: queue: job bj_Wgh5VhLfo5ld5SQm (ui, ios, $0.05/min) submitted
-[box] 19:21:38 launch com.swiftiedev.ToDos (appearance light)
-[box] 19:21:44 app screen ready (4s)
-[box] 19:22:02 ui describe rc=0
-box: bj_Wgh5VhLfo5ld5SQm succeeded, 120s billed, $0.10
-AXApplication "ToDos"
-AXGroup ref=Reminders
-AXButton "Add Section"
-AXHeading "Reminders"
-AXHeading "My Lists"
-AXStaticText "No Reminders"
-AXImage "Bulleted List In A Portrait Rectangle" ref=list.bullet.rectangle.portrait
-AXStaticText "Start adding reminders to see your list."
-AXButton "Add Reminder"
-AXGroup "Toolbar" ref=Toolbar
-```
-
-The ToDos home screen box described: Reminders, My Lists, No Reminders and the Add Reminder button
-
-The screen box saved with that job, made smaller for this page. Then tap an element by its label
+Each line is one element: its role, label, value and the ref tap --id takes. This is what box printed for the Settings screen of Shelf, a small SwiftUI reading app, while box run kept it open; the lines without a label are left out
 
 ```
-box ui tap --label "Add Reminder"
+[box] 04:14:16 ui describe rc=0
+AXApplication "Shelf"
+AXGroup ref=Settings
+AXHeading "Settings"
+AXHeading "Profile"
+AXTextField value="Alex" ref=nameField
+AXIncrementor "Daily goal: 20 min" value="20"
+AXButton "Daily goal: 20 min, Decrement" value="20" ref=Decrement
+AXButton "Daily goal: 20 min, Increment" value="20" ref=Increment
+AXCheckBox "Reading reminders" value="1"
+AXButton "Save" ref=saveButton
+AXRadioButton "Library" ref=books.vertical
+AXRadioButton "Settings" ref=gearshape
+```
+
+Shelf's Settings screen box described: the name field, the daily goal stepper, Reading reminders and the Save button
+
+The screen box ui screen saved just before (job bj_ldfsv-0mqXzKonvX), made smaller for this page. Then tap an element by its ref
+
+```
+box ui tap --id saveButton
 ```
 
 ```
-box: queue: job bj_Ijt9MjfkE6ycfPwK (ui, ios, $0.05/min) submitted
-[box] 19:24:11 app screen ready (11s)
-[box] 19:24:19 ui tap rc=0
-[box] 19:24:21 screenshot box-out/screen.png
-box: bj_Ijt9MjfkE6ycfPwK succeeded, 120s billed, $0.10
+[box] 04:15:21 ui tap rc=0
 ```
+
+While box run keeps the app open, box ui jobs use that session: 78 of the 79 box ui jobs behind this page's examples were 0 s billed
 
 ## Commands (/ios/ui#commands)
 
@@ -739,7 +740,7 @@ When to use it. A value is wrong and the log does not say why. XenoCI Box launch
 box debug --break HomeView.swift:21
 ```
 
-box debug stopping at a breakpoint in TallyApp.swift and printing a variable
+box debug stopping Shelf at a breakpoint and printing a variable
 
 Name the file without its folder. This is what box printed for SwiftieDev/SwiftUI-ToDos-App (MIT), stopping in the home screen's body when the app first draws it
 
@@ -1201,19 +1202,19 @@ The short setup steps your agent follows
 
 The screenshot tool runs the same job as this command and hands the agent the picture. The last lines of a real run
 
-Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP
+Claude Code asked in plain English: it reads box help and runs one box job
 
 ```
 $ box screenshot screen.png
-box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
 …
-[box] 19:21:40 screenshot box-out/screen.png
+[box] 04:30:27 screenshot box-out/screen.png
 box: status: succeeded
-box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
-box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 ```
 
-The example app&#x27;s first screen, Hello from box with a counter, as box saved it from an iPhone simulator
+The picture box returned: the Shelf example app's screen on an iPhone simulator
 
 # Claude Code (/agents/claude-code)
 One command connects Claude Code in every project
@@ -1265,19 +1266,19 @@ Then ask
 
 In your app project, ask for what you want: *build it and show me the first screen*. Claude Code calls the box tools and shows you the picture
 
-Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP
+Claude Code asked in plain English: it reads box help and runs one box job
 
 ```
 $ box screenshot screen.png
-box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
 …
-[box] 19:21:40 screenshot box-out/screen.png
+[box] 04:30:27 screenshot box-out/screen.png
 box: status: succeeded
-box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
-box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 ```
 
-The picture Claude Code got back from box: Hello from box with a counter
+The picture box returned: the Shelf example app's screen on an iPhone simulator
 
 # Codex (/agents/codex)
 One command connects Codex in every project
@@ -1374,15 +1375,15 @@ Then ask
 
 ```
 $ box screenshot screen.png
-box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
 …
-[box] 19:21:40 screenshot box-out/screen.png
+[box] 04:30:27 screenshot box-out/screen.png
 box: status: succeeded
-box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
-box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 ```
 
-The picture box returned: Hello from box with a counter
+The picture box returned: the Shelf example app's screen on an iPhone simulator
 
 # Cloud agents (/agents/cloud)
 No browser, no box login: an API key in the environment
@@ -1423,15 +1424,15 @@ The same as on your machine
 
 ```
 $ box screenshot screen.png
-box: queue: job bj_M0e9kfQmt9bDowhN (screenshot, ios, $0.05/min) submitted
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
 …
-[box] 19:21:40 screenshot box-out/screen.png
+[box] 04:30:27 screenshot box-out/screen.png
 box: status: succeeded
-box: results: saved to ./.box/out/bj_M0e9kfQmt9bDowhN/ (build.log, screen.png)
-box: bj_M0e9kfQmt9bDowhN succeeded, 120s billed, $0.10
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 ```
 
-The picture box returned to the agent: Hello from box with a counter
+The picture box returned: the Shelf example app's screen on an iPhone simulator
 
 # MCP tools (/agents/mcp)
 The 26 tools of box mcp
@@ -1443,7 +1444,7 @@ box mcp
 npx -y @xenoci/box mcp
 ```
 
-Claude Code asked to build the app and show a screenshot: it calls box build and box screenshot over MCP
+Claude Code asked in plain English: it reads box help and runs one box job
 
 ## The tools (/agents/mcp#the-tools)
 
@@ -1479,7 +1480,7 @@ What box mcp 0.1.46 answered to tools/list, in that order, with the first line o
 
 Job tools take platform (ios or android) like --platform. topup only makes a link: the tool tells the agent to ask you first
 
-A picture the screenshot tool returned: Hello from box with a counter
+The picture box returned: the Shelf example app's screen on an iPhone simulator
 
 # Skills (/agents/skills)
 What box setup writes so your agent knows when to use box
@@ -1516,7 +1517,7 @@ claude plugin marketplace add Xeno-CI/box-cli
 
 Check box status and sign in, build with --dry-run first, test and screenshot, open the app with box run and drive it with box ui, read exit codes (1: fix the app; 3: box’s side, do not retry in a loop), and use BOX_API_KEY in cloud agents. Running box setup again brings an old skill up to date
 
-The picture an agent got after following the skill: Hello from box with a counter
+The picture box returned: the Shelf example app's screen on an iPhone simulator
 
 # Agent runbook (/agents/runbook)
 The setup steps your agent follows, as plain markdown
