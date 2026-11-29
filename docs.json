@@ -1,12 +1,25 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "XenoCI box",
-  "description": "box runs the iOS and Android builds, tests and screenshots of your coding agent on real machines",
+  "name": "XenoCI Box",
+  "description": "XenoCI Box runs the iOS and Android builds, tests and screenshots of your coding agent on real machines",
   "colors": {
-    "primary": "#2563EB",
-    "light": "#60A5FA",
-    "dark": "#1D4ED8"
+    "primary": "#393C00",
+    "light": "#393C00",
+    "dark": "#393C00"
+  },
+  "appearance": {
+    "default": "light",
+    "strict": true
+  },
+  "background": {
+    "color": {
+      "light": "#F5F5F5",
+      "dark": "#F5F5F5"
+    }
+  },
+  "fonts": {
+    "family": "IBM Plex Sans"
   },
   "favicon": "/favicon.svg",
   "icons": {
@@ -14,7 +27,7 @@
   },
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg",
+    "dark": "/logo/light.svg",
     "href": "https://xenoci.com"
   },
   "navigation": {
@@ -181,11 +194,12 @@
     }
   },
   "search": {
-    "prompt": "Search the box docs"
+    "prompt": "Search the XenoCI Box docs"
   },
   "seo": {
     "metatags": {
-      "og:image": "/og.png"
+      "og:image": "/og.png",
+      "canonical": "https://docs.xenoci.com"
     },
     "indexing": "navigable"
   },
@@ -229,12 +243,37 @@
   },
   "redirects": [
     {
+      "source": "/docs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/quickstart",
+      "destination": "/quickstart",
+      "permanent": true
+    },
+    {
       "source": "/install",
       "destination": "/ios/install",
       "permanent": true
     },
     {
+      "source": "/docs/install",
+      "destination": "/ios/install",
+      "permanent": true
+    },
+    {
+      "source": "/docs/agents",
+      "destination": "/agents",
+      "permanent": true
+    },
+    {
       "source": "/build",
+      "destination": "/ios/build",
+      "permanent": true
+    },
+    {
+      "source": "/docs/build",
       "destination": "/ios/build",
       "permanent": true
     },
@@ -244,7 +283,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/test",
+      "destination": "/ios/test",
+      "permanent": true
+    },
+    {
       "source": "/pre-push",
+      "destination": "/ios/pre-push",
+      "permanent": true
+    },
+    {
+      "source": "/docs/pre-push",
       "destination": "/ios/pre-push",
       "permanent": true
     },
@@ -254,7 +303,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/exec",
+      "destination": "/ios/exec",
+      "permanent": true
+    },
+    {
       "source": "/why",
+      "destination": "/ios/why",
+      "permanent": true
+    },
+    {
+      "source": "/docs/why",
       "destination": "/ios/why",
       "permanent": true
     },
@@ -264,7 +323,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/screenshot",
+      "destination": "/ios/screenshot",
+      "permanent": true
+    },
+    {
       "source": "/run",
+      "destination": "/ios/run",
+      "permanent": true
+    },
+    {
+      "source": "/docs/run",
       "destination": "/ios/run",
       "permanent": true
     },
@@ -274,7 +343,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/ui",
+      "destination": "/ios/ui",
+      "permanent": true
+    },
+    {
       "source": "/debug",
+      "destination": "/ios/debug",
+      "permanent": true
+    },
+    {
+      "source": "/docs/debug",
       "destination": "/ios/debug",
       "permanent": true
     },
@@ -284,7 +363,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/web",
+      "destination": "/ios/web",
+      "permanent": true
+    },
+    {
       "source": "/android",
+      "destination": "/android/quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/docs/android",
       "destination": "/android/quickstart",
       "permanent": true
     },
@@ -294,7 +383,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/commands",
+      "destination": "/reference/commands",
+      "permanent": true
+    },
+    {
       "source": "/exit-codes",
+      "destination": "/reference/exit-codes",
+      "permanent": true
+    },
+    {
+      "source": "/docs/exit-codes",
       "destination": "/reference/exit-codes",
       "permanent": true
     },
@@ -304,7 +403,17 @@
       "permanent": true
     },
     {
+      "source": "/docs/what-gets-sent",
+      "destination": "/reference/what-gets-sent",
+      "permanent": true
+    },
+    {
       "source": "/pricing",
+      "destination": "/reference/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/docs/pricing",
       "destination": "/reference/pricing",
       "permanent": true
     },
@@ -314,8 +423,8 @@
       "permanent": true
     },
     {
-      "source": "/docs",
-      "destination": "/",
+      "source": "/docs/not-available-yet",
+      "destination": "/reference/not-available-yet",
       "permanent": true
     },
     {
