@@ -28,317 +28,160 @@
     "href": "https://xenoci.com"
   },
   "navigation": {
-    "languages": [
+    "tabs": [
       {
-        "language": "en",
-        "default": true,
-        "tabs": [
+        "tab": "iOS",
+        "icon": "apple",
+        "groups": [
           {
-            "tab": "iOS",
-            "icon": "apple",
-            "groups": [
-              {
-                "group": "Get started",
-                "pages": [
-                  "index",
-                  "quickstart",
-                  "ios/install"
-                ]
-              },
-              {
-                "group": "Build and test",
-                "pages": [
-                  "ios/build",
-                  "ios/test",
-                  "ios/pre-push",
-                  "ios/why",
-                  "ios/exec"
-                ]
-              },
-              {
-                "group": "Drive the app",
-                "pages": [
-                  "ios/screenshot",
-                  "ios/run",
-                  "ios/ui",
-                  "ios/debug",
-                  "ios/web"
-                ]
-              }
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart",
+              "ios/install"
             ]
           },
           {
-            "tab": "Android",
-            "icon": "android",
-            "groups": [
-              {
-                "group": "Get started",
-                "pages": [
-                  "android/quickstart"
-                ]
-              },
-              {
-                "group": "Build and test",
-                "pages": [
-                  "android/build",
-                  "android/test",
-                  "android/exec"
-                ]
-              },
-              {
-                "group": "Drive the app",
-                "pages": [
-                  "android/screenshot",
-                  "android/run"
-                ]
-              }
+            "group": "Build and test",
+            "pages": [
+              "ios/build",
+              "ios/test",
+              "ios/pre-push",
+              "ios/why",
+              "ios/exec"
             ]
           },
           {
-            "tab": "Agents",
-            "icon": "robot",
-            "groups": [
-              {
-                "group": "Connect your agent",
-                "pages": [
-                  "agents",
-                  "agents/claude-code",
-                  "agents/codex",
-                  "agents/cursor",
-                  "agents/cloud"
-                ]
-              },
-              {
-                "group": "What your agent uses",
-                "pages": [
-                  "agents/mcp",
-                  "agents/skills",
-                  "agents/runbook"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Reference",
-            "icon": "book",
-            "groups": [
-              {
-                "group": "Reference",
-                "pages": [
-                  "reference/commands",
-                  "reference/exit-codes",
-                  "reference/what-gets-sent",
-                  "reference/pricing",
-                  "reference/not-available-yet",
-                  "support"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Guides",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "Guides",
-                "pages": [
-                  "guides/index",
-                  "guides/agent-simulator-screenshots",
-                  "guides/build-ios-from-linux",
-                  "guides/cut-macos-minutes",
-                  "guides/expo-ios-without-eas",
-                  "guides/flutter-ios-from-windows",
-                  "guides/lldb-from-a-sandbox",
-                  "guides/xcodebuild-not-found",
-                  "guides/xctest-without-a-mac"
-                ]
-              }
+            "group": "Drive the app",
+            "pages": [
+              "ios/screenshot",
+              "ios/run",
+              "ios/ui",
+              "ios/debug",
+              "ios/web"
             ]
           }
-        ],
-        "global": {
-          "anchors": [
-            {
-              "anchor": "Status",
-              "icon": "signal-bars",
-              "href": "https://xenoci.com/status"
-            },
-            {
-              "anchor": "Pricing",
-              "icon": "dollar-sign",
-              "href": "/reference/pricing"
-            },
-            {
-              "anchor": "Agent setup",
-              "icon": "square-terminal",
-              "href": "https://xenoci.com/setup"
-            },
-            {
-              "anchor": "Support",
-              "icon": "bell-concierge",
-              "href": "/support"
-            }
-          ]
-        }
+        ]
       },
       {
-        "language": "ko",
-        "tabs": [
+        "tab": "Android",
+        "icon": "android",
+        "groups": [
           {
-            "tab": "iOS",
-            "icon": "apple",
-            "groups": [
-              {
-                "group": "시작하기",
-                "pages": [
-                  "ko/index",
-                  "ko/quickstart",
-                  "ko/ios/install"
-                ]
-              },
-              {
-                "group": "빌드와 시험",
-                "pages": [
-                  "ko/ios/build",
-                  "ko/ios/test",
-                  "ko/ios/pre-push",
-                  "ko/ios/why",
-                  "ko/ios/exec"
-                ]
-              },
-              {
-                "group": "앱 다루기",
-                "pages": [
-                  "ko/ios/screenshot",
-                  "ko/ios/run",
-                  "ko/ios/ui",
-                  "ko/ios/debug",
-                  "ko/ios/web"
-                ]
-              }
+            "group": "Get started",
+            "pages": [
+              "android/quickstart"
             ]
           },
           {
-            "tab": "Android",
-            "icon": "android",
-            "groups": [
-              {
-                "group": "시작하기",
-                "pages": [
-                  "ko/android/quickstart"
-                ]
-              },
-              {
-                "group": "빌드와 시험",
-                "pages": [
-                  "ko/android/build",
-                  "ko/android/test",
-                  "ko/android/exec"
-                ]
-              },
-              {
-                "group": "앱 다루기",
-                "pages": [
-                  "ko/android/screenshot",
-                  "ko/android/run"
-                ]
-              }
+            "group": "Build and test",
+            "pages": [
+              "android/build",
+              "android/test",
+              "android/exec"
             ]
           },
           {
-            "tab": "에이전트",
-            "icon": "robot",
-            "groups": [
-              {
-                "group": "에이전트 연결",
-                "pages": [
-                  "ko/agents",
-                  "ko/agents/claude-code",
-                  "ko/agents/codex",
-                  "ko/agents/cursor",
-                  "ko/agents/cloud"
-                ]
-              },
-              {
-                "group": "에이전트가 쓰는 것",
-                "pages": [
-                  "ko/agents/mcp",
-                  "ko/agents/skills",
-                  "ko/agents/runbook"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "참고",
-            "icon": "book",
-            "groups": [
-              {
-                "group": "참고",
-                "pages": [
-                  "ko/reference/commands",
-                  "ko/reference/exit-codes",
-                  "ko/reference/what-gets-sent",
-                  "ko/reference/pricing",
-                  "ko/reference/not-available-yet",
-                  "ko/support"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "가이드",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "가이드",
-                "pages": [
-                  "ko/guides/index",
-                  "ko/guides/agent-simulator-screenshots",
-                  "ko/guides/build-ios-from-linux",
-                  "ko/guides/cut-macos-minutes",
-                  "ko/guides/expo-ios-without-eas",
-                  "ko/guides/flutter-ios-from-windows",
-                  "ko/guides/lldb-from-a-sandbox",
-                  "ko/guides/xcodebuild-not-found",
-                  "ko/guides/xctest-without-a-mac"
-                ]
-              }
+            "group": "Drive the app",
+            "pages": [
+              "android/screenshot",
+              "android/run"
             ]
           }
-        ],
-        "global": {
-          "anchors": [
-            {
-              "anchor": "상태",
-              "icon": "signal-bars",
-              "href": "https://xenoci.com/status"
-            },
-            {
-              "anchor": "가격",
-              "icon": "dollar-sign",
-              "href": "/ko/reference/pricing"
-            },
-            {
-              "anchor": "에이전트 설정",
-              "icon": "square-terminal",
-              "href": "https://xenoci.com/setup"
-            },
-            {
-              "anchor": "지원",
-              "icon": "bell-concierge",
-              "href": "/ko/support"
-            }
-          ]
-        }
+        ]
+      },
+      {
+        "tab": "Agents",
+        "icon": "robot",
+        "groups": [
+          {
+            "group": "Connect your agent",
+            "pages": [
+              "agents",
+              "agents/claude-code",
+              "agents/codex",
+              "agents/cursor",
+              "agents/cloud"
+            ]
+          },
+          {
+            "group": "What your agent uses",
+            "pages": [
+              "agents/mcp",
+              "agents/skills",
+              "agents/runbook"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/commands",
+              "reference/exit-codes",
+              "reference/what-gets-sent",
+              "reference/pricing",
+              "reference/not-available-yet",
+              "support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/index",
+              "guides/agent-simulator-screenshots",
+              "guides/build-ios-from-linux",
+              "guides/cut-macos-minutes",
+              "guides/expo-ios-without-eas",
+              "guides/flutter-ios-from-windows",
+              "guides/lldb-from-a-sandbox",
+              "guides/xcodebuild-not-found",
+              "guides/xctest-without-a-mac"
+            ]
+          }
+        ]
       }
-    ]
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Status",
+          "icon": "signal-bars",
+          "href": "https://xenoci.com/status"
+        },
+        {
+          "anchor": "Pricing",
+          "icon": "dollar-sign",
+          "href": "/reference/pricing"
+        },
+        {
+          "anchor": "Agent setup",
+          "icon": "square-terminal",
+          "href": "/setup"
+        },
+        {
+          "anchor": "Support",
+          "icon": "bell-concierge",
+          "href": "/support"
+        }
+      ]
+    }
   },
   "navbar": {
     "primary": {
       "type": "button",
       "label": "Agent setup",
-      "href": "https://xenoci.com/setup"
+      "href": "/setup"
     }
   },
   "search": {
