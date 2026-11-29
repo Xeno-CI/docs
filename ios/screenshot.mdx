@@ -23,20 +23,24 @@ box screenshot shot.png
   <img src="/media/docs/ios-screenshot.webp" alt="The Tally example app as box screenshot saved it" />
 </Frame>
 
-This is what box printed for the public example app [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT)
+This is what box printed for Shelf, a small SwiftUI reading app
 
 ```text
-box: queue: job bj__qsH_OZzl_1nb7G8 (screenshot, ios, $0.05/min) submitted
-box: build: done in 22s
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
+box: build: done in 3s
 box: status: succeeded
-box: bj__qsH_OZzl_1nb7G8 succeeded, 120s billed, $0.10
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 ```
 
 <Frame>
-  <img src="/images/docs-feature-screenshot.png" alt="The ToDos example app on an iPhone simulator: Reminders, My Lists and No Reminders, as box saved it" style={{ maxWidth: "320px" }} />
+  <img src="/images/docs-shelf-library.png" alt="Shelf's Library screen on an iPhone simulator: Good evening, Alex and five books with reading progress, as box saved it" style={{ maxWidth: "320px" }} />
 </Frame>
 
 The picture box saved, made smaller for this page
+
+<Frame caption="box screenshot saving Shelf's screen in dark mode and in another language">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-screenshot-poster.webp" src="/media/docs/shelf-screenshot.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
 
 ## Options
 
@@ -44,3 +48,9 @@ The picture box saved, made smaller for this page
 - `--device "iPhone 17 Pro"` for another simulator from `box devices`
 - `--record` also saves a video of the screen from launch to the picture, as `screen.mp4`
 - `--compare last` compares with the last screenshot that succeeded and saves a diff picture per changed screen
+
+Shelf in Korean, saved by `box screenshot screenshots/iphone-17-pro-max-ko.png --device "iPhone 17 Pro Max" --locale ko_KR` (job `bj_yITUKcMh15Owix6B`, 120 s billed, $0.10)
+
+<Frame>
+  <img src="/images/docs-shelf-library-ko.png" alt="Shelf's Library screen in Korean on an iPhone 17 Pro Max, as box saved it" style={{ maxWidth: "320px" }} />
+</Frame>

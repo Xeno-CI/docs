@@ -19,27 +19,26 @@ sidebarTitle: "Keep the app open"
 box run --detach
 ```
 
-<Frame caption="The live view of a box run session while items are added">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-run-poster.webp" src="/media/docs/ios-run.mp4" width="1280" height="712" style={{ width: "100%", height: "auto" }} />
+<Frame caption="box run keeps Shelf open on a simulator; box ui saves the screen and lists its elements">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-run-poster.webp" src="/media/docs/shelf-run.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
-`--detach` returns the job id right away so your agent can go on; without it box follows the log. This is what box printed for [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT); the Xcode lines between are left out
+`--detach` returns the job id right away so your agent can go on; without it box follows the log. This is what box printed for Shelf, a small SwiftUI reading app; the Xcode lines and the live view line between are left out
 
 ```text
-box: queue: job bj_4Dp-laBEjRH8View (run, ios, $0.05/min) submitted
-box: live view: https://xenoci.com/live/bj_4Dp-laBEjRH8View (sign in with this GitHub account; it closes when the session ends)
-[box] 19:14:01 simulator boot C2224F16-C641-430A-9B04-01C206C62A10
-[box] BOX_BUILD_SECONDS=24 rc=0
-[box] 19:14:25 simulator ready (waited 0s)
-[box] 19:14:33 install com.swiftiedev.ToDos
-[box] 19:14:50 launch com.swiftiedev.ToDos (appearance light)
-[box] 19:15:11 BOX_SESSION_READY live view is on; it ends after 10 minutes without a screen change, 30 minutes in all, or box stop
+box: queue: job bj_GSq1Kg-IOiDUFmPW (run, ios, $0.05/min) submitted
+[box] 04:46:29 simulator boot C2224F16-C641-430A-9B04-01C206C62A10
+[box] BOX_BUILD_SECONDS=2 rc=0
+[box] 04:47:11 simulator ready (waited 40s)
+[box] 04:47:12 install com.example.shelf
+[box] 04:47:40 launch com.example.shelf (appearance light)
+[box] 04:48:13 BOX_SESSION_READY live view is on; it ends after 10 minutes without a screen change, 30 minutes in all, or box stop
 ```
 
 When `BOX_SESSION_READY` appears the app is open. Open the live view address while signed in with the same GitHub account to watch the simulator screen
 
 <Frame>
-  <img src="/images/docs-feature-screenshot.png" alt="The ToDos example app open on an iPhone simulator, as box saved it" style={{ maxWidth: "320px" }} />
+  <img src="/images/docs-shelf-library.png" alt="Shelf open on an iPhone simulator: the Library screen with five books, as box saved it" style={{ maxWidth: "320px" }} />
 </Frame>
 
 The first screen of the same app, saved by `box screenshot`, made smaller for this page

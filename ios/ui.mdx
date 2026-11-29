@@ -19,47 +19,43 @@ sidebarTitle: "Tap and type in the app"
 box ui describe
 ```
 
-<Frame caption="box ui describe lists the screen, box ui tap --id add presses Add, box ui find shows 4 items">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-ui-poster.webp" src="/media/docs/ios-ui.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+<Frame caption="box ui finds an element in Shelf, taps it and saves the new screen">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-ui-poster.webp" src="/media/docs/shelf-ui.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
-Each line is one element: its role, label, value and the ref `tap --id` takes. This is what box printed for [SwiftieDev/SwiftUI-ToDos-App](https://github.com/SwiftieDev/SwiftUI-ToDos-App) (MIT); the lines without a label are left out
+Each line is one element: its role, label, value and the ref `tap --id` takes. This is what box printed for the Settings screen of Shelf, a small SwiftUI reading app, while `box run` kept it open; the lines without a label are left out
 
 ```text
-box: queue: job bj_Wgh5VhLfo5ld5SQm (ui, ios, $0.05/min) submitted
-[box] 19:21:38 launch com.swiftiedev.ToDos (appearance light)
-[box] 19:21:44 app screen ready (4s)
-[box] 19:22:02 ui describe rc=0
-box: bj_Wgh5VhLfo5ld5SQm succeeded, 120s billed, $0.10
-AXApplication "ToDos"
-AXGroup ref=Reminders
-AXButton "Add Section"
-AXHeading "Reminders"
-AXHeading "My Lists"
-AXStaticText "No Reminders"
-AXImage "Bulleted List In A Portrait Rectangle" ref=list.bullet.rectangle.portrait
-AXStaticText "Start adding reminders to see your list."
-AXButton "Add Reminder"
-AXGroup "Toolbar" ref=Toolbar
+[box] 04:14:16 ui describe rc=0
+AXApplication "Shelf"
+AXGroup ref=Settings
+AXHeading "Settings"
+AXHeading "Profile"
+AXTextField value="Alex" ref=nameField
+AXIncrementor "Daily goal: 20 min" value="20"
+AXButton "Daily goal: 20 min, Decrement" value="20" ref=Decrement
+AXButton "Daily goal: 20 min, Increment" value="20" ref=Increment
+AXCheckBox "Reading reminders" value="1"
+AXButton "Save" ref=saveButton
+AXRadioButton "Library" ref=books.vertical
+AXRadioButton "Settings" ref=gearshape
 ```
 
 <Frame>
-  <img src="/images/docs-feature-ui.png" alt="The ToDos home screen box described: Reminders, My Lists, No Reminders and the Add Reminder button" style={{ maxWidth: "320px" }} />
+  <img src="/images/docs-shelf-settings.png" alt="Shelf's Settings screen box described: the name field, the daily goal stepper, Reading reminders and the Save button" style={{ maxWidth: "320px" }} />
 </Frame>
 
-The screen box saved with that job, made smaller for this page. Then tap an element by its label
+The screen `box ui screen` saved just before (job `bj_ldfsv-0mqXzKonvX`), made smaller for this page. Then tap an element by its ref
 
 ```bash
-box ui tap --label "Add Reminder"
+box ui tap --id saveButton
 ```
 
 ```text
-box: queue: job bj_Ijt9MjfkE6ycfPwK (ui, ios, $0.05/min) submitted
-[box] 19:24:11 app screen ready (11s)
-[box] 19:24:19 ui tap rc=0
-[box] 19:24:21 screenshot box-out/screen.png
-box: bj_Ijt9MjfkE6ycfPwK succeeded, 120s billed, $0.10
+[box] 04:15:21 ui tap rc=0
 ```
+
+While `box run` keeps the app open, `box ui` jobs use that session: 78 of the 79 `box ui` jobs behind this page's examples were 0 s billed
 
 ## Commands
 
