@@ -32,6 +32,8 @@ The user asked you to install XenoCI Box. Each step below is one shell command; 
   Exit 4 (`You are not signed in`): run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. Keep re-running `--wait` until it prints `signed in as`, up to 10 times; never end your turn while the link is still good. Each time it times out (`still waiting for sign-in`, exit 4; on box 0.1.47 `not signed in yet after`), show the user the link again first. If you must stop, tell the user: "After you sign in, just say 'done'." From box 0.1.47 a plain `box login` on a machine with no browser (a container, CI box, cloud sandbox) also prints the link at once; on 0.1.46 keep `--no-browser`, or it sits until `--timeout` first.
 
   Success: `box: signed in as <github-login>`.
+
+  A cloud agent (Claude Code on the web, Codex cloud, Cursor background agents) loses this sign-in when its session ends. There, ask the user once to follow [Cloud agents](https://docs.xenoci.com/agents/cloud): they make a key with `box key create`, save it as the `BOX_API_KEY` secret in the agent's environment settings and add the install line to its setup script. Never ask for the key in the chat.
   </Step>
   <Step title="Connect">
   Run: `box setup`
