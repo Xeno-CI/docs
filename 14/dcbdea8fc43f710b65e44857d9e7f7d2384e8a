@@ -1,0 +1,16 @@
+reference/exit-codes.mdx
+  h_e90f0321dd544b 15-16,40,44
+setup.mdx
+  h_e90f0321dd544b 12,19,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14dcbdea8fc43f710b65e44857d9e7f7d2384e8a",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
