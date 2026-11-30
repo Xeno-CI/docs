@@ -17,29 +17,30 @@ The user's request is your go-ahead to run every step yourself. Works on Linux, 
 - Never use `sudo`.
 - Exit code 3: show the message to the user; never retry it in a loop.
 - Never pay or top up for the user; ask once, they decide.
+- Read each command's output, not just its exit code: `box` writes to stderr as well as stdout, and some shells keep only one of them.
 
 <Steps>
   <Step title="Install">
-  Run: `npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box --version`. No Node: `curl -fsSL https://xenoci.com/install.sh | sh` instead. Claude Code or Codex can add the plugin instead: `claude plugin marketplace add Xeno-CI/box-cli` then `claude plugin install box@xenoci`
+  Run: `npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box --version`. No Node: `curl -fsSL https://xenoci.com/install.sh | sh` instead, then run the `export PATH=...` line that script prints (it does not change your shell). Claude Code or Codex can add the plugin instead: `claude plugin marketplace add Xeno-CI/box-cli` then `claude plugin install box@xenoci`
 
-  Success: `box <version>`. Exit 2 means an unsupported OS or CPU (native Windows, Intel Mac): tell the user and stop. Exit 3: run it once more.
+  Success: `box <version>`. Exit 2 means an unsupported OS or CPU (native Windows, Intel Mac): tell the user and stop. Exit 3: run it once more. `box: command not found` means the `export PATH` line has not run in this shell yet.
   </Step>
   <Step title="Sign in">
   Run: `box status`. Exit 0 with a `login` line means already signed in: go to the next step.
 
-  Otherwise run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. If it times out with the link still good, run the `--wait` again.
+  Otherwise run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. If it times out with the link still good, run the `--wait` again. On a machine with no browser (a container, CI, a cloud sandbox) a plain `box login` returns the link at once instead of waiting, so either command works there.
 
   Success: `box: signed in as <github-login>`.
   </Step>
   <Step title="Connect">
   Run: `box setup`
 
-  Success: `box: mcp claude ...` and `box: mcp codex ...` lines say `added` or `kept` (`skipped` means that agent is not installed). MCP tools appear after the agent restarts; keep using the CLI until then.
+  Success: a `box: mcp claude ...` and a `box: mcp codex ...` line, each saying `added` or `kept` (`skipped` means that agent is not installed; the line prints the command to run once it is). MCP tools appear after the agent restarts; keep using the CLI until then.
   </Step>
   <Step title="First build">
-  In the app's project root, run `box build --dry-run`, check no secret file is listed, then `box build` (Android: add `--platform android`).
+  Run it from the root of an app project, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build` (Android: add `--platform android`). No app yet: use the public example in [Quickstart](https://docs.xenoci.com/quickstart) (`git clone https://github.com/barreiro-max/TODOListMVVM`), or point at a project with `--workspace path/App.xcodeproj`.
 
-  Success: a line `box: <id> succeeded, <n>s billed` and exit 0. Exit 1: fix the compile errors it lists and build again. On failure read `.box/out/<job>/why.txt`.
+  Success: a line `box: <id> succeeded, <n>s billed` and exit 0. Exit 1: fix the compile errors it lists and build again. Exit 2 in an empty folder means there was no app project to build; nothing was uploaded or billed. On failure read `.box/out/<job>/why.txt`.
   </Step>
   <Step title="Report">
   Tell the user in one message: the signed-in GitHub login, the `balance` line from `box status`, and the job id with its result.
