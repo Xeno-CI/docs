@@ -132,7 +132,7 @@ cd TODOListMVVM
 box build
 ```
 
-Claude Code builds the TODOListMVVM example app on a real Mac with one box job and checks its first screen
+Claude Code builds an example app on a real Mac with one box job and checks its first screen. Your own run builds TODOListMVVM from the commands above
 
 ```
 box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
