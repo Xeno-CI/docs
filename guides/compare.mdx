@@ -14,7 +14,7 @@ A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simu
 | What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac (iOS) or a Linux emulator (Android); results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
 | How it bills | Per started minute of build and test time: $0.05 iOS, $0.02 Android, prepaid | Per minute, rounded up to the whole minute: $0.062 for macOS 3-core or 4-core (M1 or Intel) | Per build after included credit: iOS $2 medium worker, $4 large worker | MacStadium: monthly or annual subscription. AWS EC2 Mac: per second with a 24-hour minimum allocation period |
 | Starts from your agent | Yes, one CLI and an MCP server for Claude Code, Codex and Cursor | Through a pushed workflow | Through the eas CLI | You connect to the machine and set it up |
-| Source | [Pricing](/reference/pricing) | [GitHub docs](https://docs.github.com/en/billing/reference/actions-runner-pricing) | [expo.dev/pricing](https://expo.dev/pricing) | [macstadium.com/pricing](https://www.macstadium.com/pricing), [aws.amazon.com/ec2/instance-types/mac](https://aws.amazon.com/ec2/instance-types/mac/) |
+| Source | [Pricing](/reference/pricing) | [GitHub docs](https://docs.github.com/en/billing/reference/actions-runner-pricing) | [Expo usage-based pricing](https://docs.expo.dev/billing/usage-based-pricing/), [expo.dev/pricing](https://expo.dev/pricing) | [macstadium.com/pricing](https://www.macstadium.com/pricing), [aws.amazon.com/ec2/instance-types/mac](https://aws.amazon.com/ec2/instance-types/mac/) |
 
 ## XenoCI Box
 
@@ -32,7 +32,7 @@ A good fit when the build should run on every push in CI. To keep failing change
 
 ## Expo Build (formerly EAS Build)
 
-{/* source: https://expo.dev/pricing fetched 2026-11-30 */}
+{/* sources: per-build prices https://docs.expo.dev/billing/usage-based-pricing/, plan price and credit https://expo.dev/pricing, fetched 2026-11-30 */}
 
 Expo lists usage-based iOS builds at $2 per build on a medium worker and $4 on a large worker, after a plan's included credit. The Starter plan is $19 per month with $45 of build credit. Expo states that the low-priority queue on its entry plan can wait 90+ minutes at peak times. Source: [Expo Services pricing](https://expo.dev/pricing).
 
