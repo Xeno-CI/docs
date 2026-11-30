@@ -9,13 +9,14 @@ icon: "square-terminal"
 This page is the setup runbook your coding agent reads. Paste `Set up XenoCI Box with https://docs.xenoci.com/setup` into your agent and it runs these steps.
 </Note>
 
-The user's request is your go-ahead to run every step yourself. Works on Linux, WSL and Apple silicon Macs. If output matches no line here, show it to the user and stop.
+The user asked you to install XenoCI Box. Each step below is one shell command; show the user what you run. Works on Linux, WSL and Apple silicon Macs. If output matches no line here, show it to the user and stop.
 
 ## Rules
 
 - Never ask for a token, code or password in the chat.
 - Never use `sudo`.
 - Exit code 3: show the message to the user; never retry it in a loop.
+- Exit code 4: not signed in yet. Go on with the Sign in step; it is not an error. (box 0.1.47 and older exit 3 for `You are not signed in`; treat that one the same way.)
 - Never pay or top up for the user; ask once, they decide.
 - Read each command's output, not just its exit code: `box` writes to stderr as well as stdout, and some shells keep only one of them.
 
@@ -28,7 +29,7 @@ The user's request is your go-ahead to run every step yourself. Works on Linux, 
   <Step title="Sign in">
   Run: `box status`. Exit 0 with a `login` line means already signed in: go to the next step.
 
-  Otherwise run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. If it times out with the link still good, run the `--wait` again. From box 0.1.47 a plain `box login` on a machine with no browser (a container, CI box, cloud sandbox) also prints the link at once; on 0.1.46 keep `--no-browser`, or it sits until `--timeout` first.
+  Exit 4 (`You are not signed in`): run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. Keep re-running `--wait` until it prints `signed in as`, up to 10 times; never end your turn while the link is still good. Each time it times out (`still waiting for sign-in`, exit 4; on box 0.1.47 `not signed in yet after`), show the user the link again first. If you must stop, tell the user: "After you sign in, just say 'done'." From box 0.1.47 a plain `box login` on a machine with no browser (a container, CI box, cloud sandbox) also prints the link at once; on 0.1.46 keep `--no-browser`, or it sits until `--timeout` first.
 
   Success: `box: signed in as <github-login>`.
   </Step>
