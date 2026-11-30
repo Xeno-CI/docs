@@ -39,7 +39,7 @@ jobs:
       - name: Check the index before committing it
         run: |
           python3 - <<'PY'
-          import json, pathlib
+          import json, pathlib, re
           data = json.loads(pathlib.Path('docs-ask-index.json').read_text(encoding='utf-8'))
           rows = data.get('r') or []
           assert data.get('v') == 1, 'v must be 1'
@@ -49,7 +49,10 @@ jobs:
           pages = {r['u'] for r in rows}
           print(f'{len(pages)} pages, {len(rows)} passages')
           full = pathlib.Path('docs-ask-full.txt').read_text(encoding='utf-8')
-          assert sum(line.startswith('# ') for line in full.splitlines()) == len(pages), 'docs-ask-full.txt misses a page'
+          # A page starts with '# Title (/path)' (scripts/docs_ask_index.py); a '# ' line inside a page's code block
+          # (what-gets-sent's .boxignore example, PR #17) is not a page.
+          heads = [line for line in full.splitlines() if re.fullmatch(r'# .+ \(/[^ ()]*\)', line)]
+          assert len(heads) == len(pages), f'docs-ask-full.txt has {len(heads)} pages, the index {len(pages)}'
           print(f'docs-ask-full.txt: {len(full)} characters')
           PY
 
