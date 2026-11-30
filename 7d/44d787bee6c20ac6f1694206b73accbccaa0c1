@@ -1,0 +1,20 @@
+docs-ask-full.txt
+  h_e90f0321dd544b 119-120,123,135,171,231
+docs-ask-index.json
+  h_e90f0321dd544b 1
+ios/install.mdx
+  h_e90f0321dd544b 63
+quickstart.mdx
+  h_e90f0321dd544b 57-58,62,77,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7d44d787bee6c20ac6f1694206b73accbccaa0c1",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
