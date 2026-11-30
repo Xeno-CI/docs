@@ -30,6 +30,8 @@ XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it
 
 A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
 
+When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is held from your balance, and one more minute at a time while it runs. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
+
 <CardGroup cols={2}>
   <Card title="A 5 minute iOS build" icon="hammer">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.25"}</div>
