@@ -24,6 +24,20 @@ XenoCI Box sends your project folder to the Mac so it can build it. This page is
 - `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `.swiftpm`, `xcuserdata`, `.DS_Store`, `.box` (your job results) and `box-out`
 - Your environment variables, keychain, signing files outside the folder and anything else on your machine
 
+<span id="include" />
+
+## Send a file `.gitignore` leaves out
+
+A generated file the build needs but git ignores (a generated API client, a local `.xcconfig`) goes when a `.boxignore` line starting with `!` names it. The line wins over `.gitignore` for box only; git still ignores the file. `.env` files stay out even then
+
+```text
+# .boxignore
+!Generated/
+!Config/Local.xcconfig
+```
+
+`box build --dry-run` then lists those files
+
 A single file over 512 MiB, or more than 200,000 files, stops the job before upload with a message to add them to `.gitignore` or `.boxignore`
 
 <span id="check" />

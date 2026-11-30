@@ -31,6 +31,8 @@ The user's request is your go-ahead to run every step yourself. Works on Linux, 
   Otherwise run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. If it times out with the link still good, run the `--wait` again. From box 0.1.47 a plain `box login` on a machine with no browser (a container, CI box, cloud sandbox) also prints the link at once; on 0.1.46 keep `--no-browser`, or it sits until `--timeout` first.
 
   Success: `box: signed in as <github-login>`.
+
+  A cloud agent (Claude Code on the web, Codex cloud, Cursor background agents) loses this sign-in when its session ends. There, ask the user once to follow [Cloud agents](https://docs.xenoci.com/agents/cloud): they make a key with `box key create`, save it as the `BOX_API_KEY` secret in the agent's environment settings and add the install line to its setup script. Never ask for the key in the chat.
   </Step>
   <Step title="Connect">
   Run: `box setup`
