@@ -807,8 +807,8 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
 - --wait-for "#app" waits for a CSS selector before the pictures
 
-# Android emulator quickstart (/android/quickstart)
-The same commands as iOS, with --platform android
+# Android emulator for coding agents (/android/quickstart)
+Give Claude Code, Codex or Cursor an Android emulator: box builds, tests and screenshots your Android app on a Linux emulator with the same commands as iOS, plus --platform android
 
 XenoCI Box builds, tests and screenshots Android apps on a Linux Android emulator with the same commands as iOS. Add --platform android, or let box find settings.gradle or gradlew in your project
 
@@ -1216,8 +1216,8 @@ box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 
 The picture box returned: the Shelf example app's screen on an iPhone simulator
 
-# Claude Code (/agents/claude-code)
-One command connects Claude Code in every project
+# Claude Code with an iOS simulator and Android emulator (/agents/claude-code)
+One command connects Claude Code in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac and on an Android emulator
 
 Connect it once
 
@@ -1280,8 +1280,8 @@ box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 
 The picture box returned: the Shelf example app's screen on an iPhone simulator
 
-# Codex (/agents/codex)
-One command connects Codex in every project
+# Codex with an iOS simulator and Android emulator (/agents/codex)
+One command connects Codex in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac and on an Android emulator
 
 Connect it once
 
@@ -1334,8 +1334,8 @@ box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 
 The example app the tests ran against: Hello from box with a counter
 
-# Cursor (/agents/cursor)
-A rule and the MCP server, per repository
+# Cursor with an iOS simulator and Android emulator (/agents/cursor)
+A rule and the MCP server per repository let Cursor build, test and screenshot your app on an iOS simulator on a real Mac and on an Android emulator
 
 Connect a repository
 
@@ -2120,17 +2120,64 @@ The box sign-in page, where your account and its jobs start
 # Guides (/guides)
 Step by step guides for building, testing and debugging iOS apps from Linux, Windows or a cloud agent
 
-Take iOS simulator screenshots from Codex or Cursor
-Build an iOS app from Linux with Claude Code
+box vs GitHub Actions macOS runners vs Expo Build vs hosted Macs
+iOS simulator screenshots from Claude Code, Codex or Cursor
+iOS build on Linux with Claude Code, Codex or Cursor
 Cut GitHub Actions macOS minutes with a test before you push
 Build an Expo iOS app without waiting in the build queue
 Test a Flutter iOS app from Windows
 Debug an iOS app with LLDB from a cloud sandbox
 Fix &quot;xcodebuild: command not found&quot; on Linux CI
-Run XCTest without a Mac
+Xcode without a Mac: run xcodebuild and XCTest from Linux
 
-# Take iOS simulator screenshots from Codex or Cursor (/guides/agent-simulator-screenshots)
-Codex and Cursor run on Linux, where there is no iOS simulator to take a picture of. box launches the app on a simulator on a real Mac and saves the picture next to the project.
+# box vs GitHub Actions macOS runners vs Expo Build vs hosted Macs (/guides/compare)
+Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub-hosted macOS runners, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page.
+
+A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simulator, so the build and the tests have to run on a Mac somewhere. These are the common ways to do that and how each one bills, as each provider states it.
+
+| | XenoCI Box | GitHub-hosted macOS runner | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
+| What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac (iOS) or a Linux emulator (Android); results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
+| How it bills | Per started minute of build and test time: $0.05 iOS, $0.02 Android, prepaid | Per minute, rounded up to the whole minute: $0.062 for macOS 3-core or 4-core (M1 or Intel) | Per build after included credit: iOS $2 medium worker, $4 large worker | MacStadium: monthly or annual subscription. AWS EC2 Mac: per second with a 24-hour minimum allocation period |
+| Starts from your agent | Yes, one CLI and an MCP server for Claude Code, Codex and Cursor | Through a pushed workflow | Through the eas CLI | You connect to the machine and set it up |
+| Source | Pricing | GitHub docs | expo.dev/pricing | macstadium.com/pricing, aws.amazon.com/ec2/instance-types/mac |
+
+## XenoCI Box (/guides/compare#xenoci-box)
+
+box runs your build and tests on a real Mac and returns the log, the test result with file and line, and screenshots into the same agent session. It is prepaid: $0.05 per started minute of build and test time on iOS and $0.02 on Android. Upload, queue time and machine start are not billed. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See Pricing.
+
+## GitHub-hosted macOS runners (/guides/compare#github-hosted-macos-runners)
+
+GitHub lists $0.062 per minute for a macOS 3-core or 4-core (M1 or Intel) runner, $0.077 for macOS 12-core and $0.102 for macOS 5-core (M2 Pro), against $0.006 for Linux 2-core (x64). GitHub rounds each job up to the nearest whole minute. Source: Actions runner pricing.
+
+A good fit when the build should run on every push in CI. To keep failing changes off the runner, see Cut GitHub Actions macOS minutes.
+
+## Expo Build (formerly EAS Build) (/guides/compare#expo-build-formerly-eas-build)
+
+Expo lists usage-based iOS builds at $2 per build on a medium worker and $4 on a large worker, after a plan's included credit. The Starter plan is $19 per month with $45 of build credit. Expo states that the low-priority queue on its entry plan can wait 90+ minutes at peak times. Source: Expo Services pricing.
+
+A good fit for Expo apps that also use Expo Submit and Expo Update. For the build step alone, see Build an Expo iOS app without waiting in the build queue.
+
+## Dedicated hosted Macs (/guides/compare#dedicated-hosted-macs)
+
+MacStadium offers dedicated Mac hardware with root access, billed as a fixed monthly or annual subscription paid in advance; its page lists no per-minute price. Source: macstadium.com/pricing.
+
+AWS bills EC2 Mac instances per second with a 24-hour minimum allocation period, which AWS states is to comply with the Apple macOS Software License Agreement. Source: Amazon EC2 Mac instances.
+
+A good fit when you want a whole machine you manage, kept on all day.
+
+## Which to pick (/guides/compare#which-to-pick)
+
+- Your agent works on Linux and needs a build, a test run or a screenshot now: box
+- Every push should build in CI: a GitHub-hosted macOS runner
+- An Expo app that also ships through Expo Submit and Expo Update: Expo Build
+- You need a Mac kept on all day under your own control: a dedicated hosted Mac
+
+Prices change. Each number on this page links to the page it came from, read on 2026-11-30.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# iOS simulator screenshots from Claude Code, Codex or Cursor (/guides/agent-simulator-screenshots)
+Claude Code, Codex and Cursor often run on Linux, where there is no iOS simulator to take a picture of. box launches the app on a simulator on a real Mac and saves the picture next to the project.
 
 ## Run it (/guides/agent-simulator-screenshots#run-it)
 
@@ -2158,8 +2205,8 @@ Taking the screenshot in Xcode needs a Mac. GitHub-hosted macOS runners cost 10 
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
-# Build an iOS app from Linux with Claude Code (/guides/build-ios-from-linux)
-Claude Code on Linux has no Xcode, so an iOS build stops before it starts. box runs the build on a real Mac and streams the log back into the same session.
+# iOS build on Linux with Claude Code, Codex or Cursor (/guides/build-ios-from-linux)
+An iOS build on Linux stops because there is no Xcode. box runs the build on a real Mac for Claude Code, Codex or Cursor and streams the log back into the same session.
 
 ## Run it (/guides/build-ios-from-linux#run-it)
 
@@ -2309,6 +2356,7 @@ Debugging in Xcode needs a Mac. GitHub-hosted macOS runners cost 10 times the Li
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Fix "xcodebuild: command not found" on Linux CI (/guides/xcodebuild-not-found)
+xcodebuild ships with Xcode, and Xcode only runs on a Mac, so Linux CI says command not found. box runs the same xcodebuild on a real Mac and returns the log.
 
 xcodebuild ships with Xcode, and Xcode only runs on a Mac. On a Linux machine the shell says so directly:
 
@@ -2350,8 +2398,8 @@ GitHub-hosted macOS runners include Xcode and cost 10 times the Linux per-minute
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
-# Run XCTest without a Mac (/guides/xctest-without-a-mac)
-XCTest runs inside the iOS simulator, and the simulator only runs on a Mac. From Linux the test command fails before a single test starts. box runs the tests on a simulator on a real Mac.
+# Xcode without a Mac: run xcodebuild and XCTest from Linux (/guides/xctest-without-a-mac)
+No Mac on your desk? box runs your Xcode build and XCTest on a simulator on a real Mac and returns the results to Linux, WSL or a cloud agent. From Linux alone the test command fails before a single test starts.
 
 ## Run it (/guides/xctest-without-a-mac#run-it)
 
