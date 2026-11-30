@@ -116,11 +116,11 @@ A sign-in page opens with the code your terminal shows. Press Continue with GitH
 The box sign-in page: the code from the terminal and a Continue with GitHub button
 
 ```
-box: signed in as hyeonsuju33-ops
-box: balance $2.21 (about 44 iOS or 110 Android build minutes)
+box: signed in as your-github-login
+box: balance $10.00 (about 200 iOS or 500 Android build minutes)
 ```
 
-That account had used part of its credit. Your first sign-in with a GitHub account adds $10
+Your first sign-in adds $10 of credit, good for 1 year (once per GitHub account). That is about 200 iOS minutes or 500 Android minutes.
 
 Run your first build
 
@@ -132,7 +132,7 @@ cd TODOListMVVM
 box build
 ```
 
-Claude Code builds the Shelf example app on a real Mac with one box job and checks its first screen
+Claude Code builds the TODOListMVVM example app on a real Mac with one box job and checks its first screen
 
 ```
 box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
@@ -168,7 +168,7 @@ box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
 ```
 
 The file box saved, made smaller for this page
-The example app&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator
+TODOListMVVM&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator
 
 Add --dark or --locale ja for dark mode or another language
 
@@ -228,7 +228,7 @@ box login
 
 It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. box status shows your account, balance, about how many iOS or Android build minutes it buys and the minutes used today
 
-Your first sign-in with a GitHub account adds $10 (200 iOS build minutes) once
+Your first sign-in adds $10 of credit, good for 1 year (once per GitHub account). That is about 200 iOS minutes or 500 Android minutes.
 
 Connect your agent
 
