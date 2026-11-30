@@ -1,0 +1,34 @@
+agents/claude-code.mdx
+  h_e90f0321dd544b 2-3
+agents/codex.mdx
+  h_e90f0321dd544b 2-3
+agents/cursor.mdx
+  h_e90f0321dd544b 2-3
+android/quickstart.mdx
+  h_e90f0321dd544b 2-3
+docs.json
+  h_e90f0321dd544b 142
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 2-3
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 2-3
+guides/compare.mdx
+  h_e90f0321dd544b 1-61
+guides/index.mdx
+  h_e90f0321dd544b 8-10,16
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 3
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "773c0d5cbc8e8e42ca2dfe483b4789a94867c8a0",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

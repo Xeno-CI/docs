@@ -1,0 +1,32 @@
+agents.mdx
+  h_e90f0321dd544b 67,69,71-72,76
+agents/claude-code.mdx
+  h_e90f0321dd544b 70,72,74-75,79
+agents/cloud.mdx
+  h_e90f0321dd544b 56,58,60-61,65
+agents/cursor.mdx
+  h_e90f0321dd544b 52,54,56-57,61
+agents/mcp.mdx
+  h_e90f0321dd544b 57
+agents/skills.mdx
+  h_e90f0321dd544b 48
+ios/run.mdx
+  h_e90f0321dd544b 26,29-35,41
+ios/screenshot.mdx
+  h_e90f0321dd544b 26,29-30,32,36,47-52
+ios/test.mdx
+  h_e90f0321dd544b 84-86,90
+ios/ui.mdx
+  h_e90f0321dd544b 26,29-41,45,48,51,55,58-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9d2fb434998f8d779a4221827b9438d4c82e97e2",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+ios/install.mdx
+  h_e90f0321dd544b 12,23
+quickstart.mdx
+  h_e90f0321dd544b 19
+reference/not-available-yet.mdx
+  h_e90f0321dd544b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b26cd6fb21892d1ad3367672b49a49f2c96e9800",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
