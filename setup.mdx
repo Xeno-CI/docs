@@ -28,7 +28,7 @@ The user's request is your go-ahead to run every step yourself. Works on Linux, 
   <Step title="Sign in">
   Run: `box status`. Exit 0 with a `login` line means already signed in: go to the next step.
 
-  Otherwise run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. If it times out with the link still good, run the `--wait` again. Keep `--no-browser`: a container, CI box or cloud sandbox has no browser, so a plain `box login` there can sit until `--timeout` before it prints the link.
+  Otherwise run `box login --no-browser`, show the user the printed `https://xenoci.com/login?code=...` link in one message, then run `box login --no-browser --wait`. If it times out with the link still good, run the `--wait` again. From box 0.1.47 a plain `box login` on a machine with no browser (a container, CI box, cloud sandbox) also prints the link at once; on 0.1.46 keep `--no-browser`, or it sits until `--timeout` first.
 
   Success: `box: signed in as <github-login>`.
   </Step>
