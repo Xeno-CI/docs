@@ -1,0 +1,40 @@
+---
+title: "Codemagic and Bitrise alternatives for iOS builds"
+description: "Compare hosted CI choices when you need iOS builds from Linux, Windows or an agent, with per-minute Mac jobs and an existing GitHub Actions workflow."
+icon: "book-open"
+---
+
+Codemagic and Bitrise provide hosted CI for mobile projects. If you want a short path from a Linux or Windows project to an iOS build, box runs documented build, test and screenshot commands on a Mac, or runs a GitHub Actions job on its Mac runner.
+
+This is a workflow option rather than a feature comparison. Check each provider's current plan and project requirements before choosing where to run a full release pipeline.
+
+## Run an iOS build from Linux
+
+Install box and sign in, then run commands from your project folder:
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+box build
+box test
+```
+
+On Windows, install from PowerShell using the command on [Install](/ios/install). Box returns logs and job outputs in `.box/out/<job>/`.
+
+## Keep CI in GitHub Actions
+
+Connect your account with `box ci connect --personal` or `box ci connect --org`, then set the workflow job to:
+
+```yaml
+runs-on: xenoci
+```
+
+The workflow keeps its build and test steps. See [GitHub Actions](/ci/github).
+
+## Check the cost and concurrency
+
+Box is prepaid with no subscription. iOS jobs cost $0.05 per started minute. Your first GitHub sign-in adds $10 of credit valid for 1 year. Up to 2 CI jobs run at once per account, with additional jobs waiting in the CI provider queue.
+
+Related: [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Build iOS from Linux](/guides/build-ios-from-linux), [Pricing](/reference/pricing), [CI on Macs](/ci).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-codemagic-bitrise-alternative).
