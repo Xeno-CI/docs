@@ -420,7 +420,7 @@ Job bj_19x_hL2PNV9uyDUY on the production Mac: 60 s billed, $0.05
 box test --only-testing BoxDemoTests/BoxDemoTests/testAddition
 ```
 
-When the test runner never started on the Mac (a simulator problem on our side), box exits with 3, not 1: your code did not fail
+When the tests never started on the Mac (a simulator problem on our side), box exits with 3, not 1: your code did not fail
 
 # Test before every push (/ios/pre-push)
 box setup --pre-push adds a git hook to one repository, so every git push runs box test first and stops when the tests fail
@@ -1032,7 +1032,7 @@ Projects:
 ------------------------------------------------------------
 Root project 'JetLagged'
 ------------------------------------------------------------
-Location: /home/runner/xenoci-box-android/src
+Location: /home/<user>/xenoci-box-android/src
 Project hierarchy:
 Root project 'JetLagged'
 \--- Project ':app'
@@ -2135,7 +2135,7 @@ The box sign-in page, where your account and its jobs start
 # Guides (/guides)
 Step by step guides for building, testing and debugging iOS apps from Linux, Windows or a cloud agent
 
-box vs GitHub Actions macOS runners vs Expo Build vs hosted Macs
+box vs GitHub Actions macOS vs Expo Build vs hosted Macs
 iOS simulator screenshots from Claude Code, Codex or Cursor
 iOS build on Linux with Claude Code, Codex or Cursor
 Cut GitHub Actions macOS minutes with a test before you push
@@ -2145,12 +2145,12 @@ Debug an iOS app with LLDB from a cloud sandbox
 Fix &quot;xcodebuild: command not found&quot; on Linux CI
 Xcode without a Mac: run xcodebuild and XCTest from Linux
 
-# box vs GitHub Actions macOS runners vs Expo Build vs hosted Macs (/guides/compare)
-Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub-hosted macOS runners, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page.
+# box vs GitHub Actions macOS vs Expo Build vs hosted Macs (/guides/compare)
+Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub Actions macOS machines, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page.
 
 A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simulator, so the build and the tests have to run on a Mac somewhere. These are the common ways to do that and how each one bills, as each provider states it.
 
-| | XenoCI Box | GitHub-hosted macOS runner | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
+| | XenoCI Box | GitHub Actions macOS machine | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
 | What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac (iOS) or a Linux emulator (Android); results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
 | How it bills | Per started minute of build and test time: $0.05 iOS, $0.02 Android, prepaid | Per minute, rounded up to the whole minute: $0.062 for macOS 3-core or 4-core (M1 or Intel) | Per build after included credit: iOS $2 medium worker, $4 large worker | MacStadium: monthly or annual subscription. AWS EC2 Mac: per second with a 24-hour minimum allocation period |
 | Starts from your agent | Yes, one CLI and an MCP server for Claude Code, Codex and Cursor | Through a pushed workflow | Through the eas CLI | You connect to the machine and set it up |
@@ -2160,11 +2160,11 @@ A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simu
 
 box runs your build and tests on a real Mac and returns the log, the test result with file and line, and screenshots into the same agent session. It is prepaid: $0.05 per started minute of build and test time on iOS and $0.02 on Android. Upload, queue time and machine start are not billed. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See Pricing.
 
-## GitHub-hosted macOS runners (/guides/compare#github-hosted-macos-runners)
+## GitHub Actions macOS machines (/guides/compare#github-actions-macos-machines)
 
-GitHub lists $0.062 per minute for a macOS 3-core or 4-core (M1 or Intel) runner, $0.077 for macOS 12-core and $0.102 for macOS 5-core (M2 Pro), against $0.006 for Linux 2-core (x64). GitHub rounds each job up to the nearest whole minute. Source: Actions runner pricing.
+GitHub lists $0.062 per minute for macOS 3-core or 4-core (M1 or Intel), $0.077 for macOS 12-core and $0.102 for macOS 5-core (M2 Pro), against $0.006 for Linux 2-core (x64). GitHub rounds each job up to the nearest whole minute. Source: GitHub Actions billing.
 
-A good fit when the build should run on every push in CI. To keep failing changes off the runner, see Cut GitHub Actions macOS minutes.
+A good fit when the build should run on every push in CI. To keep failing changes off GitHub's Macs, see Cut GitHub Actions macOS minutes.
 
 ## Expo Build (formerly EAS Build) (/guides/compare#expo-build-formerly-eas-build)
 
@@ -2183,7 +2183,7 @@ A good fit when you want a whole machine you manage, kept on all day.
 ## Which to pick (/guides/compare#which-to-pick)
 
 - Your agent works on Linux and needs a build, a test run or a screenshot now: box
-- Every push should build in CI: a GitHub-hosted macOS runner
+- Every push should build in CI: a GitHub Actions macOS machine
 - An Expo app that also ships through Expo Submit and Expo Update: Expo Build
 - You need a Mac kept on all day under your own control: a dedicated hosted Mac
 
@@ -2216,7 +2216,7 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 
 ## How else people do this (/guides/agent-simulator-screenshots#how-else-people-do-this)
 
-Taking the screenshot in Xcode needs a Mac. GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing) and are built for a workflow file, not for an agent that wants one picture.
+Taking the screenshot in Xcode needs a Mac. GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing) and are built for a workflow file, not for an agent that wants one picture.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2245,12 +2245,12 @@ $0.05 per minute of build and test time on iOS, every started minute. Upload, qu
 
 ## How else people do this (/guides/build-ios-from-linux#how-else-people-do-this)
 
-GitHub-hosted macOS runners are billed at 10 times the per-minute rate of Linux runners (https://docs.github.com/en/billing/reference/actions-runner-pricing). box charges for the minutes the build spends on the Mac, not for a runner that stays up between jobs.
+GitHub Actions bills macOS minutes at 10 times the Linux per-minute rate (GitHub Actions billing). box charges for the minutes the build spends on the Mac, not for a machine that stays up between jobs.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Cut GitHub Actions macOS minutes with a test before you push (/guides/cut-macos-minutes)
-GitHub bills macOS minutes at 10 times the Linux rate (https://docs.github.com/en/billing/reference/actions-runner-pricing), and an agent that pushes on every change spends those minutes on builds that fail. Running the tests before the push means a failing change never reaches the runner.
+GitHub bills macOS minutes at 10 times the Linux rate (https://docs.github.com/billing/managing-billing-for-github-actions), and an agent that pushes on every change spends those minutes on builds that fail. Running the tests before the push means a failing change never reaches CI.
 
 ## Run it (/guides/cut-macos-minutes#run-it)
 
@@ -2280,7 +2280,7 @@ $0.05 per minute of build and test time on iOS, every started minute, and only w
 
 ## How else people do this (/guides/cut-macos-minutes#how-else-people-do-this)
 
-GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing). A pre-push test does not replace the runner. It stops failed pushes from using it.
+GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing). A pre-push test does not replace CI. It stops failed pushes from using it.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2329,7 +2329,7 @@ $0.05 per minute of build and test time on iOS, every started minute. The minute
 
 ## How else people do this (/guides/flutter-ios-from-windows#how-else-people-do-this)
 
-Codemagic prices its macOS build minutes at $0.095 a minute for a Mac mini M2 and $0.114 a minute for a Mac mini M4 (https://codemagic.io/pricing/). GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+Codemagic prices its macOS build minutes at $0.095 to $0.114 a minute depending on the machine (https://codemagic.io/pricing/). GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2366,7 +2366,7 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 
 ## How else people do this (/guides/lldb-from-a-sandbox#how-else-people-do-this)
 
-Debugging in Xcode needs a Mac. GitHub-hosted macOS runners cost 10 times the Linux per-minute rate and do not give you an LLDB session (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+Debugging in Xcode needs a Mac. GitHub Actions macOS machines cost 10 times the Linux per-minute rate and do not give you an LLDB session (GitHub Actions billing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2409,7 +2409,7 @@ $0.05 per minute of build and test time on iOS, every started minute. A job that
 
 ## How else people do this (/guides/xcodebuild-not-found#how-else-people-do-this)
 
-GitHub-hosted macOS runners include Xcode and cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+GitHub Actions macOS machines include Xcode and cost 10 times the Linux per-minute rate (GitHub Actions billing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2440,149 +2440,121 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 
 ## How else people do this (/guides/xctest-without-a-mac#how-else-people-do-this)
 
-Xcode Cloud runs tests on Apple's Macs and is billed in compute hours (https://developer.apple.com/xcode-cloud/). GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
+Xcode Cloud runs tests on Apple's Macs and is billed in compute hours (https://developer.apple.com/xcode-cloud/). GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Terms of Service (/about/terms-of-service)
 
-These Terms set out the conditions for using the XenoCI Runner service operated by IDEALAB (the "Company") (a service that runs GitHub Actions jobs on the Company's Mac mini M4 machines, the "Service"). They also set out the conditions for the top-up and refund of XenoCI Credits.
+These Terms set out the conditions for using XenoCI Box, run by IDEALAB (the "Company"): box.xenoci.com and the box command line tool, which run your app's build, test, screenshot and debug jobs on Macs the Company operates (the "Service"). They also set out the conditions for topping up and refunding XenoCI Credits. The box Terms of Service give the details of jobs, prices and AI features, and apply together with these Terms.
 
 ## Article 1 (Service) (/about/terms-of-service#article-1-service)
 
-① For each job, the Company creates a new macOS virtual machine (VM) and runs the job sent by the Member. When the job ends, the Company deletes that VM and the code, secrets, and files in it.
+① The Service runs each job you send in its own macOS virtual machine (VM) and returns the log, test results and outputs. When the job ends, the Company deletes that VM.
 
-② The Company operates the Mac hardware and does not hand it over to the Member. The Member is provided with a service that runs build and test jobs.
+② The Company operates the Mac hardware and does not hand it over to you. You are provided with a service that runs build and test jobs.
 
-## Article 2 (Organization Accounts) (/about/terms-of-service#article-2-organization-accounts)
+## Article 2 (Account) (/about/terms-of-service#article-2-account)
 
-① The Service is used only with GitHub Organization accounts. The XenoCI GitHub App cannot be installed on a personal GitHub account, and jobs from personal accounts are not started.
+① You sign in to the Service with your personal GitHub account. Organization accounts are not accepted.
 
-② The Member logs in with a GitHub account, and the GitHub Organization on which the XenoCI GitHub App is installed becomes the organization in the console.
-
-③ The Member sends jobs by entering the XenoCI runner label in runs-on of the workflow, and views the organization's job status, logs, usage, and balance in the console.
+② One person may have one account. Everything run with your box token is charged to your account.
 
 ## Article 3 (Fees) (/about/terms-of-service#article-3-fees)
 
-① Runner fees are as displayed on the Service pricing page (https://runner.xenoci.com/pricing) (VAT included). If the fees change, the Company will give advance notice on that page and give notice under Article 11.
+① Fees are as shown on the pricing page (VAT included). If the fees change, the Company gives notice on that page and under Article 10.
 
-② Charged time runs from when VM preparation is complete and the job starts until the job ends, and each started minute counts as 1 minute. For example, a job that runs for 10 seconds counts as 1 minute, and a job that runs for 1 minute and 1 second counts as 2 minutes. Time spent on intake, queuing, and VM preparation is not charged.
+② Charged time runs from when the job starts on the Mac until it ends, and each started minute counts as 1 minute. Upload, queue time and Mac start are not charged.
 
-③ Jobs that fail due to a failure on the Company's side are not charged, and if a charge has already been deducted, that amount is returned to the balance.
+③ Jobs that fail because of a problem on the Company's side are not charged, and if a charge was already deducted, that amount is returned to the balance.
 
-④ There are no monthly fees, base fees, or minimum commitments.
+④ There are no monthly fees, base fees or minimum commitments.
 
 ## Article 4 (XenoCI Credits and Prepaid Top-up) (/about/terms-of-service#article-4-xenoci-credits-and-prepaid-top-up)
 
-① The Service is used only with XenoCI Credits topped up in advance (the "credits"). Credits are denominated in US dollars (USD) and are used only in the Company's services (runner, review, box, and so on). They cannot be transferred to another person or exchanged for cash. Credits are not refundable after payment (Article 8).
+① The Service is used only with XenoCI Credits topped up in advance (the "credits"). Credits are in US dollars (USD), are used only in the Company's services, and cannot be transferred to another person or exchanged for cash. Credits are credited to your account immediately on payment and are not refundable after payment (Article 7).
 
-② Top-ups are made by the owner of the GitHub Organization through the payment gateway's payment window on the console's billing screen. The Member pays the amount of credits being topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same regardless of the payment method, and the Company charges no other fees.
+② You top up through the payment gateway's payment window on box.xenoci.com. You pay the amount of credits topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same for every payment method, and the Company charges no other fees.
 
-③ For domestic cards and simple payment (Toss Payments), the payment amount is converted into Korean won at the Export-Import Bank of Korea base exchange rate applicable at the time of payment (as published on the business day immediately before the payment date) (rounded to the nearest won) and paid in Korean won. PayPal payments are made in dollars. The Company offers prepaid top-ups only and does not store cards or make automatic or deferred payments. If the Member does not top up, no amount is charged.
+③ For Korean cards and simple payment (Toss Payments), the payment amount is converted into Korean won at the Export-Import Bank of Korea base exchange rate (published on the business day before the payment date, rounded to the nearest won) and paid in Korean won. PayPal payments are made in dollars. The Company offers prepaid top-ups only and does not store cards or make automatic or deferred payments. If you do not top up, nothing is charged.
 
-④ Top-ups can be made in amounts of $5 or more, in units of 1 dollar. The total credits held by one account, including starter credits, must not exceed $300, and a single domestic card payment must not exceed KRW 500,000.
+④ A top-up is at least $5, in steps of $1. The total credits held by one account, including starter credits, must not exceed $300, and a single Korean card payment must not exceed KRW 500,000.
 
-⑤ Topped-up credits can be used for 1 year from the payment date, and the Company will notify the Member by email 30 days before expiry. Credits whose validity period has passed expire and are not reimbursed.
+⑤ Topped-up credits can be used for 1 year from the payment date, and the Company notifies you by email 30 days before they expire. Credits past their validity period expire and are not paid back.
 
-⑥ Starter credits and free credits separately granted by the Company as part of promotions or compensation can be used together with topped-up credits and expire when the period set at the time of grant has passed. Free credits are not refunded or reimbursed and are not exchanged for cash.
+⑥ Starter credits and free credits the Company gives separately for promotions or compensation can be used together with topped-up credits and expire when the period set at the time of grant has passed. Free credits are not refunded, paid back or exchanged for cash.
 
-⑦ A payment receipt from the payment gateway is issued for each top-up. If you need a cash receipt, please request it from Customer Support.
+⑦ A payment receipt from the payment gateway is issued for each top-up. If you need a cash receipt, ask Customer Support.
 
-## Article 5 (Zero Balance and Execution Limits) (/about/terms-of-service#article-5-zero-balance-and-execution-limits)
+## Article 5 (Zero Balance) (/about/terms-of-service#article-5-zero-balance)
 
-① If the balance is 0, no new jobs are started and no charges are deducted, and a top-up notice is left on the GitHub run screen. Once a top-up is made, execution resumes immediately from the next job.
+① If the balance is 0, no new job starts and nothing is charged. Once you top up, the next job runs.
 
-② A running job stops when the balance can no longer pay the fee for the next 1 minute, and only the minutes run up to that point are charged. When the balance reaches 0, the Company will notify the Member by email.
+② A running job stops when the balance can no longer pay for the next minute, and only the minutes it ran are charged.
 
-③ When a large portion of the topped-up amount has been used, the Company will notify the organization's owners and administrators by email.
+## Article 6 (Records and Retention) (/about/terms-of-service#article-6-records-and-retention)
 
-④ The maximum execution time for a single job and the criteria for automatically canceling jobs that could not start are as displayed on the pricing page. A job that stops upon reaching the maximum execution time is charged only up to that point, and a job canceled because it could not start is not charged.
+① For each job, the Company records the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs. Their retention follows the Privacy Policy.
 
-## Article 6 (Cache and Storage) (/about/terms-of-service#article-6-cache-and-storage)
+② Payment and contract records required by Article 6 of the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce are kept for the period the law sets.
 
-① The Company automatically manages the organization's cache and storage (Actions cache, build cache) at no additional charge. The Member does not need to turn anything on or make any selection.
+③ If you object to a charge, tell Customer Support. The Company checks it against the records above and returns any amount confirmed to be the Company's fault.
 
-② The storage capacity and the criteria for deleting unused cache are as displayed on the pricing page. If the capacity is exceeded, the least recently used items are deleted first.
+④ Personal information is processed under the Privacy Policy.
 
-③ The cache may be cleared due to equipment failure or storage cleanup. Deleted cache cannot be restored, and the next job starts with an empty cache.
+## Article 7 (Refunds) (/about/terms-of-service#article-7-refunds)
 
-④ Because files specified by the workflow are stored in the cache as they are, the Member must not place in the cache any files containing secrets (tokens, keys, certificates) or other people's personal information.
+① Credit payment notice: credits are credited to your account immediately on payment and can be used right away, so they are not refundable after payment. If you have questions before paying, contact Customer Support (play@xenoci.com).
 
-## Article 7 (Records and Retention) (/about/terms-of-service#article-7-records-and-retention)
+② Credits are digital content credited to your account at the moment of payment. Refund questions go to Customer Support (play@xenoci.com). The Refund Policy gives the details.
 
-① For each job, the Company records the repository and commit, workflow and job name, start and end times, execution time, amount charged, and execution logs. Job VMs are deleted when the job ends. To speed up builds, the repository checkout (Git mirror), dependencies, and build outputs are retained in a per-organization cache. This cache is not shared between organizations, and its retention and deletion criteria follow Article 6 and the Privacy Policy. The Company's job record and log storage does not separately store source code (except for content printed in the execution logs).
+## Article 8 (Prohibited Acts and Suspension) (/about/terms-of-service#article-8-prohibited-acts-and-suspension)
 
-② The retention period for raw execution logs follows the Privacy Policy. Failure summaries and job metadata (repository, workflow, job name, branch, commit, time, result) are retained while the Service is in use, and their retention and destruction thereafter follow the Privacy Policy.
+① You use the Service only to build, test and run apps, and do not: attack or scan other systems, mine cryptocurrency, use the VM as a remote access environment or proxy, or access other people's data without permission.
 
-③ The retention period for outputs (artifacts) also follows the Privacy Policy, and deleted data cannot be recovered.
+② Downloading dependencies needed for builds, and deploying to and testing your own servers, are allowed.
 
-④ Payment and contract records specified in Article 6 of the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce are retained for the period prescribed by law.
+③ If a prohibited act is confirmed, the Company may stop the job and suspend the account, tell you the reason, and give you a chance to explain.
 
-⑤ The Member can view and download these records on the console's usage screen. If you have an objection to a charge, please notify Customer Support. The Company will verify it using the above records and will return any amount confirmed to be the Company's fault.
+## Article 9 (Ending Use) (/about/terms-of-service#article-9-ending-use)
 
-⑥ The processing of personal information follows the Privacy Policy.
+① You can stop using the Service at any time. To have your account and records deleted, email play@xenoci.com.
 
-## Article 8 (Refunds) (/about/terms-of-service#article-8-refunds)
+② Remaining credits are not refunded (Article 7).
 
-① ※ Notice regarding credit payments: Credits are a product that is credited to the account immediately upon payment and can be used right away, so they are not refundable after payment. If you have any questions before payment, please contact Customer Support (play@xenoci.com).
+## Article 10 (Changes to These Terms) (/about/terms-of-service#article-10-changes-to-these-terms)
 
-② Credits are digital content that is credited to the account at the same time as payment and can be used right away. Therefore, they are not refundable after payment. Please send any questions before payment or any other refund inquiries to Customer Support (play@xenoci.com).
+① If the Company changes these Terms, it gives notice on this site and by email at least 7 days before the effective date, and at least 30 days before for a change that is worse for you.
 
-## Article 9 (Prohibited Acts and Suspension of Use) (/about/terms-of-service#article-9-prohibited-acts-and-suspension-of-use)
+② If you do not agree to a change, you can stop using the Service under Article 9.
 
-① The Member uses the Service only for builds and tests and does not engage in the following acts: attacks on other systems, unauthorized port or vulnerability scanning, cryptocurrency mining, using the VM as a remote access environment or proxy, and accessing other people's data without authorization.
+## Article 11 (Company's Responsibility) (/about/terms-of-service#article-11-company’s-responsibility)
 
-② Downloading dependencies needed for builds, and deployment to and testing of the Member's own servers, are permitted.
+① The Company works to keep the Service running reliably, and jobs that fail because of the Company are not charged.
 
-③ If a prohibited act is confirmed, the Company may stop the relevant job and suspend the organization's use, and will notify the Member of the reason and provide an opportunity to explain.
+② The Company is not responsible for damage caused by your intent or negligence.
 
-## Article 10 (Termination of Service Use) (/about/terms-of-service#article-10-termination-of-service-use)
+## Article 12 (Disputes and Inquiries) (/about/terms-of-service#article-12-disputes-and-inquiries)
 
-① To stop using the Service, the owner of the GitHub Organization uninstalls the XenoCI GitHub App on GitHub. The Company does not delete or change the Member's GitHub Organization or repositories.
-
-② When the app is uninstalled, GitHub notifies the Company, and new jobs for that organization are not started.
-
-③ Remaining credits are not refunded (Article 8).
-
-④ The retention and destruction of records after the app is uninstalled follow Article 7 and the Privacy Policy.
-
-## Article 11 (Amendment of the Terms) (/about/terms-of-service#article-11-amendment-of-the-terms)
-
-① If the Company amends these Terms, it will give notice through the console and by email at least 7 days before the effective date. Changes unfavorable to the Member will be notified at least 30 days in advance.
-
-② A Member who does not agree to the change may stop using the Service and request a refund under Article 8, or uninstall the XenoCI GitHub App on GitHub under Article 10.
-
-## Article 12 (Company's Responsibility) (/about/terms-of-service#article-12-company’s-responsibility)
-
-① The Company makes efforts to operate the Service stably, and jobs that fail due to the Company's failure are not charged.
-
-② The Company is not responsible for damages caused by the Member's intent or negligence.
-
-## Article 13 (Dispute Resolution and Inquiries) (/about/terms-of-service#article-13-dispute-resolution-and-inquiries)
-
-① Inquiries, complaints, and disputes regarding the Service and payments are received by email (play@xenoci.com) or telephone (010-5954-9915), and the Company will respond within 3 business days from the date of receipt.
+① Contact play@xenoci.com about the Service, payments, complaints or disputes; we reply by email within 3 business days.
 
 ## Addenda (/about/terms-of-service#addenda)
 
 ① These Terms take effect on December 1, 2026.
 
-② The XenoCI Credits changes of November 27, 2026 (Article 4, Article 8, Article 10 Paragraph 3, Article 13, Refund Policy) take effect upon promulgation without the advance notice under Article 11, as there are currently no customers using the Service.
+② The XenoCI Credits changes of November 27, 2026 took effect on publication without the advance notice under Article 10, as there were no customers using the Service.
 
-③ The refund changes of December 1, 2026 (Article 4 Paragraphs 1 and 5, Article 7 Paragraph 4, Article 8, Article 10 Paragraph 3, Refund Policy) take effect upon posting.
+③ The refund changes of December 1, 2026 took effect on posting.
 
 ## Effective date and version (/about/terms-of-service#effective-date-and-version)
 
-Version runner-terms-2026-12-01b, effective 2026-12-01
-
-Terms version effective 2026-11-27 (before the refund clause amendment)
-
-Terms version effective 2026-11-25 (before the dollar credit amendment)
+Version xenoci-terms-2026-12-01c, effective 2026-12-01
 
 ## Customer Support (/about/terms-of-service#customer-support)
 
 play@xenoci.com
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · 010-5954-9915 · play@xenoci.com
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
 
 # box Terms of Service (/about/box-terms)
 
@@ -2598,9 +2570,9 @@ Changed 2026-11-28: section 6-1 (AI features and your data) is new. The earlier 
 
 ## 1. These terms and the XenoCI terms (/about/box-terms#1-these-terms-and-the-xenoci-terms)
 
-These terms are the service terms for box (box.xenoci.com and the box command line tool), run by IDEALAB, the company behind XenoCI. box also follows the XenoCI Terms of Service, which cover accounts, the prepaid wallet, top-ups, withdrawals, refunds and liability for every XenoCI service
+These terms are the service terms for box (box.xenoci.com and the box command line tool), run by IDEALAB, the company behind XenoCI. box also follows the XenoCI Terms of Service, which cover accounts, the prepaid wallet, top-ups, refunds and liability
 
-Where these terms say something different from the XenoCI Terms of Service, these terms apply to box. Anything these terms do not cover follows the XenoCI Terms of Service. The XenoCI terms are written in Korean, and the Korean text governs them
+Where these terms say something different from the XenoCI Terms of Service, these terms apply to box. Anything these terms do not cover follows the XenoCI Terms of Service.
 
 ## 2. Your account (/about/box-terms#2-your-account)
 
@@ -2624,7 +2596,7 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 - A top-up can be used for 1 year from the day you pay, and we email you 30 days before it expires. Credit that expires is gone and is not paid back
 - When you first sign up, each GitHub account gets $10 of credit once. The signup credit expires 1 year (365 days) after it is given, is used before your top-ups, and is never refunded or paid out as cash
 - One account can hold at most $300 of credit at a time, the signup credit and every top-up included. A top-up that would take the balance above $300 is refused
-- Everything else about payments follows the XenoCI Terms of Service and the Refund Policy; for box, read “organization” there as your box account
+- Everything else about payments follows the XenoCI Terms of Service and the Refund Policy
 
 ## 5. Jobs that fail because of us (/about/box-terms#5-jobs-that-fail-because-of-us)
 
@@ -2662,7 +2634,7 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 
 ## 9. Changes to these terms (/about/box-terms#9-changes-to-these-terms)
 
-We post changes on this page with the date they take effect, at least 7 days before, and at least 30 days before if a change is worse for you (for example a higher price). The earlier version stays available. If you do not agree, you can stop using box; questions about your balance go to play@xenoci.com
+We post changes on this page with the date they take effect, at least 7 days before, and at least 30 days before if a change is worse for you (for example a higher price). If you do not agree, you can stop using box; questions about your balance go to play@xenoci.com
 
 ## 10. Contact (/about/box-terms#10-contact)
 
@@ -2670,99 +2642,61 @@ Questions about these terms: play@xenoci.com
 
 # Privacy Policy (/about/privacy-policy)
 
-IDEALAB (the Company) processes only the personal information it needs to provide the XenoCI macOS build and test job service and box (the Mac build CLI), and gives the following notice under the Personal Information Protection Act of Korea
+IDEALAB (the Company) processes only the personal information it needs to provide XenoCI Box (box.xenoci.com and the box command line tool), and gives the following notice under the Personal Information Protection Act of Korea
 
 ## 1. Information we collect (/about/privacy-policy#1-information-we-collect)
 
-Sign-in: you sign up and sign in with a GitHub account; from GitHub we receive the account's unique identifier, verified email, name, and profile image if returned
+Sign-in: through GitHub device sign-in we receive the GitHub login name, the account's unique number, the GitHub primary email (verified) and the GitHub profile name (the login when none); if you decline the email permission or have no verified email you sign in without an email; box accepts personal GitHub accounts only
 
-GitHub organizations: at sign-in, with GitHub's organization read permission (read:org), we check which of your organizations XenoCI can see (name, identifier, profile image) and your membership and role in organizations where the XenoCI App is installed; we use this only to connect you to that organization and to suggest installing the App where it is missing, and replace the list with a fresh one at every sign-in
+Jobs: the project files you upload with box commands, the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs (screenshots, recordings, test results, build products)
 
-Consent records: the time you agreed at sign-up and the versions of the Terms and this Privacy Policy
+Error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with box telemetry off or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
 
-Sign-in sessions: the session identifier (stored only as a hash), account and organization, IP address, creation and expiry time
+Feedback: the text you send with box feedback and its job ID
 
-Organization details: organization name, members' emails and roles, invited emails, and the business registration number and country if you enter them
+IP address: used only in server memory to limit sign-in attempts, never stored
 
-Job records: request IP, requesting program (User-Agent), repository and commit, workflow and job name, start and end time, run time, amount charged, execution log
+Payments: the order number, amount, payment method (card or PayPal) and payment email of a dollar top-up; card details and PayPal account details are entered by you in the payment window and the Company neither receives nor stores them
 
-Job network records: the domain and IP address, port, bytes sent and received, first and last connection time of each destination the job VM connected to, the organization and job, and whether the Company's proxy blocked it; URL paths, headers and transferred content are not stored
+AI features (failure cause analysis, screen comparison): under the terms you agree to when you sign in, the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against are analysed (except for accounts turned off with box ai off) with an AI model, and the analysis text, the model used, token counts and cost are recorded
 
-Cache: the files and folders you choose to save in your workflow's cache step, with the cache key and repository name; the Company stores them in Korea
-
-Payments: the payment identifier processed by the payment provider, approval time, amount, and receipt address; card details such as the card number and expiry are entered by you in the payment window and the Company neither receives nor stores them, registers no card and receives no card key for automatic payment
-
-Notification records: the time and type of payment, refund, balance and job stop notification emails sent
+Notification records: the time and type of payment, refund and balance notification emails sent
 
 Inquiries: what you send us by email, including attached files
 
-Source code and cache: the job VM is deleted with the code, secrets and files in it when the job ends; to make builds faster, the repository checkout (Git mirror), dependencies and build outputs are kept in a per-organization cache that is never shared between organizations, kept and deleted as described in 3; the Company's job records and log storage do not store source code separately (except what is printed in the execution log)
-
-box (the Mac build CLI and box.xenoci.com) sign-in: through GitHub device sign-in we receive the GitHub login name, the account's unique number, the GitHub primary email (verified) and the GitHub profile name (the login when none); if you decline the email permission or have no verified email you sign in without an email; box accepts personal GitHub accounts only
-
-box jobs: the project files you upload with box commands, the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs (screenshots, recordings, test results, build products)
-
-box error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with box telemetry off or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
-
-box feedback: the text you send with box feedback and its job ID
-
-box IP address: used only in server memory to limit sign-in attempts, never stored
-
-box payments: the order number, amount, payment method (card or PayPal) and payment email of a dollar top-up; card details and PayPal account details are entered by you in the payment window and the Company neither receives nor stores them
-
-box AI features (failure cause analysis, screen comparison): under the terms you agree to when you sign in, the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against are analysed (except for accounts turned off with box ai off) with an AI model, and the analysis text, the model used, token counts and cost are recorded
-
 ## 2. Purposes of use (/about/privacy-policy#2-purposes-of-use)
 
-Sign-up and sign-in, organization and member management
+Running jobs and providing results, dollar prepaid top-ups and balance deduction, and fixing CLI defects from error reports
 
-Running jobs and providing results, prepaid top-up payments and balance deduction, usage history
+The GitHub primary email (verified) is used to send payment receipts and transaction notices, and the GitHub profile name (the login when none) to name you on the payment receipt
 
 Payment cancellations, payment receipts and cash receipts
 
-Incident response, preventing fraud and criminal use, and dispute handling; job network records are used only for this purpose and only the Company's operators can view them
+Incident response, preventing fraud and criminal use, and dispute handling
 
 Notification emails and customer support
 
+AI features: used only to tell you briefly why a job failed and where to fix it, and whether a changed screen is an intended change
+
 We do not use the information for any other purpose
-
-box: running jobs and providing results, dollar prepaid top-ups and balance deduction, and fixing CLI defects from error reports
-
-box: the GitHub primary email (verified) is used to send payment receipts and transaction notices, and the GitHub profile name (the login when none) to name you on the payment receipt
-
-box AI features: used only to tell you briefly why a job failed and where to fix it, and whether a changed screen is an intended change
 
 ## 3. Retention and destruction (/about/privacy-policy#3-retention-and-destruction)
 
-The job VM is deleted as soon as the job ends; outputs (artifacts) are kept for 7 days after the job ends, sign-in sessions for 14 days
+uploaded project files and outputs are deleted after 7 days unused; box sign-in tokens expire after 90 days; raw execution logs follow the 7-day rule above; raw execution logs are kept for 7 days after the job ends and then deleted
 
-Raw execution logs (copies of job logs received from GitHub and the log text written by the XenoCI runner) are kept for 7 days after the job ends and then deleted; logs of older jobs remain visible on GitHub's run page
+job records, error reports and feedback are kept while the account exists; email play@xenoci.com to have them deleted, and we delete them within 30 days of the request; payment records follow the legal rule above
 
-Failure summaries (failure category, name of the failed step, exit code, and at most the last 8 error lines with secrets masked and each line cut at 300 characters) and job metadata (repository, workflow, job name, branch, commit, times, result, test results) are kept while the organization exists
+the GitHub primary email and profile name are kept while the account exists and received again from GitHub at every box login
 
-Job network records are kept for 90 days from the day they are recorded and then deleted
+on your computer, box keeps the sign-in credentials (\~/.config/box/credentials, readable by you only) and error reports not yet sent (at most 20); remove them with box logout or by deleting the files
 
-A cache unused for 7 days is deleted; when an organization goes over its storage allowance (shown on the pricing page), the least recently used caches are deleted first, and you can delete caches at any time
-
-Deleting the XenoCI GitHub App on GitHub does not delete these records before the periods above; to delete raw execution logs, failure summaries, job metadata or caches sooner, email play@xenoci.com, and we delete them within 30 days of the request
+AI features: the analysis text and usage records are kept with the job records while the account exists; the material sent to the AI companies follows the 7-day rule for execution logs and outputs above and is not kept separately
 
 Payment and contract records that the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce (Article 6) requires are kept for the period the law sets
 
 Credit you top up can be used for 1 year from the payment day, and its payment records follow the legal rule above
 
-Other account and organization information is kept until we process your deletion request
-
 Information past its retention period is deleted from the database or made unidentifiable, and files are deleted; nothing is kept on paper
-
-box: uploaded project files and outputs are deleted after 7 days unused; box sign-in tokens expire after 90 days; raw execution logs follow the 7-day rule above
-
-box: job records, error reports and feedback are kept while the account exists; email play@xenoci.com to have them deleted, and we delete them within 30 days of the request; payment records follow the legal rule above
-
-box: the GitHub primary email and profile name are kept while the account exists and received again from GitHub at every box login
-
-box: on your computer, box keeps the sign-in credentials (\~/.config/box/credentials, readable by you only) and error reports not yet sent (at most 20); remove them with box logout or by deleting the files
-
-box AI features: the analysis text and usage records are kept with the job records while the account exists; the material sent to the AI companies follows the 7-day rule for execution logs and outputs above and is not kept separately
 
 ## 4. Entrusted processing (/about/privacy-policy#4-entrusted-processing)
 
@@ -2770,13 +2704,11 @@ For payment processing, we send PortOne the payment order number, amount, paymen
 
 For notification emails, we send Resend (United States) the recipient's email and the message body
 
-Sign-in information is received from GitHub Inc.; GitHub provides the Company with the account's unique identifier, verified email, name, and profile image if returned
+Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, and project files and outputs
+
+AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
 
 Except where you consented under 4-1 below or where the law requires it (including material given to card companies and payment providers in a payment dispute), we do not provide personal information to third parties
-
-XenoCI service servers: we entrust Amazon Web Services (Seoul region) with storing and processing member accounts, organization and GitHub connection details, job records and execution logs, the payment and top-up ledger, and box project files and outputs
-
-box AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
 
 ## 4-1. Provision to third parties (/about/privacy-policy#4-1-provision-to-third-parties)
 
@@ -2788,95 +2720,61 @@ Purpose: card payment of credit top-ups and payment cancellation
 
 Retention: until the end of Toss Payments' legal retention period
 
-You may refuse, but then you cannot top up the balance
+You may refuse, but then you cannot top up with a Korean card
 
-For a box dollar top-up paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period; if you refuse you cannot top up with PayPal, but you can with a card
+For a dollar top-up paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period; if you refuse you cannot top up with PayPal, but you can with a card
 
 ## 5. Transfer of personal information abroad (/about/privacy-policy#5-transfer-of-personal-information-abroad)
 
-Notification emails: recipient Resend (United States), items the recipient's email and the message body, when and how sent over the network each time an email is sent, purpose notification emails
+Notification emails: recipient Resend (United States), items the recipient's email and the message body, when and how sent over the network each time an email is sent, purpose notification emails; notices required for a transaction cannot be turned off
 
-How to refuse: each type of notification email can be turned off in the console's notification settings; notices required for a transaction, such as a completed refund, cannot be turned off
+Sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run box login, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run box login; nothing is sent, but you cannot use box
 
-GitHub (United States) is the service you sign in with; the Company does not send personal information to GitHub but receives sign-in information from it
+Dollar top-ups paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, when and how sent over an encrypted connection from the payment window at payment, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period, how to refuse top up with a card and nothing is sent
 
-box sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run box login, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run box login; nothing is sent, but you cannot use box
+AI features: recipient Microsoft Corporation (United States, Azure East US region, https://aka.ms/privacyresponse), items the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) when a job of an account that has not turned box AI features off fails or you ask for an analysis or a screen comparison, purpose failure cause analysis, retention Microsoft does not use what is sent to train models and does not keep it in the model after answering; only a part flagged by abuse monitoring may be kept for review in the same region (https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
 
-box dollar top-ups paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, when and how sent over an encrypted connection from the payment window at payment, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period, how to refuse top up with a card and nothing is sent
-
-box AI features: recipient Microsoft Corporation (United States, Azure East US region, https://aka.ms/privacyresponse), items the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) when a job of an account that has not turned box AI features off fails or you ask for an analysis or a screen comparison, purpose failure cause analysis, retention Microsoft does not use what is sent to train models and does not keep it in the model after answering; only a part flagged by abuse monitoring may be kept for review in the same region (https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
-
-box AI features (fallback): recipient Anthropic, PBC (United States, privacy@anthropic.com), items as above (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) at the same moments, only when Azure does not answer, purpose failure cause analysis, retention Anthropic does not use what it receives through its API to train models (https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) and deletes it within 30 days of receiving it, keeping it up to 2 years if flagged for a usage policy violation (https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
+AI features (fallback): recipient Anthropic, PBC (United States, privacy@anthropic.com), items as above (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) at the same moments, only when Azure does not answer, purpose failure cause analysis, retention Anthropic does not use what it receives through its API to train models (https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) and deletes it within 30 days of receiving it, keeping it up to 2 years if flagged for a usage policy violation (https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
 
 ## 6. Your rights and how to exercise them (/about/privacy-policy#6-your-rights-and-how-to-exercise-them)
 
-You may at any time ask to see, correct, delete or stop the processing of your personal information; email play@xenoci.com and we handle it without delay and tell you the result
-
-You can change your name and organization details in the console; ending the service follows Article 10 of the Terms
+You may at any time ask to see, correct, delete or stop the processing of your personal information; email play@xenoci.com and we handle it without delay and reply by email
 
 For help with a privacy infringement, you can contact the Personal Information Infringement Report Center (118), the Personal Information Dispute Mediation Committee (1833-6972), the Supreme Prosecutors' Office (1301) or the Korean National Police Agency (182)
 
 ## 7. Cookies (/about/privacy-policy#7-cookies)
 
-We use the sign-in session cookie (xci\_console, 14 days), short-lived state cookies during sign-up and GitHub connection, and a display language cookie; all are set by the Company's own site, and we use no advertising or visitor analytics tools
-
-You can block cookies in your browser settings, but you cannot sign in to the console if the sign-in session cookie is blocked; the full list is in the cookie notice (/cookies)
-
-box: watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), and box.xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools
+Watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), GitHub sign-in on box.xenoci.com uses a short-lived state cookie (box\_login\_state, 15 minutes, HttpOnly), and box.xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools. The full list is in the cookie notice
 
 ## 8. Security measures (/about/privacy-policy#8-security-measures)
 
-Sign-in session identifiers and access tokens are stored only as hashes, never in the original form
+Sign-in tokens are stored only as hashes, and the job run key is stored encrypted with AES-256-GCM
 
-Secrets printed in execution logs are masked (registered values and repository tokens) before the log is stored
+Secrets are masked before anything is sent to the AI features, as described in 5
 
-An organization's information is visible only to its members according to their role (owner, admin, developer), and job network records only to the Company's operators
-
-The sign-in cookie is set with the HttpOnly and Secure attributes, and the site is served over an encrypted connection (HTTPS)
-
-box: sign-in tokens are stored only as hashes, and the job run key is stored encrypted with AES-256-GCM
+The live-screen cookie is set with the HttpOnly attribute, and the site is served over an encrypted connection (HTTPS)
 
 ## 9. Privacy officer (/about/privacy-policy#9-privacy-officer)
 
-Name Hyeonsu Ju (CEO), IDEALAB, email play@xenoci.com; the phone number is in the business details at the bottom of this page
+Name Hyunsoo Ju (CEO), IDEALAB, email play@xenoci.com
 
 ## 10. Change history (/about/privacy-policy#10-change-history)
 
-Effective December 1, 2026 (this version): payment, refund and usage records are now kept as the payment and contract records the law (Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce, Article 6) requires, for the period it sets, and the Toss Payments purpose and the section 2 purposes no longer name withdrawal, only payment cancellation
-
-Effective November 30, 2026: widened the Amazon Web Services entrustment from the box servers to all XenoCI service servers (member accounts, organization and GitHub connection details, job records and execution logs, the payment and top-up ledger)
-
-Effective November 28, 2026: added what box AI features (failure cause analysis, screen comparison) process, entrusted processing (Microsoft, Anthropic) and transfer abroad to Microsoft and Anthropic to each section
-
-Effective November 27, 2026: added what box (the Mac build CLI and box.xenoci.com) processes, its retention, entrusted processing (Amazon Web Services), PayPal provision, transfer abroad to GitHub and PayPal, and cookies to each section; added this English translation (/privacy?lang=en)
-
-Effective November 25, 2026: rewritten as a whole for the prepaid service for organization accounts only; job network records, transfer abroad, cookies and security measures given their own sections
-
-Effective November 23, 2026: raw execution logs kept for 7 days, failure summaries and job metadata kept while the organization exists
-
-Effective November 14, 2026: added the organization information checked at GitHub sign-in (read:org)
+Effective December 1, 2026 (this version): narrowed to XenoCI Box, the only service the Company runs; payment, refund and usage records are kept as the payment and contract records the law requires, for the period it sets
 
 ## Effective date and version (/about/privacy-policy#effective-date-and-version)
 
-Version runner-privacy-2026-12-01b, effective 2026-12-01
-
-Privacy Policy before the 2026-12-01 payment record wording change
-
-Privacy Policy before the 2026-11-28 box AI features addition
-
-Privacy Policy before the 2026-11-27 box items addition
-
-Earlier English translation (before the 2026-12-01 payment record wording change)
+Version xenoci-privacy-2026-12-01c, effective 2026-12-01
 
 ## Customer Support (/about/privacy-policy#customer-support)
 
 play@xenoci.com
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · 010-5954-9915 · play@xenoci.com
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
 
 # Refund Policy (/about/refund-policy)
 
-This policy governs refunds of XenoCI Credits (hereinafter "credits"), and sets out Article 8 of the Terms of Service in detail.
+This policy governs refunds of XenoCI Credits (the "credits") used for XenoCI Box, and sets out Article 7 of the Terms of Service in detail.
 
 ## ※ Notice regarding credit payments (/about/refund-policy#※-notice-regarding-credit-payments)
 
@@ -2892,53 +2790,39 @@ Credits are digital content that is credited to your account at the same time as
 
 ## 3. Disputes and inquiries (/about/refund-policy#3-disputes-and-inquiries)
 
-① Inquiries, complaints, and disputes regarding refunds and payments may be submitted by email (play@xenoci.com) or telephone (010-5954-9915), and the Company will respond within 3 business days from the date of receipt.
+① Contact play@xenoci.com about refunds, payments, complaints or disputes; we reply by email within 3 business days.
 
 ## Effective date and version (/about/refund-policy#effective-date-and-version)
 
-Version runner-refund-2026-12-01a, effective 2026-12-01
-
-Refund Policy version effective 2026-11-27 (before revision of the refund clause)
-
-Refund Policy version effective 2026-11-25 (before the dollar credit revision)
+Version xenoci-refund-2026-12-01b, effective 2026-12-01
 
 ## Customer Support (/about/refund-policy#customer-support)
 
 play@xenoci.com
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · 010-5954-9915 · play@xenoci.com
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
 
 # Cookies (/about/cookie-policy)
 
-Last updated: October 21, 2026
+Last updated: December 1, 2026
 
 | Name | Location | Purpose |
-| xci_console | Cookie (first-party, HttpOnly) | Console login session, 14 days, deleted upon logout |
-| xci_signup | Cookie (first-party, HttpOnly) | State during initial sign-up, 30 minutes, deleted when sign-up is completed |
-| xci_oauth_bind_github | Cookie (first-party, HttpOnly) | Short-lived state value for the console GitHub login process, 10 minutes, deleted when login is completed |
-| xci_gh_install | Cookie (first-party, HttpOnly) | Signed value that remembers the user who started installing the XenoCI app on a GitHub organization from the console until the installation is finished, 1 hour, deleted when the installation is completed, and expires after 1 hour if the installation is not completed |
-| xci_pg_review_bind | Cookie (first-party, HttpOnly) | Value that binds the test login used for payment gateway review to this browser, set when the console login screen is opened, 1 year |
-| xeno_lang | Cookie (first-party) | Language selection, 1 year, the public site determines the language by its URL and does not change the language based on this cookie |
-| xenoci.console.ws.<org>, xenoci.console.rail, xenoci.console.groups, xenoci.console.usage.banner | localStorage | The workspace last selected in the console, sidebar collapse and menu group expansion, dismissal of the usage notice, these are display preference settings and not cookies |
-| box_live | Cookie (box.xenoci.com first-party, HttpOnly) | Value that allows the live view of a box job to be viewed only for that job, 1 day |
-| box-theme | localStorage (box.xenoci.com) | Selection of light or dark display on the box site, this is a display preference setting and not a cookie |
-| xenoci.console.next, xenoci.console.invite | sessionStorage | The address to return to after login, and the invitation value when arriving via an invitation link, removed when the tab is closed |
-| xeno_sess | Cookie (first-party, HttpOnly) | Login session for former Mac rental customers, 14 days, the current console login does not use this cookie, because a legacy login path remains on the server, it is set when logging in through that path and deleted upon logout |
-| __Host-xeno_oauth_<provider>, xeno_last_login_provider | Cookie (first-party) | OAuth state value for the legacy login path (10 minutes, HttpOnly) and the last login method used (14 days), the former names \_\_Secure-xeno\_oauth\_&lt;provider&gt; and xeno\_signup are deleted if they remain |
-| gs_sidebar, xeno_last_project | Cookie (first-party) | Sidebar collapse and last project in the legacy interface, 1 year |
-| xeno.ci.org, xeno.ci.logts, xeno.ci.log-wrap, xeno.global.sidebar.v2, xeno.project-sidebar.v1:<account>, xeno.lastLoginProvider | localStorage | Last organization, log timestamp display and line wrapping, sidebar state, and last login method in the legacy interface, these are display preference settings and not cookies |
-| xeno.lastLoginAttempt, xeno.phoneFindNumber | sessionStorage | The login method selected on the legacy login screen, and the phone number passed to the account recovery screen, removed when the tab is closed |
+| box_live | Cookie (box.xenoci.com first-party, HttpOnly) | Lets the live view of a box job be opened only for that job, 1 day |
+| box_login_state | Cookie (box.xenoci.com first-party, HttpOnly) | Short-lived state value during GitHub sign-in on box.xenoci.com, 15 minutes, deleted when sign-in finishes |
+| box-theme | localStorage (box.xenoci.com) | Light or dark display on the box site; a display preference and not a cookie |
+
+We use no advertising or visitor analytics tools.
 
 # Sub-processors (/about/sub-processors)
 
-Last updated: October 21, 2026
+Last updated: December 1, 2026
 
 | Processor | Purpose | Data | Region |
 | Toss Payments | Card payments and payment cancellations for top-up balance (provision of personal information to third parties) | Payment order number, payment amount, billing email, name; card information is entered directly in the payment window | Republic of Korea |
 | PortOne | Payment window integration for top-up balance and delivery of payment result notifications (webhooks) | Payment order number, payment amount, payment email, name | Republic of Korea |
 | Resend | Sending notification emails | Recipient's email address, email body | United States |
-| GitHub | OAuth login | Unique account identifier, verified email, name or nickname, profile image if returned, list of organizations the Member belongs to that are visible to XenoCI, membership status and role in organizations where the XenoCI app is installed | United States |
-| Amazon Web Services | Operating box servers (storing box accounts, job records, and uploaded project files and outputs) | box account (GitHub login name, unique account number), job records, execution logs, uploaded project files and outputs | Republic of Korea (Seoul region) |
+| GitHub | Sign-in to box (OAuth) | GitHub login name, account unique number, primary verified email, profile name | United States |
+| Amazon Web Services | box servers (box accounts, job records, uploaded project files and outputs, payment and top-up ledger) | box account (GitHub login name, unique account number), job records, execution logs, uploaded project files and outputs | Republic of Korea (Seoul region) |
 | PayPal Pte. Ltd. | PayPal payments and cancellations for box dollar top-ups (provision of personal information to third parties, overseas transfer) | Payment order number, payment amount; PayPal account information is entered directly in the payment window | Singapore |
 | Microsoft Corporation (Azure) (from 2026-11-28) | Analysis of failure causes for box AI features (DeepSeek model operated on Azure, overseas transfer of personal information) | Failed jobs of accounts with box AI features turned on: end of execution logs, crash reports (symbolicated), names and stack traces of failed tests, simulator screenshots at the moment of failure; secrets and tokens are masked before sending | United States (Azure East US) |
 | Anthropic, PBC (from 2026-11-28) | Analysis of failure causes for box AI features (fallback path when Azure does not respond, overseas transfer of personal information) | Failed jobs of accounts with box AI features turned on: end of execution logs, crash reports (symbolicated), names and stack traces of failed tests, simulator screenshots at the moment of failure; secrets and tokens are masked before sending | United States |
