@@ -2554,7 +2554,7 @@ Version xenoci-terms-2026-12-01c, effective 2026-12-01
 
 play@xenoci.com
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010-5954-9915 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010-5954-9915 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1, Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
 
 # box Terms of Service (/about/box-terms)
 
@@ -2770,7 +2770,7 @@ Version xenoci-privacy-2026-12-01c, effective 2026-12-01
 
 play@xenoci.com
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010-5954-9915 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010-5954-9915 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1, Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
 
 # Refund Policy (/about/refund-policy)
 
@@ -2800,7 +2800,7 @@ Version xenoci-refund-2026-12-01b, effective 2026-12-01
 
 play@xenoci.com
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010-5954-9915 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010-5954-9915 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1, Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
 
 # Cookies (/about/cookie-policy)
 
