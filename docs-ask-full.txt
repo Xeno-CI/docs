@@ -2095,6 +2095,34 @@ box usage --csv
 
 When the balance runs out, a job stops with exit code 3 and box shows the top-up link. Your agent asks you before it makes one and never tops up by itself. The full terms are at xenoci.com/terms
 
+# Hardware (/reference/hardware)
+The chips XenoCI Box runs your jobs on, and the vCPUs and memory each job gets
+
+Every box job runs in its own virtual machine on hardware we own. These are the machines in service today and what one job gets on each
+
+## Machines in service (/reference/hardware#machines-in-service)
+
+| Platform | Chip | vCPU per session | Memory per session |
+| iOS (macOS VM) | Apple M4 | 10 | 14 GB |
+| iOS (macOS VM) | Apple M4 | 10 | 22 GB |
+| iOS (macOS VM) | Apple M5 Pro | 7 | 11 GB |
+| Android (Linux emulator) | AMD Ryzen 9 9950X3D | 4 | 16 GB |
+
+A session is one job's virtual machine. The vCPU and memory are what the job sees inside it, not the whole machine
+
+## New capacity (/reference/hardware#new-capacity)
+
+New capacity is M5 Pro class or higher. We add Macs only at that level or above, and the M4 machines stay in service alongside them
+
+## Which machine runs your job (/reference/hardware#which-machine-runs-your-job)
+
+There is no runs-on label or flag that picks a machine in box. Each job goes to a free machine of its platform as soon as one opens up, least busy first
+
+- box build, box test, box screenshot and the other iOS commands run on one of the Macs above. Any of them can take the job, so one run can get 10 vCPU and the next 7
+- Every Android command runs on the Linux emulator machine, always 4 vCPU / 16 GB, the one Android size
+
+The price is the same whichever machine runs the job; see Pricing
+
 # Not available yet (/reference/not-available-yet)
 What XenoCI Box does not do today
 
