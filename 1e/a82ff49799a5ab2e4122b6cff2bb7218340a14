@@ -1,0 +1,16 @@
+docs-ask-full.txt
+  h_e90f0321dd544b 2447-2586,2601,2671-2944
+docs-ask-index.json
+  h_e90f0321dd544b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1ea82ff49799a5ab2e4122b6cff2bb7218340a14",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
