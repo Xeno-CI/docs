@@ -3,6 +3,12 @@
   --component-surface: #fff;
 }
 
+/* Mintlify gives every table cell a 150px minimum, so a five column table is wider than the content column and its last
+   column is cut off at the right edge. 120px lets five columns fit at desktop width. */
+#content table td {
+  min-width: 120px;
+}
+
 .steps [data-component-part="step-number"] {
   margin-left: -12px;
 }
