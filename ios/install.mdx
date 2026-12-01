@@ -9,7 +9,7 @@ sidebarTitle: "Install and sign in"
 <Step title="Install">
 <span id="install" />
 
-XenoCI Box is one CLI for Linux (x86_64), WSL on Windows and a Mac with Apple silicon. Pick one way
+XenoCI Box is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
 
 <Tabs>
   <Tab title="Your agent" icon="robot">
@@ -20,10 +20,16 @@ XenoCI Box is one CLI for Linux (x86_64), WSL on Windows and a Mac with Apple si
     ```
   </Tab>
   <Tab title="Install script" icon="square-terminal">
-    To install it yourself on Linux (x86_64) or a Mac with Apple silicon, run this. On Windows, run it inside WSL. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
+    To install it yourself on Linux or macOS, run this. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
 
     ```bash
     curl -fsSL https://xenoci.com/install.sh | sh
+    ```
+
+    On Windows, run this in PowerShell (from cmd: `powershell -ExecutionPolicy Bypass -c "irm https://xenoci.com/install.ps1 | iex"`). It checks the file the same way, puts it at `%USERPROFILE%\.local\bin\box.exe` and adds that folder to your PATH
+
+    ```powershell
+    irm https://xenoci.com/install.ps1 | iex
     ```
   </Tab>
   <Tab title="Node" icon="box">
