@@ -733,6 +733,92 @@ its job id and the output so far; call logs with that job to read on.
 
 With --json, box start, box exec, box wait and box status print JSON for scripts and agents.
 
+# iOS Sync and pull (/ios/sync)
+Send your local changes into an open Mac session, and bring files from the Mac back to your computer.
+
+A Mac session (box start) gets your folder once, when it opens. While you keep working locally, box sync sends the files you changed into the session, and box pull copies files the Mac made, such as build output or logs, back to your computer. Both work the same on macOS, Linux and Windows, and neither needs rsync, tar or ssh on your computer.
+
+## Send your changes (/ios/sync#send-your-changes)
+
+```
+box start
+# edit files locally
+box sync
+box exec xcodebuild -scheme App build
+```
+
+box sync looks at the folder the same way box build does, uploads only the files whose content changed, and waits until the Mac has written them into the session folder. It then prints what happened:
+
+```
+box: synced into bj_...: 3 written, 0 removed, 3 uploaded
+```
+
+By default it syncs into the folder's open session. To pick another one, pass --session <id> (see box status).
+
+## Keep syncing while you work (/ios/sync#keep-syncing-while-you-work)
+
+```
+box sync --watch
+```
+
+With --watch, box looks at the folder every second and syncs again once it has stayed unchanged for a second, so a save that touches several files goes over as one sync. Stop it with Ctrl+C.
+
+## Removing files (/ios/sync#removing-files)
+
+By default box sync never removes anything on the Mac. With --delete, a file that an earlier sync of this session sent (or that the session started with) and that is no longer in your folder is removed on the Mac too. Files the Mac made itself, such as build products, are never removed, because box never sent them.
+
+## Files changed on the Mac (/ios/sync#files-changed-on-the-mac)
+
+If a command in the session changed a file after box last sent it, box sync leaves the Mac's version in place and names it:
+
+```
+box: changed on the Mac, not overwritten: Sources/App/Generated.swift; use --force or box pull
+```
+
+To keep the Mac's version, copy it back with box pull. To replace it with yours, run box sync --force. The same check applies to --delete: a file changed on the Mac is not removed unless you pass --force.
+
+## What is never sent (/ios/sync#what-is-never-sent)
+
+Every upload (box sync, box build, box test, box start and the other job commands) skips:
+
+- files matched by .gitignore and .boxignore
+- secret files: .env and .env.* (except .env.example, .env.sample and .env.template), *.p8, *.p12, *.pfx, *.jks, *.keystore, SSH private keys (id_rsa, id_ed25519, id_ecdsa, id_dsa; their .pub files are sent), .netrc, and *.pem or *.key files that contain a private key
+
+The CLI prints each secret file it held back, by name only:
+
+```
+box: secret, not sent: .env.local
+```
+
+box build --dry-run shows the full list of files that would be sent and the secrets that would be held back, without uploading anything.
+
+To send a file that one of these rules skips, add a ! line for it to .boxignore, for example:
+
+```
+# .boxignore
+!Config/test-signing.p12
+```
+
+A ! line in .boxignore is an explicit opt-in and also overrides the secret rules for that path. Put real signing keys and API secrets into the job through its own options instead, for example box ship with your App Store Connect key.
+
+## Bring files back (/ios/sync#bring-files-back)
+
+```
+box pull --from build/out --to ./from-mac
+```
+
+--from is a file or folder inside the session folder on the Mac, written with forward slashes (build/out, Logs/run.txt). box copies it into the local folder given by --to (the current folder by default), keeping its own name: the example above makes ./from-mac/out/.
+
+The Mac only reads paths inside the session folder. A path that goes outside it, directly or through a symbolic link, is refused. Symbolic links inside the copied folder come back as links on macOS and Linux and are skipped on Windows.
+
+## Which commands take which options (/ios/sync#which-commands-take-which-options)
+
+| Command | Options |
+| box sync [path] | --session <id>, --watch, --delete, --force, --project <name>, --json |
+| box pull --from <mac path> | --to <local folder>, --path <project folder>, --session <id>, --project <name>, --json |
+
+Both commands work only on a Mac session of your own account. A job that is not a session, or a session that has ended, is refused.
+
 # iOS Remote access (ssh) (/ios/ssh)
 Open a shell on your session's Mac, use it from VS Code or Cursor, and run Claude Code or Mac-only MCP servers there.
 
@@ -844,6 +930,96 @@ want to keep in ~/drive.
 
 ssh is only for sessions. box build, box test, box run, box exec and other jobs run on a Mac you cannot log in to,
 and that Mac is deleted after the job. To look inside a running app, use box run with box ui, or start a session.
+
+# iOS Mac desktop (/ios/desktop)
+See and use the desktop of a Mac session in your browser, and drive it from the command line or an agent.
+
+A Mac session (box start) is a whole Mac. Besides box exec and box ssh, you can see its screen and use its
+keyboard and mouse:
+
+- box desktop opens the session's desktop in your browser.
+- box input clicks, types and presses keys on it.
+- box screenshot --mac saves a picture of its screen.
+
+Agents get the same through the MCP tools mac_screenshot and mac_input.
+
+Everything goes through box over HTTPS. Nothing on your side or on the Mac opens a port, and links never show the Mac's
+address.
+
+## Open the desktop in your browser (/ios/desktop#open-the-desktop-in-your-browser)
+
+```
+box desktop            # the last session
+box desktop bj_123abc  # a named session
+```
+
+box prints a link and opens it. In the browser:
+
+- Click, double-click, right-click and drag on the picture.
+- Scroll with the mouse wheel or trackpad.
+- Click the picture once, then type. Shortcuts such as cmd+s go to the Mac. Your browser keeps the few it never
+hands to a page (cmd+w, cmd+t, cmd+q).
+- Use the text box under the picture to send a longer piece of text at once.
+
+The link needs no sign-in, so treat it like a password. It stops working after --minutes (default 60, at most 1440)
+or when the session ends, whichever comes first.
+
+| Option | What it does |
+| --view-only | The link shows the screen only. Clicks and typing from it are refused. |
+| --minutes N | How long the link works, 1 to 1440 minutes. |
+| --no-open | Print the link without opening a browser. |
+
+The picture updates a few times a second while someone has the page open. The Mac stops sending when nobody watches.
+
+## Drive the desktop from the command line (/ios/desktop#drive-the-desktop-from-the-command-line)
+
+Positions are pixels of the picture box screenshot --mac saves. The top left corner is 0 0.
+
+```
+box screenshot --mac                 # saves .box/out/<session>/mac-screen.png
+box screenshot --mac shot.png        # or a file you name
+box screenshot --mac --session bj_123abc
+
+box input click 640 400
+box input click 640 400 --double
+box input click 640 400 --right
+box input move 100 100
+box input drag 100 100 600 400
+box input scroll 5                   # down 5 steps; negative scrolls up
+box input scroll -3 640 400          # at a position
+box input type "hello world"
+box input key cmd+s
+box input key cmd+shift+4
+box input key return
+```
+
+To name a session, put its id first: box input bj_123abc key cmd+tab. Otherwise box uses your last session.
+
+Modifiers for key are cmd, ctrl, option (or alt) and shift. Named keys are return, tab, space,
+escape, delete (backspace), forwarddelete, up, down, left, right, home, end, pageup, pagedown
+and f1 to f12. Any letter, digit or sign works as well.
+
+box input returns once the input is queued. The Mac runs inputs in the order you send them. Take another
+screenshot to see the result.
+
+## Agents (MCP) (/ios/desktop#agents-mcp)
+
+mac_screenshot returns the session's screen as a PNG. mac_input takes action (click, move, drag, scroll,
+type, key) and the same values as box input: x, y, button, count, from, to, dy, text, keys.
+Both take an optional session; without one they use the last session.
+
+A typical loop: take a screenshot, find the point to click in it, send the input, then take another screenshot.
+
+## Good to know (/ios/desktop#good-to-know)
+
+- Only Mac sessions have a desktop. Build, test and run jobs do not; for an app running on a simulator, use
+box share and the simulator tools.
+- Only your account can make a link or send input to your session.
+- macOS Screen Sharing is switched on inside the session's Mac when you first use any of these, for the session user
+only. It signs in with the session password, the same one box ssh --show-password shows.
+- Typing outside plain ASCII (accented letters, Korean, emoji) goes through as Unicode keys. Most apps take it. If an
+app does not, paste the text instead: put it in the clipboard with
+box ssh -- 'printf %s "text" | pbcopy', then send box input key cmd+v.
 
 # iOS Screenshot (/ios/screenshot)
 box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen
