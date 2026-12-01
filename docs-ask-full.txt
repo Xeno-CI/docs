@@ -1,5 +1,5 @@
 # XenoCI Box docs (/)
-XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Linux, WSL or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit
+XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Windows, Linux or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit
 
 Quickstart
 Install, sign in, build and get a screenshot in four steps
@@ -66,12 +66,11 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
 ## Who it is for (/#who-it-is-for)
 
 - You write an iOS or Android app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
-- You work on Linux, in WSL on Windows, or on a Mac you don’t want to fill with Xcode and simulators
+- You work on Windows, Linux, or a Mac you don’t want to fill with Xcode and simulators
 - You want your tests to pass on a Mac before you push, instead of waiting for CI
 
 What does not work yet
 
-- Windows without WSL
 - Picking an Xcode or iOS version
 - Physical iPhones (simulators only)
 - Team or organization accounts
@@ -87,7 +86,7 @@ Open Claude Code, Codex or Cursor in your project and paste this. The agent inst
 Set up XenoCI Box with https://docs.xenoci.com/setup
 ```
 
-XenoCI Box runs on Linux (x86_64), WSL or a Mac with Apple silicon. To install it by hand, pick one
+XenoCI Box runs on Windows, Linux and macOS (x64 and arm64). To install it by hand, pick one
 
 ```
 npm i -g --prefix ~/.local @xenoci/box
@@ -99,6 +98,10 @@ npx -y @xenoci/box@latest <command>
 
 ```
 curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+```
+irm https://xenoci.com/install.ps1 | iex
 ```
 
 ```
@@ -189,7 +192,7 @@ Install the CLI, sign in with GitHub, then connect your agents once per machine
 
 Install
 
-XenoCI Box is one CLI for Linux (x86_64), WSL on Windows and a Mac with Apple silicon. Pick one way
+XenoCI Box is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
 
 Your agent
 The easiest way is to paste one line into your agent. It installs box and walks you through the rest
@@ -199,10 +202,16 @@ Set up XenoCI Box with https://docs.xenoci.com/setup
 ```
 
 Install script
-To install it yourself on Linux (x86_64) or a Mac with Apple silicon, run this. On Windows, run it inside WSL. It checks the file against the server’s checksums and puts it at ~/.local/bin/box
+To install it yourself on Linux or macOS, run this. It checks the file against the server’s checksums and puts it at ~/.local/bin/box
 
 ```
 curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+On Windows, run this in PowerShell (from cmd: powershell -ExecutionPolicy Bypass -c "irm https://xenoci.com/install.ps1 | iex"). It checks the file the same way, puts it at %USERPROFILE%\.local\bin\box.exe and adds that folder to your PATH
+
+```
+irm https://xenoci.com/install.ps1 | iex
 ```
 
 Node
@@ -2074,8 +2083,6 @@ What XenoCI Box does not do today
 
 What XenoCI Box does not do today, so you can tell before you start
 
-- Windows without WSL. On Windows, install and run box inside WSL
-- Intel Macs. box runs on Linux (x86_64), WSL and Macs with Apple silicon
 - Picking an Xcode or iOS version. Jobs use the Xcode on the Mac; box devices lists the simulators and runtimes you can pick with --device
 - Physical iPhones (simulators only). box build --device-build makes an unsigned Release build you can sign yourself
 - Team or organization accounts. box signs you in with your personal GitHub account
@@ -2148,7 +2155,7 @@ Xcode without a Mac: run xcodebuild and XCTest from Linux
 # box vs GitHub Actions macOS vs Expo Build vs hosted Macs (/guides/compare)
 Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub Actions macOS machines, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page.
 
-A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simulator, so the build and the tests have to run on a Mac somewhere. These are the common ways to do that and how each one bills, as each provider states it.
+A coding agent on Windows, Linux or a cloud sandbox cannot run Xcode or the iOS simulator, so the build and the tests have to run on a Mac somewhere. These are the common ways to do that and how each one bills, as each provider states it.
 
 | | XenoCI Box | GitHub Actions macOS machine | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
 | What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac (iOS) or a Linux emulator (Android); results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
@@ -2414,7 +2421,7 @@ GitHub Actions macOS machines include Xcode and cost 10 times the Linux per-minu
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Xcode without a Mac: run xcodebuild and XCTest from Linux (/guides/xctest-without-a-mac)
-No Mac on your desk? box runs your Xcode build and XCTest on a simulator on a real Mac and returns the results to Linux, WSL or a cloud agent. From Linux alone the test command fails before a single test starts.
+No Mac on your desk? box runs your Xcode build and XCTest on a simulator on a real Mac and returns the results to Windows, Linux or a cloud agent. From Linux alone the test command fails before a single test starts.
 
 ## Run it (/guides/xctest-without-a-mac#run-it)
 
