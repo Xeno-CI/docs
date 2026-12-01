@@ -1,0 +1,42 @@
+---
+title: Flutter, Capacitor and Kotlin Multiplatform
+description: "box detects Flutter, Capacitor and Kotlin Multiplatform apps and builds, tests and screenshots them with no setup file"
+icon: "layer-group"
+sidebarTitle: "Flutter, Capacitor, KMP"
+---
+
+box detects these frameworks from your files and prepares the project on the machine. You do not upload `node_modules`, Pods or the Flutter SDK.
+
+| Framework | Detected by | iOS project box builds |
+| --- | --- | --- |
+| Flutter | `pubspec.yaml` with `sdk: flutter` | `ios/Runner.xcworkspace` |
+| Capacitor | `capacitor.config.ts`, `.js` or `.json` | `ios/App/App.xcworkspace` |
+| Kotlin Multiplatform | the multiplatform plugin in `build.gradle.kts`, or `iosApp/*.xcodeproj` | `iosApp` |
+
+When a folder has both an iOS and an Android app, pass `--platform ios` or `--platform android`. The error names the framework it found.
+
+## Flutter
+
+```sh
+box build
+box test
+box screenshot --platform android
+```
+
+The first iOS job installs the Flutter SDK on your project's disk, about 2 GB. That takes 2 to 3 minutes once. Later jobs reuse it. box uses the version in `.fvmrc`, `.flutter-version` or an exact `flutter:` version under `environment:` in `pubspec.yaml`. Otherwise it uses the current stable version. Then it runs `flutter pub get`, `flutter precache --ios` and `pod install`.
+
+`box test` runs `flutter test` and needs no simulator. It reports passed and failed tests like an Xcode test job.
+
+## Capacitor
+
+box runs `npm ci` (or `npm install` without a lockfile), then `npm run build` when your `package.json` has a build script, then `npx cap sync ios` or `npx cap sync android`. Keep `@capacitor/cli` in your dependencies.
+
+## Kotlin Multiplatform
+
+On iOS, box builds the Xcode project in `iosApp/` with Java 17. Gradle and Kotlin/Native downloads stay on your project's disk, so the next build is faster.
+
+On Android, box builds the first app module it finds: `app`, `composeApp` or `androidApp`.
+
+## Your own steps
+
+If your project has `.box/setup`, or you pass `--workspace`, box runs your steps instead of the ones above.

@@ -6,6 +6,8 @@ icon: "book-open"
 
 ## Run it
 
+`box build`, `box test` and `box screenshot` detect a Flutter app and install the Flutter SDK on your project's disk once, so later jobs reuse it. See [Flutter, Capacitor and Kotlin Multiplatform](/guides/frameworks). To run your own Flutter command instead:
+
 ```text
 box exec --platform ios -- flutter build ios --simulator
 ```

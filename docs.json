@@ -48,7 +48,8 @@
               "ios/test",
               "ios/pre-push",
               "ios/why",
-              "ios/exec"
+              "ios/exec",
+              "ios/metrics"
             ]
           },
           {
@@ -79,7 +80,8 @@
             "pages": [
               "android/build",
               "android/test",
-              "android/exec"
+              "android/exec",
+              "ios/metrics"
             ]
           },
           {
@@ -148,6 +150,7 @@
               "guides/cut-macos-minutes",
               "guides/expo-ios-without-eas",
               "guides/flutter-ios-from-windows",
+              "guides/frameworks",
               "guides/lldb-from-a-sandbox",
               "guides/xcodebuild-not-found",
               "guides/xctest-without-a-mac"

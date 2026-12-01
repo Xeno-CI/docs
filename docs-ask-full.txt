@@ -604,6 +604,41 @@ Job bj_STF4GX2ZsG8dmBWM on the production Mac: 60 s billed, $0.05
 - box keeps no signing files and has no secrets option; the command sees only your project folder. .env is never uploaded
 - Add --platform android to run it on the Android machine instead
 
+# App size and cold launch time (/ios/metrics)
+box records your app size and cold launch time on every build and shows the change since the last one
+
+Every box build, box screenshot and box run measures your app. You see the result in one line after the job, with the change since the last measured build of the same project and platform.
+
+```
+box: app 12.4 MB (+300 KB since bj_x1Y2z3), cold launch 820 ms (-40 ms)
+```
+
+## What is measured (/ios/metrics#what-is-measured)
+
+- App size. On iOS, the exact byte size of the built .app, every file in it. On Android, the size of the debug APK.
+- Device build size. With box build --device-build on iOS, the size of device-build.zip is shown too.
+- Cold launch time. box screenshot and box run stop the app, launch it and time it. On iOS this is the time from the launch to the first frame that is not the home screen. On Android it is the TotalTime that am start -W reports.
+
+A build of a Debug app on a simulator or emulator is not your release app on a phone. Use the numbers to compare builds with each other, not as your store size or real-device launch time.
+
+## History (/ios/metrics#history)
+
+```
+box metrics
+box metrics --project shop --platform android --limit 20
+box metrics --json
+```
+
+Each row shows the job, platform, project, kind, time, app size, its change, cold launch time and its change. Newest builds come first. Builds that measured nothing are not listed.
+
+Agents can use the app_metrics tool of box mcp. It returns the same rows for the current folder's project, or for every project with all: true.
+
+## API (/ios/metrics#api)
+
+GET /v1/metrics?project=&platform=&limit= returns your account's measured jobs, newest first, up to 100. Each row has metrics (app_bytes, app_kind, and ipa_bytes and launch_ms when measured) and delta against the measurement before it. GET /v1/jobs/<id> includes metrics and metrics_previous.
+
+Measuring is free. It adds no job minutes beyond the build or launch you asked for.
+
 # iOS Screenshot (/ios/screenshot)
 box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen
 
@@ -1813,6 +1848,10 @@ Check the app's screens for missing labels, small touch targets, low-contrast te
 
 ## Follow and stop jobs (/reference/commands#follow-and-stop-jobs)
 
+## box metrics (/reference/commands#box-metrics)
+
+Your app size and cold launch time per build, newest first, with the change since the build before. --project, --platform, --limit, --json. See App size and launch time
+
 ## box jobs (/reference/commands#box-jobs)
 
 Your recent jobs, newest first
@@ -2412,6 +2451,8 @@ Flutter builds an iOS app only where Xcode is installed, so flutter build ios on
 
 ## Run it (/guides/flutter-ios-from-windows#run-it)
 
+box build, box test and box screenshot detect a Flutter app and install the Flutter SDK on your project's disk once, so later jobs reuse it. See Flutter, Capacitor and Kotlin Multiplatform. To run your own Flutter command instead:
+
 ```
 box exec --platform ios -- flutter build ios --simulator
 ```
@@ -2434,6 +2475,44 @@ $0.05 per minute of build and test time on iOS, every started minute. The minute
 Codemagic prices its macOS build minutes at $0.095 to $0.114 a minute depending on the machine (https://codemagic.io/pricing/). GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Flutter, Capacitor and Kotlin Multiplatform (/guides/frameworks)
+box detects Flutter, Capacitor and Kotlin Multiplatform apps and builds, tests and screenshots them with no setup file
+
+box detects these frameworks from your files and prepares the project on the machine. You do not upload node_modules, Pods or the Flutter SDK.
+
+| Framework | Detected by | iOS project box builds |
+| Flutter | pubspec.yaml with sdk: flutter | ios/Runner.xcworkspace |
+| Capacitor | capacitor.config.ts, .js or .json | ios/App/App.xcworkspace |
+| Kotlin Multiplatform | the multiplatform plugin in build.gradle.kts, or iosApp/*.xcodeproj | iosApp |
+
+When a folder has both an iOS and an Android app, pass --platform ios or --platform android. The error names the framework it found.
+
+## Flutter (/guides/frameworks#flutter)
+
+```
+box build
+box test
+box screenshot --platform android
+```
+
+The first iOS job installs the Flutter SDK on your project's disk, about 2 GB. That takes 2 to 3 minutes once. Later jobs reuse it. box uses the version in .fvmrc, .flutter-version or an exact flutter: version under environment: in pubspec.yaml. Otherwise it uses the current stable version. Then it runs flutter pub get, flutter precache --ios and pod install.
+
+box test runs flutter test and needs no simulator. It reports passed and failed tests like an Xcode test job.
+
+## Capacitor (/guides/frameworks#capacitor)
+
+box runs npm ci (or npm install without a lockfile), then npm run build when your package.json has a build script, then npx cap sync ios or npx cap sync android. Keep @capacitor/cli in your dependencies.
+
+## Kotlin Multiplatform (/guides/frameworks#kotlin-multiplatform)
+
+On iOS, box builds the Xcode project in iosApp/ with Java 17. Gradle and Kotlin/Native downloads stay on your project's disk, so the next build is faster.
+
+On Android, box builds the first app module it finds: app, composeApp or androidApp.
+
+## Your own steps (/guides/frameworks#your-own-steps)
+
+If your project has .box/setup, or you pass --workspace, box runs your steps instead of the ones above.
 
 # Debug an iOS app with LLDB from a cloud sandbox (/guides/lldb-from-a-sandbox)
 A cloud sandbox has no iOS simulator, so a crash cannot be stopped under LLDB there. box launches the app under LLDB on a real Mac, sets the breakpoints you name, and prints the stack at each stop.
