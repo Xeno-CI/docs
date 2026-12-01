@@ -1641,6 +1641,129 @@ curl -fsSL https://xenoci.com/llms.txt
 
 The box sign-in page the runbook sends you to: the code from the terminal and a Continue with GitHub button
 
+# CI on Macs (/ci)
+Run your GitHub Actions and GitLab CI jobs on box Macs: change one line, pay the same per-minute box rate from the same balance
+
+box runs the macOS jobs of your existing CI on the same Macs as box build and box test. You keep your workflow files; only the line that picks the machine changes.
+
+| CI | Change | Connect |
+| GitHub Actions | runs-on: xenoci | box ci connect --org or box ci connect --personal |
+| GitLab CI | tags: [xenoci] | box ci gitlab connect <runner token> |
+
+## How it works (/ci#how-it-works)
+
+- Every job gets a new macOS VM, removed when the job ends. Nothing carries over between jobs of different repositories.
+- Minutes are charged at the box per-minute rate from your box balance. There is no separate CI price.
+- Up to 2 CI jobs run at once per box account, GitHub and GitLab together. Further jobs wait in your CI's queue.
+- With no balance left, jobs wait in your CI's queue and start after you top up (box balance --topup). Nothing is cancelled.
+- Your source code is not stored or logged by box. Jobs from fork pull requests run without your secrets.
+
+## Commands (/ci#commands)
+
+```
+box ci accounts            # connected GitHub accounts and GitLab runners
+box ci jobs                # recent CI jobs: status, minutes, charge
+box ci logs <job id>       # the job's log (--follow while it runs)
+box ci disconnect <name>   # remove a GitHub account or GitLab runner
+```
+
+Every command takes --json. Agents get the same through the MCP tools ci_accounts, ci_connect, ci_gitlab_connect, ci_jobs, ci_logs and ci_disconnect.
+
+GitHub Actions Connect an organization or a personal account
+GitLab CI Register a project or group runner
+
+# GitHub Actions (/ci/github)
+Connect a GitHub organization or personal account to box, then run macOS jobs with runs-on: xenoci
+
+## 1. Connect (/ci/github#1-connect)
+
+An organization:
+
+```
+box ci connect --org
+```
+
+A personal account:
+
+```
+box ci connect --personal
+```
+
+box prints a GitHub install link and opens it. Pick the account and the repositories, press Install, and the command finishes when box sees the new connection.
+
+| App | Asks for | Why |
+| Organization | Self-hosted runners (read and write), Actions (read), Metadata (read) | Registers one runner per job in the organization |
+| Personal account | Administration (read and write), Actions (read), Metadata (read) | GitHub registers runners for personal accounts per repository, which needs Administration |
+
+Neither app can read or change your code, pull requests or workflow files.
+
+## 2. Change one line (/ci/github#2-change-one-line)
+
+```
+jobs:
+  build:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+runs-on: [self-hosted, xenoci] works too. Jobs with any other label are left for other runners.
+
+## 3. Watch it (/ci/github#3-watch-it)
+
+```
+box ci jobs
+box ci logs <job id> --follow
+```
+
+## Disconnect (/ci/github#disconnect)
+
+```
+box ci disconnect <account name>
+```
+
+This removes the app installation from the account. Queued jobs that asked for xenoci stay queued on GitHub until you connect again or change runs-on.
+
+# GitLab CI (/ci/gitlab)
+Register a GitLab project or group runner with box, then run macOS jobs with tags: [xenoci]
+
+## 1. Make a runner token (/ci/gitlab#1-make-a-runner-token)
+
+In GitLab, open your project (or group) Settings > CI/CD > Runners > New project runner (or New group runner).
+
+- Tags: xenoci
+- Leave Run untagged jobs off
+
+GitLab shows a runner token that starts with glrt-.
+
+## 2. Give it to box (/ci/gitlab#2-give-it-to-box)
+
+```
+box ci gitlab connect -
+```
+
+Paste the token and press Enter (- reads it from stdin, so it stays out of your shell history). For a self-managed GitLab add --url https://gitlab.example.com.
+
+## 3. Tag your jobs (/ci/gitlab#3-tag-your-jobs)
+
+```
+test-ios:
+  tags: [xenoci]
+  script:
+    - xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+This runner only takes jobs tagged exactly xenoci. If GitLab hands it an untagged job or one with other tags, box fails that job before any Mac starts (no charge) and pauses the runner. Fix the runner's tag settings in GitLab, then connect it again.
+
+## Watch and disconnect (/ci/gitlab#watch-and-disconnect)
+
+```
+box ci jobs
+box ci logs <job id> --follow
+box ci disconnect <runner name>
+```
+
 # Commands (/reference/commands)
 Every command and option of the box CLI
 
