@@ -6,7 +6,19 @@ icon: "square-terminal"
 ---
 
 <Note>
-This page is the setup runbook your coding agent reads. Paste `Set up XenoCI Box with https://docs.xenoci.com/setup` into your agent and it runs these steps.
+**Here to try box yourself?** This page is the runbook your coding agent reads. Paste this line into Claude Code, Codex or Cursor and it installs box, signs you in with GitHub and runs your first build:
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+No agent? Run it by hand:
+
+```bash
+npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
+```
+
+Your first sign-in adds $10 of credit (about 200 iOS minutes, once per GitHub account). Step by step with screenshots: [Quickstart](https://docs.xenoci.com/quickstart).
 </Note>
 
 The user asked you to install XenoCI Box. Each step below is one shell command; show the user what you run. Works on Windows (PowerShell or cmd), Linux and macOS. If output matches no line here, show it to the user and stop.
