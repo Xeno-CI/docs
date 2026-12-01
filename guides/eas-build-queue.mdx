@@ -1,0 +1,43 @@
+---
+title: "EAS Build queue slow? Build Expo iOS without waiting"
+description: "Run an Expo iOS build on a Mac through box when you need another route around a waiting EAS Build job."
+icon: "book-open"
+---
+
+Expo's EAS Build provides hosted builds for Expo and React Native projects. When your iOS build is waiting in its queue, box can run the Expo iOS build steps on a Mac from your project instead.
+
+For the full Expo project setup and the steps box runs, see [Build an Expo iOS app without waiting in the build queue](/guides/expo-ios-without-eas). This page covers a direct build and a CI option.
+
+## Run a build from your project
+
+Install box and sign in as shown in [Install](/ios/install). In your Expo project folder, run:
+
+```bash
+box build --platform ios
+```
+
+Box installs the project packages on the Mac, runs `npx expo prebuild --platform ios` if there is no `ios/` folder, runs `pod install`, and builds the app. To capture the running app instead, use the documented command:
+
+```bash
+box screenshot --platform ios out.png
+```
+
+Logs and output are returned under `.box/out/<job>/`.
+
+## Run it from GitHub Actions
+
+Connect GitHub with `box ci connect --personal` or `box ci connect --org`, then change the workflow runner to:
+
+```yaml
+runs-on: xenoci
+```
+
+See [GitHub Actions](/ci/github) for connection steps.
+
+## Know the price before running
+
+Box charges $0.05 per started minute for iOS jobs from a prepaid balance, with no subscription. Your first GitHub sign-in adds $10 of credit valid for 1 year. See [pricing](/reference/pricing).
+
+Related: [Expo iOS without EAS](/guides/expo-ios-without-eas), [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Build](/ios/build), [Pricing](/reference/pricing).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-eas-build-queue).

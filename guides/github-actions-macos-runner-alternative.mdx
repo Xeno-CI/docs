@@ -1,0 +1,45 @@
+---
+title: "GitHub Actions macOS runner alternative"
+description: "If GitHub Actions macOS jobs are slow, queued or costly, switch the runner line to xenoci and keep your workflow steps."
+icon: "book-open"
+---
+
+When an iOS workflow waits for a macOS runner or you want a different way to pay for Mac build time, you can keep the GitHub Actions workflow and change its runner label to `xenoci`.
+
+## Connect GitHub
+
+In a terminal, connect a personal account:
+
+```bash
+box ci connect --personal
+```
+
+For an organization, use `box ci connect --org`. Approve the GitHub installation and select the repositories that can use the runner. See [GitHub Actions setup](/ci/github).
+
+## Change one line
+
+Keep the existing checkout and build steps. Set the job's runner:
+
+```yaml
+jobs:
+  build:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+The example uses the documented workflow pattern. Keep your own scheme, destination and commands. GitHub dispatches jobs with this label to the connected box Mac runner.
+
+## See jobs and charges
+
+```bash
+box ci jobs
+box ci logs <job id> --follow
+```
+
+Box bills iOS CI at $0.05 per started minute from your prepaid balance, with no separate CI price. Up to 2 CI jobs run at once per account. Further jobs stay in GitHub's queue until a slot opens. See [CI on Macs](/ci).
+
+Related: [Xcode Cloud alternative](/guides/xcode-cloud-alternative), [CI on Macs](/ci), [GitHub Actions](/ci/github), [Pricing](/reference/pricing).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-github-actions-macos-runner-alternative).

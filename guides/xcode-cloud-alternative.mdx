@@ -1,0 +1,46 @@
+---
+title: "Xcode Cloud alternative for iOS builds"
+description: "When Xcode Cloud hours run out or a build is waiting, run your iOS build, tests or simulator screenshot with box from your project or CI."
+icon: "book-open"
+---
+
+Xcode Cloud is built into Xcode and App Store Connect. If you have run through your available compute time, or a build is waiting, box gives your project another way to run Xcode jobs on a Mac.
+
+Apple's [Xcode Cloud overview](https://developer.apple.com/xcode-cloud/) says Apple Developer Program membership includes 25 compute hours per month and describes additional monthly subscriptions.
+
+{/* read from https://developer.apple.com/xcode-cloud/ on 2026-12-01 */}
+
+## Run a build from your project
+
+Install box and sign in as described in [Install](/ios/install). From the project folder, run:
+
+```bash
+box build
+```
+
+To run the iOS tests or capture the app's first screen on a simulator:
+
+```bash
+box test
+box screenshot shot.png
+```
+
+The job runs on a Mac. Read the build log and find returned files under `.box/out/<job>/`.
+
+## Use your existing GitHub Actions workflow
+
+Connect your GitHub account, then change the runner line in the workflow:
+
+```yaml
+runs-on: xenoci
+```
+
+See [GitHub Actions](/ci/github) for setup. Up to 2 CI jobs can run at once per box account; additional jobs wait in your CI queue.
+
+## Compare the billing model
+
+Box is prepaid, with no subscription. iOS jobs cost $0.05 per started minute, and your first GitHub sign-in adds $10 of credit valid for 1 year. Queue time and upload time aren't billed. See [pricing](/reference/pricing).
+
+Related: [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Build](/ios/build), [Test](/ios/test), [Pricing](/reference/pricing).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-xcode-cloud-alternative).

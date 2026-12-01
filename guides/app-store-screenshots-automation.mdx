@@ -1,0 +1,45 @@
+---
+title: "Automate App Store screenshots in CI"
+description: "Build an iOS app and capture simulator screenshots in a repeatable box job, with options for named devices and screen appearance."
+icon: "book-open"
+---
+
+You can capture iOS simulator screens as part of a repeatable build workflow. `box screenshot` builds the app, opens it on an iPhone simulator and saves a PNG. The same command can run locally or as part of a CI workflow.
+
+## Capture a screenshot
+
+From the project folder, run:
+
+```bash
+box screenshot screenshots/home.png
+```
+
+The job's logs and saved image are returned under `.box/out/<job>/`. Add the command to your own workflow when you want to refresh screenshots alongside a build.
+
+## Choose a simulator and appearance
+
+Use `box devices` to see available simulators. Pass a device name, and optionally choose dark appearance or a locale:
+
+```bash
+box screenshot screenshots/iphone.png --device "iPhone 17 Pro" --dark --locale en_US
+```
+
+These are documented `box screenshot` options. See [Screenshot](/ios/screenshot) for the available settings.
+
+## Run tests across devices
+
+For a test job that exercises several simulators, use `box test --devices`. It builds tests once and runs them on each listed simulator in turn:
+
+```bash
+box test --devices "iPhone SE (3rd generation),iPhone 17 Pro Max,iPad (A16)"
+```
+
+`--devices` is supported by `box test`, not `box screenshot`. Each device's result is listed in the output. See [Test on several devices](/ios/devices).
+
+## Run screenshot jobs in CI
+
+Connect GitHub using `box ci connect --personal` or `box ci connect --org`, then set the GitHub Actions job runner to `runs-on: xenoci`. Keep your screenshot command in the workflow's steps. Up to 2 CI jobs can run at once per account.
+
+Related: [GitHub Actions](/ci/github), [Screenshot](/ios/screenshot), [Test on several devices](/ios/devices), [Pricing](/reference/pricing).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-app-store-screenshots-automation).
