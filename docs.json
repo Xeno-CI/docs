@@ -151,6 +151,42 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "About",
+        "icon": "scale-balanced",
+        "groups": [
+          {
+            "group": "Legal",
+            "pages": [
+              {
+                "group": "이용약관",
+                "root": "about/terms-of-service",
+                "pages": [
+                  "about/terms-of-service/previous"
+                ]
+              },
+              "about/box-terms",
+              {
+                "group": "개인정보처리방침",
+                "root": "about/privacy-policy",
+                "pages": [
+                  "about/privacy-policy/en",
+                  "about/privacy-policy/previous"
+                ]
+              },
+              {
+                "group": "환불 정책",
+                "root": "about/refund-policy",
+                "pages": [
+                  "about/refund-policy/previous"
+                ]
+              },
+              "about/cookie-policy",
+              "about/sub-processors"
+            ]
+          }
+        ]
       }
     ],
     "global": {

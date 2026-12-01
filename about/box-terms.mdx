@@ -1,0 +1,83 @@
+---
+title: "box Terms of Service"
+---
+
+These terms apply together with the [XenoCI Terms of Service](/about/terms-of-service). Version box-terms-2026-11-30a, effective 2026-11-30
+
+Changed 2026-11-30: section 3 now says how a running job holds money: one minute of its price when it starts, a few minutes ahead within the balance while it runs, and only the minutes it ran are charged. The earlier version box-terms-2026-11-29a did not describe the hold
+
+Changed 2026-11-29: the signup credit in sections 2 and 4 now lasts 1 year from the day it was given instead of 14 days, also signup credit given before this change. The earlier version box-terms-2026-11-28a said 14 days
+
+Changed 2026-11-28: section 6-1 (AI features and your data) is new. The earlier version box-terms-2026-11-27b is these terms without section 6-1
+
+## 1. These terms and the XenoCI terms
+
+These terms are the service terms for box (box.xenoci.com and the `box` command line tool), run by IDEALAB (아이디어랩), the company behind XenoCI. box also follows the [XenoCI Terms of Service](/about/terms-of-service), which cover accounts, the prepaid wallet, top-ups, withdrawals, refunds and liability for every XenoCI service
+
+Where these terms say something different from the XenoCI Terms of Service, these terms apply to box. Anything these terms do not cover follows the XenoCI Terms of Service. The XenoCI terms are written in Korean, and the Korean text governs them
+
+## 2. Your account
+
+- You sign in to box with your personal GitHub account. Organization and team accounts are not accepted
+- One person, one account. Keep your box token to yourself. Everything run with your token is charged to your account
+- Signing up is open to personal GitHub accounts. The first sign-in of a GitHub account adds $10 (200 Mac minutes) once; it expires 1 year after it is given. We may stop taking new sign-ups at any time
+
+## 3. Price
+
+- box costs $0.05 (US dollars) per Mac minute
+- A job pays for every started minute it ran on the Mac, rounded up: 1 to 60 seconds is one minute ($0.05), 61 to 120 seconds is two ($0.10). Upload, queue time and Mac start are not counted
+- When a job starts, one minute of its price is held from your balance, and while it runs a few minutes ahead, never more than the balance. When it ends only the minutes it ran are charged and the rest of the hold goes back. A job the balance cannot hold the next minute of stops there and pays only the minutes it ran
+- The workspace, build cache and network traffic are included. There is no other charge
+- Changes to the price follow section 9
+
+## 4. Credit and balance
+
+- box is prepaid with XenoCI credit, in US dollars, and each job is paid from it. Credit works across XenoCI services and cannot be transferred or exchanged for cash
+- A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won at the Korea Eximbank rate; PayPal is charged in dollars
+- A top-up can be used for 1 year from the day you pay, and we email you 30 days before it expires. For 5 years from the day you paid, you can still ask for the unused part back: 90% of the unused share of what you paid for that top-up (95% if that top-up was over 50,000 won or its dollar amount)
+- Within 7 days of paying you can withdraw a top-up: an unused top-up is refunded in full, a partly used one by the unused share of what you paid
+- When you first sign up, each GitHub account gets $10 of credit once. The signup credit expires 1 year (365 days) after it is given, is used before your top-ups, and is never refunded or paid out as cash
+- One account can hold at most $300 of credit at a time, the signup credit and every top-up included. A top-up that would take the balance above $300 is refused
+- Everything else about withdrawals and refunds follows the XenoCI Terms of Service and the [Refund Policy](/about/refund-policy); for box, read “organization” there as your box account
+
+## 5. Jobs that fail because of us
+
+- A job that fails because of a problem on our side (the Mac, the network, maintenance or box itself) costs $0. If it was already charged, the amount goes back to your balance
+- A job that fails because of your code, project or settings is charged for the minutes it ran
+
+## 6. Where your jobs run
+
+- Each job runs in its own macOS virtual machine on an Apple silicon Mac that we operate, with the Xcode and iOS simulator versions box offers at the time. We may update macOS, Xcode and the simulators
+- Only your project folder is sent, and only files that changed. Files your `.gitignore` leaves out and `.env` files are not sent
+- A workspace that goes unused for 7 days is deleted. Results you need, download them; we do not keep backups of workspaces
+- box runs builds, tests and simulators. It does not run on physical iPhones and is not meant for long-running servers
+
+## 6-1. AI features and your data
+
+- box AI features explain why a job failed and check whether a changed screen was meant to change. Under these terms, which you agree to when you sign in, they are on for your account. If you do not want them, run `box ai off` at any time: from then on nothing is sent and builds and tests work as before (`box ai on` turns them back on). Accounts created before these terms took effect on 2026-11-28 keep them off until you run `box ai on`
+- Unless you turned them off, when a job fails, or you ask for an analysis or a screen comparison, box sends the end of the job log, test results, crash reports (symbolicated), the names and stacks of failed tests and the changed simulator screenshots to an AI model. Before anything leaves, box masks values shaped like tokens, keys and passwords and the paths of user folders. Your source files and environment values are never sent
+- The model is DeepSeek, run by Microsoft on Azure in the United States (East US). When Azure does not answer, the same data goes to Anthropic (United States) instead. Neither uses it to train models: Microsoft keeps it out of the model and may keep only a part flagged by abuse monitoring for review ([Microsoft](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy)); Anthropic deletes it within 30 days, or keeps it up to 2 years if it is flagged for a usage policy violation ([training](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), [retention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data))
+- The analysis is a suggestion made by a model and can be wrong. Check it before you act on it
+- The [Privacy Policy](/about/privacy-policy/en) (section 5) and the [subprocessor list](/about/sub-processors) name what is sent and to whom
+
+## 7. What you may not do
+
+- Mine cryptocurrency, or use the Macs for work that has nothing to do with building, testing or running an app
+- Attack, scan or flood other systems, send spam, or run malware
+- Break the law or anyone’s rights, including software licenses and Apple’s terms for Xcode and the SDKs
+- Try to reach other users’ jobs or data, our hosts or network, or get around billing, limits or isolation
+- Resell box, share an account between people, or make many accounts to get more signup credit
+
+## 8. Suspension and service changes
+
+- If you break section 7, we may stop your jobs and suspend your account at once, and tell you why by email. Credit used by the breaking jobs is not given back. Your remaining paid balance is handled as the XenoCI Terms of Service say
+- We may pause box for maintenance or an outage. We announce planned maintenance on [/status](https://xenoci.com/status) in advance where we can. Jobs cut by it are covered by section 5
+- If we end box, we announce it at least 30 days before on this site and by email, and refund the paid balance left as the XenoCI Terms of Service say
+
+## 9. Changes to these terms
+
+We post changes on this page with the date they take effect, at least 7 days before, and at least 30 days before if a change is worse for you (for example a higher price). The earlier version stays available. If you do not agree, you can stop using box and ask for a refund as section 4 says
+
+## 10. Contact
+
+Questions about these terms: [play@xenoci.com](mailto:play@xenoci.com)
