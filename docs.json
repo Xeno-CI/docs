@@ -159,29 +159,10 @@
           {
             "group": "Legal",
             "pages": [
-              {
-                "group": "이용약관",
-                "root": "about/terms-of-service",
-                "pages": [
-                  "about/terms-of-service/previous"
-                ]
-              },
+              "about/terms-of-service",
               "about/box-terms",
-              {
-                "group": "개인정보처리방침",
-                "root": "about/privacy-policy",
-                "pages": [
-                  "about/privacy-policy/en",
-                  "about/privacy-policy/previous"
-                ]
-              },
-              {
-                "group": "환불 정책",
-                "root": "about/refund-policy",
-                "pages": [
-                  "about/refund-policy/previous"
-                ]
-              },
+              "about/privacy-policy",
+              "about/refund-policy",
               "about/cookie-policy",
               "about/sub-processors"
             ]
@@ -439,6 +420,11 @@
     {
       "source": "/guides/",
       "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/about/privacy-policy/en",
+      "destination": "/about/privacy-policy",
       "permanent": true
     }
   ],

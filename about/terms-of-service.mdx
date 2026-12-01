@@ -1,141 +1,141 @@
 ---
-title: "이용약관"
+title: "Terms of Service"
 ---
 
-이 약관은 아이디어랩(이하 회사)이 운영하는 XenoCI 러너 서비스(GitHub Actions 잡을 회사의 Mac mini M4에서 실행하는 서비스, 이하 서비스)를 쓰는 조건을 정합니다, XenoCI 크레딧의 충전과 환불 조건도 함께 정합니다
+These Terms set out the conditions for using the XenoCI Runner service operated by IDEALAB (the "Company") (a service that runs GitHub Actions jobs on the Company's Mac mini M4 machines, the "Service"). They also set out the conditions for the top-up and refund of XenoCI Credits.
 
-## 제1조 (서비스)
+## Article 1 (Service)
 
-① 회사는 잡마다 새 macOS 가상 머신(VM)을 만들어 회원이 보낸 잡을 실행하고, 잡이 끝나면 그 VM과 그 안의 코드, 시크릿, 파일을 지웁니다
+① For each job, the Company creates a new macOS virtual machine (VM) and runs the job sent by the Member. When the job ends, the Company deletes that VM and the code, secrets, and files in it.
 
-② Mac 하드웨어는 회사가 운영하고 회원에게 넘기지 않습니다, 회원에게는 빌드와 테스트 잡을 실행하는 서비스를 제공합니다
+② The Company operates the Mac hardware and does not hand it over to the Member. The Member is provided with a service that runs build and test jobs.
 
-## 제2조 (조직 계정)
+## Article 2 (Organization Accounts)
 
-① 서비스는 GitHub 조직(Organization) 계정으로만 씁니다, 개인 GitHub 계정에는 XenoCI GitHub App을 설치할 수 없고 개인 계정에서 온 잡은 시작하지 않습니다
+① The Service is used only with GitHub Organization accounts. The XenoCI GitHub App cannot be installed on a personal GitHub account, and jobs from personal accounts are not started.
 
-② 회원은 GitHub 계정으로 로그인하고, XenoCI GitHub App을 설치한 GitHub 조직이 콘솔의 조직이 됩니다
+② The Member logs in with a GitHub account, and the GitHub Organization on which the XenoCI GitHub App is installed becomes the organization in the console.
 
-③ 회원은 워크플로의 runs-on에 XenoCI 러너 라벨을 적어 잡을 보내고, 콘솔에서 조직의 잡 상태, 로그, 사용량, 잔액을 봅니다
+③ The Member sends jobs by entering the XenoCI runner label in runs-on of the workflow, and views the organization's job status, logs, usage, and balance in the console.
 
-## 제3조 (요금)
+## Article 3 (Fees)
 
-① 러너 요금은 서비스 가격 페이지(https://runner.xenoci.com/pricing)에 표시한 대로(부가세 포함)이고, 요금을 바꾸면 그 페이지에 미리 알리고 제11조에 따라 알립니다
+① Runner fees are as displayed on the Service pricing page (https://runner.xenoci.com/pricing) (VAT included). If the fees change, the Company will give advance notice on that page and give notice under Article 11.
 
-② 차감 시간은 VM 준비가 끝나고 잡이 시작된 때부터 끝난 때까지이고, 시작한 분마다 1분으로 셉니다, 예를 들어 10초 실행한 잡은 1분, 1분 1초 실행한 잡은 2분입니다, 접수, 대기, VM 준비 시간은 차감하지 않습니다
+② Charged time runs from when VM preparation is complete and the job starts until the job ends, and each started minute counts as 1 minute. For example, a job that runs for 10 seconds counts as 1 minute, and a job that runs for 1 minute and 1 second counts as 2 minutes. Time spent on intake, queuing, and VM preparation is not charged.
 
-③ 회사 쪽 장애로 실패한 잡은 차감하지 않고, 이미 차감했으면 그 금액을 잔액으로 돌려드립니다
+③ Jobs that fail due to a failure on the Company's side are not charged, and if a charge has already been deducted, that amount is returned to the balance.
 
-④ 월정액, 기본료, 최소 약정은 없습니다
+④ There are no monthly fees, base fees, or minimum commitments.
 
-## 제4조 (XenoCI 크레딧과 선불 충전)
+## Article 4 (XenoCI Credits and Prepaid Top-up)
 
-① 서비스는 미리 충전한 XenoCI 크레딧(이하 크레딧)으로만 씁니다, 크레딧은 미국 달러(USD) 단위이고 회사의 서비스(러너, 리뷰, box 등)에서만 쓰며, 다른 사람에게 양도하거나 현금으로 바꿀 수 없습니다, 크레딧은 결제한 뒤에는 환불되지 않습니다(제8조)
+① The Service is used only with XenoCI Credits topped up in advance (the "credits"). Credits are denominated in US dollars (USD) and are used only in the Company's services (runner, review, box, and so on). They cannot be transferred to another person or exchanged for cash. Credits are not refundable after payment (Article 8).
 
-② 충전은 그 GitHub 조직의 소유자가 콘솔의 결제 화면에서 결제대행사의 결제창으로 합니다, 회원은 충전하는 크레딧 금액에 그 금액의 5.5%(최소 $0.80)인 서비스 수수료를 더한 금액(부가세 포함, 이하 결제 금액)을 결제합니다, 서비스 수수료는 결제수단과 관계없이 같고, 회사는 이 밖의 수수료를 받지 않습니다
+② Top-ups are made by the owner of the GitHub Organization through the payment gateway's payment window on the console's billing screen. The Member pays the amount of credits being topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same regardless of the payment method, and the Company charges no other fees.
 
-③ 국내 카드와 간편결제(토스페이먼츠)는 결제 금액을 결제 시점에 적용되는 한국수출입은행 매매기준율(결제일 직전 영업일 고시)로 원화로 환산해(원 미만 반올림) 원화로 결제하고, PayPal은 달러로 결제합니다, 회사는 선불 충전만 하고 카드를 저장하거나 자동 결제, 후불 결제를 하지 않으며 회원이 충전하지 않으면 결제되는 금액은 없습니다
+③ For domestic cards and simple payment (Toss Payments), the payment amount is converted into Korean won at the Export-Import Bank of Korea base exchange rate applicable at the time of payment (as published on the business day immediately before the payment date) (rounded to the nearest won) and paid in Korean won. PayPal payments are made in dollars. The Company offers prepaid top-ups only and does not store cards or make automatic or deferred payments. If the Member does not top up, no amount is charged.
 
-④ 충전은 한 번에 $5 이상 1달러 단위로 할 수 있습니다, 한 계정이 가진 크레딧은 시작 크레딧을 포함해 모두 합쳐 $300 이하여야 하고, 국내 카드 결제는 1회 500,000원 이하입니다
+④ Top-ups can be made in amounts of $5 or more, in units of 1 dollar. The total credits held by one account, including starter credits, must not exceed $300, and a single domestic card payment must not exceed KRW 500,000.
 
-⑤ 충전한 크레딧은 결제일부터 1년 동안 쓸 수 있고, 회사는 만료 30일 전에 이메일로 알립니다, 유효기간이 지난 크레딧은 사라지고 환급하지 않습니다
+⑤ Topped-up credits can be used for 1 year from the payment date, and the Company will notify the Member by email 30 days before expiry. Credits whose validity period has passed expire and are not reimbursed.
 
-⑥ 시작 크레딧과 회사가 행사나 보상으로 따로 드리는 무상 크레딧은 충전한 크레딧과 같이 쓸 수 있고 드릴 때 정한 기간이 지나면 사라집니다, 무상 크레딧은 환불하거나 환급하지 않고 현금으로 바꾸지 않습니다
+⑥ Starter credits and free credits separately granted by the Company as part of promotions or compensation can be used together with topped-up credits and expire when the period set at the time of grant has passed. Free credits are not refunded or reimbursed and are not exchanged for cash.
 
-⑦ 충전마다 결제대행사의 결제 영수증이 발급됩니다, 현금영수증이 필요하면 고객센터로 요청해 주세요
+⑦ A payment receipt from the payment gateway is issued for each top-up. If you need a cash receipt, please request it from Customer Support.
 
-## 제5조 (잔액이 없을 때와 실행 한도)
+## Article 5 (Zero Balance and Execution Limits)
 
-① 잔액이 0이면 새 잡을 시작하지 않고 차감하지 않으며, GitHub 실행 화면에 충전 안내를 남깁니다, 충전하면 그다음 잡부터 바로 실행합니다
+① If the balance is 0, no new jobs are started and no charges are deducted, and a top-up notice is left on the GitHub run screen. Once a top-up is made, execution resumes immediately from the next job.
 
-② 실행 중인 잡은 잔액으로 다음 1분의 요금을 낼 수 없게 되면 멈추고, 그때까지 실행한 분만 차감합니다, 잔액이 0이 되면 메일로 알립니다
+② A running job stops when the balance can no longer pay the fee for the next 1 minute, and only the minutes run up to that point are charged. When the balance reaches 0, the Company will notify the Member by email.
 
-③ 충전한 금액을 많이 쓰면 조직의 소유자와 관리자에게 메일로 알립니다
+③ When a large portion of the topped-up amount has been used, the Company will notify the organization's owners and administrators by email.
 
-④ 잡 하나의 최대 실행 시간과 시작하지 못한 잡을 자동으로 취소하는 기준은 가격 페이지에 표시한 대로입니다, 최대 실행 시간에 닿아 멈춘 잡은 그때까지만 차감하고 시작하지 못해 취소한 잡은 차감하지 않습니다
+④ The maximum execution time for a single job and the criteria for automatically canceling jobs that could not start are as displayed on the pricing page. A job that stops upon reaching the maximum execution time is charged only up to that point, and a job canceled because it could not start is not charged.
 
-## 제6조 (캐시와 저장 공간)
+## Article 6 (Cache and Storage)
 
-① 회사는 조직의 캐시와 저장 공간(Actions 캐시, 빌드 캐시)을 별도 요금 없이 자동으로 관리합니다, 회원이 따로 켜거나 고를 것은 없습니다
+① The Company automatically manages the organization's cache and storage (Actions cache, build cache) at no additional charge. The Member does not need to turn anything on or make any selection.
 
-② 보관하는 용량과 쓰지 않은 캐시를 지우는 기준은 가격 페이지에 표시한 대로이고, 용량을 넘으면 가장 오래 쓰지 않은 것부터 지웁니다
+② The storage capacity and the criteria for deleting unused cache are as displayed on the pricing page. If the capacity is exceeded, the least recently used items are deleted first.
 
-③ 캐시는 장비 고장이나 저장 공간 정리로 비워질 수 있습니다, 지운 캐시는 되살릴 수 없고 다음 잡은 빈 캐시로 시작합니다
+③ The cache may be cleared due to equipment failure or storage cleanup. Deleted cache cannot be restored, and the next job starts with an empty cache.
 
-④ 캐시에는 워크플로가 지정한 파일이 그대로 저장되므로, 회원은 비밀값(토큰, 키, 인증서)이나 다른 사람의 개인정보가 담긴 파일을 캐시에 넣지 않아야 합니다
+④ Because files specified by the workflow are stored in the cache as they are, the Member must not place in the cache any files containing secrets (tokens, keys, certificates) or other people's personal information.
 
-## 제7조 (기록과 보관)
+## Article 7 (Records and Retention)
 
-① 회사는 잡마다 저장소와 커밋, 워크플로와 잡 이름, 시작과 종료 시각, 실행 시간, 차감 금액, 실행 로그를 기록합니다, 잡 VM은 잡이 끝나면 지웁니다, 빌드를 빠르게 하려고 저장소 체크아웃(Git 미러)과 의존성, 빌드 결과를 조직별 캐시에 보관하고 이 캐시는 조직 사이에 공유하지 않으며 보관과 삭제 기준은 제6조와 개인정보처리방침을 따릅니다, 회사의 잡 기록과 로그 저장소에는 소스코드를 따로 저장하지 않습니다(실행 로그에 찍힌 내용은 빼고)
+① For each job, the Company records the repository and commit, workflow and job name, start and end times, execution time, amount charged, and execution logs. Job VMs are deleted when the job ends. To speed up builds, the repository checkout (Git mirror), dependencies, and build outputs are retained in a per-organization cache. This cache is not shared between organizations, and its retention and deletion criteria follow Article 6 and the Privacy Policy. The Company's job record and log storage does not separately store source code (except for content printed in the execution logs).
 
-② 실행 로그 원문의 보관 기간은 개인정보처리방침을 따릅니다, 실패 요약과 잡 메타데이터(저장소, 워크플로, 잡 이름, 브랜치, 커밋, 시각, 결과)는 서비스를 이용하는 동안 보관하고 그 뒤의 보관과 파기는 개인정보처리방침을 따릅니다
+② The retention period for raw execution logs follows the Privacy Policy. Failure summaries and job metadata (repository, workflow, job name, branch, commit, time, result) are retained while the Service is in use, and their retention and destruction thereafter follow the Privacy Policy.
 
-③ 결과물(아티팩트)의 보관 기간도 개인정보처리방침을 따르고, 지운 데이터는 복구할 수 없습니다
+③ The retention period for outputs (artifacts) also follows the Privacy Policy, and deleted data cannot be recovered.
 
-④ 「전자상거래 등에서의 소비자보호에 관한 법률」 시행령 제6조가 정한 결제와 계약 기록은 법령이 정한 기간 보관합니다
+④ Payment and contract records specified in Article 6 of the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce are retained for the period prescribed by law.
 
-⑤ 회원은 콘솔의 사용량 화면에서 이 기록을 보고 내려받을 수 있습니다, 차감에 이의가 있으면 고객센터로 알려 주세요, 회사는 위 기록으로 확인하고 회사 잘못으로 확인된 금액은 돌려드립니다
+⑤ The Member can view and download these records on the console's usage screen. If you have an objection to a charge, please notify Customer Support. The Company will verify it using the above records and will return any amount confirmed to be the Company's fault.
 
-⑥ 개인정보의 처리는 개인정보처리방침을 따릅니다
+⑥ The processing of personal information follows the Privacy Policy.
 
-## 제8조 (환불)
+## Article 8 (Refunds)
 
-① ※ 크레딧 결제 유의사항: 크레딧은 결제 즉시 계정에 지급되어 바로 쓸 수 있는 상품으로, 결제 후에는 환불되지 않습니다. 결제 전 궁금한 점은 고객센터(play@xenoci.com)로 문의해 주세요.
+① ※ Notice regarding credit payments: Credits are a product that is credited to the account immediately upon payment and can be used right away, so they are not refundable after payment. If you have any questions before payment, please contact Customer Support (play@xenoci.com).
 
-② 크레딧은 결제와 동시에 계정에 지급되어 바로 쓸 수 있는 디지털콘텐츠입니다. 그래서 결제한 뒤에는 환불되지 않습니다. 결제 전에 궁금한 점이나 그 밖의 환불 문의는 고객센터(play@xenoci.com)로 보내 주세요.
+② Credits are digital content that is credited to the account at the same time as payment and can be used right away. Therefore, they are not refundable after payment. Please send any questions before payment or any other refund inquiries to Customer Support (play@xenoci.com).
 
-## 제9조 (금지 행위와 이용 정지)
+## Article 9 (Prohibited Acts and Suspension of Use)
 
-① 회원은 서비스를 빌드와 테스트에만 쓰고 다음 행위를 하지 않습니다, 다른 시스템에 대한 공격, 허락받지 않은 포트나 취약점 스캔, 암호화폐 채굴, VM을 원격 접속 환경이나 프록시로 쓰는 행위, 권한 없는 다른 사람의 데이터에 접근하는 행위
+① The Member uses the Service only for builds and tests and does not engage in the following acts: attacks on other systems, unauthorized port or vulnerability scanning, cryptocurrency mining, using the VM as a remote access environment or proxy, and accessing other people's data without authorization.
 
-② 빌드에 필요한 의존성 다운로드와 회원 본인의 서버에 대한 배포와 테스트는 허용합니다
+② Downloading dependencies needed for builds, and deployment to and testing of the Member's own servers, are permitted.
 
-③ 금지 행위가 확인되면 회사는 해당 잡을 멈추고 조직의 이용을 정지할 수 있으며, 사유를 알리고 소명 기회를 드립니다
+③ If a prohibited act is confirmed, the Company may stop the relevant job and suspend the organization's use, and will notify the Member of the reason and provide an opportunity to explain.
 
-## 제10조 (서비스 이용 종료)
+## Article 10 (Termination of Service Use)
 
-① 서비스를 그만 쓰려면 GitHub 조직의 소유자가 GitHub에서 XenoCI GitHub App을 삭제(uninstall)하면 됩니다, 회사는 회원의 GitHub 조직과 저장소를 삭제하거나 바꾸지 않습니다
+① To stop using the Service, the owner of the GitHub Organization uninstalls the XenoCI GitHub App on GitHub. The Company does not delete or change the Member's GitHub Organization or repositories.
 
-② 앱이 삭제되면 GitHub가 회사에 알리고, 그 조직의 새 잡은 시작하지 않습니다
+② When the app is uninstalled, GitHub notifies the Company, and new jobs for that organization are not started.
 
-③ 남은 크레딧은 환불되지 않습니다(제8조)
+③ Remaining credits are not refunded (Article 8).
 
-④ 앱을 삭제한 뒤 기록의 보관과 파기는 제7조와 개인정보처리방침을 따릅니다
+④ The retention and destruction of records after the app is uninstalled follow Article 7 and the Privacy Policy.
 
-## 제11조 (약관의 변경)
+## Article 11 (Amendment of the Terms)
 
-① 회사가 약관을 바꾸면 시행일 7일 전까지 콘솔과 이메일로 알립니다, 회원에게 불리한 변경은 30일 전까지 알립니다
+① If the Company amends these Terms, it will give notice through the console and by email at least 7 days before the effective date. Changes unfavorable to the Member will be notified at least 30 days in advance.
 
-② 변경에 동의하지 않는 회원은 이용을 멈추고 제8조에 따라 환불을 신청하거나 제10조에 따라 GitHub에서 XenoCI GitHub App을 삭제할 수 있습니다
+② A Member who does not agree to the change may stop using the Service and request a refund under Article 8, or uninstall the XenoCI GitHub App on GitHub under Article 10.
 
-## 제12조 (회사의 책임)
+## Article 12 (Company's Responsibility)
 
-① 회사는 서비스를 안정적으로 운영하기 위해 노력하고, 회사의 장애로 실패한 잡은 차감하지 않습니다
+① The Company makes efforts to operate the Service stably, and jobs that fail due to the Company's failure are not charged.
 
-② 회사는 회원의 고의나 과실로 생긴 손해에 대해서는 책임지지 않습니다
+② The Company is not responsible for damages caused by the Member's intent or negligence.
 
-## 제13조 (분쟁 처리와 문의)
+## Article 13 (Dispute Resolution and Inquiries)
 
-① 서비스와 결제에 관한 문의, 불만, 분쟁은 이메일(play@xenoci.com)이나 전화(010-5954-9915)로 접수하고, 회사는 접수한 날부터 3영업일 안에 답합니다
+① Inquiries, complaints, and disputes regarding the Service and payments are received by email (play@xenoci.com) or telephone (010-5954-9915), and the Company will respond within 3 business days from the date of receipt.
 
-## 부칙
+## Addenda
 
-① 이 약관은 2026년 12월 1일부터 시행합니다
+① These Terms take effect on December 1, 2026.
 
-② 2026년 11월 27일의 XenoCI 크레딧 변경(제4조, 제8조, 제10조 제3항, 제13조, 환불 정책)은 현재 이용 고객이 없어 제11조의 사전 고지 없이 공포와 동시에 시행합니다
+② The XenoCI Credits changes of November 27, 2026 (Article 4, Article 8, Article 10 Paragraph 3, Article 13, Refund Policy) take effect upon promulgation without the advance notice under Article 11, as there are currently no customers using the Service.
 
-③ 2026년 12월 1일의 환불 변경(제4조 제1항과 제5항, 제7조 제4항, 제8조, 제10조 제3항, 환불 정책)은 게시와 동시에 시행합니다
+③ The refund changes of December 1, 2026 (Article 4 Paragraphs 1 and 5, Article 7 Paragraph 4, Article 8, Article 10 Paragraph 3, Refund Policy) take effect upon posting.
 
-## 시행일과 버전
+## Effective date and version
 
-버전 runner-terms-2026-12-01b, 시행일 2026-12-01
+Version runner-terms-2026-12-01b, effective 2026-12-01
 
-[약관 2026-11-27 시행본 (환불 조항 개정 전)](/about/terms-of-service/2026-11-27b)
+[Terms version effective 2026-11-27 (before the refund clause amendment)](/about/terms-of-service/2026-11-27b)
 
-[약관 2026-11-25 시행본 (달러 크레딧 개정 전)](/about/terms-of-service/2026-11-25c)
+[Terms version effective 2026-11-25 (before the dollar credit amendment)](/about/terms-of-service/2026-11-25c)
 
-## 고객센터
+## Customer Support
 
 [play@xenoci.com](mailto:play@xenoci.com)
 
-아이디어랩(IDEALAB) · 대표 주현수 · 사업자등록번호 412-06-98811 · 통신판매업 신고 면제(간이과세자) · 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
