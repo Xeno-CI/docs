@@ -639,6 +639,212 @@ GET /v1/metrics?project=&platform=&limit= returns your account's measured jobs, 
 
 Measuring is free. It adds no job minutes beyond the build or launch you asked for.
 
+# iOS Mac sessions (/ios/sessions)
+Keep a Mac open for your folder and run many commands in it, side by side, with a time and cost limit you choose.
+
+box build and box exec each start a Mac, run one thing and end. A Mac session keeps one Mac open for your folder:
+every box exec runs on it at once, with no new upload and no start-up wait, until you stop it or it reaches a limit.
+Use a session when you or your agent run many short commands in a row, or a long build beside quick checks.
+
+A session is iOS and macOS only. Each one is a fresh Mac with a copy of your folder; it is deleted when the session ends.
+
+## Start a session (/ios/sessions#start-a-session)
+
+```
+box start
+```
+
+box uploads the folder (only changed files, .gitignore respected, .env never sent) and prints the session id. If the
+folder already has an open session, box start returns that one instead. Add --new to open a second session.
+
+Limits, all optional:
+
+| Flag | Default | Meaning |
+| --max-duration 2h | 1 hour (at most 6 hours) | The session ends after this long. |
+| --max-cost 5 | none | The session ends before it costs more than this many US dollars. |
+| --idle 30m | 15 minutes (1 minute to 2 hours) | The session ends after this long with no command and no output. |
+
+Durations take seconds (90) or 90s, 30m, 2h, 1h30m. With both --max-duration and --max-cost, the shorter wins.
+
+A session is billed per minute at the iOS rate while it is open, whether or not a command runs. Commands in it are not
+billed on their own.
+
+## Run commands in it (/ios/sessions#run-commands-in-it)
+
+```
+box exec -- xcodebuild -scheme App build
+box exec -- swift test
+```
+
+In a folder with an open session, box exec runs there automatically, in the copy of your folder on the Mac. Commands do
+not wait for each other: a long build keeps running while the next command starts.
+
+box exec prints the command's output as it comes and exits with the command's own exit code.
+
+- --session bj_... runs in a named session.
+- --no-session runs the command as its own job, as without a session.
+- --wait 600 sets how many seconds box exec waits (default 300). If the command is still running then, box exec
+prints its job id and exits with code 75. The command keeps running.
+
+## Long commands (/ios/sessions#long-commands)
+
+```
+box exec --wait 60 -- xcodebuild archive ...   # exits 75 and prints bj_... if it runs longer
+box wait bj_...                                 # prints the rest of the output, exits with the command's code
+```
+
+box wait goes on from the last output it printed, so you never see a line twice. box wait with no id waits for the
+last command you started. box logs bj_... shows the output too.
+
+box keeps the first 8 MiB and the last 64 KiB of each command's output.
+
+## Retry without running twice (/ios/sessions#retry-without-running-twice)
+
+Every box start and box exec sends a request key. Pass your own with --request-key when a script or agent may retry:
+the same key again returns the same job and never runs the command a second time.
+
+```
+box exec --request-key build-42 -- make
+```
+
+## See and stop sessions (/ios/sessions#see-and-stop-sessions)
+
+```
+box status
+```
+
+Each open session gets one line: id, folder, state, start time, end time, idle time left, money spent so far and the
+number of running commands.
+
+```
+box stop              # ends this folder's session (the last job)
+box stop bj_...       # ends a named session, or stops one command in it
+```
+
+Stopping a session stops every command still running in it. Stopping one command leaves the session open.
+
+To make another folder use a session, run box attach bj_... in that folder.
+
+## For agents (MCP) (/ios/sessions#for-agents-mcp)
+
+The box MCP server has start_session, stop_session and session_status. Its exec tool runs in the folder's open
+session and takes session, wait_seconds and request_key. When a command outlasts wait_seconds, exec returns
+its job id and the output so far; call logs with that job to read on.
+
+With --json, box start, box exec, box wait and box status print JSON for scripts and agents.
+
+# iOS Remote access (ssh) (/ios/ssh)
+Open a shell on your session's Mac, use it from VS Code or Cursor, and run Claude Code or Mac-only MCP servers there.
+
+A Mac session (box start) is a macOS machine of your own for as long as the session runs. You can reach it with ssh
+from Linux, macOS and Windows. Nothing on your side needs a VPN or an open port: the connection goes through the box API,
+signed in as you.
+
+## Open a shell (/ios/ssh#open-a-shell)
+
+```
+box start            # start a session for this folder (or reuse the open one)
+box ssh              # a shell on the session's Mac
+```
+
+box ssh uses the last session you started. Name another one with its id:
+
+```
+box ssh bj_8fK2x...
+```
+
+Run one command instead of a shell by putting it after --:
+
+```
+box ssh -- xcodebuild -version
+box ssh bj_8fK2x... -- sw_vers
+```
+
+box ssh exits with the command's own exit code.
+
+The first time, box makes an ssh key for that session on this computer (in ~/.config/box/ssh/, on Windows
+%APPDATA%\box\ssh\) and gives the public half to the session's Mac. If the Mac is still starting, box ssh waits for it.
+
+box uses the ssh program already on your computer (OpenSSH). Windows 10 and 11 have it; if box ssh says it is missing,
+turn on OpenSSH Client in Settings > System > Optional features.
+
+## Admin rights (/ios/ssh#admin-rights)
+
+You are an administrator on the session's Mac. sudo works without a password:
+
+```
+box ssh -- sudo softwareupdate --list
+```
+
+Some programs ask for a password anyway (a keychain prompt, an installer that insists). Each session has its own random
+password; show it with:
+
+```
+box ssh --show-password
+```
+
+Only you can see it, and it is different for every session.
+
+## VS Code and Cursor (/ios/ssh#vs-code-and-cursor)
+
+Add the session to your ssh config, then connect with the Remote-SSH extension:
+
+```
+box ssh-config >> ~/.ssh/config
+```
+
+This adds a Host box-<session id> entry. In VS Code or Cursor, run Remote-SSH: Connect to Host... and pick
+box-<session id>. scp, sftp and plain ssh box-<session id> work with the same entry.
+
+On Windows, the file is %USERPROFILE%\.ssh\config:
+
+```
+box ssh-config | Out-File -Append -Encoding ascii $env:USERPROFILE\.ssh\config
+```
+
+A new session has a new id, so add its entry again when you start one. Agents can get the same entry with the
+session_ssh_config tool of box mcp.
+
+## Claude Code on the Mac (/ios/ssh#claude-code-on-the-mac)
+
+Install it once in the session, then run it there:
+
+```
+box ssh -- npm install -g @anthropic-ai/claude-code
+box ssh -- claude
+```
+
+Claude Code then works directly on the Mac: Xcode, simulators and xcodebuild are local to it.
+
+## Mac-only MCP servers (/ios/ssh#mac-only-mcp-servers)
+
+An MCP server that needs macOS (Xcode, simulators, code signing) can run on the session's Mac while your agent runs on
+your computer. Use box ssh as the server's command; MCP messages go over the ssh connection's stdin and stdout:
+
+```
+{
+  "mcpServers": {
+    "mobile-build": {
+      "command": "box",
+      "args": ["ssh", "bj_8fK2x...", "--", "npx", "-y", "MobileBuildMCP"]
+    }
+  }
+}
+```
+
+Any stdio MCP server works the same way: box ssh <session> -- npx -y <mcp-server>.
+
+## What stays after a session (/ios/ssh#what-stays-after-a-session)
+
+Every session is a new Mac, and it is deleted when the session ends. Only ~/drive is kept for your next session;
+everything else (installed tools, files outside ~/drive, the session's ssh key and password) is gone. Put anything you
+want to keep in ~/drive.
+
+## Build, test and other jobs (/ios/ssh#build-test-and-other-jobs)
+
+ssh is only for sessions. box build, box test, box run, box exec and other jobs run on a Mac you cannot log in to,
+and that Mac is deleted after the job. To look inside a running app, use box run with box ui, or start a session.
+
 # iOS Screenshot (/ios/screenshot)
 box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen
 
@@ -888,6 +1094,94 @@ launch       low_contrast     error     Low contrast
 ```
 
 The default blue "Open" buttons on a white background measure 3.52:1, below the 4.5:1 minimum for text under 24 points.
+
+# iOS Simulator recipes (/ios/recipes)
+Prepare an iOS simulator with deep links, notifications, permissions, StoreKit, and crash reports.
+
+box ui applies a focused recipe to the iOS simulator used by your open app session. Run box run first when the recipe should affect the app already running. Use the same project folder for each command.
+
+## Open a deep link (/ios/recipes#open-a-deep-link)
+
+Open a URL or app link on the simulator. The app must register the custom URL scheme to receive a custom deep link.
+
+```
+box ui openurl 'myapp://orders/42'
+```
+
+## Send a push notification (/ios/recipes#send-a-push-notification)
+
+Send a local APNs-style notification to the app. The payload file must be JSON with an aps object and no more than 4096 bytes.
+
+```
+box ui push com.example.demo push.json
+```
+
+For example, push.json can contain {"aps":{"alert":"Hello"}}.
+
+## Set app permissions (/ios/recipes#set-app-permissions)
+
+Grant or revoke a permission for the app, or reset a permission service. Simulator services include photos, microphone, contacts, and location (use a service supported by the installed Xcode runtime).
+
+```
+box ui privacy grant photos com.example.demo
+box ui privacy revoke microphone com.example.demo
+box ui privacy reset all
+```
+
+## Set the status bar (/ios/recipes#set-the-status-bar)
+
+Use a clean status bar for screenshots, or remove the override afterward.
+
+```
+box ui statusbar 9:41
+box ui statusbar clear
+```
+
+## Pass launch arguments (/ios/recipes#pass-launch-arguments)
+
+Pass arguments when starting the app with box run, or relaunch the open app with new arguments using box ui launch.
+
+```
+box run --arg -Feature --arg enabled
+box ui launch -Feature enabled
+```
+
+## Apply a StoreKit configuration (/ios/recipes#apply-a-storekit-configuration)
+
+Keep the .storekit file in the synced project, then apply it to the simulator. This best-effort method writes the simulator's StoreKit testing container and restarts the simulator and app. The container layout is an Xcode implementation detail and can change.
+
+```
+box ui storekit Store/Demo.storekit
+```
+
+For a more stable setup, select the StoreKit configuration in the Xcode scheme, or configure a SKTestSession in your StoreKit tests.
+
+## Collect crash reports (/ios/recipes#collect-crash-reports)
+
+Collect the app's .ips crash reports from the current session as a box-out/crashes.zip artifact.
+
+```
+box ui crashes
+```
+
+## Test an iPhone app on iPad (/ios/recipes#test-an-iphone-app-on-ipad)
+
+Choose an iPad simulator and run the app there. This lets you inspect the iPhone app's compatibility mode and layout in the same kind of environment used during App Review.
+
+```
+box devices
+box run --device 'iPad (A16)'
+```
+
+The device names depend on the installed Xcode image; choose an iPad listed by box devices.
+
+## Choose an older iOS runtime (/ios/recipes#choose-an-older-ios-runtime)
+
+box devices lists simulator devices and runtimes available on the current Mac image. box uses the runtimes present on that image; it does not download or install older iOS runtimes.
+
+```
+box devices
+```
 
 # Android emulator for coding agents (/android/quickstart)
 Give Claude Code, Codex or Cursor an Android emulator: box builds, tests and screenshots your Android app on a Linux emulator with the same commands as iOS, plus --platform android
@@ -2353,7 +2647,7 @@ From the terminal, for a refund, or by mail
 Four ways to reach the XenoCI Box team, fastest first
 
 From the terminal
-box feedback sends a note with your last job attached
+box report-issue sends a note with your job or session attached, and shows the replies
 
 A job failed on our side
 box report asks for the charge back
@@ -2366,14 +2660,25 @@ The build machines and recent incidents
 
 ## Tell us from the terminal (/support#tell-us-from-the-terminal)
 
-The fastest way: a note goes to the box team with your last job attached, so we see what you saw
+Send a note to the box team. The server attaches the state of the job or session you name. If you do not name one, it uses your account's newest job.
 
 ```
-box feedback "the screenshot is black after the splash screen"
-box feedback --job bj_... "this build took 9 minutes"
+box report-issue "the simulator stopped responding"
+box report-issue "the live view is blank" --session bj_...
+box report-issue "the build failed unexpectedly" --job bj_...
 ```
 
-Your agent can do the same with the MCP tool report_problem
+The attached context includes the job and session IDs, kind, status, timings, end reason and failure, plus the last 200 log lines of the named job (or your newest job). The server collects this from your own account's rows; the client cannot supply the context. The CLI version and operating system are also included. Obvious secrets in logs are masked. No other account's data, environment values or signing secrets are attached.
+
+Run the command without a description to see your issues, their status and the team's replies:
+
+```
+box report-issue
+```
+
+New replies are marked unread when first shown. box feedback "<text>" remains available for existing scripts and also attaches server-collected context. Use box feedback --list to list your issues, or box feedback <id> to read one issue and its replies.
+
+Your agent can use the MCP tool report_issue with description, session_id and job_id. Omit description to read the replies. The older report_problem tool continues to work.
 
 ## A job failed on our side (/support#a-job-failed-on-our-side)
 
@@ -2454,6 +2759,249 @@ A good fit when you want a whole machine you manage, kept on all day.
 Prices change. Each number on this page links to the page it came from, read on 2026-11-30.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# CI pipelines (/guides/other-ci)
+Run your iOS build and tests from GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI or Jenkins: one install line, BOX_API_KEY from the CI's secret store, and one `box run --` command.
+
+When to use it. The CI machine is Linux (or any machine without Xcode) and your iOS build, tests or archive have to run on a real Mac. box run -- <command> sends one shell command to a Mac, streams its log into the CI job, returns the command's outcome as box's exit code, and downloads the files the command kept. No Mac in your network, no runner of your own
+
+## Make an API key (/guides/other-ci#make-an-api-key)
+
+On a computer where you are signed in, once per CI:
+
+```
+box key create --name github-actions
+```
+
+The key is printed once. Store it as a secret named BOX_API_KEY in the CI (the sections below name the place), never in the repository. box reads BOX_API_KEY or BOX_TOKEN from the environment and needs no box login; see Cloud agents without a browser
+
+## The one line (/guides/other-ci#the-one-line)
+
+```
+box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+box run -- is the same job as box exec --: the command runs in your project folder on the Mac with bash -lc, its output is the job's log, and a non-zero exit fails the step. Without --, box run still builds and opens your app for box ui, so a CI line always writes the --.
+
+The command decides the step's result: box turns it into one of its own exit codes, so the CI job fails when the tests fail and passes when they pass.
+
+| code | meaning in a CI job |
+| 0 | The command finished successfully |
+| 1 | The build or the tests failed: real errors in your project, the step fails |
+| 2 | A mistake in the command or on this machine, nothing was billed |
+| 3 | The account or box itself (no balance, our outage, a Mac problem): show it to a person, do not retry in a loop |
+
+The files a job keeps land in .box/out/<job>/ on the CI machine. With a command the files are exec.log plus whatever the command wrote to $BOX_OUT (or to a box-out/ folder in the project); a box test job also brings test.xcresult.zip. Each config below copies .box/out into a plain box-out-ci/ folder, because some artifact uploaders skip dot-folders such as .box, and uploads it even when the step failed, so a failed job's log and results are still there.
+
+A job is billed per minute of Mac time at the same rate as any job. Upload, queue time and the Mac's start-up are not billed
+
+## GitHub Actions (any runner) (/guides/other-ci#github-actions-any-runner)
+
+ubuntu-latest is enough; a macOS runner is not needed. Save .github/workflows/ios.yml, then add the secret under Settings → Secrets and variables → Actions → New repository secret as BOX_API_KEY:
+
+```
+name: ios
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install box
+        run: |
+          curl -fsSL https://xenoci.com/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Test on a simulator
+        env:
+          BOX_API_KEY: ${{ secrets.BOX_API_KEY }}
+        run: box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+
+      - name: Keep the job's results
+        if: always()
+        run: |
+          mkdir -p box-out-ci
+          if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box-out
+          path: box-out-ci
+          if-no-files-found: ignore
+```
+
+The step fails when the tests fail, and box-out still carries exec.log (or test.xcresult.zip). if: always() is what keeps the artifacts of a failed run.
+
+## GitLab CI (/guides/other-ci#gitlab-ci)
+
+Add BOX_API_KEY as a masked, protected variable under Settings → CI/CD → Variables; GitLab passes a CI/CD variable to the job as an environment variable of the same name. Save .gitlab-ci.yml:
+
+```
+ios:
+  image: ubuntu:24.04
+  script:
+    - apt-get update -qq && apt-get install -y -qq curl ca-certificates
+    - curl -fsSL https://xenoci.com/install.sh | sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+  after_script:
+    # runs even when the script failed, before artifacts are collected
+    - mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+  artifacts:
+    when: always
+    paths:
+      - box-out-ci/
+    expire_in: 1 week
+```
+
+after_script runs in a fresh shell but in the same working directory, so .box/out is still there. when: always uploads it for a failed job as well.
+
+## Bitbucket Pipelines (/guides/other-ci#bitbucket-pipelines)
+
+Add BOX_API_KEY as a secured repository variable under Repository settings → Pipelines → Repository variables. Save bitbucket-pipelines.yml:
+
+```
+image: ubuntu:24.04
+
+pipelines:
+  default:
+    - step:
+        name: Test on a simulator
+        script:
+          - apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - curl -fsSL https://xenoci.com/install.sh | sh
+          - export PATH="$HOME/.local/bin:$PATH"
+          - box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+        after-script:
+          # runs whatever the script's outcome, before the artifacts are uploaded
+          - mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+        artifacts:
+          upload:
+            - name: box-out
+              paths:
+                - box-out-ci/**
+              capture-on: always
+```
+
+after-script plus capture-on: always is what keeps the artifacts of a failed step; a plain artifacts: list is uploaded only when the step succeeds.
+
+## CircleCI (/guides/other-ci#circleci)
+
+Add BOX_API_KEY as an environment variable on the project (Project Settings → Environment Variables). Save .circleci/config.yml:
+
+```
+version: 2.1
+
+jobs:
+  ios:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+
+      - run:
+          name: Install box
+          command: |
+            curl -fsSL https://xenoci.com/install.sh | sh
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
+
+      - run:
+          name: Test on a simulator
+          command: |
+            set +e
+            box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+            echo $? > .box-exit-code
+            mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+
+      - store_artifacts:
+          path: box-out-ci
+          destination: box-out
+
+      - run:
+          name: Fail the job when the tests failed
+          command: exit "$(cat .box-exit-code)"
+
+workflows:
+  ios:
+    jobs:
+      - ios
+```
+
+A CircleCI job stops at its first failing step, which would skip store_artifacts, so the test step records box's exit code, the artifacts are stored, and the last step returns that code.
+
+## Jenkins (declarative pipeline) (/guides/other-ci#jenkins-declarative-pipeline)
+
+Store the key as a Secret text credential with the id box-api-key (Manage Jenkins → Credentials). credentials() puts it in BOX_API_KEY and masks it in the log. A Jenkinsfile:
+
+```
+pipeline {
+  agent {
+    docker { image 'ubuntu:24.04' }
+  }
+
+  environment {
+    BOX_API_KEY = credentials('box-api-key')
+  }
+
+  stages {
+    stage('Test on a simulator') {
+      steps {
+        sh '''
+          apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          curl -fsSL https://xenoci.com/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      sh 'mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi'
+      archiveArtifacts artifacts: 'box-out-ci/**', allowEmptyArchive: true
+    }
+  }
+}
+```
+
+post { always { … } } runs after a failed stage too, so archiveArtifacts keeps exec.log when the tests fail. A Jenkins agent without Docker works the same way: drop the agent block and run the same sh steps on any Linux agent.
+
+## Notes (/guides/other-ci#notes)
+
+- Your own scheme and simulator. box test picks them for you when the project has one app and an iPhone 17 simulator is fine: box test (or box test --scheme App) is the shorter line, and its results include test.xcresult.zip. box run -- is for the projects whose own command decides what to run, from a custom destination to a release script.
+
+- Android. The same line with --platform android runs the command on the Linux machine: box run --platform android -- ./gradlew testDebugUnitTest.
+- Signing. box keeps no signing files. For a signed build the command is your own release script, and the .p12 and .mobileprovision go in the project folder (not in .gitignore) or the job uses an App Store Connect API key; write the IPA to $BOX_OUT so it comes back. .env files and private keys are never uploaded; see What gets sent.
+- Long jobs. --timeout <minutes> caps the job (1 to 360). A cancelled CI job leaves the box job running: box cancel stops it.
+- The artifacts are also on box. box results <job> downloads a finished job's files again on any computer signed in to the account, without running it again.
+
+## What it looks like (/guides/other-ci#what-it-looks-like)
+
+The lines a box run -- step prints (job ids and times differ on every run):
+
+```
+box: queue: job bj_7mQc1SxT4pLdZa2E (exec, ios, $0.05/min) submitted
+box: machine: assigned, starting its VM (billed from when the VM is ready)
+box: machine: source unpacked
+…
+** TEST SUCCEEDED **
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7mQc1SxT4pLdZa2E/ (exec.log)
+box: bj_7mQc1SxT4pLdZa2E succeeded, 180s billed, $0.15
+```
+
+The CI step exits 0. When the tests fail the last lines say why, and the step exits 1:
+
+```
+box: bj_7mQc1SxT4pLdZa2E failed, 210s billed, $0.20
+box: why: FAIL AppTests/testDiscount(): XCTAssertEqual failed: ("150") is not equal to ("850")
+```
 
 # iOS simulator screenshots from Claude Code, Codex or Cursor (/guides/agent-simulator-screenshots)
 Claude Code, Codex and Cursor often run on Linux, where there is no iOS simulator to take a picture of. box launches the app on a simulator on a real Mac and saves the picture next to the project.

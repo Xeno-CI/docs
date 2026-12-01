@@ -1,0 +1,98 @@
+---
+title: Mac sessions
+description: Keep a Mac open for your folder and run many commands in it, side by side, with a time and cost limit you choose.
+icon: "clock"
+sidebarTitle: "Mac sessions"
+---
+
+`box build` and `box exec` each start a Mac, run one thing and end. A Mac session keeps one Mac open for your folder:
+every `box exec` runs on it at once, with no new upload and no start-up wait, until you stop it or it reaches a limit.
+Use a session when you or your agent run many short commands in a row, or a long build beside quick checks.
+
+A session is iOS and macOS only. Each one is a fresh Mac with a copy of your folder; it is deleted when the session ends.
+
+## Start a session
+
+```bash
+box start
+```
+
+box uploads the folder (only changed files, `.gitignore` respected, `.env` never sent) and prints the session id. If the
+folder already has an open session, `box start` returns that one instead. Add `--new` to open a second session.
+
+Limits, all optional:
+
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `--max-duration 2h` | 1 hour (at most 6 hours) | The session ends after this long. |
+| `--max-cost 5` | none | The session ends before it costs more than this many US dollars. |
+| `--idle 30m` | 15 minutes (1 minute to 2 hours) | The session ends after this long with no command and no output. |
+
+Durations take seconds (`90`) or `90s`, `30m`, `2h`, `1h30m`. With both `--max-duration` and `--max-cost`, the shorter wins.
+
+A session is billed per minute at the iOS rate while it is open, whether or not a command runs. Commands in it are not
+billed on their own.
+
+## Run commands in it
+
+```bash
+box exec -- xcodebuild -scheme App build
+box exec -- swift test
+```
+
+In a folder with an open session, `box exec` runs there automatically, in the copy of your folder on the Mac. Commands do
+not wait for each other: a long build keeps running while the next command starts.
+
+`box exec` prints the command's output as it comes and exits with the command's own exit code.
+
+- `--session bj_...` runs in a named session.
+- `--no-session` runs the command as its own job, as without a session.
+- `--wait 600` sets how many seconds `box exec` waits (default 300). If the command is still running then, `box exec`
+  prints its job id and exits with code **75**. The command keeps running.
+
+## Long commands
+
+```bash
+box exec --wait 60 -- xcodebuild archive ...   # exits 75 and prints bj_... if it runs longer
+box wait bj_...                                 # prints the rest of the output, exits with the command's code
+```
+
+`box wait` goes on from the last output it printed, so you never see a line twice. `box wait` with no id waits for the
+last command you started. `box logs bj_...` shows the output too.
+
+box keeps the first 8 MiB and the last 64 KiB of each command's output.
+
+## Retry without running twice
+
+Every `box start` and `box exec` sends a request key. Pass your own with `--request-key` when a script or agent may retry:
+the same key again returns the same job and never runs the command a second time.
+
+```bash
+box exec --request-key build-42 -- make
+```
+
+## See and stop sessions
+
+```bash
+box status
+```
+
+Each open session gets one line: id, folder, state, start time, end time, idle time left, money spent so far and the
+number of running commands.
+
+```bash
+box stop              # ends this folder's session (the last job)
+box stop bj_...       # ends a named session, or stops one command in it
+```
+
+Stopping a session stops every command still running in it. Stopping one command leaves the session open.
+
+To make another folder use a session, run `box attach bj_...` in that folder.
+
+## For agents (MCP)
+
+The box MCP server has `start_session`, `stop_session` and `session_status`. Its `exec` tool runs in the folder's open
+session and takes `session`, `wait_seconds` and `request_key`. When a command outlasts `wait_seconds`, `exec` returns
+its job id and the output so far; call `logs` with that job to read on.
+
+With `--json`, `box start`, `box exec`, `box wait` and `box status` print JSON for scripts and agents.

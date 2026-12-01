@@ -1,0 +1,91 @@
+---
+title: Simulator recipes
+description: Prepare an iOS simulator with deep links, notifications, permissions, StoreKit, and crash reports.
+icon: "flask"
+sidebarTitle: "Simulator recipes"
+---
+
+`box ui` applies a focused recipe to the iOS simulator used by your open app session. Run `box run` first when the recipe should affect the app already running. Use the same project folder for each command.
+
+## Open a deep link
+
+Open a URL or app link on the simulator. The app must register the custom URL scheme to receive a custom deep link.
+
+```sh
+box ui openurl 'myapp://orders/42'
+```
+
+## Send a push notification
+
+Send a local APNs-style notification to the app. The payload file must be JSON with an `aps` object and no more than 4096 bytes.
+
+```sh
+box ui push com.example.demo push.json
+```
+
+For example, `push.json` can contain `{"aps":{"alert":"Hello"}}`.
+
+## Set app permissions
+
+Grant or revoke a permission for the app, or reset a permission service. Simulator services include `photos`, `microphone`, `contacts`, and `location` (use a service supported by the installed Xcode runtime).
+
+```sh
+box ui privacy grant photos com.example.demo
+box ui privacy revoke microphone com.example.demo
+box ui privacy reset all
+```
+
+## Set the status bar
+
+Use a clean status bar for screenshots, or remove the override afterward.
+
+```sh
+box ui statusbar 9:41
+box ui statusbar clear
+```
+
+## Pass launch arguments
+
+Pass arguments when starting the app with `box run`, or relaunch the open app with new arguments using `box ui launch`.
+
+```sh
+box run --arg -Feature --arg enabled
+box ui launch -Feature enabled
+```
+
+## Apply a StoreKit configuration
+
+Keep the `.storekit` file in the synced project, then apply it to the simulator. This best-effort method writes the simulator's StoreKit testing container and restarts the simulator and app. The container layout is an Xcode implementation detail and can change.
+
+```sh
+box ui storekit Store/Demo.storekit
+```
+
+For a more stable setup, select the StoreKit configuration in the Xcode scheme, or configure a `SKTestSession` in your StoreKit tests.
+
+## Collect crash reports
+
+Collect the app's `.ips` crash reports from the current session as a `box-out/crashes.zip` artifact.
+
+```sh
+box ui crashes
+```
+
+## Test an iPhone app on iPad
+
+Choose an iPad simulator and run the app there. This lets you inspect the iPhone app's compatibility mode and layout in the same kind of environment used during App Review.
+
+```sh
+box devices
+box run --device 'iPad (A16)'
+```
+
+The device names depend on the installed Xcode image; choose an iPad listed by `box devices`.
+
+## Choose an older iOS runtime
+
+`box devices` lists simulator devices and runtimes available on the current Mac image. `box` uses the runtimes present on that image; it does not download or install older iOS runtimes.
+
+```sh
+box devices
+```

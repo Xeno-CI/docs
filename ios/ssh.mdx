@@ -1,0 +1,115 @@
+---
+title: Remote access (ssh)
+description: Open a shell on your session's Mac, use it from VS Code or Cursor, and run Claude Code or Mac-only MCP servers there.
+icon: "terminal"
+sidebarTitle: "Remote access (ssh)"
+---
+
+A Mac session (`box start`) is a macOS machine of your own for as long as the session runs. You can reach it with ssh
+from Linux, macOS and Windows. Nothing on your side needs a VPN or an open port: the connection goes through the box API,
+signed in as you.
+
+## Open a shell
+
+```bash
+box start            # start a session for this folder (or reuse the open one)
+box ssh              # a shell on the session's Mac
+```
+
+`box ssh` uses the last session you started. Name another one with its id:
+
+```bash
+box ssh bj_8fK2x...
+```
+
+Run one command instead of a shell by putting it after `--`:
+
+```bash
+box ssh -- xcodebuild -version
+box ssh bj_8fK2x... -- sw_vers
+```
+
+`box ssh` exits with the command's own exit code.
+
+The first time, box makes an ssh key for that session on this computer (in `~/.config/box/ssh/`, on Windows
+`%APPDATA%\box\ssh\`) and gives the public half to the session's Mac. If the Mac is still starting, `box ssh` waits for it.
+
+box uses the ssh program already on your computer (OpenSSH). Windows 10 and 11 have it; if `box ssh` says it is missing,
+turn on **OpenSSH Client** in Settings > System > Optional features.
+
+## Admin rights
+
+You are an administrator on the session's Mac. `sudo` works without a password:
+
+```bash
+box ssh -- sudo softwareupdate --list
+```
+
+Some programs ask for a password anyway (a keychain prompt, an installer that insists). Each session has its own random
+password; show it with:
+
+```bash
+box ssh --show-password
+```
+
+Only you can see it, and it is different for every session.
+
+## VS Code and Cursor
+
+Add the session to your ssh config, then connect with the Remote-SSH extension:
+
+```bash
+box ssh-config >> ~/.ssh/config
+```
+
+This adds a `Host box-<session id>` entry. In VS Code or Cursor, run **Remote-SSH: Connect to Host...** and pick
+`box-<session id>`. `scp`, `sftp` and plain `ssh box-<session id>` work with the same entry.
+
+On Windows, the file is `%USERPROFILE%\.ssh\config`:
+
+```powershell
+box ssh-config | Out-File -Append -Encoding ascii $env:USERPROFILE\.ssh\config
+```
+
+A new session has a new id, so add its entry again when you start one. Agents can get the same entry with the
+`session_ssh_config` tool of `box mcp`.
+
+## Claude Code on the Mac
+
+Install it once in the session, then run it there:
+
+```bash
+box ssh -- npm install -g @anthropic-ai/claude-code
+box ssh -- claude
+```
+
+Claude Code then works directly on the Mac: Xcode, simulators and `xcodebuild` are local to it.
+
+## Mac-only MCP servers
+
+An MCP server that needs macOS (Xcode, simulators, code signing) can run on the session's Mac while your agent runs on
+your computer. Use `box ssh` as the server's command; MCP messages go over the ssh connection's stdin and stdout:
+
+```json
+{
+  "mcpServers": {
+    "mobile-build": {
+      "command": "box",
+      "args": ["ssh", "bj_8fK2x...", "--", "npx", "-y", "MobileBuildMCP"]
+    }
+  }
+}
+```
+
+Any stdio MCP server works the same way: `box ssh <session> -- npx -y <mcp-server>`.
+
+## What stays after a session
+
+Every session is a new Mac, and it is deleted when the session ends. Only `~/drive` is kept for your next session;
+everything else (installed tools, files outside `~/drive`, the session's ssh key and password) is gone. Put anything you
+want to keep in `~/drive`.
+
+## Build, test and other jobs
+
+ssh is only for sessions. `box build`, `box test`, `box run`, `box exec` and other jobs run on a Mac you cannot log in to,
+and that Mac is deleted after the job. To look inside a running app, use `box run` with `box ui`, or start a session.

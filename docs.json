@@ -53,6 +53,13 @@
             ]
           },
           {
+            "group": "Mac sessions",
+            "pages": [
+              "ios/sessions",
+              "ios/ssh"
+            ]
+          },
+          {
             "group": "Drive the app",
             "pages": [
               "ios/screenshot",
@@ -60,7 +67,8 @@
               "ios/ui",
               "ios/debug",
               "ios/web",
-              "ios/a11y"
+              "ios/a11y",
+              "ios/recipes"
             ]
           }
         ]
@@ -159,6 +167,7 @@
             "pages": [
               "guides/index",
               "guides/compare",
+              "guides/other-ci",
               "guides/agent-simulator-screenshots",
               "guides/build-ios-from-linux",
               "guides/cut-macos-minutes",

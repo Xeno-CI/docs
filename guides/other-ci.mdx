@@ -1,0 +1,269 @@
+---
+title: "CI pipelines"
+description: "Run your iOS build and tests from GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI or Jenkins: one install line, BOX_API_KEY from the CI's secret store, and one `box run --` command."
+icon: "code-branch"
+sidebarTitle: "Run box in CI"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.** The CI machine is Linux (or any machine without Xcode) and your iOS build, tests or archive have to run on a real Mac. `box run -- <command>` sends one shell command to a Mac, streams its log into the CI job, returns the command's outcome as box's exit code, and downloads the files the command kept. No Mac in your network, no runner of your own
+</Note>
+
+<span id="key" />
+
+## Make an API key
+
+On a computer where you are signed in, once per CI:
+
+```bash
+box key create --name github-actions
+```
+
+The key is printed once. Store it as a secret named `BOX_API_KEY` in the CI (the sections below name the place), never in the repository. box reads `BOX_API_KEY` or `BOX_TOKEN` from the environment and needs no `box login`; see [Cloud agents without a browser](/agents/cloud)
+
+<span id="one-line" />
+
+## The one line
+
+```bash
+box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+`box run --` is the same job as `box exec --`: the command runs in your project folder on the Mac with `bash -lc`, its output is the job's log, and a non-zero exit fails the step. Without `--`, `box run` still builds and opens your app for `box ui`, so a CI line always writes the `--`.
+
+The command decides the step's result: box turns it into one of its own exit codes, so the CI job fails when the tests fail and passes when they pass.
+
+| code | meaning in a CI job |
+| --- | --- |
+| 0 | The command finished successfully |
+| 1 | The build or the tests failed: real errors in your project, the step fails |
+| 2 | A mistake in the command or on this machine, nothing was billed |
+| 3 | The account or box itself (no balance, our outage, a Mac problem): show it to a person, do not retry in a loop |
+
+The files a job keeps land in `.box/out/<job>/` on the CI machine. With a command the files are `exec.log` plus whatever the command wrote to `$BOX_OUT` (or to a `box-out/` folder in the project); a `box test` job also brings `test.xcresult.zip`. Each config below copies `.box/out` into a plain `box-out-ci/` folder, because some artifact uploaders skip dot-folders such as `.box`, and uploads it even when the step failed, so a failed job's log and results are still there.
+
+<Note>
+  A job is billed per minute of Mac time at the same rate as any job. Upload, queue time and the Mac's start-up are not billed
+</Note>
+
+<span id="github-actions" />
+
+## GitHub Actions (any runner)
+
+`ubuntu-latest` is enough; a macOS runner is not needed. Save `.github/workflows/ios.yml`, then add the secret under **Settings → Secrets and variables → Actions → New repository secret** as `BOX_API_KEY`:
+
+```yaml .github/workflows/ios.yml
+name: ios
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install box
+        run: |
+          curl -fsSL https://xenoci.com/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Test on a simulator
+        env:
+          BOX_API_KEY: ${{ secrets.BOX_API_KEY }}
+        run: box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+
+      - name: Keep the job's results
+        if: always()
+        run: |
+          mkdir -p box-out-ci
+          if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box-out
+          path: box-out-ci
+          if-no-files-found: ignore
+```
+
+The step fails when the tests fail, and `box-out` still carries `exec.log` (or `test.xcresult.zip`). `if: always()` is what keeps the artifacts of a failed run.
+
+<span id="gitlab" />
+
+## GitLab CI
+
+Add `BOX_API_KEY` as a masked, protected variable under **Settings → CI/CD → Variables**; GitLab passes a CI/CD variable to the job as an environment variable of the same name. Save `.gitlab-ci.yml`:
+
+```yaml .gitlab-ci.yml
+ios:
+  image: ubuntu:24.04
+  script:
+    - apt-get update -qq && apt-get install -y -qq curl ca-certificates
+    - curl -fsSL https://xenoci.com/install.sh | sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+  after_script:
+    # runs even when the script failed, before artifacts are collected
+    - mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+  artifacts:
+    when: always
+    paths:
+      - box-out-ci/
+    expire_in: 1 week
+```
+
+`after_script` runs in a fresh shell but in the same working directory, so `.box/out` is still there. `when: always` uploads it for a failed job as well.
+
+<span id="bitbucket" />
+
+## Bitbucket Pipelines
+
+Add `BOX_API_KEY` as a **secured** repository variable under **Repository settings → Pipelines → Repository variables**. Save `bitbucket-pipelines.yml`:
+
+```yaml bitbucket-pipelines.yml
+image: ubuntu:24.04
+
+pipelines:
+  default:
+    - step:
+        name: Test on a simulator
+        script:
+          - apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          - curl -fsSL https://xenoci.com/install.sh | sh
+          - export PATH="$HOME/.local/bin:$PATH"
+          - box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+        after-script:
+          # runs whatever the script's outcome, before the artifacts are uploaded
+          - mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+        artifacts:
+          upload:
+            - name: box-out
+              paths:
+                - box-out-ci/**
+              capture-on: always
+```
+
+`after-script` plus `capture-on: always` is what keeps the artifacts of a failed step; a plain `artifacts:` list is uploaded only when the step succeeds.
+
+<span id="circleci" />
+
+## CircleCI
+
+Add `BOX_API_KEY` as an environment variable on the project (**Project Settings → Environment Variables**). Save `.circleci/config.yml`:
+
+```yaml .circleci/config.yml
+version: 2.1
+
+jobs:
+  ios:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+
+      - run:
+          name: Install box
+          command: |
+            curl -fsSL https://xenoci.com/install.sh | sh
+            echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$BASH_ENV"
+
+      - run:
+          name: Test on a simulator
+          command: |
+            set +e
+            box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+            echo $? > .box-exit-code
+            mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi
+
+      - store_artifacts:
+          path: box-out-ci
+          destination: box-out
+
+      - run:
+          name: Fail the job when the tests failed
+          command: exit "$(cat .box-exit-code)"
+
+workflows:
+  ios:
+    jobs:
+      - ios
+```
+
+A CircleCI job stops at its first failing step, which would skip `store_artifacts`, so the test step records box's exit code, the artifacts are stored, and the last step returns that code.
+
+<span id="jenkins" />
+
+## Jenkins (declarative pipeline)
+
+Store the key as a **Secret text** credential with the id `box-api-key` (**Manage Jenkins → Credentials**). `credentials()` puts it in `BOX_API_KEY` and masks it in the log. A `Jenkinsfile`:
+
+```groovy Jenkinsfile
+pipeline {
+  agent {
+    docker { image 'ubuntu:24.04' }
+  }
+
+  environment {
+    BOX_API_KEY = credentials('box-api-key')
+  }
+
+  stages {
+    stage('Test on a simulator') {
+      steps {
+        sh '''
+          apt-get update -qq && apt-get install -y -qq curl ca-certificates
+          curl -fsSL https://xenoci.com/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          box run -- xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 17' test
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      sh 'mkdir -p box-out-ci && if [ -d .box/out ]; then cp -R .box/out/. box-out-ci/; fi'
+      archiveArtifacts artifacts: 'box-out-ci/**', allowEmptyArchive: true
+    }
+  }
+}
+```
+
+`post { always { … } }` runs after a failed stage too, so `archiveArtifacts` keeps `exec.log` when the tests fail. A Jenkins agent without Docker works the same way: drop the `agent` block and run the same `sh` steps on any Linux agent.
+
+<span id="test-command" />
+
+## Notes
+
+- **Your own scheme and simulator.** `box test` picks them for you when the project has one app and an iPhone 17 simulator is fine: `box test` (or `box test --scheme App`) is the shorter line, and its results include `test.xcresult.zip`. `box run --` is for the projects whose own command decides what to run, from a custom destination to a release script.
+
+- **Android.** The same line with `--platform android` runs the command on the Linux machine: `box run --platform android -- ./gradlew testDebugUnitTest`.
+- **Signing.** box keeps no signing files. For a signed build the command is your own release script, and the `.p12` and `.mobileprovision` go in the project folder (not in `.gitignore`) or the job uses an App Store Connect API key; write the IPA to `$BOX_OUT` so it comes back. `.env` files and private keys are never uploaded; see [What gets sent](/reference/what-gets-sent).
+- **Long jobs.** `--timeout <minutes>` caps the job (1 to 360). A cancelled CI job leaves the box job running: `box cancel` stops it.
+- **The artifacts are also on box.** `box results <job>` downloads a finished job's files again on any computer signed in to the account, without running it again.
+
+## What it looks like
+
+The lines a `box run --` step prints (job ids and times differ on every run):
+
+```text
+box: queue: job bj_7mQc1SxT4pLdZa2E (exec, ios, $0.05/min) submitted
+box: machine: assigned, starting its VM (billed from when the VM is ready)
+box: machine: source unpacked
+…
+** TEST SUCCEEDED **
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7mQc1SxT4pLdZa2E/ (exec.log)
+box: bj_7mQc1SxT4pLdZa2E succeeded, 180s billed, $0.15
+```
+
+The CI step exits 0. When the tests fail the last lines say why, and the step exits 1:
+
+```text
+box: bj_7mQc1SxT4pLdZa2E failed, 210s billed, $0.20
+box: why: FAIL AppTests/testDiscount(): XCTAssertEqual failed: ("150") is not equal to ("850")
+```

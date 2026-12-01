@@ -9,7 +9,7 @@ Four ways to reach the XenoCI Box team, fastest first
 
 <CardGroup cols={2}>
   <Card title="From the terminal" icon="square-terminal" href="#feedback">
-    box feedback sends a note with your last job attached
+    box report-issue sends a note with your job or session attached, and shows the replies
   </Card>
   <Card title="A job failed on our side" icon="rotate-left" href="#refund">
     box report asks for the charge back
@@ -26,14 +26,25 @@ Four ways to reach the XenoCI Box team, fastest first
 
 ## Tell us from the terminal
 
-The fastest way: a note goes to the box team with your last job attached, so we see what you saw
+Send a note to the box team. The server attaches the state of the job or session you name. If you do not name one, it uses your account's newest job.
 
 ```bash
-box feedback "the screenshot is black after the splash screen"
-box feedback --job bj_... "this build took 9 minutes"
+box report-issue "the simulator stopped responding"
+box report-issue "the live view is blank" --session bj_...
+box report-issue "the build failed unexpectedly" --job bj_...
 ```
 
-Your agent can do the same with the MCP tool `report_problem`
+The attached context includes the job and session IDs, kind, status, timings, end reason and failure, plus the last 200 log lines of the named job (or your newest job). The server collects this from your own account's rows; the client cannot supply the context. The CLI version and operating system are also included. Obvious secrets in logs are masked. No other account's data, environment values or signing secrets are attached.
+
+Run the command without a description to see your issues, their status and the team's replies:
+
+```bash
+box report-issue
+```
+
+New replies are marked unread when first shown. `box feedback "<text>"` remains available for existing scripts and also attaches server-collected context. Use `box feedback --list` to list your issues, or `box feedback <id>` to read one issue and its replies.
+
+Your agent can use the MCP tool `report_issue` with `description`, `session_id` and `job_id`. Omit `description` to read the replies. The older `report_problem` tool continues to work.
 
 <span id="refund" />
 
