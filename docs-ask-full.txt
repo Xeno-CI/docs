@@ -2443,3 +2443,120 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 Xcode Cloud runs tests on Apple's Macs and is billed in compute hours (https://developer.apple.com/xcode-cloud/). GitHub-hosted macOS runners cost 10 times the Linux per-minute rate (https://docs.github.com/en/billing/reference/actions-runner-pricing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# box Terms of Service (/about/box-terms)
+
+These terms apply together with the XenoCI Terms of Service. Version box-terms-2026-11-30a, effective 2026-11-30
+
+Changed 2026-11-30: section 3 now says how a running job holds money: one minute of its price when it starts, a few minutes ahead within the balance while it runs, and only the minutes it ran are charged. The earlier version box-terms-2026-11-29a did not describe the hold
+
+Changed 2026-11-29: the signup credit in sections 2 and 4 now lasts 1 year from the day it was given instead of 14 days, also signup credit given before this change. The earlier version box-terms-2026-11-28a said 14 days
+
+Changed 2026-11-28: section 6-1 (AI features and your data) is new. The earlier version box-terms-2026-11-27b is these terms without section 6-1
+
+## 1. These terms and the XenoCI terms (/about/box-terms#1-these-terms-and-the-xenoci-terms)
+
+These terms are the service terms for box (box.xenoci.com and the box command line tool), run by IDEALAB (아이디어랩), the company behind XenoCI. box also follows the XenoCI Terms of Service, which cover accounts, the prepaid wallet, top-ups, withdrawals, refunds and liability for every XenoCI service
+
+Where these terms say something different from the XenoCI Terms of Service, these terms apply to box. Anything these terms do not cover follows the XenoCI Terms of Service. The XenoCI terms are written in Korean, and the Korean text governs them
+
+## 2. Your account (/about/box-terms#2-your-account)
+
+- You sign in to box with your personal GitHub account. Organization and team accounts are not accepted
+- One person, one account. Keep your box token to yourself. Everything run with your token is charged to your account
+- Signing up is open to personal GitHub accounts. The first sign-in of a GitHub account adds $10 (200 Mac minutes) once; it expires 1 year after it is given. We may stop taking new sign-ups at any time
+
+## 3. Price (/about/box-terms#3-price)
+
+- box costs $0.05 (US dollars) per Mac minute
+- A job pays for every started minute it ran on the Mac, rounded up: 1 to 60 seconds is one minute ($0.05), 61 to 120 seconds is two ($0.10). Upload, queue time and Mac start are not counted
+- When a job starts, one minute of its price is held from your balance, and while it runs a few minutes ahead, never more than the balance. When it ends only the minutes it ran are charged and the rest of the hold goes back. A job the balance cannot hold the next minute of stops there and pays only the minutes it ran
+- The workspace, build cache and network traffic are included. There is no other charge
+- Changes to the price follow section 9
+
+## 4. Credit and balance (/about/box-terms#4-credit-and-balance)
+
+- box is prepaid with XenoCI credit, in US dollars, and each job is paid from it. Credit works across XenoCI services and cannot be transferred or exchanged for cash
+- A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won at the Korea Eximbank rate; PayPal is charged in dollars
+- A top-up can be used for 1 year from the day you pay, and we email you 30 days before it expires. For 5 years from the day you paid, you can still ask for the unused part back: 90% of the unused share of what you paid for that top-up (95% if that top-up was over 50,000 won or its dollar amount)
+- Within 7 days of paying you can withdraw a top-up: an unused top-up is refunded in full, a partly used one by the unused share of what you paid
+- When you first sign up, each GitHub account gets $10 of credit once. The signup credit expires 1 year (365 days) after it is given, is used before your top-ups, and is never refunded or paid out as cash
+- One account can hold at most $300 of credit at a time, the signup credit and every top-up included. A top-up that would take the balance above $300 is refused
+- Everything else about withdrawals and refunds follows the XenoCI Terms of Service and the Refund Policy; for box, read “organization” there as your box account
+
+## 5. Jobs that fail because of us (/about/box-terms#5-jobs-that-fail-because-of-us)
+
+- A job that fails because of a problem on our side (the Mac, the network, maintenance or box itself) costs $0. If it was already charged, the amount goes back to your balance
+- A job that fails because of your code, project or settings is charged for the minutes it ran
+
+## 6. Where your jobs run (/about/box-terms#6-where-your-jobs-run)
+
+- Each job runs in its own macOS virtual machine on an Apple silicon Mac that we operate, with the Xcode and iOS simulator versions box offers at the time. We may update macOS, Xcode and the simulators
+- Only your project folder is sent, and only files that changed. Files your .gitignore leaves out and .env files are not sent
+- A workspace that goes unused for 7 days is deleted. Results you need, download them; we do not keep backups of workspaces
+- box runs builds, tests and simulators. It does not run on physical iPhones and is not meant for long-running servers
+
+## 6-1. AI features and your data (/about/box-terms#6-1-ai-features-and-your-data)
+
+- box AI features explain why a job failed and check whether a changed screen was meant to change. Under these terms, which you agree to when you sign in, they are on for your account. If you do not want them, run box ai off at any time: from then on nothing is sent and builds and tests work as before (box ai on turns them back on). Accounts created before these terms took effect on 2026-11-28 keep them off until you run box ai on
+- Unless you turned them off, when a job fails, or you ask for an analysis or a screen comparison, box sends the end of the job log, test results, crash reports (symbolicated), the names and stacks of failed tests and the changed simulator screenshots to an AI model. Before anything leaves, box masks values shaped like tokens, keys and passwords and the paths of user folders. Your source files and environment values are never sent
+- The model is DeepSeek, run by Microsoft on Azure in the United States (East US). When Azure does not answer, the same data goes to Anthropic (United States) instead. Neither uses it to train models: Microsoft keeps it out of the model and may keep only a part flagged by abuse monitoring for review (Microsoft); Anthropic deletes it within 30 days, or keeps it up to 2 years if it is flagged for a usage policy violation (training, retention)
+- The analysis is a suggestion made by a model and can be wrong. Check it before you act on it
+- The Privacy Policy (section 5) and the subprocessor list name what is sent and to whom
+
+## 7. What you may not do (/about/box-terms#7-what-you-may-not-do)
+
+- Mine cryptocurrency, or use the Macs for work that has nothing to do with building, testing or running an app
+- Attack, scan or flood other systems, send spam, or run malware
+- Break the law or anyone’s rights, including software licenses and Apple’s terms for Xcode and the SDKs
+- Try to reach other users’ jobs or data, our hosts or network, or get around billing, limits or isolation
+- Resell box, share an account between people, or make many accounts to get more signup credit
+
+## 8. Suspension and service changes (/about/box-terms#8-suspension-and-service-changes)
+
+- If you break section 7, we may stop your jobs and suspend your account at once, and tell you why by email. Credit used by the breaking jobs is not given back. Your remaining paid balance is handled as the XenoCI Terms of Service say
+- We may pause box for maintenance or an outage. We announce planned maintenance on /status in advance where we can. Jobs cut by it are covered by section 5
+- If we end box, we announce it at least 30 days before on this site and by email, and refund the paid balance left as the XenoCI Terms of Service say
+
+## 9. Changes to these terms (/about/box-terms#9-changes-to-these-terms)
+
+We post changes on this page with the date they take effect, at least 7 days before, and at least 30 days before if a change is worse for you (for example a higher price). The earlier version stays available. If you do not agree, you can stop using box and ask for a refund as section 4 says
+
+## 10. Contact (/about/box-terms#10-contact)
+
+Questions about these terms: play@xenoci.com
+
+# 쿠키 (/about/cookie-policy)
+
+최종 수정: 2026년 10월 21일
+
+| 이름 | 위치 | 목적 |
+| xci_console | 쿠키 (자사, HttpOnly) | 콘솔 로그인 세션, 14일, 로그아웃하면 지웁니다 |
+| xci_signup | 쿠키 (자사, HttpOnly) | 처음 가입하는 동안의 상태, 30분, 가입을 마치면 지웁니다 |
+| xci_oauth_bind_github | 쿠키 (자사, HttpOnly) | 콘솔 GitHub 로그인 과정의 짧은 상태 값, 10분, 로그인이 끝나면 지웁니다 |
+| xci_gh_install | 쿠키 (자사, HttpOnly) | 콘솔에서 GitHub 조직에 XenoCI 앱 설치를 시작한 사용자를 설치가 끝날 때까지 기억하는 서명된 값, 1시간, 설치를 마치면 지우고 마치지 못하면 1시간 뒤 사라집니다 |
+| xci_pg_review_bind | 쿠키 (자사, HttpOnly) | 결제 대행사 심사용 시험 로그인을 이 브라우저에 묶는 값, 콘솔 로그인 화면을 열면 심고 1년 |
+| xeno_lang | 쿠키 (자사) | 언어 선택, 1년, 공개 사이트는 주소로 언어를 정하고 이 쿠키로 언어를 바꾸지 않습니다 |
+| xenoci.console.ws.<조직>, xenoci.console.rail, xenoci.console.groups, xenoci.console.usage.banner | localStorage | 콘솔에서 마지막으로 고른 워크스페이스, 사이드바 접힘과 메뉴 그룹 펼침, 사용량 안내 닫음, 화면 편의 설정이며 쿠키가 아닙니다 |
+| box_live | 쿠키 (box.xenoci.com 자사, HttpOnly) | box 잡의 라이브 화면을 그 잡만 볼 수 있게 하는 값, 1일 |
+| box-theme | localStorage (box.xenoci.com) | box 사이트의 밝은 화면과 어두운 화면 선택, 화면 편의 설정이며 쿠키가 아닙니다 |
+| xenoci.console.next, xenoci.console.invite | sessionStorage | 로그인 뒤 돌아갈 주소, 초대 링크로 들어온 경우의 초대 값, 탭을 닫으면 사라집니다 |
+| xeno_sess | 쿠키 (자사, HttpOnly) | 옛 Mac 대여 고객 로그인 세션, 14일, 지금 콘솔 로그인은 이 쿠키를 쓰지 않습니다, 서버에 옛 로그인 경로가 남아 있어 그 경로로 로그인하면 심고 로그아웃하면 지웁니다 |
+| __Host-xeno_oauth_<제공자>, xeno_last_login_provider | 쿠키 (자사) | 옛 로그인 경로의 OAuth 상태 값(10분, HttpOnly)과 마지막으로 쓴 로그인 수단(14일), 옛 이름 \_\_Secure-xeno\_oauth\_&lt;제공자&gt;와 xeno\_signup은 남아 있으면 지웁니다 |
+| gs_sidebar, xeno_last_project | 쿠키 (자사) | 옛 화면의 사이드바 접힘과 마지막 프로젝트, 1년 |
+| xeno.ci.org, xeno.ci.logts, xeno.ci.log-wrap, xeno.global.sidebar.v2, xeno.project-sidebar.v1:<계정>, xeno.lastLoginProvider | localStorage | 옛 화면의 마지막 조직, 로그 시각 표시와 줄바꿈, 사이드바 상태, 마지막 로그인 수단, 화면 편의 설정이며 쿠키가 아닙니다 |
+| xeno.lastLoginAttempt, xeno.phoneFindNumber | sessionStorage | 옛 로그인 화면에서 누른 로그인 수단, 계정 찾기 화면에 넘긴 전화번호, 탭을 닫으면 사라집니다 |
+
+# 하위처리자 (/about/sub-processors)
+
+최종 수정: 2026년 10월 21일
+
+| 처리자 | 목적 | 데이터 | 지역 |
+| 토스페이먼츠 | 충전 잔액 카드 결제와 청약철회 취소 (개인정보 제3자 제공) | 결제 주문 번호, 결제 금액, 청구 메일, 이름, 카드 정보는 결제창에 직접 입력 | 대한민국 |
+| 포트원 | 충전 잔액 결제창 연동과 결제 결과 알림(웹훅) 전달 | 결제 주문 번호, 결제 금액, 결제 이메일, 이름 | 대한민국 |
+| Resend | 알림 메일 발송 | 받는 사람의 이메일, 메일 본문 | 미국 |
+| GitHub | OAuth 로그인 | 계정 고유 식별자, 검증된 이메일, 이름이나 닉네임, 반환한 경우 프로필 이미지, 회원이 속한 조직 가운데 XenoCI가 볼 수 있는 조직의 목록, XenoCI 앱이 설치된 조직에서의 소속 여부와 역할 | 미국 |
+| Amazon Web Services | box 서버 운영(box 계정, 잡 기록, 올린 프로젝트 파일과 결과물 보관) | box 계정(GitHub 로그인 이름, 계정 고유 번호), 잡 기록, 실행 로그, 올린 프로젝트 파일과 결과물 | 대한민국(서울 리전) |
+| PayPal Pte. Ltd. | box 달러 충전의 PayPal 결제와 취소 (개인정보 제3자 제공, 국외 이전) | 결제 주문 번호, 결제 금액, PayPal 계정 정보는 결제창에 직접 입력 | 싱가포르 |
+| Microsoft Corporation (Azure) (2026-11-28부터) | box AI 기능의 실패 원인 분석(Azure에서 운영하는 DeepSeek 모델, 개인정보 국외 이전) | box AI 기능을 켜 둔 계정의 실패한 잡: 실행 로그 끝부분, 크래시 리포트(기호를 푼 것), 실패한 테스트 이름과 스택, 실패한 순간의 시뮬레이터 스크린샷, 비밀값과 토큰은 보내기 전에 가림 | 미국(Azure 미국 동부) |
+| Anthropic, PBC (2026-11-28부터) | box AI 기능의 실패 원인 분석(Azure가 응답하지 않을 때의 대체 경로, 개인정보 국외 이전) | box AI 기능을 켜 둔 계정의 실패한 잡: 실행 로그 끝부분, 크래시 리포트(기호를 푼 것), 실패한 테스트 이름과 스택, 실패한 순간의 시뮬레이터 스크린샷, 비밀값과 토큰은 보내기 전에 가림 | 미국 |
