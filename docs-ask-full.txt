@@ -2673,6 +2673,8 @@ Build and test a Capacitor iOS app from Windows or Linux by running the document
 
 Capacitor's iOS app uses Apple's Xcode toolchain, which runs on macOS. You can develop on Windows or Linux and use XenoCI Box to build, test and capture the iOS app on a real Mac.
 
+Example project: Xeno-CI/box-examples is a plain Capacitor app with a GitHub Actions workflow that uses runs-on: xenoci.
+
 ## Before you start (/guides/capacitor-ios-without-mac#before-you-start)
 
 Have a Capacitor project with capacitor.config.ts, .js or .json, and keep @capacitor/cli in your project dependencies. Make sure the project has an iOS target. You'll also need GitHub sign-in for box. Your first sign-in adds $10 of credit to start, good for 1 year.
@@ -2750,6 +2752,8 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 # Build an Expo iOS app without waiting in the build queue (/guides/expo-ios-without-eas)
 Expo's free plan builds iOS apps on a low-priority queue, behind other builds. Running the build on a Mac you start yourself skips that queue.
 
+Example project: Xeno-CI/expo-ios-without-mac is a plain Expo app with a GitHub Actions workflow that uses runs-on: xenoci.
+
 ## Run it (/guides/expo-ios-without-eas#run-it)
 
 ```
@@ -2770,6 +2774,8 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 
 # Test a Flutter iOS app from Windows (/guides/flutter-ios-from-windows)
 Flutter builds an iOS app only where Xcode is installed, so flutter build ios on Windows stops with a message that iOS builds need a Mac. box runs the command on a real Mac.
+
+Example project: Xeno-CI/flutter-ios-without-mac is a plain Flutter app with a GitHub Actions workflow that uses runs-on: xenoci.
 
 ## Run it (/guides/flutter-ios-from-windows#run-it)
 
@@ -3042,6 +3048,8 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 Develop a React Native app on Windows or Linux and run its iOS build and simulator tests on a real Mac with XenoCI Box.
 
 You can write React Native code on Windows or Linux, but the iOS app still needs Apple's Xcode toolchain on a Mac. XenoCI Box runs the Mac-side build and tests while your source stays in your local project.
+
+Example project: Xeno-CI/react-native-ios-without-mac is a plain React Native app with a GitHub Actions workflow that uses runs-on: xenoci.
 
 ## Before you start (/guides/react-native-ios-without-mac#before-you-start)
 
