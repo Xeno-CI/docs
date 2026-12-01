@@ -1,0 +1,30 @@
+agents/skills.mdx
+  h_e90f0321dd544b 41-42,47
+android/play-upload.mdx
+  h_e90f0321dd544b 1-51
+docs-ask-full.txt
+  h_e90f0321dd544b 819-1002,1356-1391,1745-1746,1749,2031-2052
+docs-ask-index.json
+  h_e90f0321dd544b 1
+docs.json
+  h_e90f0321dd544b 63-70,98-103
+guides/notify.mdx
+  h_e90f0321dd544b 1-43
+guides/ota.mdx
+  h_e90f0321dd544b 1-108
+guides/share-build.mdx
+  h_e90f0321dd544b 1-79
+reference/commands.mdx
+  h_e90f0321dd544b 261-282
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b6e65a37393cf33a7cb82db101ff73aadb95c687",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
