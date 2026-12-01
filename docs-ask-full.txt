@@ -2503,11 +2503,16 @@ Step by step guides for building, testing and debugging iOS apps from Linux, Win
 box vs GitHub Actions macOS vs Expo Build vs hosted Macs
 iOS simulator screenshots from Claude Code, Codex or Cursor
 iOS build on Linux with Claude Code, Codex or Cursor
+Build an iOS app on Windows
+Build a Capacitor iOS app without a Mac
 Cut GitHub Actions macOS minutes with a test before you push
 Build an Expo iOS app without waiting in the build queue
 Test a Flutter iOS app from Windows
 Debug an iOS app with LLDB from a cloud sandbox
+Build a React Native iOS app without a Mac
+Ship an iOS app from Linux
 Fix &quot;xcodebuild: command not found&quot; on Linux CI
+Xcode on Windows: what works
 Xcode without a Mac: run xcodebuild and XCTest from Linux
 
 # box vs GitHub Actions macOS vs Expo Build vs hosted Macs (/guides/compare)
@@ -2613,6 +2618,99 @@ $0.05 per minute of build and test time on iOS, every started minute. Upload, qu
 GitHub Actions bills macOS minutes at 10 times the Linux per-minute rate (GitHub Actions billing). box charges for the minutes the build spends on the Mac, not for a machine that stays up between jobs.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Build an iOS app on Windows (/guides/build-ios-app-on-windows)
+Xcode cannot run on Windows, but you can build and test an iOS project from Windows by sending it to a real Mac with XenoCI Box.
+
+Windows can't run Xcode, so an iOS build must run on a Mac. XenoCI Box gives your Windows project a remote Mac build while you keep using your editor and coding agent.
+
+## Before you start (/guides/build-ios-app-on-windows#before-you-start)
+
+You need a Windows PC, an iOS project, PowerShell, and a GitHub account to sign in. The first sign-in adds $10 of credit to start, good for 1 year.
+
+## Install and sign in (/guides/build-ios-app-on-windows#install-and-sign-in)
+
+Open PowerShell and install box:
+
+```
+irm https://xenoci.com/install.ps1 | iex
+```
+
+Then sign in:
+
+```
+box login
+```
+
+Approve the GitHub sign-in page opened by the command. From your project folder, run:
+
+```
+box build
+```
+
+## Check the result (/guides/build-ios-app-on-windows#check-the-result)
+
+A successful build reports ** BUILD SUCCEEDED ** and saves its log under .box/out/<job>/build.log. To run project tests on an iOS simulator, use:
+
+```
+box test
+```
+
+For a simulator screenshot, run box screenshot app.png. The image is saved under that job's output folder.
+
+## Troubleshooting (/guides/build-ios-app-on-windows#troubleshooting)
+
+If PowerShell says box is not recognized, open a new PowerShell window so the updated PATH is loaded. Run the command from the project root, where the Xcode project or workspace is located. If the build fails, read build.log and see Why it failed.
+
+For GitHub Actions, connect an account with box ci connect --personal or box ci connect --org, then set the workflow runner to runs-on: xenoci. See GitHub Actions.
+
+Related: Xcode on Windows, iOS build on Linux, Install and sign in, Build.
+
+Start with $10 of credit, good for 1 year.
+
+# Build a Capacitor iOS app without a Mac (/guides/capacitor-ios-without-mac)
+Build and test a Capacitor iOS app from Windows or Linux by running the documented iOS workflow on a real Mac with XenoCI Box.
+
+Capacitor's iOS app uses Apple's Xcode toolchain, which runs on macOS. You can develop on Windows or Linux and use XenoCI Box to build, test and capture the iOS app on a real Mac.
+
+## Before you start (/guides/capacitor-ios-without-mac#before-you-start)
+
+Have a Capacitor project with capacitor.config.ts, .js or .json, and keep @capacitor/cli in your project dependencies. Make sure the project has an iOS target. You'll also need GitHub sign-in for box. Your first sign-in adds $10 of credit to start, good for 1 year.
+
+## Install and sign in (/guides/capacitor-ios-without-mac#install-and-sign-in)
+
+On Linux:
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+On Windows PowerShell:
+
+```
+irm https://xenoci.com/install.ps1 | iex
+box login
+```
+
+## Build and test (/guides/capacitor-ios-without-mac#build-and-test)
+
+Run these commands from the project root:
+
+```
+box build --platform ios
+box test --platform ios
+```
+
+For a simulator screenshot, run box screenshot --platform ios app.png. Box detects Capacitor, installs the project dependencies on the Mac, runs the build script when present, syncs the iOS project, and builds it. Job logs and screenshots are under .box/out/<job>/.
+
+## Troubleshooting (/guides/capacitor-ios-without-mac#troubleshooting)
+
+Keep @capacitor/cli in your dependencies and check that the project has its iOS target. If you customized the native build steps, use a .box/setup script or run your own Mac command with box exec; see Exec. Check build.log for errors from the package install, sync or Xcode build.
+
+Related: Framework builds, Build an iOS app on Windows, Xcode on Windows, Build.
+
+Start with $10 of credit, good for 1 year.
 
 # Cut GitHub Actions macOS minutes with a test before you push (/guides/cut-macos-minutes)
 GitHub bills macOS minutes at 10 times the Linux rate (https://docs.github.com/billing/managing-billing-for-github-actions), and an agent that pushes on every change spends those minutes on builds that fail. Running the tests before the push means a failing change never reaches CI.
@@ -2775,6 +2873,103 @@ Debugging in Xcode needs a Mac. GitHub Actions macOS machines cost 10 times the 
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
+# Build a React Native iOS app without a Mac (/guides/react-native-ios-without-mac)
+Develop a React Native app on Windows or Linux and run its iOS build and simulator tests on a real Mac with XenoCI Box.
+
+You can write React Native code on Windows or Linux, but the iOS app still needs Apple's Xcode toolchain on a Mac. XenoCI Box runs the Mac-side build and tests while your source stays in your local project.
+
+## Before you start (/guides/react-native-ios-without-mac#before-you-start)
+
+Prepare a React Native project with its iOS native project and dependencies described by your project files. You'll need Node and your package manager locally to work on the app, plus GitHub sign-in for box. The first sign-in adds $10 of credit to start, good for 1 year.
+
+## Install box (/guides/react-native-ios-without-mac#install-box)
+
+On Linux, install and sign in with:
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+On Windows, use PowerShell:
+
+```
+irm https://xenoci.com/install.ps1 | iex
+box login
+```
+
+## Build and test the iOS project (/guides/react-native-ios-without-mac#build-and-test-the-ios-project)
+
+From the project root, where the native iOS project is available, run:
+
+```
+box build --platform ios
+box test --platform ios
+```
+
+For a simulator screenshot, run box screenshot --platform ios app.png. Jobs return their logs and screenshot under .box/out/<job>/.
+
+## Troubleshooting (/guides/react-native-ios-without-mac#troubleshooting)
+
+If the project has no generated ios/ folder, run your framework's documented native-project generation step before building. Box detects documented frameworks such as Flutter and Capacitor, but React Native is not listed among the automatic framework detections. For a React Native project, follow its own setup and build instructions, and make sure the Xcode project, workspace and dependencies are present for the Mac build.
+
+Read the job's build.log if Xcode reports a build error. See Build, Exec for running your own Mac command, and GitHub Actions for the xenoci Mac runner.
+
+Related: Build an iOS app on Windows, Xcode on Windows, iOS build on Linux.
+
+Start with $10 of credit, good for 1 year.
+
+# Ship an iOS app from Linux (/guides/ship-ios-from-linux)
+Build and test an iOS app from Linux on a real Mac, then sign and upload it through your own release process. XenoCI Box does not provide a TestFlight upload command.
+
+Linux can't run Xcode, so it can't build or upload an iOS app directly. You can keep your source and workflow on Linux, run the Mac build remotely, then handle signing and distribution with your own Apple developer account and release process.
+
+## Before you start (/guides/ship-ios-from-linux#before-you-start)
+
+You need a Linux shell, an iOS project and a GitHub account to sign in to box. Apple's distribution steps require your own developer account and signing credentials. The first box sign-in adds $10 of credit to start, good for 1 year.
+
+## Install and sign in (/guides/ship-ios-from-linux#install-and-sign-in)
+
+Install the CLI and sign in:
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+From the root of your project, build and test:
+
+```
+box build
+box test
+```
+
+## Prepare a device build (/guides/ship-ios-from-linux#prepare-a-device-build)
+
+To produce an unsigned Release build for a real iPhone, run:
+
+```
+box build --device-build
+```
+
+The resulting device-build.zip contains the app under Payload/ and is saved in .box/out/<job>/. The build is unsigned. Retrieve it and sign it using your own release setup.
+
+If you use a custom archive script, box exec can run that command on the Mac and return files written to $BOX_OUT. For example, the documented pattern is:
+
+```
+box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
+```
+
+Use your own script and project paths. Box has no TestFlight upload command and does not keep signing files. Run your established signing and upload process with credentials managed in your own environment.
+
+## Troubleshooting (/guides/ship-ios-from-linux#troubleshooting)
+
+If the build fails, inspect .box/out/<job>/build.log. A device build is unsigned by design, so it isn't ready for App Store Connect until your process signs it. See Build and Exec for output and custom commands.
+
+Related: iOS build on Linux, Xcode build not found, Test, GitHub Actions.
+
+Start with $10 of credit, good for 1 year.
+
 # Fix "xcodebuild: command not found" on Linux CI (/guides/xcodebuild-not-found)
 xcodebuild ships with Xcode, and Xcode only runs on a Mac, so Linux CI says command not found. box runs the same xcodebuild on a real Mac and returns the log.
 
@@ -2817,6 +3012,50 @@ $0.05 per minute of build and test time on iOS, every started minute. A job that
 GitHub Actions macOS machines include Xcode and cost 10 times the Linux per-minute rate (GitHub Actions billing).
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
+# Xcode on Windows: what works (/guides/xcode-on-windows)
+Xcode does not run on Windows. Keep editing on Windows and run iOS builds, simulator tests and screenshots on a real Mac with XenoCI Box.
+
+Xcode is Apple's development environment for iOS apps, and it runs on macOS. You can't install or run Xcode on Windows. A virtual machine or compatibility layer doesn't turn a Windows PC into a supported Xcode environment.
+
+What does work is writing your app on Windows and sending its project to a real Mac for Xcode builds, tests and simulator screenshots. XenoCI Box runs those jobs remotely and brings the result back to your project.
+
+## Before you start (/guides/xcode-on-windows#before-you-start)
+
+Have an iOS project and PowerShell on Windows. Install box and sign in with GitHub:
+
+```
+irm https://xenoci.com/install.ps1 | iex
+box login
+```
+
+The first sign-in adds $10 of credit to start, good for 1 year.
+
+## Build and test from Windows (/guides/xcode-on-windows#build-and-test-from-windows)
+
+In PowerShell, change to your project folder, then build:
+
+```
+box build
+```
+
+Run tests on a simulator with:
+
+```
+box test
+```
+
+To capture the app on a simulator, use box screenshot app.png. A successful job prints its status and saves logs and any screenshot under .box/out/<job>/.
+
+## Troubleshooting (/guides/xcode-on-windows#troubleshooting)
+
+xcodebuild won't be available in a normal Windows shell because Xcode isn't installed there. Run box build from the root of your project instead. If box can't find a project, check that the folder contains its .xcodeproj, .xcworkspace or supported project files. Read the saved build log for compiler errors.
+
+You can also run builds in GitHub Actions on XenoCI's Mac runner. Connect your account, then use runs-on: xenoci in the workflow. See GitHub Actions.
+
+Related: Build an iOS app on Windows, iOS build on Linux, Build, Test.
+
+Start with $10 of credit, good for 1 year.
 
 # Xcode without a Mac: run xcodebuild and XCTest from Linux (/guides/xctest-without-a-mac)
 No Mac on your desk? box runs your Xcode build and XCTest on a simulator on a real Mac and returns the results to Windows, Linux or a cloud agent. From Linux alone the test command fails before a single test starts.
