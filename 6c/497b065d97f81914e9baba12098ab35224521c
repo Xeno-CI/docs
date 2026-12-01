@@ -1,0 +1,18 @@
+docs.json
+  h_e90f0321dd544b 59-61
+ios/desktop.mdx
+  h_e90f0321dd544b 1-94
+ios/sync.mdx
+  h_e90f0321dd544b 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6c497b065d97f81914e9baba12098ab35224521c",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
