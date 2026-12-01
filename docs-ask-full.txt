@@ -816,6 +816,103 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
 - --wait-for "#app" waits for a CSS selector before the pictures
 
+# iOS App Store (/ios/app-store)
+Connect App Store Connect once, then sign, upload to TestFlight, check the listing and submit for review from any computer, Windows included
+
+When to use it.
+
+- You build an iOS app on Windows or Linux and need App Store signing files without a Mac or an Xcode account sign-in
+- You want a build on TestFlight for your team
+- You want to know what App Review will refuse before you submit
+
+box never asks for your Apple ID password. It works with an App Store Connect team key, the same key Apple gives to CI services.
+
+## Connect once (/ios/app-store#connect-once)
+
+In App Store Connect, open Users and Access → Integrations → App Store Connect API, make a team key with the Admin or App Manager role and download AuthKey_<key id>.p8 (Apple lets you download it once). The issuer id is shown above the keys.
+
+```
+box apple connect --key-id AB12CD34EF --issuer-id 69a6de70-03db-47e3-e053-5b8c7c11a4d1 --key-file AuthKey_AB12CD34EF.p8
+```
+
+box checks the key at Apple, then seals it on this computer with your account key and keeps only the ciphertext on the box server. The server, box operators and job logs cannot read it, the API never returns it and no box command prints it. This needs the account key on this computer, which box login in a terminal sets up. Once it says connected, you can delete the .p8 file.
+
+```
+box apple              # key id and issuer, never the key
+box apple disconnect   # remove the key and the certificate box kept
+```
+
+## Sign (/ios/app-store#sign)
+
+```
+box sign
+```
+
+box reads the Xcode project (in this folder or in ios/), registers the bundle ids of the app and its extensions, makes an Apple Distribution certificate only when the team has none box can use, makes App Store profiles and writes .box/signing/:
+
+| file | what |
+| AppStore.xcconfig | manual signing; each target gets its own profile |
+| exportOptions.plist | app-store-connect export with every profile |
+| <bundle id>.mobileprovision | the profiles |
+| distribution.p12, distribution.p12.password | the certificate and its private key |
+
+The certificate's private key is sealed with your account key too, so another computer of the account reuses the same certificate. .box/signing/ has its own .gitignore, so git leaves it out, and box jobs send it to the Mac, so you can archive with box exec. The answer lists the archive and export commands and the next free build number.
+
+## TestFlight (/ios/app-store#testflight)
+
+```
+box testflight build/export/App.ipa --notes "Try the new home screen"
+```
+
+box uploads the .ipa through App Store Connect, waits for Apple to process it and puts it on TestFlight for your internal testers. A build number Apple already has stops with exit 2: raise CFBundleVersion.
+
+Apple asks every new app whether it uses encryption beyond HTTPS and Apple's own. box does not answer that for you. It stops with exit 5 and the upload id; run it again with your answer:
+
+```
+box testflight --upload U12 --encryption no
+```
+
+ITSAppUsesNonExemptEncryption in Info.plist answers it for every later build.
+
+## Check and submit (/ios/app-store#check-and-submit)
+
+```
+box review-lint
+```
+
+checks the App Store version the way App Review does: description, keywords, support and privacy policy URLs, copyright, category, age rating, review contact, screenshot sizes per display, the build and its encryption answer. Red findings block review; yellow ones are advice.
+
+```
+box publish --whats-new "First release"
+```
+
+creates or updates the version with the newest processed build and lists what blocks review. Nothing is sent to Apple's reviewers. When the listing is right and nothing blocks it:
+
+```
+box publish --confirm
+```
+
+submits it for App Review. It refuses while anything still blocks review. An agent runs --confirm only after you said yes.
+
+## Steps only you can take (/ios/app-store#steps-only-you-can-take)
+
+Some steps are yours at Apple: a key Apple refused, an agreement to accept, an app record to create (Apple does not let a key create one), the encryption question, the age rating questionnaire. box stops with exit code 5 and says what to do and where:
+
+```
+{"ok": false, "needs_human": true,
+ "reason": "App Store Connect refused the team key",
+ "action": "Check the key id and issuer id, or make a new team key and run `box apple connect` again.",
+ "url": "https://appstoreconnect.apple.com/access/integrations/api"}
+```
+
+Do it, then run the same command again.
+
+## From an agent (/ios/app-store#from-an-agent)
+
+The MCP tools have the same names: apple_connect (it takes the path of the .p8, never its text), apple_status, sign, testflight, review_lint and publish (confirm: true only after the person approved). A step for a person comes back as an error result with needs_human: true.
+
+Apple, App Store, App Store Connect, TestFlight and Xcode are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+
 # Android emulator for coding agents (/android/quickstart)
 Give Claude Code, Codex or Cursor an Android emulator: box builds, tests and screenshots your Android app on a Linux emulator with the same commands as iOS, plus --platform android
 
@@ -1736,6 +1833,30 @@ Run one shell command in the project folder on the Mac (or the Android machine).
 
 Empty this project’s workspace on the selected platform (build cache and source copy). Nothing is removed without --yes
 
+## App Store (/reference/commands#app-store)
+
+See App Store. Each stops with exit 5 at a step only a person can take at Apple.
+
+## box apple connect --key-id ID --issuer-id ID --key-file AuthKey_ID.p8 (/reference/commands#box-apple-connect-key-id-id-issuer-id-id-key-file-authkey_id-p8)
+
+Check an App Store Connect team key at Apple and keep it sealed with your account key. box apple shows the key id and issuer, box apple disconnect removes it
+
+## box sign (/reference/commands#box-sign)
+
+Register the bundle ids, make a distribution certificate when the team has none box can use, make App Store profiles and write .box/signing/ (xcconfig, exportOptions.plist, profiles, .p12). --team ID when the project sets none
+
+## box testflight [IPA] (/reference/commands#box-testflight-ipa)
+
+Upload to App Store Connect and put the build on TestFlight for internal testers. --notes TEXT, --encryption yes|no (your answer to Apple's export compliance question), --upload ID to follow an earlier upload
+
+## box review-lint (/reference/commands#box-review-lint)
+
+Check the App Store version the way App Review does: metadata, screenshot sizes, encryption answer, build, review contact
+
+## box publish (/reference/commands#box-publish)
+
+Stage the version with the newest processed build and list what blocks review. --confirm submits it for App Review, only after the person approved
+
 ## Drive the running app (/reference/commands#drive-the-running-app)
 
 ## box ui describe (/reference/commands#box-ui-describe)
@@ -1893,6 +2014,7 @@ Every box command ends with one of these codes, so an agent or a script can tell
 | 2 | Wrong usage or a problem on your machine | Fix the command or the local setup. Nothing was sent or billed |
 | 3 | The account or box itself: no balance, not invited, our outage, a Mac problem | Read the message and show it to the person. Don’t retry it in a loop |
 | 4 | Not signed in yet, or box login --wait ran out before the person finished | Run box login --no-browser, give the person the link, then box login --no-browser --wait until it says signed in as |
+| 5 | A step only a person can take at Apple (needs_human): a key Apple refused, an agreement, an app record, the encryption question | Show the person reason, action and url; run the same command again after they did it. See App Store |
 | 130 | The job was cancelled with box cancel | Nothing to fix |
 
 ## What each looks like (/reference/exit-codes#what-each-looks-like)

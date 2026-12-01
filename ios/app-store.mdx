@@ -1,0 +1,117 @@
+---
+title: "App Store"
+description: "Connect App Store Connect once, then sign, upload to TestFlight, check the listing and submit for review from any computer, Windows included"
+icon: "app-store-ios"
+sidebarTitle: "Sign, TestFlight, review"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.**
+
+  - You build an iOS app on Windows or Linux and need App Store signing files without a Mac or an Xcode account sign-in
+  - You want a build on TestFlight for your team
+  - You want to know what App Review will refuse before you submit
+</Note>
+
+box never asks for your Apple ID password. It works with an App Store Connect team key, the same key Apple gives to CI services.
+
+<span id="connect" />
+
+## Connect once
+
+In App Store Connect, open **Users and Access → Integrations → App Store Connect API**, make a team key with the **Admin** or **App Manager** role and download `AuthKey_<key id>.p8` (Apple lets you download it once). The issuer id is shown above the keys.
+
+```bash
+box apple connect --key-id AB12CD34EF --issuer-id 69a6de70-03db-47e3-e053-5b8c7c11a4d1 --key-file AuthKey_AB12CD34EF.p8
+```
+
+box checks the key at Apple, then seals it on this computer with your account key and keeps only the ciphertext on the box server. The server, box operators and job logs cannot read it, the API never returns it and no box command prints it. This needs the account key on this computer, which `box login` in a terminal sets up. Once it says `connected`, you can delete the `.p8` file.
+
+```bash
+box apple              # key id and issuer, never the key
+box apple disconnect   # remove the key and the certificate box kept
+```
+
+<span id="sign" />
+
+## Sign
+
+```bash
+box sign
+```
+
+box reads the Xcode project (in this folder or in `ios/`), registers the bundle ids of the app and its extensions, makes an Apple Distribution certificate only when the team has none box can use, makes App Store profiles and writes `.box/signing/`:
+
+| file | what |
+|---|---|
+| `AppStore.xcconfig` | manual signing; each target gets its own profile |
+| `exportOptions.plist` | `app-store-connect` export with every profile |
+| `<bundle id>.mobileprovision` | the profiles |
+| `distribution.p12`, `distribution.p12.password` | the certificate and its private key |
+
+The certificate's private key is sealed with your account key too, so another computer of the account reuses the same certificate. `.box/signing/` has its own `.gitignore`, so git leaves it out, and box jobs send it to the Mac, so you can archive with `box exec`. The answer lists the archive and export commands and the next free build number.
+
+<span id="testflight" />
+
+## TestFlight
+
+```bash
+box testflight build/export/App.ipa --notes "Try the new home screen"
+```
+
+box uploads the .ipa through App Store Connect, waits for Apple to process it and puts it on TestFlight for your internal testers. A build number Apple already has stops with exit 2: raise `CFBundleVersion`.
+
+Apple asks every new app whether it uses encryption beyond HTTPS and Apple's own. box does not answer that for you. It stops with exit 5 and the upload id; run it again with your answer:
+
+```bash
+box testflight --upload U12 --encryption no
+```
+
+`ITSAppUsesNonExemptEncryption` in Info.plist answers it for every later build.
+
+<span id="review" />
+
+## Check and submit
+
+```bash
+box review-lint
+```
+
+checks the App Store version the way App Review does: description, keywords, support and privacy policy URLs, copyright, category, age rating, review contact, screenshot sizes per display, the build and its encryption answer. Red findings block review; yellow ones are advice.
+
+```bash
+box publish --whats-new "First release"
+```
+
+creates or updates the version with the newest processed build and lists what blocks review. Nothing is sent to Apple's reviewers. When the listing is right and nothing blocks it:
+
+```bash
+box publish --confirm
+```
+
+submits it for App Review. It refuses while anything still blocks review. An agent runs `--confirm` only after you said yes.
+
+<span id="human" />
+
+## Steps only you can take
+
+Some steps are yours at Apple: a key Apple refused, an agreement to accept, an app record to create (Apple does not let a key create one), the encryption question, the age rating questionnaire. box stops with [exit code 5](/reference/exit-codes) and says what to do and where:
+
+```json
+{"ok": false, "needs_human": true,
+ "reason": "App Store Connect refused the team key",
+ "action": "Check the key id and issuer id, or make a new team key and run `box apple connect` again.",
+ "url": "https://appstoreconnect.apple.com/access/integrations/api"}
+```
+
+Do it, then run the same command again.
+
+<span id="mcp" />
+
+## From an agent
+
+The MCP tools have the same names: `apple_connect` (it takes the path of the `.p8`, never its text), `apple_status`, `sign`, `testflight`, `review_lint` and `publish` (`confirm: true` only after the person approved). A step for a person comes back as an error result with `needs_human: true`.
+
+Apple, App Store, App Store Connect, TestFlight and Xcode are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
