@@ -1,0 +1,24 @@
+docs.json
+  h_e90f0321dd544b 173-176,180
+guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 1-45
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 1-40
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 1-43
+guides/github-actions-macos-runner-alternative.mdx
+  h_e90f0321dd544b 1-45
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a2b57e42908a8b6226efc38b3f962e7346fb77dd",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
