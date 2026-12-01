@@ -58,7 +58,8 @@
               "ios/run",
               "ios/ui",
               "ios/debug",
-              "ios/web"
+              "ios/web",
+              "ios/a11y"
             ]
           }
         ]
@@ -85,7 +86,8 @@
             "group": "Drive the app",
             "pages": [
               "android/screenshot",
-              "android/run"
+              "android/run",
+              "ios/a11y"
             ]
           }
         ]

@@ -816,6 +816,44 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
 - --wait-for "#app" waits for a CSS selector before the pictures
 
+# iOS Accessibility audit (/ios/a11y)
+box a11y checks iOS and Android app screens for missing labels, small touch targets and low contrast, with a fix line per issue
+
+box a11y runs your app and checks its accessibility tree and screen image. It reports unlabeled controls, small touch targets, low-contrast text and duplicate control labels.
+
+```
+box a11y
+box a11y --platform android
+box a11y --screen "Settings"
+box a11y --min-contrast 7 --min-target 48 --json
+```
+
+The launch screen is always checked first. Each --screen LABEL taps the matching control, then checks the screen that opens. Repeat the option to visit a flow one screen at a time. The command reuses this folder's open box run session, or starts and stops a session for the audit. A session it reuses stays open; stop it with box stop when you are done.
+
+The report uses a 44 by 44 point minimum on iOS and 48 by 48 dp on Android unless you pass --min-target. Text contrast is measured from the two most frequent pixel colors inside each text element's frame. The default WCAG threshold is 4.5:1; elements at least 24 points high use 3:1. Duplicate labels are warnings; missing labels, undersized controls and low contrast are errors.
+
+Text output shows an issue table. --json prints screen reports and counts as JSON. The report and screenshots are saved in .box/out/<run-job-id>/a11y.json and a11y-<screen>.png. An audit with errors exits 1, and so does a build that fails or a --screen label that cannot be tapped. An invalid option exits 2.
+
+Each issue includes a platform-specific fix hint. For example, add .accessibilityLabel("Save") to a SwiftUI control or Modifier.minimumInteractiveComponentSize() to a Compose control.
+
+A screen with two small "Open" buttons, a small icon button and gray text reports:
+
+```
+screen       rule             severity  element
+launch       small_target     error     Open
+launch       small_target     error     Open
+launch       small_target     error     Add
+launch       duplicate_label  warning   Open
+launch       duplicate_label  warning   Open
+launch       low_contrast     error     Open
+launch       low_contrast     error     Open
+launch       low_contrast     error     Add
+launch       low_contrast     error     Low contrast
+1 screen(s): 7 error(s), 2 warning(s)
+```
+
+The default blue "Open" buttons on a white background measure 3.52:1, below the 4.5:1 minimum for text under 24 points.
+
 # Android emulator for coding agents (/android/quickstart)
 Give Claude Code, Codex or Cursor an Android emulator: box builds, tests and screenshots your Android app on a Linux emulator with the same commands as iOS, plus --platform android
 
@@ -1768,6 +1806,10 @@ Press a hardware button: home, lock, side or siri
 ## box ui screen [OUT] (/reference/commands#box-ui-screen-out)
 
 Save a picture of the screen now
+
+## box a11y (/reference/commands#box-a11y)
+
+Check the app's screens for missing labels, small touch targets, low-contrast text and duplicate labels, with a fix line per issue. --screen LABEL taps a control and checks the next screen; --json prints the report. Exits 1 when it finds errors. See Accessibility audit
 
 ## Follow and stop jobs (/reference/commands#follow-and-stop-jobs)
 
