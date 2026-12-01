@@ -2836,6 +2836,171 @@ On Android, box builds the first app module it finds: app, composeApp or android
 
 If your project has .box/setup, or you pass --workspace, box runs your steps instead of the ones above.
 
+# Automate App Store screenshots in CI (/guides/app-store-screenshots-automation)
+Build an iOS app and capture simulator screenshots in a repeatable box job, with options for named devices and screen appearance.
+
+You can capture iOS simulator screens as part of a repeatable build workflow. box screenshot builds the app, opens it on an iPhone simulator and saves a PNG. The same command can run locally or as part of a CI workflow.
+
+## Capture a screenshot (/guides/app-store-screenshots-automation#capture-a-screenshot)
+
+From the project folder, run:
+
+```
+box screenshot screenshots/home.png
+```
+
+The job's logs and saved image are returned under .box/out/<job>/. Add the command to your own workflow when you want to refresh screenshots alongside a build.
+
+## Choose a simulator and appearance (/guides/app-store-screenshots-automation#choose-a-simulator-and-appearance)
+
+Use box devices to see available simulators. Pass a device name, and optionally choose dark appearance or a locale:
+
+```
+box screenshot screenshots/iphone.png --device "iPhone 17 Pro" --dark --locale en_US
+```
+
+These are documented box screenshot options. See Screenshot for the available settings.
+
+## Run tests across devices (/guides/app-store-screenshots-automation#run-tests-across-devices)
+
+For a test job that exercises several simulators, use box test --devices. It builds tests once and runs them on each listed simulator in turn:
+
+```
+box test --devices "iPhone SE (3rd generation),iPhone 17 Pro Max,iPad (A16)"
+```
+
+--devices is supported by box test, not box screenshot. Each device's result is listed in the output. See Test on several devices.
+
+## Run screenshot jobs in CI (/guides/app-store-screenshots-automation#run-screenshot-jobs-in-ci)
+
+Connect GitHub using box ci connect --personal or box ci connect --org, then set the GitHub Actions job runner to runs-on: xenoci. Keep your screenshot command in the workflow's steps. Up to 2 CI jobs can run at once per account.
+
+Related: GitHub Actions, Screenshot, Test on several devices, Pricing.
+
+Start with $10 of credit, good for 1 year.
+
+# Codemagic and Bitrise alternatives for iOS builds (/guides/codemagic-bitrise-alternative)
+Compare hosted CI choices when you need iOS builds from Linux, Windows or an agent, with per-minute Mac jobs and an existing GitHub Actions workflow.
+
+Codemagic and Bitrise provide hosted CI for mobile projects. If you want a short path from a Linux or Windows project to an iOS build, box runs documented build, test and screenshot commands on a Mac, or runs a GitHub Actions job on its Mac runner.
+
+This is a workflow option rather than a feature comparison. Check each provider's current plan and project requirements before choosing where to run a full release pipeline.
+
+## Run an iOS build from Linux (/guides/codemagic-bitrise-alternative#run-an-ios-build-from-linux)
+
+Install box and sign in, then run commands from your project folder:
+
+```
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+box build
+box test
+```
+
+On Windows, install from PowerShell using the command on Install. Box returns logs and job outputs in .box/out/<job>/.
+
+## Keep CI in GitHub Actions (/guides/codemagic-bitrise-alternative#keep-ci-in-github-actions)
+
+Connect your account with box ci connect --personal or box ci connect --org, then set the workflow job to:
+
+```
+runs-on: xenoci
+```
+
+The workflow keeps its build and test steps. See GitHub Actions.
+
+## Check the cost and concurrency (/guides/codemagic-bitrise-alternative#check-the-cost-and-concurrency)
+
+Box is prepaid with no subscription. iOS jobs cost $0.05 per started minute. Your first GitHub sign-in adds $10 of credit valid for 1 year. Up to 2 CI jobs run at once per account, with additional jobs waiting in the CI provider queue.
+
+Related: GitHub Actions macOS runner alternative, Build iOS from Linux, Pricing, CI on Macs.
+
+Start with $10 of credit, good for 1 year.
+
+# EAS Build queue slow? Build Expo iOS without waiting (/guides/eas-build-queue)
+Run an Expo iOS build on a Mac through box when you need another route around a waiting EAS Build job.
+
+Expo's EAS Build provides hosted builds for Expo and React Native projects. When your iOS build is waiting in its queue, box can run the Expo iOS build steps on a Mac from your project instead.
+
+For the full Expo project setup and the steps box runs, see Build an Expo iOS app without waiting in the build queue. This page covers a direct build and a CI option.
+
+## Run a build from your project (/guides/eas-build-queue#run-a-build-from-your-project)
+
+Install box and sign in as shown in Install. In your Expo project folder, run:
+
+```
+box build --platform ios
+```
+
+Box installs the project packages on the Mac, runs npx expo prebuild --platform ios if there is no ios/ folder, runs pod install, and builds the app. To capture the running app instead, use the documented command:
+
+```
+box screenshot --platform ios out.png
+```
+
+Logs and output are returned under .box/out/<job>/.
+
+## Run it from GitHub Actions (/guides/eas-build-queue#run-it-from-github-actions)
+
+Connect GitHub with box ci connect --personal or box ci connect --org, then change the workflow runner to:
+
+```
+runs-on: xenoci
+```
+
+See GitHub Actions for connection steps.
+
+## Know the price before running (/guides/eas-build-queue#know-the-price-before-running)
+
+Box charges $0.05 per started minute for iOS jobs from a prepaid balance, with no subscription. Your first GitHub sign-in adds $10 of credit valid for 1 year. See pricing.
+
+Related: Expo iOS without EAS, GitHub Actions macOS runner alternative, Build, Pricing.
+
+Start with $10 of credit, good for 1 year.
+
+# GitHub Actions macOS runner alternative (/guides/github-actions-macos-runner-alternative)
+If GitHub Actions macOS jobs are slow, queued or costly, switch the runner line to xenoci and keep your workflow steps.
+
+When an iOS workflow waits for a macOS runner or you want a different way to pay for Mac build time, you can keep the GitHub Actions workflow and change its runner label to xenoci.
+
+## Connect GitHub (/guides/github-actions-macos-runner-alternative#connect-github)
+
+In a terminal, connect a personal account:
+
+```
+box ci connect --personal
+```
+
+For an organization, use box ci connect --org. Approve the GitHub installation and select the repositories that can use the runner. See GitHub Actions setup.
+
+## Change one line (/guides/github-actions-macos-runner-alternative#change-one-line)
+
+Keep the existing checkout and build steps. Set the job's runner:
+
+```
+jobs:
+  build:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+The example uses the documented workflow pattern. Keep your own scheme, destination and commands. GitHub dispatches jobs with this label to the connected box Mac runner.
+
+## See jobs and charges (/guides/github-actions-macos-runner-alternative#see-jobs-and-charges)
+
+```
+box ci jobs
+box ci logs <job id> --follow
+```
+
+Box bills iOS CI at $0.05 per started minute from your prepaid balance, with no separate CI price. Up to 2 CI jobs run at once per account. Further jobs stay in GitHub's queue until a slot opens. See CI on Macs.
+
+Related: Xcode Cloud alternative, CI on Macs, GitHub Actions, Pricing.
+
+Start with $10 of credit, good for 1 year.
+
 # Debug an iOS app with LLDB from a cloud sandbox (/guides/lldb-from-a-sandbox)
 A cloud sandbox has no iOS simulator, so a crash cannot be stopped under LLDB there. box launches the app under LLDB on a real Mac, sets the breakpoints you name, and prints the stack at each stop.
 
@@ -2967,6 +3132,48 @@ Use your own script and project paths. Box has no TestFlight upload command and 
 If the build fails, inspect .box/out/<job>/build.log. A device build is unsigned by design, so it isn't ready for App Store Connect until your process signs it. See Build and Exec for output and custom commands.
 
 Related: iOS build on Linux, Xcode build not found, Test, GitHub Actions.
+
+Start with $10 of credit, good for 1 year.
+
+# Xcode Cloud alternative for iOS builds (/guides/xcode-cloud-alternative)
+When Xcode Cloud hours run out or a build is waiting, run your iOS build, tests or simulator screenshot with box from your project or CI.
+
+Xcode Cloud is built into Xcode and App Store Connect. If you have run through your available compute time, or a build is waiting, box gives your project another way to run Xcode jobs on a Mac.
+
+Apple's Xcode Cloud overview says Apple Developer Program membership includes 25 compute hours per month and describes additional monthly subscriptions.
+
+## Run a build from your project (/guides/xcode-cloud-alternative#run-a-build-from-your-project)
+
+Install box and sign in as described in Install. From the project folder, run:
+
+```
+box build
+```
+
+To run the iOS tests or capture the app's first screen on a simulator:
+
+```
+box test
+box screenshot shot.png
+```
+
+The job runs on a Mac. Read the build log and find returned files under .box/out/<job>/.
+
+## Use your existing GitHub Actions workflow (/guides/xcode-cloud-alternative#use-your-existing-github-actions-workflow)
+
+Connect your GitHub account, then change the runner line in the workflow:
+
+```
+runs-on: xenoci
+```
+
+See GitHub Actions for setup. Up to 2 CI jobs can run at once per box account; additional jobs wait in your CI queue.
+
+## Compare the billing model (/guides/xcode-cloud-alternative#compare-the-billing-model)
+
+Box is prepaid, with no subscription. iOS jobs cost $0.05 per started minute, and your first GitHub sign-in adds $10 of credit valid for 1 year. Queue time and upload time aren't billed. See pricing.
+
+Related: GitHub Actions macOS runner alternative, Build, Test, Pricing.
 
 Start with $10 of credit, good for 1 year.
 
