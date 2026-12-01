@@ -19,12 +19,16 @@ A personal account:
 box ci connect --personal
 ```
 
-box prints a GitHub install link and opens it. Pick the account and the repositories, press Install, and the command finishes when box sees the new connection.
+box prints a GitHub install link and opens it. Pick the account and the repositories, press Install, and the command finishes when box sees the new connection (usually within 15 seconds). It then prints the line to put in your workflow.
 
-| App | Asks for | Why |
-| --- | --- | --- |
-| Organization | Self-hosted runners (read and write), Actions (read), Metadata (read) | Registers one runner per job in the organization |
-| Personal account | Administration (read and write), Actions (read), Metadata (read) | GitHub registers runners for personal accounts per repository, which needs Administration |
+If your terminal cannot open a browser (an agent, SSH), add `--no-browser`: box prints the link for you to open anywhere and keeps waiting. With `--no-wait` it prints the link and exits; run `box ci accounts` after you install.
+
+| App | Install link | Asks for | Why |
+| --- | --- | --- | --- |
+| XenoCI with Organizations | [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new) | Self-hosted runners (read and write), Actions (read), Metadata (read) | Registers one runner per job in the organization |
+| XenoCI with Personal | [github.com/apps/xenoci-with-personal](https://github.com/apps/xenoci-with-personal/installations/new) | Administration (read and write), Actions (read), Metadata (read) | GitHub registers runners for personal accounts per repository, which needs Administration |
+
+To connect an organization you must be one of its owners, and the GitHub account you signed in to box with must be that owner. A personal install must be on the same GitHub account you signed in to box with.
 
 Neither app can read or change your code, pull requests or workflow files.
 
@@ -54,4 +58,4 @@ box ci logs <job id> --follow
 box ci disconnect <account name>
 ```
 
-This removes the app installation from the account. Queued jobs that asked for `xenoci` stay queued on GitHub until you connect again or change `runs-on`.
+This removes the XenoCI with Organizations or XenoCI with Personal installation from the account. Queued jobs that asked for `xenoci` stay queued on GitHub until you connect again or change `runs-on`.
