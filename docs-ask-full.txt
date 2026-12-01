@@ -2506,10 +2506,13 @@ iOS build on Linux with Claude Code, Codex or Cursor
 Build an iOS app on Windows
 Build a Capacitor iOS app without a Mac
 Cut GitHub Actions macOS minutes with a test before you push
+Run iOS simulator tests in GitHub Actions
+Flutter build iOS with GitHub Actions
 Build an Expo iOS app without waiting in the build queue
 Test a Flutter iOS app from Windows
 Debug an iOS app with LLDB from a cloud sandbox
 Build a React Native iOS app without a Mac
+React Native iOS build with GitHub Actions
 Ship an iOS app from Linux
 Fix &quot;xcodebuild: command not found&quot; on Linux CI
 Xcode on Windows: what works
@@ -3006,6 +3009,125 @@ Box bills iOS CI at $0.05 per started minute from your prepaid balance, with no 
 Related: Xcode Cloud alternative, CI on Macs, GitHub Actions, Pricing.
 
 Start with $10 of credit, good for 1 year.
+
+# Run iOS simulator tests in GitHub Actions (/guides/github-actions-ios-simulator)
+Run xcodebuild tests for an iOS Simulator from GitHub Actions by switching the workflow runner to xenoci.
+
+To run iOS simulator tests in GitHub Actions, keep your test command and change the job runner from macos-latest to xenoci. The connected Mac runner can run xcodebuild test with an iOS Simulator destination.
+
+## Connect GitHub (/guides/github-actions-ios-simulator#connect-github)
+
+Connect a personal account:
+
+```
+box ci connect --personal
+```
+
+For an organization, use box ci connect --org. See GitHub Actions setup.
+
+## Set the runner and test destination (/guides/github-actions-ios-simulator#set-the-runner-and-test-destination)
+
+Change the job's runner and retain your own scheme and simulator destination:
+
+```
+jobs:
+  test:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+
+You can also use [self-hosted, xenoci] for the runner labels. See box-examples migration guidance.
+
+## Watch the job (/guides/github-actions-ios-simulator#watch-the-job)
+
+```
+box ci jobs
+box ci logs <job id> --follow
+```
+
+iOS CI costs $0.05 per started minute. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See pricing.
+
+Start with $10 of credit.
+
+# Flutter build iOS with GitHub Actions (/guides/flutter-build-ios-github-actions)
+Build and test a Flutter iOS app in GitHub Actions with the Flutter action and a xenoci runner.
+
+Use the Flutter steps from your workflow and run them on a xenoci runner to build an iOS Simulator app with GitHub Actions.
+
+## Connect GitHub (/guides/flutter-build-ios-github-actions#connect-github)
+
+Connect a personal account with box ci connect --personal, or an organization with box ci connect --org. See GitHub Actions setup.
+
+## Set up the Flutter job (/guides/flutter-build-ios-github-actions#set-up-the-flutter-job)
+
+This workflow follows the Flutter iOS example:
+
+```
+jobs:
+  ios:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build ios --simulator --debug
+```
+
+## Watch the job (/guides/flutter-build-ios-github-actions#watch-the-job)
+
+```
+box ci jobs
+box ci logs <job id> --follow
+```
+
+iOS CI costs $0.05 per started minute. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See pricing.
+
+Start with $10 of credit.
+
+# React Native iOS build with GitHub Actions (/guides/react-native-ios-github-actions)
+Build a React Native iOS app in GitHub Actions with npm, CocoaPods, and xcodebuild on a xenoci runner.
+
+Run a React Native iOS build from GitHub Actions by setting the job runner to xenoci and keeping the app's install, CocoaPods, and Xcode steps.
+
+## Connect GitHub (/guides/react-native-ios-github-actions#connect-github)
+
+Connect a personal account with box ci connect --personal, or an organization with box ci connect --org. See GitHub Actions setup.
+
+## Configure the iOS job (/guides/react-native-ios-github-actions#configure-the-ios-job)
+
+This workflow follows the React Native iOS example:
+
+```
+jobs:
+  ios:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: cd ios && bundle install && bundle exec pod install
+      - run: >
+          xcodebuild -workspace ios/XenociRN.xcworkspace -scheme XenociRN
+          -sdk iphonesimulator -configuration Debug build
+```
+
+## Watch the job (/guides/react-native-ios-github-actions#watch-the-job)
+
+```
+box ci jobs
+box ci logs <job id> --follow
+```
+
+iOS CI costs $0.05 per started minute. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See pricing.
+
+Start with $10 of credit.
 
 # Debug an iOS app with LLDB from a cloud sandbox (/guides/lldb-from-a-sandbox)
 A cloud sandbox has no iOS simulator, so a crash cannot be stopped under LLDB there. box launches the app under LLDB on a real Mac, sets the breakpoints you name, and prints the stack at each stop.
