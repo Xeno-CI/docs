@@ -1,0 +1,64 @@
+---
+title: "Start a new app"
+description: "box new starts an iOS (SwiftUI), Android (Kotlin) or Expo app from Windows or Linux: the remote machine makes the project files only it can make, they land in your folder, and the app opens on a simulator with a link"
+icon: "sparkles"
+sidebarTitle: "Start a new app"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.**
+
+  - You have no Mac and want to start an iOS app today, from Windows (PowerShell or cmd, no WSL) or Linux
+  - Your agent should begin from a project that already builds, tests and opens, instead of writing an Xcode project by hand
+</Note>
+
+<span id="start" />
+
+## Start an iOS app
+
+```bash
+box new ios NotesIos
+```
+
+```text
+box: new: wrote 9 files to NotesIos
+box: queue: job bj_Q09ToksaBJDl1qwZ (exec, ios, $0.05/min) submitted
+box: new: the ios machine generated 3 files (job bj_Q09ToksaBJDl1qwZ)
+https://xenoci.com/live/bj_oz7LHBwgUxDDILeU/s/... (watch and control, no sign-in; until 2026-12-01T17:19:00.000Z or the session's end)
+box: new: the app is building and opening on job bj_oz7LHBwgUxDDILeU; `box ui describe --path NotesIos` shows its screen, `box stop` ends it
+NotesIos
+```
+
+1. box writes the starter into a new folder: a SwiftUI app, a unit test and a UI test target, `project.yml` for [XcodeGen](https://github.com/yonaskolb/XcodeGen), and the `PrivacyInfo.xcprivacy` App Store Connect asks for
+2. One job on a Mac runs `xcodegen generate` and sends back `NotesIos.xcodeproj`, which box writes beside the starter. Nothing else in the folder changes
+3. A [run session](/ios/run) builds and opens the app on a simulator, and box prints a [share link](/ios/run#share) that anyone can open in a browser to watch and tap the app for 60 minutes
+
+The folder is a normal Xcode project from then on: `box build`, `box test`, `box screenshot` and `box ui` work in it, and so does Xcode on a Mac later.
+
+<span id="kinds" />
+
+## Android and Expo
+
+```bash
+box new android NotesDroid    # Kotlin, Jetpack Compose, Android Gradle Plugin 8.5.2, target SDK 35
+box new expo NotesExpo        # Expo SDK 52 with a package-lock.json made on the build machine
+```
+
+## Options
+
+| Option | What it does |
+| --- | --- |
+| `--bundle-id com.acme.notes` | The bundle id (iOS) or application id (Android). Default `com.example.<name>` |
+| `--path <folder>` | Where to write the app. Default: a new folder named after the app. The folder must be new or empty |
+| `--no-run` | Make the project and stop, without opening a session |
+| `--minutes 120` | How long the share link works, 1 to 1440 minutes |
+
+The app name starts with a letter and has only letters and digits, up to 30 characters, the longest name the App Store shows.
+
+<span id="cost" />
+
+## What it costs
+
+The generate job is billed like any [exec](/ios/exec) job, usually one minute. The run session is billed like `box run` until it ends: run `box stop` when you are done.

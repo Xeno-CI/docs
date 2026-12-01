@@ -172,6 +172,18 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: `safari-mac
 | `--wait-for SELECTOR` | Wait until this CSS selector is on the page before the pictures |
 | `--device NAME\|UDID` | The iPhone simulator (default iPhone 17) |
 
+### `box new ios|android|expo NAME`
+
+Start a new app in a new folder: box writes the starter, the build machine makes the project files only it can make, and the app opens in a session with a share link. `--bundle-id`, `--path`, `--no-run`, `--minutes`. See [Start a new app](/ios/new).
+
+### `box preflight`
+
+Check the project for common App Store and Google Play rejection reasons on this computer; exits 1 when one would block. `--platform`, `--rejection FILE|-` reads a reviewer's message with box AI. See [Check before you submit](/ios/preflight).
+
+### `box preview`
+
+Open the pull request's app in a session and comment the share link on the pull request (GitHub Actions, `GITHUB_TOKEN`). `--pr`, `--minutes`, `--view-only`, `--no-comment`. See [Preview a pull request](/ios/preview).
+
 ### `box devices`
 
 List the simulators (iOS: name, runtime, udid) or emulator profiles (Android) that `--device` takes. A short job, billed like any other

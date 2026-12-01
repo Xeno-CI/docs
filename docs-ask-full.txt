@@ -252,6 +252,56 @@ box setup installs the box skill for Claude Code and Codex, adds a short box sec
 Which MCP tools does the server offer?
 buildtestscreenshotrundebugwebdevicesexecdescribefindtaptypeswipepress_buttonlookstopreport_problemreport_jobclaimsstatuswhyailogsusagelogintopup
 
+# Start a new app (/ios/new)
+box new starts an iOS (SwiftUI), Android (Kotlin) or Expo app from Windows or Linux: the remote machine makes the project files only it can make, they land in your folder, and the app opens on a simulator with a link
+
+When to use it.
+
+- You have no Mac and want to start an iOS app today, from Windows (PowerShell or cmd, no WSL) or Linux
+- Your agent should begin from a project that already builds, tests and opens, instead of writing an Xcode project by hand
+
+## Start an iOS app (/ios/new#start-an-ios-app)
+
+```
+box new ios NotesIos
+```
+
+```
+box: new: wrote 9 files to NotesIos
+box: queue: job bj_Q09ToksaBJDl1qwZ (exec, ios, $0.05/min) submitted
+box: new: the ios machine generated 3 files (job bj_Q09ToksaBJDl1qwZ)
+https://xenoci.com/live/bj_oz7LHBwgUxDDILeU/s/... (watch and control, no sign-in; until 2026-12-01T17:19:00.000Z or the session's end)
+box: new: the app is building and opening on job bj_oz7LHBwgUxDDILeU; `box ui describe --path NotesIos` shows its screen, `box stop` ends it
+NotesIos
+```
+
+1. box writes the starter into a new folder: a SwiftUI app, a unit test and a UI test target, project.yml for XcodeGen, and the PrivacyInfo.xcprivacy App Store Connect asks for
+2. One job on a Mac runs xcodegen generate and sends back NotesIos.xcodeproj, which box writes beside the starter. Nothing else in the folder changes
+3. A run session builds and opens the app on a simulator, and box prints a share link that anyone can open in a browser to watch and tap the app for 60 minutes
+
+The folder is a normal Xcode project from then on: box build, box test, box screenshot and box ui work in it, and so does Xcode on a Mac later.
+
+## Android and Expo (/ios/new#android-and-expo)
+
+```
+box new android NotesDroid    # Kotlin, Jetpack Compose, Android Gradle Plugin 8.5.2, target SDK 35
+box new expo NotesExpo        # Expo SDK 52 with a package-lock.json made on the build machine
+```
+
+## Options (/ios/new#options)
+
+| Option | What it does |
+| --bundle-id com.acme.notes | The bundle id (iOS) or application id (Android). Default com.example.<name> |
+| --path <folder> | Where to write the app. Default: a new folder named after the app. The folder must be new or empty |
+| --no-run | Make the project and stop, without opening a session |
+| --minutes 120 | How long the share link works, 1 to 1440 minutes |
+
+The app name starts with a letter and has only letters and digits, up to 30 characters, the longest name the App Store shows.
+
+## What it costs (/ios/new#what-it-costs)
+
+The generate job is billed like any exec job, usually one minute. The run session is billed like box run until it ends: run box stop when you are done.
+
 # iOS Build (/ios/build)
 box build builds your iOS app on a real Mac and sends the result back, with compile errors pointing at your own files
 
@@ -603,6 +653,145 @@ Job bj_STF4GX2ZsG8dmBWM on the production Mac: 60 s billed, $0.05
 - The command’s own exit code decides the job: anything but 0 is a failed job and box exits with 1
 - box keeps no signing files and has no secrets option; the command sees only your project folder. .env is never uploaded
 - Add --platform android to run it on the Android machine instead
+
+# Check before you submit (/ios/preflight)
+box preflight checks your app for the reasons the App Store and Google Play reject builds most often, on your own computer, and box preflight --rejection reads a reviewer's message and tells you where, why and what to change
+
+When to use it.
+
+- Before you upload a build to App Store Connect or Google Play
+- A reviewer rejected the app and you want the cause and the file to change, not a guideline number
+
+## Check the project (/ios/preflight#check-the-project)
+
+```
+box preflight
+```
+
+```
+block app-icon -: no AppIcon image set with a PNG (App Store Connect refuses an upload without a 1024x1024 icon, ITMS-90713)
+  fix: add Assets.xcassets/AppIcon.appiconset with a 1024x1024 PNG without transparency and its Contents.json, and set ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+box: preflight (ios): 1 blocking, 0 warnings; checked on this computer, nothing was sent
+```
+
+The check runs on your computer and sends nothing. It reads the project folder and prints one line per finding with the file and a fix: line your agent can act on. It exits with 1 when a finding would block the submission and 0 otherwise, so you can put it in a pre-push hook or a CI step.
+
+## iOS (/ios/preflight#ios)
+
+| Rule | What it looks for |
+| privacy-manifest | PrivacyInfo.xcprivacy is missing (required since May 2024) |
+| required-reason-api | Code calls an API Apple lists as "required reason" (for example UserDefaults, file timestamps, systemUptime) and the privacy manifest does not declare a reason |
+| purpose-string | Code uses the camera, microphone, photos, location, contacts, Bluetooth, Face ID or tracking, and Info.plist has no purpose string for it, or the string is too short to explain the use |
+| forbidden-api | UIWebView and private API calls (Guideline 2.5.1) |
+| app-icon | No 1024x1024 App Store icon |
+| launch-screen | No launch storyboard and no UILaunchScreen entry |
+| minimum-os | The deployment target is older than Xcode supports |
+| app-name-length | The app name is longer than 30 characters |
+
+## Android (/ios/preflight#android)
+
+| Rule | What it looks for |
+| target-sdk | targetSdk is below 35, which Google Play requires for new apps and updates |
+| app-icon | No launcher icon in the manifest |
+| app-name-length | The app label is longer than 30 characters |
+| 16kb-page-size | A .so file, or an APK or AAB in the folder, has a native library that is not 16 KB aligned (block), or Android Gradle Plugin is older than 8.5.1, which does not align them (warning) |
+| 16kb-zip-alignment | An APK stores an uncompressed library off a 16 KB boundary (what zipalign -c -P 16 checks) |
+
+```
+box preflight --platform android
+box preflight --json     # one object with ok, blocking and every finding
+```
+
+## 16 KB page size (Google Play, from February 1, 2027) (/ios/preflight#16-kb-page-size-google-play-from-february-1-2027)
+
+Google Play refuses updates that target Android 15 or later when a native library is not ready for 16 KB memory pages (Android developers). Apps built with Expo, React Native or Flutter carry such libraries even without C++ of their own.
+
+Two places check it:
+
+- box preflight checks the .so, .apk and .aab files in your folder
+- box build --platform android --device-build checks the release APK and AAB at the end of the build. The job log has one line, and box-out/16kb.txt lists every library
+
+```
+[box] 16kb: 2 native libraries not 16 KB ready (libhermes.so, libreactnativejni.so); Google Play refuses updates targeting Android 15+ with them from 2027-02-01; fix: update the library that ships it to a 16 KB-ready release (Android Gradle Plugin 8.5.1+, NDK r28+, or -Wl,-z,max-page-size=16384) (box-out/16kb.txt)
+```
+
+A library is ready when every ELF LOAD segment is aligned to 16 KB and, in an APK, an uncompressed library starts on a 16 KB boundary (what zipalign -c -P 16 checks).
+
+## Read a rejection (/ios/preflight#read-a-rejection)
+
+Copy the reviewer's message from App Store Connect (Resolution Center) or the Google Play policy email into a file, then
+
+```
+box preflight --rejection rejection.txt
+# or
+pbpaste | box preflight --rejection -
+```
+
+```
+where: Guideline 5.1.1 - Info.plist NSCameraUsageDescription
+why: the camera purpose string does not say what the app uses the camera for.
+fix: write what the camera is for in NSCameraUsageDescription and say in the reply that the string now explains it.
+```
+
+Only the text you give is sent, with tokens and keys masked first, to the same AI model as box why. No source file and no file list is sent. It uses your daily box AI allowance for rejections, apart from the one for failed jobs, and box ai off turns it off for the account.
+
+# Preview a pull request (/ios/preview)
+box preview builds the pull request's app, opens it on a simulator and comments a link on the pull request, so reviewers tap through the change in a browser without a Mac
+
+When to use it.
+
+- A reviewer, designer or product manager should try a UI change before it is merged, and they have no Mac or simulator
+- You want the app of every pull request one click away, the way web teams have preview deployments
+
+## Add it to GitHub Actions (/ios/preview#add-it-to-github-actions)
+
+```
+name: box preview
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://xenoci.com/install.sh | sh
+      - run: ~/.local/bin/box preview --minutes 120
+        env:
+          BOX_API_KEY: ${{ secrets.BOX_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Make BOX_API_KEY with box key create --name github-preview and add it to the repository's Actions secrets.
+
+On every push to the pull request, box uploads the checkout, starts a run session, makes a share link and puts it in one comment on the pull request. The next push edits the same comment instead of adding another.
+
+```
+box preview: open the ios app built from 92f7723b1fe4 in your browser and tap and type in it, no sign-in and no Mac needed.
+
+https://xenoci.com/live/bj_ubHzHfjrXYbB_ZOY/s/...
+
+The link works until 2026-12-01T16:39:21.394Z or until the session ends (job bj_ubHzHfjrXYbB_ZOY). A new push makes a new preview here.
+```
+
+## Options (/ios/preview#options)
+
+| Option | What it does |
+| --minutes 120 | How long the link works, 1 to 1440 minutes. Default 60 |
+| --view-only | Reviewers watch the app; taps and typing from the link are refused |
+| --pr 12 | The pull request number, when the workflow does not run on a pull_request event |
+| --no-comment | Print the link instead of commenting |
+| --platform android | Preview the Android app |
+
+The other box run options (--scheme, --device, --dark, --locale) work the same way.
+
+## What goes where (/ios/preview#what-goes-where)
+
+- The GitHub token stays in the workflow. box uses it only to write the comment and never sends it to the box server
+- The link needs no sign-in. Anyone who has it can watch the app, and tap in it unless you pass --view-only, until it expires or the session ends
+- The session is billed like box run until it ends or reaches its time limit. box stop <job> ends it early
 
 # iOS Screenshot (/ios/screenshot)
 box screenshot builds the app, opens it on an iPhone simulator and saves a picture of the first screen
@@ -1723,6 +1912,18 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: safari-mac.
 | --dark | Dark appearance on the iPhone simulator (Safari on the Mac stays light) |
 | --wait-for SELECTOR | Wait until this CSS selector is on the page before the pictures |
 | --device NAME\|UDID | The iPhone simulator (default iPhone 17) |
+
+## box new ios|android|expo NAME (/reference/commands#box-new-ios|android|expo-name)
+
+Start a new app in a new folder: box writes the starter, the build machine makes the project files only it can make, and the app opens in a session with a share link. --bundle-id, --path, --no-run, --minutes. See Start a new app.
+
+## box preflight (/reference/commands#box-preflight)
+
+Check the project for common App Store and Google Play rejection reasons on this computer; exits 1 when one would block. --platform, --rejection FILE|- reads a reviewer's message with box AI. See Check before you submit.
+
+## box preview (/reference/commands#box-preview)
+
+Open the pull request's app in a session and comment the share link on the pull request (GitHub Actions, GITHUB_TOKEN). --pr, --minutes, --view-only, --no-comment. See Preview a pull request.
 
 ## box devices (/reference/commands#box-devices)
 

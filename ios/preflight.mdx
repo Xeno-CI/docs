@@ -1,0 +1,96 @@
+---
+title: "Check before you submit"
+description: "box preflight checks your app for the reasons the App Store and Google Play reject builds most often, on your own computer, and box preflight --rejection reads a reviewer's message and tells you where, why and what to change"
+icon: "clipboard-check"
+sidebarTitle: "Check before you submit"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.**
+
+  - Before you upload a build to App Store Connect or Google Play
+  - A reviewer rejected the app and you want the cause and the file to change, not a guideline number
+</Note>
+
+<span id="check" />
+
+## Check the project
+
+```bash
+box preflight
+```
+
+```text
+block app-icon -: no AppIcon image set with a PNG (App Store Connect refuses an upload without a 1024x1024 icon, ITMS-90713)
+  fix: add Assets.xcassets/AppIcon.appiconset with a 1024x1024 PNG without transparency and its Contents.json, and set ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+box: preflight (ios): 1 blocking, 0 warnings; checked on this computer, nothing was sent
+```
+
+The check runs on your computer and sends nothing. It reads the project folder and prints one line per finding with the file and a `fix:` line your agent can act on. It exits with 1 when a finding would block the submission and 0 otherwise, so you can put it in a pre-push hook or a CI step.
+
+### iOS
+
+| Rule | What it looks for |
+| --- | --- |
+| `privacy-manifest` | `PrivacyInfo.xcprivacy` is missing (required since May 2024) |
+| `required-reason-api` | Code calls an API Apple lists as "required reason" (for example `UserDefaults`, file timestamps, `systemUptime`) and the privacy manifest does not declare a reason |
+| `purpose-string` | Code uses the camera, microphone, photos, location, contacts, Bluetooth, Face ID or tracking, and Info.plist has no purpose string for it, or the string is too short to explain the use |
+| `forbidden-api` | `UIWebView` and private API calls (Guideline 2.5.1) |
+| `app-icon` | No 1024x1024 App Store icon |
+| `launch-screen` | No launch storyboard and no `UILaunchScreen` entry |
+| `minimum-os` | The deployment target is older than Xcode supports |
+| `app-name-length` | The app name is longer than 30 characters |
+
+### Android
+
+| Rule | What it looks for |
+| --- | --- |
+| `target-sdk` | `targetSdk` is below 35, which Google Play requires for new apps and updates |
+| `app-icon` | No launcher icon in the manifest |
+| `app-name-length` | The app label is longer than 30 characters |
+| `16kb-page-size` | A `.so` file, or an APK or AAB in the folder, has a native library that is not 16 KB aligned (block), or Android Gradle Plugin is older than 8.5.1, which does not align them (warning) |
+| `16kb-zip-alignment` | An APK stores an uncompressed library off a 16 KB boundary (what `zipalign -c -P 16` checks) |
+
+```bash
+box preflight --platform android
+box preflight --json     # one object with ok, blocking and every finding
+```
+
+<span id="16kb" />
+
+## 16 KB page size (Google Play, from February 1, 2027)
+
+Google Play refuses updates that target Android 15 or later when a native library is not ready for 16 KB memory pages ([Android developers](https://developer.android.com/guide/practices/page-sizes)). Apps built with Expo, React Native or Flutter carry such libraries even without C++ of their own.
+
+Two places check it:
+
+- `box preflight` checks the `.so`, `.apk` and `.aab` files in your folder
+- `box build --platform android --device-build` checks the release APK and AAB at the end of the build. The job log has one line, and `box-out/16kb.txt` lists every library
+
+```text
+[box] 16kb: 2 native libraries not 16 KB ready (libhermes.so, libreactnativejni.so); Google Play refuses updates targeting Android 15+ with them from 2027-02-01; fix: update the library that ships it to a 16 KB-ready release (Android Gradle Plugin 8.5.1+, NDK r28+, or -Wl,-z,max-page-size=16384) (box-out/16kb.txt)
+```
+
+A library is ready when every ELF `LOAD` segment is aligned to 16 KB and, in an APK, an uncompressed library starts on a 16 KB boundary (what `zipalign -c -P 16` checks).
+
+<span id="rejection" />
+
+## Read a rejection
+
+Copy the reviewer's message from App Store Connect (Resolution Center) or the Google Play policy email into a file, then
+
+```bash
+box preflight --rejection rejection.txt
+# or
+pbpaste | box preflight --rejection -
+```
+
+```text
+where: Guideline 5.1.1 - Info.plist NSCameraUsageDescription
+why: the camera purpose string does not say what the app uses the camera for.
+fix: write what the camera is for in NSCameraUsageDescription and say in the reply that the string now explains it.
+```
+
+Only the text you give is sent, with tokens and keys masked first, to the same AI model as [box why](/ios/why). No source file and no file list is sent. It uses your daily box AI allowance for rejections, apart from the one for failed jobs, and `box ai off` turns it off for the account.
