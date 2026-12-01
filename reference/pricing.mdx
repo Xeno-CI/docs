@@ -91,7 +91,7 @@ When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is h
     ```
   </Step>
   <Step title="Pay for the credit you want">
-    A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won, PayPal in dollars. A top-up can be used for 1 year from the day you pay
+    A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won, PayPal in dollars. A top-up can be used for 1 year from the day you pay. Bigger top-ups get [bonus credit](#bonus)
   </Step>
   <Step title="Check every balance change">
     `box balance` lists each top-up, the signup credit and each job charge with the balance after it. `box usage` lists your jobs. Add `--csv` to save a file that opens in Excel
@@ -102,5 +102,21 @@ When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is h
     ```
   </Step>
 </Steps>
+
+<span id="bonus" />
+
+## Top-up bonus
+
+Every top-up of $20 or more adds bonus credit on top of what you buy. The bonus is a percentage of the credit you top up (the service fee does not count), and only the highest tier you reach applies
+
+| Credit you top up | Bonus | Example |
+| --- | --- | --- |
+| $20 or more | +5% | $20 → $21 of credit |
+| $50 or more | +10% | $50 → $55 of credit |
+| $100 or more | +20% | $100 → $120 of credit |
+| $300 or more | +30% | $300 → $390 of credit |
+| $1,000 or more | +50% | $1,000 → $1,500 of credit |
+
+The bonus is added at the moment the payment completes, is valid for 1 year like the top-up, and is used before your paid credit. It counts toward the $300 an account can hold, so today one top-up gets at most the +20% tier ($250 → $300). Bonus credit is never refunded or paid out as cash, and if a top-up is ever refunded, its bonus is removed with it
 
 When the balance runs out, a job stops with exit code 3 and box shows the top-up link. Your agent asks you before it makes one and never tops up by itself. The full terms are at [xenoci.com/terms](https://xenoci.com/terms)
