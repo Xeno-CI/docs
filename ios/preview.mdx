@@ -1,0 +1,72 @@
+---
+title: "Preview a pull request"
+description: "box preview builds the pull request's app, opens it on a simulator and comments a link on the pull request, so reviewers tap through the change in a browser without a Mac"
+icon: "eye"
+sidebarTitle: "Preview a pull request"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.**
+
+  - A reviewer, designer or product manager should try a UI change before it is merged, and they have no Mac or simulator
+  - You want the app of every pull request one click away, the way web teams have preview deployments
+</Note>
+
+<span id="workflow" />
+
+## Add it to GitHub Actions
+
+```yaml .github/workflows/box-preview.yml
+name: box preview
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://xenoci.com/install.sh | sh
+      - run: ~/.local/bin/box preview --minutes 120
+        env:
+          BOX_API_KEY: ${{ secrets.BOX_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Make `BOX_API_KEY` with `box key create --name github-preview` and add it to the repository's Actions secrets.
+
+On every push to the pull request, box uploads the checkout, starts a [run session](/ios/run), makes a [share link](/ios/run#share) and puts it in one comment on the pull request. The next push edits the same comment instead of adding another.
+
+```text
+box preview: open the ios app built from 92f7723b1fe4 in your browser and tap and type in it, no sign-in and no Mac needed.
+
+https://xenoci.com/live/bj_ubHzHfjrXYbB_ZOY/s/...
+
+The link works until 2026-12-01T16:39:21.394Z or until the session ends (job bj_ubHzHfjrXYbB_ZOY). A new push makes a new preview here.
+```
+
+<span id="options" />
+
+## Options
+
+| Option | What it does |
+| --- | --- |
+| `--minutes 120` | How long the link works, 1 to 1440 minutes. Default 60 |
+| `--view-only` | Reviewers watch the app; taps and typing from the link are refused |
+| `--pr 12` | The pull request number, when the workflow does not run on a `pull_request` event |
+| `--no-comment` | Print the link instead of commenting |
+| `--platform android` | Preview the Android app |
+
+The other [box run](/ios/run) options (`--scheme`, `--device`, `--dark`, `--locale`) work the same way.
+
+<span id="privacy" />
+
+## What goes where
+
+- The GitHub token stays in the workflow. box uses it only to write the comment and never sends it to the box server
+- The link needs no sign-in. Anyone who has it can watch the app, and tap in it unless you pass `--view-only`, until it expires or the session ends
+- The session is billed like `box run` until it ends or reaches its time limit. `box stop <job>` ends it early

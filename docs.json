@@ -38,7 +38,8 @@
             "pages": [
               "index",
               "quickstart",
-              "ios/install"
+              "ios/install",
+              "ios/new"
             ]
           },
           {
@@ -48,7 +49,9 @@
               "ios/test",
               "ios/pre-push",
               "ios/why",
-              "ios/exec"
+              "ios/exec",
+              "ios/preflight",
+              "ios/preview"
             ]
           },
           {
