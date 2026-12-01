@@ -1,93 +1,95 @@
 ---
-title: "개인정보처리방침 (2026-11-02c)"
+title: "Privacy Policy (2026-11-02c)"
 ---
 
-아이디어랩(이하 회사)은 XenoCI의 macOS 빌드와 테스트 잡 실행 서비스를 제공하기 위해 아래 정보를 처리합니다
+Archived version. This is an English translation of the Korean original kept for the record.
 
-## 1. 수집하는 정보
+IDEALAB (the "Company") processes the information below to provide XenoCI's service for running macOS build and test jobs.
 
-로그인: 가입과 로그인은 GitHub 계정으로 합니다, GitHub의 계정 고유 식별자, 검증된 이메일, 이름이나 닉네임, 반환한 경우 프로필 이미지를 처리합니다
+## 1. Information We Collect
 
-조직: 조직 이름, 멤버의 이메일과 역할, 초대한 이메일
+Login: Sign-up and login are done with a GitHub account. We process the GitHub account's unique identifier, verified email, name or nickname, and profile image if returned.
 
-잡 기록: 요청 IP, 요청 프로그램(User-Agent), 저장소와 커밋, 시작과 종료 시각, 실행 초, 금액, 실행 로그
+Organization: Organization name, members' emails and roles, and invited emails.
 
-Actions 캐시: 회원이 워크플로의 캐시 단계(actions/cache와 이를 쓰는 setup 액션 등)에서 저장하도록 지정한 파일과 폴더, 그 캐시의 키와 저장소 이름, 회사는 이를 국내에 저장합니다
+Job records: Request IP, requesting program (User-Agent), repository and commit, start and end times, seconds of execution, amount, and execution logs.
 
-결제: 결제대행사가 처리한 결제 식별자, 승인 시각, 금액, 결제 영수증 주소, 회원이 넣은 경우 사업자 등록번호, 카드번호 전체는 저장하지 않습니다
+Actions cache: Files and folders that the Member designates to be saved in a workflow's cache step (such as actions/cache and setup actions that use it), and the key and repository name of that cache. The Company stores these in Korea.
 
-충전 결제: 카드번호, 유효기간 같은 카드 정보는 회원이 토스페이먼츠 결제창에 직접 입력하고 회사는 받거나 저장하지 않습니다, 회사는 카드를 등록하거나 자동결제용 카드 키를 발급받지 않습니다
+Payment: The payment identifier processed by the payment gateway, approval time, amount, payment receipt address, and Business Registration No. if entered by the Member. The full card number is not stored.
 
-알림 기록: 결제, 환불, 한도 알림 메일을 보낸 시각과 종류
+Top-up payment: Card information such as the card number and expiration date is entered by the Member directly into the Toss Payments payment window, and the Company does not receive or store it. The Company does not register cards or obtain card keys for automatic payments.
 
-## 2. 이용 목적
+Notification records: The time and type of payment, refund, and limit notification emails sent.
 
-잡 실행과 결과 제공, 원화 잔액 충전과 차감, 7일 안 청약철회와 환불, 부정 이용 방지와 분쟁 대응, 고객 지원에만 씁니다
+## 2. Purposes of Use
 
-## 3. 보관 기간
+Used only for running jobs and providing results, top-up and charge (deduct) of the Korean won balance, withdrawal (of subscription) and refunds within 7 days, prevention of fraudulent use and handling of disputes, and customer support.
 
-잡 VM은 잡이 끝나면 바로 지웁니다
+## 3. Retention Period
 
-결과물은 잡이 끝난 뒤 7일, 실행 로그 본문은 잡이 끝난 뒤 90일, 로그인 세션은 14일 동안 보관합니다
+Job VMs are deleted immediately when the job ends.
 
-Actions 캐시는 조직마다 모든 저장소를 합쳐 25GB까지 무료로 보관하고 회사가 자동으로 관리합니다(이용약관 제4조의3), 한 조직의 캐시가 25GB를 넘으면 25GB 이하가 될 때까지 지웁니다, 한 저장소의 캐시가 12.5GB를 넘으면 그 저장소의 캐시 중 가장 오래 쓰지 않은 것부터 지우고, 그렇지 않으면 그 조직의 캐시 중 가장 오래 쓰지 않은 것부터 지웁니다, 마지막으로 쓴 뒤 7일이 지난 캐시는 자동으로 지우며, 조직 삭제가 확정되면 그 조직의 캐시를 바로 지웁니다, 회원은 언제든 캐시를 지울 수 있습니다
+Artifacts are retained for 7 days after the job ends, execution log contents for 90 days after the job ends, and login sessions for 14 days.
 
-결제, 환불, 사용 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년 동안 보관합니다, 5년이 지나면 금액, 시각, 잡 ID 같은 회계 기록은 남기고 이메일, IP 주소, 브라우저 정보, 영수증 링크, 빌드 스크립트와 환경 변수처럼 사람을 알아볼 수 있는 값은 지우거나 되돌릴 수 없는 값으로 바꿉니다
+The Actions cache is retained free of charge up to 25GB per organization across all repositories combined and is managed automatically by the Company (Article 4-3 of the Terms of Service). If an organization's cache exceeds 25GB, caches are deleted until it is 25GB or less. If a repository's cache exceeds 12.5GB, the least recently used caches of that repository are deleted first; otherwise, the least recently used caches of that organization are deleted first. Caches not used for 7 days since last use are deleted automatically, and when deletion of an organization is finalized, that organization's caches are deleted immediately. The Member may delete caches at any time.
 
-충전 잔액은 충전한 날부터 1년 동안 쓸 수 있고, 그 충전과 차감 기록은 위 결제, 환불, 사용 기록과 같이 5년 동안 보관합니다
+Payment, refund, and usage records are retained for 5 years in accordance with the Act on the Consumer Protection in Electronic Commerce. After 5 years, accounting records such as amounts, times, and job IDs are kept, and values that can identify a person, such as email, IP address, browser information, receipt links, build scripts, and environment variables, are deleted or replaced with irreversible values.
 
-그 밖의 계정과 조직 정보는 조직 삭제나 계정 삭제가 끝날 때까지 보관합니다
+The top-up balance may be used for 1 year from the date of top-up, and the records of that top-up and charge (deduct) are retained for 5 years, the same as the payment, refund, and usage records above.
 
-## 4. 처리 위탁
+Other account and organization information is retained until organization deletion or account deletion is completed.
 
-알림 메일 발송을 위해 Resend(미국)에 받는 사람의 이메일과 메일 본문을 보냅니다
+## 4. Outsourcing of Processing
 
-로그인 정보는 GitHub Inc.에서 받습니다, GitHub가 계정 고유 식별자, 검증된 이메일, 이름이나 닉네임, 반환한 경우 프로필 이미지를 회사에 제공합니다
+To send notification emails, we send the recipient's email and the email body to Resend (USA).
 
-아래 4-1항에 동의한 경우와 법령에 근거한 경우(결제 분쟁 때 카드사와 결제대행사에 내는 자료 포함)를 빼고는 제3자에게 제공하지 않습니다
+Login information is received from GitHub Inc. GitHub provides the Company with the account's unique identifier, verified email, name or nickname, and profile image if returned.
 
-## 4-1. 개인정보 제3자 제공
+Except where you have consented under Section 4-1 below and where based on law (including materials submitted to card companies and the payment gateway in payment disputes), we do not provide information to third parties.
 
-제공받는 자: 토스페이먼츠
+## 4-1. Provision of Personal Information to Third Parties
 
-제공 항목: 결제 주문 번호, 결제 금액, 청구 메일, 이름, 카드 정보는 회원이 토스페이먼츠 결제창에 직접 입력하고 회사는 받거나 저장하지 않습니다
+Recipient: Toss Payments
 
-제공 목적: 원화 잔액 충전 카드 결제, 7일 안 청약철회 취소
+Items provided: Payment order number, payment amount, billing email, and name. Card information is entered by the Member directly into the Toss Payments payment window, and the Company does not receive or store it.
 
-보유 기간: 토스페이먼츠의 법령상 보관 기간까지
+Purpose of provision: Card payment for top-up of the Korean won balance, and cancellation upon withdrawal (of subscription) within 7 days.
 
-동의하지 않을 수 있지만 동의하지 않으면 잔액을 충전할 수 없습니다
+Retention period: Until the end of Toss Payments' legally required retention period.
 
-## 5. 이용자의 권리
+You may refuse consent, but if you do not consent, you cannot top up your balance.
 
-이용자는 언제든 자신의 개인정보 열람, 정정, 삭제를 요청할 수 있습니다, 이름과 조직 정보는 콘솔에서 직접 바꿀 수 있고, 조직과 계정 삭제는 이용약관 제12조를 따릅니다
+## 5. Users' Rights
 
-## 6. 개인정보 보호책임자
+Users may request access to, correction of, or deletion of their personal information at any time. Name and organization information can be changed directly in the console, and deletion of organizations and accounts follows Article 12 of the Terms of Service.
 
-주현수, 아래 고객센터 메일로 연락해 주시면 감사드리겠습니다
+## 6. Chief Privacy Officer
 
-## 시행일과 버전
+Hyunsoo Ju. We would appreciate it if you would contact us at the Customer Support email below.
 
-버전 runner-privacy-2026-11-02d, 시행일 2026-11-02
+## Effective date and version
 
-[지금 시행 중인 개인정보처리방침](/about/privacy-policy)
+Version runner-privacy-2026-11-02d, effective 2026-11-02
 
-[이전 개인정보처리방침 (2026-11-25 전면 개정 전)](/about/privacy-policy/previous)
+[Privacy Policy currently in effect](/about/privacy-policy)
 
-[이전 개인정보처리방침 (2026-11-23 실행 로그 보관 변경 전)](/about/privacy-policy/2026-11-14a)
+[Previous Privacy Policy (before the full revision of 2026-11-25)](/about/privacy-policy/previous)
 
-[이전 개인정보처리방침 (2026-11-02 캐시 정리 순서 변경 전)](/about/privacy-policy/2026-11-02a)
+[Previous Privacy Policy (before the 2026-11-23 change to execution log retention)](/about/privacy-policy/2026-11-14a)
 
-[이전 개인정보처리방침 (2026-11-02 캐시 보관 변경 전)](/about/privacy-policy/2026-10-25a)
+[Previous Privacy Policy (before the 2026-11-02 change to cache cleanup order)](/about/privacy-policy/2026-11-02a)
 
-[이전 개인정보처리방침 (2026-10-25 원화 개정 전)](/about/privacy-policy/2026-10-21f)
+[Previous Privacy Policy (before the 2026-11-02 change to cache retention)](/about/privacy-policy/2026-10-25a)
 
-[이전 개인정보처리방침 (2026-10-22 정정 전)](/about/privacy-policy/2026-10-21d)
+[Previous Privacy Policy (before the 2026-10-25 Korean won revision)](/about/privacy-policy/2026-10-21f)
 
-[이전 개인정보처리방침 (2026-10-12 이전 서비스)](/about/privacy-policy/rental)
+[Previous Privacy Policy (before the 2026-10-22 correction)](/about/privacy-policy/2026-10-21d)
 
-## 고객센터
+[Previous Privacy Policy (2026-10-12 previous service)](/about/privacy-policy/rental)
+
+## Customer Support
 
 [play@xenoci.com](mailto:play@xenoci.com)
 
-아이디어랩(IDEALAB) · 대표 주현수 · 사업자등록번호 412-06-98811 · 통신판매업 신고 면제(간이과세자) · 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)

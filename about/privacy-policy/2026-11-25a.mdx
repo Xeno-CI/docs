@@ -1,147 +1,149 @@
 ---
-title: "개인정보처리방침 (2026-11-25a)"
+title: "Privacy Policy (2026-11-25a)"
 ---
 
-아이디어랩(이하 회사)은 XenoCI의 macOS 빌드와 테스트 잡 실행 서비스를 제공하기 위해 꼭 필요한 개인정보만 처리하고, 「개인정보 보호법」에 따라 아래와 같이 알립니다
+Archived version. This is an English translation of the Korean original kept for the record.
 
-## 1. 수집하는 항목
+IDEALAB (the "Company") processes only the personal information strictly necessary to provide XenoCI's service for running macOS build and test jobs, and gives the following notice under the Personal Information Protection Act.
 
-로그인: 가입과 로그인은 GitHub 계정으로 합니다, GitHub의 계정 고유 식별자, 검증된 이메일, 이름, 반환한 경우 프로필 이미지를 받습니다
+## 1. Items Collected
 
-GitHub 조직 정보: 로그인할 때 GitHub 조직 읽기 권한(read:org)으로 회원이 속한 조직 가운데 XenoCI가 볼 수 있는 조직의 목록(이름, 식별자, 프로필 이미지)과 XenoCI 앱이 설치된 조직에서 회원의 소속 여부와 역할을 확인합니다, 회원을 그 조직에 연결하고 앱이 없는 조직에 설치를 안내하는 데에만 쓰며 목록은 로그인할 때마다 새로 받은 것으로 바꿉니다
+Login: Sign-up and login are done with a GitHub account. We receive the GitHub account's unique identifier, verified email, name, and, if returned, profile image.
 
-동의 기록: 가입할 때 동의한 시각과 이용약관, 개인정보처리방침의 버전
+GitHub organization information: At login, using the GitHub organization read permission (read:org), we check the list of organizations the Member belongs to that XenoCI can see (name, identifier, profile image), and the Member's membership and role in organizations where the XenoCI app is installed. This is used only to connect the Member to those organizations and to guide installation in organizations without the app. The list is replaced with a freshly received one at each login.
 
-로그인 세션: 세션 식별값(해시로만 저장), 계정과 조직, 접속 IP, 만든 시각과 만료 시각
+Consent records: The time of consent at sign-up and the versions of the Terms of Service and Privacy Policy.
 
-조직 정보: 조직 이름, 멤버의 이메일과 역할, 초대한 이메일, 회원이 넣은 경우 사업자 등록번호와 국가
+Login sessions: Session identifier (stored only as a hash), account and organization, access IP, creation time, and expiration time.
 
-잡 기록: 요청 IP, 요청 프로그램(User-Agent), 저장소와 커밋, 워크플로와 잡 이름, 시작과 종료 시각, 실행 시간, 차감 금액, 실행 로그
+Organization information: Organization name, members' emails and roles, invited emails, and, if entered by the Member, Business Registration No. and country.
 
-잡 네트워크 기록: 잡 VM이 접속한 목적지의 도메인과 IP 주소, 포트, 보내고 받은 바이트, 처음과 마지막 접속 시각, 조직과 잡, 회사의 프록시가 막았는지 여부, 웹 주소의 경로, 헤더, 주고받은 내용은 저장하지 않습니다
+Job records: Request IP, requesting program (User-Agent), repository and commit, workflow and job name, start and end times, run time, amount charged, and run logs.
 
-캐시: 회원이 워크플로의 캐시 단계에서 저장하도록 지정한 파일과 폴더, 그 캐시의 키와 저장소 이름, 회사는 이를 국내에 저장합니다
+Job network records: The domain and IP address of destinations accessed by the job VM, port, bytes sent and received, first and last access times, organization and job, and whether the Company's proxy blocked the connection. We do not store web address paths, headers, or the content exchanged.
 
-결제: 결제대행사가 처리한 결제 식별자, 승인 시각, 금액, 결제 영수증 주소, 카드번호와 유효기간 같은 카드 정보는 회원이 결제창에 직접 입력하고 회사는 받거나 저장하지 않으며 카드를 등록하거나 자동결제용 카드 키를 받지도 않습니다
+Cache: Files and folders the Member specifies to save in a workflow's cache step, and that cache's key and repository name. The Company stores these in the Republic of Korea.
 
-알림 기록: 결제, 환불, 잔액, 잡 중지 알림 메일을 보낸 시각과 종류
+Payments: Payment identifier processed by the payment gateway, approval time, amount, and payment receipt address. Card information such as card number and expiration date is entered by the Member directly in the payment window, and the Company does not receive or store it. The Company also does not register cards or receive card keys for automatic payments.
 
-문의: 이메일로 문의한 내용과 회원이 붙인 파일
+Notification records: The time and type of notification emails sent for payments, refunds, balance, and job stops.
 
-소스코드와 캐시: 잡 VM은 잡이 끝나면 그 안의 코드, 시크릿, 파일과 함께 지웁니다, 빌드를 빠르게 하려고 저장소 체크아웃(Git 미러)과 의존성, 빌드 결과를 조직별 캐시에 보관하고 이 캐시는 조직 사이에 공유하지 않으며 보관과 삭제 기준은 아래 3항을 따릅니다, 회사의 잡 기록과 로그 저장소에는 소스코드를 따로 저장하지 않습니다(실행 로그에 찍힌 내용은 빼고)
+Inquiries: The content of inquiries made by email and files attached by the Member.
 
-## 2. 이용 목적
+Source code and cache: The job VM is deleted when the job ends, together with the code, secrets, and files in it. To speed up builds, repository checkouts (Git mirrors), dependencies, and build outputs are kept in a per-organization cache. This cache is not shared between organizations, and retention and deletion follow Section 3 below. The Company's job record and log storage does not separately store source code (except content printed in run logs).
 
-가입과 로그인, 조직과 멤버 관리
+## 2. Purposes of Use
 
-잡 실행과 결과 제공, 선불 충전 결제와 잔액 차감, 사용 내역 제공
+Sign-up and login, and management of organizations and members
 
-청약철회와 환불 처리, 결제 영수증과 현금영수증 발급
+Running jobs and providing results, prepaid top-up payments and balance charges, and providing usage history
 
-장애 대응, 부정 이용과 범죄 이용 방지, 분쟁 대응, 잡 네트워크 기록은 이 목적에만 쓰고 회사의 운영자만 조회합니다
+Processing withdrawals (of subscription) and refunds, and issuing payment receipts and cash receipts
 
-알림 메일 발송과 고객 지원
+Incident response, prevention of fraudulent and criminal use, and dispute response. Job network records are used only for these purposes and are viewed only by the Company's operators.
 
-위 목적 밖으로는 쓰지 않습니다
+Sending notification emails and customer support
 
-## 3. 보관 기간과 파기
+We do not use the information for purposes other than the above.
 
-잡 VM은 잡이 끝나면 바로 지웁니다, 결과물(아티팩트)은 잡이 끝난 뒤 7일, 로그인 세션은 14일 동안 보관합니다
+## 3. Retention Period and Destruction
 
-실행 로그 원문(GitHub에서 받아 둔 잡 로그 사본과 XenoCI 러너가 남긴 실행 로그 본문)은 잡이 끝난 뒤 7일 동안 보관하고 지웁니다, 7일이 지난 잡의 로그는 GitHub의 실행 화면에서 볼 수 있습니다
+The job VM is deleted immediately when the job ends. Outputs (artifacts) are kept for 7 days after the job ends, and login sessions for 14 days.
 
-실패 요약(실패 원인 분류, 실패한 단계 이름, 종료 코드, 비밀값을 가리고 줄마다 300자까지 자른 오류 마지막 8줄 이내)과 잡 메타데이터(저장소, 워크플로, 잡 이름, 브랜치, 커밋, 시각, 결과, 테스트 결과)는 조직이 있는 동안 보관합니다
+Original run logs (copies of job logs received from GitHub and the run log body left by the XenoCI runner) are kept for 7 days after the job ends and then deleted. Logs for jobs older than 7 days can be viewed on GitHub's run screen.
 
-잡 네트워크 기록은 기록한 날부터 90일 동안 보관하고 지웁니다
+Failure summaries (failure cause classification, name of the failed step, exit code, and up to the last 8 lines of the error, with secrets masked and each line truncated to 300 characters) and job metadata (repository, workflow, job name, branch, commit, time, result, test results) are kept while the organization exists.
 
-캐시는 7일 동안 쓰지 않으면 지웁니다, 조직마다 보관하는 용량(가격 페이지에 표시)을 넘으면 가장 오래 쓰지 않은 캐시부터 지우고 회원은 언제든 캐시를 지울 수 있습니다
+Job network records are kept for 90 days from the date of recording and then deleted.
 
-GitHub에서 XenoCI GitHub App을 삭제해도 위 기간 동안 기록은 보관합니다, 실행 로그 원문, 실패 요약, 잡 메타데이터, 캐시를 미리 지우려면 이메일(play@xenoci.com)로 요청해 주세요, 요청한 날부터 30일 안에 지웁니다
+Caches are deleted if unused for 7 days. If an organization exceeds its storage capacity (shown on the pricing page), the least recently used caches are deleted first. The Member may delete caches at any time.
 
-결제, 환불, 사용 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년 동안 보관합니다, 5년이 지나면 금액, 시각, 잡 ID 같은 회계 기록은 남기고 이메일, IP 주소, 브라우저 정보, 영수증 링크, 빌드 스크립트와 환경 변수처럼 사람을 알아볼 수 있는 값은 지우거나 되돌릴 수 없는 값으로 바꿉니다
+Even if the XenoCI GitHub App is removed from GitHub, records are kept for the periods above. To delete original run logs, failure summaries, job metadata, or caches earlier, please send a request by email (play@xenoci.com). We will delete them within 30 days from the date of the request.
 
-충전 잔액은 충전한 날부터 1년 동안 쓸 수 있고 그 충전과 차감 기록은 위 5년 기준에 따릅니다
+Payment, refund, and usage records are kept for 5 years under the Act on the Consumer Protection in Electronic Commerce. After 5 years, accounting records such as amounts, times, and job IDs are retained, and values that can identify a person, such as email, IP address, browser information, receipt links, build scripts, and environment variables, are deleted or replaced with irreversible values.
 
-그 밖의 계정과 조직 정보는 삭제 요청을 처리할 때까지 보관합니다
+The top-up balance may be used for 1 year from the date of top-up, and the records of that top-up and its charges follow the 5-year rule above.
 
-보관 기간이 지난 정보는 데이터베이스에서 지우거나 알아볼 수 없게 바꾸고 파일은 삭제합니다, 종이 문서로는 보관하지 않습니다
+Other account and organization information is kept until a deletion request is processed.
 
-## 4. 처리 위탁
+Information whose retention period has expired is deleted from the database or made unidentifiable, and files are deleted. We do not keep paper documents.
 
-결제 처리를 위해 포트원(PortOne)에 결제 주문 번호, 결제 금액, 결제 이메일, 이름을 보내 결제창 연동과 결제 결과 알림 전달을 맡깁니다
+## 4. Entrustment of Processing
 
-알림 메일 발송을 위해 Resend(미국)에 받는 사람의 이메일과 메일 본문을 보냅니다
+For payment processing, we send the payment order number, payment amount, payment email, and name to PortOne and entrust it with payment window integration and delivery of payment result notifications.
 
-로그인 정보는 GitHub Inc.에서 받습니다, GitHub가 계정 고유 식별자, 검증된 이메일, 이름, 반환한 경우 프로필 이미지를 회사에 제공합니다
+To send notification emails, we send the recipient's email and the email body to Resend (USA).
 
-아래 4-1항에 동의한 경우와 법령에 근거한 경우(결제 분쟁 때 카드사와 결제대행사에 내는 자료 포함)를 빼고는 제3자에게 제공하지 않습니다
+Login information is received from GitHub Inc. GitHub provides the Company with the account's unique identifier, verified email, name, and, if returned, profile image.
 
-## 4-1. 개인정보 제3자 제공
+We do not provide information to third parties except where you have consented under Section 4-1 below or where based on law (including materials submitted to card companies and payment gateways in payment disputes).
 
-제공받는 자: 토스페이먼츠
+## 4-1. Provision of Personal Information to Third Parties
 
-제공 항목: 결제 주문 번호, 결제 금액, 청구 메일, 이름, 카드 정보는 회원이 토스페이먼츠 결제창에 직접 입력하고 회사는 받거나 저장하지 않습니다
+Recipient: Toss Payments
 
-제공 목적: 충전 잔액 카드 결제, 7일 안 청약철회 취소
+Items provided: Payment order number, payment amount, billing email, and name. Card information is entered by the Member directly in the Toss Payments payment window, and the Company does not receive or store it.
 
-보유 기간: 토스페이먼츠의 법령상 보관 기간까지
+Purpose of provision: Card payment for top-up balance, and cancellation upon withdrawal (of subscription) within 7 days
 
-동의하지 않을 수 있지만 동의하지 않으면 잔액을 충전할 수 없습니다
+Retention period: Until the end of Toss Payments' statutory retention period
 
-## 5. 개인정보의 국외 이전
+You may decline to consent, but if you do not consent, you cannot top up your balance.
 
-알림 메일 발송: 이전받는 자 Resend(미국), 이전 항목 받는 사람의 이메일과 메일 본문, 이전 시기와 방법 메일을 보낼 때마다 네트워크로 전송, 이용 목적 알림 메일 발송
+## 5. Overseas Transfer of Personal Information
 
-거부 방법: 알림 메일은 콘솔의 알림 설정에서 종류별로 끌 수 있고 환불 완료처럼 거래에 꼭 필요한 알림은 끌 수 없습니다
+Sending notification emails: Recipient Resend (USA); items transferred: recipient's email and email body; time and method of transfer: transmitted over the network each time an email is sent; purpose of use: sending notification emails.
 
-GitHub(미국)는 회원이 로그인하는 서비스이고 회사가 GitHub로 개인정보를 보내는 것이 아니라 GitHub에서 로그인 정보를 받습니다
+How to refuse: Notification emails can be turned off by type in the notification settings of the console. Notifications essential to transactions, such as refund completion, cannot be turned off.
 
-## 6. 정보주체의 권리와 행사 방법
+GitHub (USA) is the service the Member logs in with. The Company does not send personal information to GitHub; it receives login information from GitHub.
 
-회원은 언제든 자신의 개인정보 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다, 이메일(play@xenoci.com)로 요청하면 지체 없이 처리하고 결과를 알려 드립니다
+## 6. Rights of Data Subjects and How to Exercise Them
 
-이름과 조직 정보는 콘솔에서 직접 바꿀 수 있고, 서비스 이용 종료는 이용약관 제10조를 따릅니다
+The Member may at any time request access to, correction of, deletion of, or suspension of processing of their personal information. If you make a request by email (play@xenoci.com), we will process it without delay and notify you of the result.
 
-개인정보 침해에 대한 도움이 필요하면 개인정보침해 신고센터(국번 없이 118), 개인정보 분쟁조정위원회(1833-6972), 대검찰청(국번 없이 1301), 경찰청(국번 없이 182)에 문의할 수 있습니다
+Name and organization information can be changed directly in the console, and termination of service use follows Article 10 of the Terms of Service.
 
-## 7. 쿠키
+If you need help with a personal information infringement, you may contact the Personal Information Infringement Report Center (118, no area code), the Personal Information Dispute Mediation Committee (1833-6972), the Supreme Prosecutors' Office (1301, no area code), or the Korean National Police Agency (182, no area code).
 
-로그인 세션 쿠키(xci\_console, 14일), 가입과 GitHub 연결 과정의 짧은 상태 쿠키, 화면 언어 쿠키를 씁니다, 모두 회사의 사이트가 직접 심으며 광고나 방문 분석 도구는 쓰지 않습니다
+## 7. Cookies
 
-브라우저 설정으로 쿠키를 막을 수 있지만 로그인 세션 쿠키를 막으면 콘솔에 로그인할 수 없습니다, 자세한 목록은 쿠키 안내(/cookies)에 있습니다
+We use a login session cookie (xci\_console, 14 days), short-lived state cookies during sign-up and GitHub connection, and a display language cookie. All are set directly by the Company's site, and we do not use advertising or visitor analytics tools.
 
-## 8. 안전성 확보 조치
+You can block cookies through your browser settings, but if you block the login session cookie, you cannot log in to the console. A detailed list is in the Cookie notice (/cookies).
 
-로그인 세션 식별값과 접근 토큰은 원문 대신 해시로만 저장합니다
+## 8. Security Measures
 
-실행 로그에 찍힌 비밀값은 등록한 값과 저장소 토큰을 가린 뒤 저장합니다
+Login session identifiers and access tokens are stored only as hashes instead of the original values.
 
-조직의 정보는 그 조직의 멤버가 역할(소유자, 관리자, 개발자)에 따라서만 볼 수 있고, 잡 네트워크 기록은 회사의 운영자만 조회합니다
+Secrets printed in run logs are stored after masking registered values and repository tokens.
 
-로그인 쿠키는 HttpOnly와 Secure 속성으로 심고 사이트는 암호화된 연결(HTTPS)로 제공합니다
+An organization's information can be viewed only by that organization's members according to their role (owner, administrator, developer), and job network records are viewed only by the Company's operators.
 
-## 9. 개인정보 보호책임자
+Login cookies are set with the HttpOnly and Secure attributes, and the site is provided over an encrypted connection (HTTPS).
 
-성명 주현수(대표), 소속 아이디어랩, 이메일 play@xenoci.com, 전화는 이 페이지 맨 아래 사업자 정보에 있습니다
+## 9. Personal Information Protection Officer
 
-## 10. 변경 이력
+Name: Hyunsoo Ju (CEO); affiliation: IDEALAB; email: play@xenoci.com. The phone number is in the business information at the bottom of this page.
 
-2026년 11월 25일 시행(이 판): 조직(Organization) 계정만 쓰는 선불 서비스에 맞게 전체를 새로 썼습니다, 잡 네트워크 기록과 국외 이전, 쿠키, 안전성 확보 조치를 항목으로 나누어 적었습니다
+## 10. Change History
 
-2026년 11월 23일 시행: 실행 로그 원문 7일, 실패 요약과 잡 메타데이터는 조직이 있는 동안 보관하도록 바꿨습니다
+Effective November 25, 2026 (this version): Rewritten in full to fit the prepaid service used only by Organization accounts. Job network records, overseas transfer, Cookies, and security measures were set out as separate items.
 
-2026년 11월 14일 시행: GitHub 로그인 때 확인하는 조직 정보(read:org)를 적었습니다
+Effective November 23, 2026: Changed so that original run logs are kept for 7 days, and failure summaries and job metadata are kept while the organization exists.
 
-## 시행일과 버전
+Effective November 14, 2026: Added the organization information (read:org) checked at GitHub login.
 
-버전 runner-privacy-2026-11-25b, 시행일 2026-11-25
+## Effective date and version
 
-[지금 시행 중인 개인정보처리방침](/about/privacy-policy)
+Version runner-privacy-2026-11-25b, effective 2026-11-25
 
-[이전 개인정보처리방침 (2026-11-25 전면 개정 전)](/about/privacy-policy/previous)
+[Privacy Policy currently in effect](/about/privacy-policy)
 
-## 고객센터
+[Previous Privacy Policy (before the full revision of 2026-11-25)](/about/privacy-policy/previous)
+
+## Customer Support
 
 [play@xenoci.com](mailto:play@xenoci.com)
 
-아이디어랩(IDEALAB) · 대표 주현수 · 사업자등록번호 412-06-98811 · 통신판매업 신고 면제(간이과세자) · 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)

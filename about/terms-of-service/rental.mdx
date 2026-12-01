@@ -1,121 +1,123 @@
 ---
-title: "이용약관 (rental)"
+title: "Terms of Service (rental)"
 ---
 
-이 문서는 2026년 10월 11일까지 적용된 이전 버전입니다, 지금 적용되는 문서는 [현행 이용약관](/about/terms-of-service)입니다
+Archived version. This is an English translation of the Korean original kept for the record.
 
-## Mac mini M4 단독 대여
+This document is a previous version that applied until October 11, 2026, and the document currently in effect is the [current Terms of Service](/about/terms-of-service)
 
-- Mac mini M4 16GB · 512GB 14,900원 / 24시간 · 최대 30일
-- Mac mini M4 16GB · 256GB 9,900원 / 24시간 · 최대 30일
+## Dedicated Mac mini M4 Rental
 
-### 제1조 (서비스)
+- Mac mini M4 16GB · 512GB KRW 14,900 / 24 hours · up to 30 days
+- Mac mini M4 16GB · 256GB KRW 9,900 / 24 hours · up to 30 days
 
-① 회사는 Mac mini M4 한 대를 회원 한 명에게 단독으로 빌려줍니다. 다른 회원과 공유하지 않습니다.
+### Article 1 (Service)
 
-② 회원은 빌드 전용 macOS VM을 API·CLI·GitHub Actions로 사용합니다. SSH와 화면 접속은 제공하지 않습니다. 대여한 맥 한 대에서는 빌드 1개가 실행되고, 추가 빌드는 대기열에서 차례를 기다립니다. 여러 대를 대여하면 비어 있는 맥에 자동으로 배정됩니다. 계정의 대기 중인 빌드와 실행 중인 빌드는 합계 100개까지이며, 이를 넘는 새 빌드 제출은 거부됩니다.
+① The Company rents one Mac mini M4 exclusively to one Member. It is not shared with other Members.
 
-### 제2조 (이용 기간)
+② The Member uses a build-only macOS VM through the API, CLI, and GitHub Actions. SSH and screen access are not provided. One build runs on one rented Mac, and additional builds wait their turn in the queue. If multiple Macs are rented, builds are automatically assigned to an available Mac. An account may have up to 100 queued and running builds in total, and new build submissions beyond this limit are rejected.
 
-① 상품은 24시간 이용권 하나입니다. 24시간 이용권 N개를 결제하면 N × 24시간 동안 사용합니다.
+### Article 2 (Period of Use)
 
-② 이용 시간은 VM 준비 완료 시각부터 셉니다. 24시간 이용권은 시작 시각부터 24시간 단위입니다.
+① The product is a single 24-hour pass. If the Member pays for N 24-hour passes, the Member may use the service for N × 24 hours.
 
-③ 만료 10분 전까지 같은 맥에서 24시간 이용권 단위로 연장할 수 있습니다. 연장을 포함해 맥 한 대를 쓰는 기간은 최대 30일이며, 회사 책임 장애로 추가한 시간은 이 기간에 포함하지 않습니다.
+② Usage time is counted from the time the VM is ready. A 24-hour pass is counted in 24-hour units from its start time.
 
-④ 시작 시각은 결제일로부터 14일 안에서 예약할 수 있습니다.
+③ The rental may be extended on the same Mac in units of 24-hour passes until 10 minutes before expiry. The maximum period of use of one Mac, including extensions, is 30 days, and time added due to failures for which the Company is responsible is not included in this period.
 
-### 제3조 (요금과 결제)
+④ The start time may be reserved within 14 days from the payment date.
 
-① 요금은 VAT 포함 원화이며 국내 카드로 결제합니다. 자동결제와 자동연장은 없습니다.
+### Article 3 (Fees and Payment)
 
-② 결제한 주문에는 결제 당시 가격이 적용됩니다.
+① Fees are in Korean won including VAT and are paid by domestic card. There is no automatic payment or automatic renewal.
 
-③ 회사는 결제가 끝나면 주문 내용, 이용 기간, 금액, 환불 규정 요약, 판매자 정보를 회원의 이메일로 보냅니다.
+② The price at the time of payment applies to a paid order.
 
-### 제4조 (미성년자와 결제 명의)
+③ When payment is completed, the Company sends the order details, period of use, amount, a summary of the refund rules, and seller information to the Member's email.
 
-① 미성년자가 법정대리인의 동의 없이 결제한 경우 미성년자 본인 또는 법정대리인은 계약을 취소할 수 있습니다.
+### Article 4 (Minors and Payment Holder)
 
-② 회원은 본인 명의의 결제수단만 사용해야 합니다. 다른 사람의 결제수단이 무단으로 사용된 것으로 확인되면 회사는 해당 주문을 중지하고 결제를 취소합니다.
+① If a minor makes a payment without the consent of a legal representative, the minor or the legal representative may cancel the contract.
 
-### 제5조 (금지 행위와 이용 정지)
+② The Member must use only a payment method in the Member's own name. If it is confirmed that another person's payment method has been used without authorization, the Company suspends the order and cancels the payment.
 
-① 채굴, 스팸 발송, 공격, 제3자용 프록시 운영, 빌드·테스트와 무관한 사용을 금지합니다. 빌드에 필요한 의존성 다운로드는 허용합니다.
+### Article 5 (Prohibited Acts and Suspension of Use)
 
-② 금지 행위가 확인되면 회사는 즉시 빌드와 네트워크를 차단하고 사유를 통지하며 소명 기회를 줍니다. 확인 결과에 따라 이용을 복구하거나 계약을 끝내고 환불 규정 제6조에 따라 정산합니다.
+① Mining, sending spam, attacks, operating proxies for third parties, and use unrelated to building and testing are prohibited. Downloading dependencies required for builds is permitted.
 
-### 제6조 (데이터 삭제)
+② If a prohibited act is confirmed, the Company immediately blocks builds and network access, notifies the Member of the reason, and gives the Member an opportunity to explain. Depending on the results of the review, the Company restores use or terminates the contract and settles in accordance with Article 6 of the refund rules.
 
-① 임대가 끝나면 VM과 캐시를 삭제합니다. 회원은 종료 시각 전에 필요한 빌드 결과물을 내려받아야 하며, 삭제된 데이터는 복구할 수 없습니다.
+### Article 6 (Data Deletion)
 
-② 거래 기록은 제7조에 따라 별도로 보관합니다.
+① When the rental ends, the VM and cache are deleted. The Member must download any necessary build artifacts before the end time, and deleted data cannot be recovered.
 
-### 제7조 (기록 보관)
+② Transaction records are retained separately in accordance with Article 7.
 
-① 회사는 분쟁 처리를 위해 동의 시각과 접속 IP, 동의한 약관·환불 규정 원문, 결제·VM 준비·빌드·반납 기록을 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 5년간 보관합니다.
+### Article 7 (Record Retention)
 
-### 제8조 (취소와 환불)
+① For dispute resolution, the Company retains the time of consent and access IP, the original text of the agreed Terms and refund rules, and payment, VM readiness, build, and return records for 5 years in accordance with Article 6 of the Act on the Consumer Protection in Electronic Commerce.
 
-① 취소와 환불은 환불 규정과 관계 법령에 따릅니다.
+### Article 8 (Cancellation and Refund)
 
-### 제9조 (카드사 이의제기와 이용 정지)
+① Cancellations and refunds follow the refund rules and applicable laws.
 
-① 회원이 환불 규정의 절차 대신 카드사 이의제기(차지백)를 하거나, 회사가 하지 않은 결제 취소가 결제대행사를 통해 접수되면 회사는 즉시 해당 계정의 이용을 정지하고 진행 중인 임대를 끝내며 VM을 삭제합니다.
+### Article 9 (Card Issuer Disputes and Suspension of Use)
 
-② 이용이 정지된 회원은 같은 결제수단 또는 같은 GitHub 계정으로 다시 가입하거나 결제할 수 없습니다. 차단된 결제수단으로 결제된 금액은 전액 환불합니다.
+① If the Member files a card issuer dispute (chargeback) instead of following the procedure in the refund rules, or if a payment cancellation not made by the Company is received through the payment gateway, the Company immediately suspends use of the account, ends any ongoing rental, and deletes the VM.
 
-③ 회사는 정지 사실을 회원의 이메일로 알리고 카드사에 이용 기록을 제출합니다. 회원은 고객센터로 소명할 수 있으며, 이의제기가 회사의 잘못으로 확인되거나 철회되면 회사는 이용 정지를 해제합니다.
+② A Member whose use has been suspended may not re-register or make payments with the same payment method or the same GitHub account. Amounts paid with a blocked payment method are refunded in full.
 
-④ 이 조는 회원이 법령에 따라 카드사에 이의를 제기할 권리를 제한하지 않습니다.
+③ The Company notifies the Member of the suspension by email and submits usage records to the card issuer. The Member may submit an explanation to Customer Support, and if the dispute is confirmed to be the Company's fault or is withdrawn, the Company lifts the suspension.
 
-## 환불 규정 요약
+④ This Article does not limit the Member's right to file a dispute with the card issuer under the law.
 
-- 시작 전 취소: 결제 금액 전액 환불
-- 시작된 24시간 이용권: 단순 변심 환불 불가(1분만 사용해도 그 24시간 이용권은 사용한 것으로 봄) · 24시간 이용권 1개 결제는 시작 후 단순 변심 환불 불가
-- 아직 시작하지 않은 24시간 이용권: 결제일 또는 이용 시작일 중 늦은 날부터 7일 안에 요청하면 결제 당시 24시간 가격으로 환불
-- 24시간 이용권은 시작 시각부터 24시간 단위로 셈
-- 회사 장애(맥·VM 장애, 준비 실패, 약속한 사양 미제공): 사용하지 못한 시간만큼 이용 시간을 연장(같은 맥에 연장할 수 없을 때만 회사 확인 후 그 시간만큼 환불)
-- 빌드 스크립트 실패, 코드·설정 문제는 회사 장애가 아니며 환불 사유가 아님
-- 서비스가 표시·광고와 다르면 안 날부터 30일, 이용 시작일부터 3개월 안에 환불 요청 가능
-- 카드사 이의제기(차지백)나 회사가 하지 않은 결제 취소가 접수되면 계정 이용이 정지되고 진행 중인 임대가 끝남
+## Summary of Refund Rules
 
-이용약관 버전 rental-terms-2026-10-11a · [환불 규정](/about/refund-policy) rental-refund-2026-10-11a
+- Cancellation before start: full refund of the payment amount
+- Started 24-hour pass: no refund for change of mind (even 1 minute of use counts as use of that 24-hour pass) · for a payment of one 24-hour pass, no refund for change of mind after start
+- 24-hour passes not yet started: if requested within 7 days from the later of the payment date or the start date of use, refunded at the 24-hour price at the time of payment
+- 24-hour passes are counted in 24-hour units from the start time
+- Company failure (Mac or VM failure, preparation failure, failure to provide promised specifications): usage time is extended by the time that could not be used (refunded for that time only after Company confirmation, and only when extension on the same Mac is not possible)
+- Build script failures and code or configuration problems are not Company failures and are not grounds for a refund
+- If the service differs from what was displayed or advertised, a refund may be requested within 30 days from the date the Member became aware of it, and within 3 months from the start date of use
+- If a card issuer dispute (chargeback) or a payment cancellation not made by the Company is received, use of the account is suspended and any ongoing rental ends
 
-## 판매자 정보
+Terms of Service version rental-terms-2026-10-11a · [Refund Policy](/about/refund-policy) rental-refund-2026-10-11a
 
-**상호**
+## Seller Information
 
-아이디어랩
+**Business Name**
 
-**대표자**
+IDEALAB
 
-주현수
+**Representative**
 
-**주소**
+Hyunsoo Ju
 
-인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자)
+**Address**
 
-**연락처**
+Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
+
+**Contact**
 
 [010-5954-9915](tel:010-5954-9915)<br />[play@xenoci.com](mailto:play@xenoci.com)
 
-**통신판매업 신고번호**
+**Mail-order Business Registration No.**
 
-통신판매업 신고 면제
+Exempt from mail-order business registration
 
-**사업자등록번호**
+**Business Registration No.**
 
 412-06-98811
 
-이용약관
+Terms of Service
 
 ·
 
-환불 규정
+Refund Policy
 
 ·
 
-개인정보처리방침
+Privacy Policy
 
-아이디어랩(IDEALAB) · 대표 주현수 · 사업자등록번호 412-06-98811 · 통신판매업 신고 면제(간이과세자) · 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)

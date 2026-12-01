@@ -1,79 +1,81 @@
 ---
-title: "개인정보처리방침 (rental)"
+title: "Privacy Policy (rental)"
 ---
+
+Archived version. This is an English translation of the Korean original kept for the record.
 
 ×
 
-이 문서는 2026년 10월 11일까지 적용된 이전 버전입니다, 지금 적용되는 문서는 [현행 개인정보처리방침](/about/privacy-policy)입니다
+This document is a previous version that applied until October 11, 2026. The document currently in effect is the [current Privacy Policy](/about/privacy-policy).
 
-**Mac mini M4 대여 서비스.** 대여 주문·기간·초기 설정, 로그인 세션, 빌드 요청과 실행 상태·로그, 결제 및 환불 식별자를 처리합니다. API 키는 2026-10-11에 폐지했습니다. 로그인 토큰과 CI 토큰은 해시로만 보관합니다. 실행 로그는 서비스 운영과 장애 대응에 사용합니다. 이전 서비스의 거래·정산 기록은 기존 보관 기간을 따릅니다.
+**Mac mini M4 rental service.** We process rental orders, rental periods, and initial setup; login sessions; build requests and their execution status and logs; and payment and refund identifiers. API keys were discontinued on 2026-10-11. Login tokens and CI tokens are stored only as hashes. Execution logs are used for service operation and incident response. Transaction and settlement records from the previous service follow the existing retention periods.
 
-## 1. 수집하는 정보
+## 1. Information We Collect
 
-- **간편 로그인**: 가입과 로그인은 GitHub 계정으로 합니다. GitHub의 고유 사용자 식별자, 이름과 제공에 동의한 이메일 정보, 연결·로그인 시각. 로그인용 액세스 토큰은 사용자 조회에만 일시 사용하며 저장하지 않습니다. 제공자가 이메일을 검증했다고 명시하지 않은 경우 이메일 인증 완료로 취급하지 않습니다.
-- **계정**: 간편 로그인 제공자가 제공한 고유 식별자·이메일·이름(계정 설정에서 바꿀 수 있습니다), 약관·개인정보·마케팅 수신 동의 여부와 시각, GitHub 계정 생성일(2026년 10월 3일 이전 혜택 확인 기록)
-- **세금계산서 요청 시(선택)**: 사업자등록번호, 상호
-- **결제**: 결제대행사(포트원·토스페이먼츠)가 처리한 결제 식별자, 승인 시각, 카드사·카드 앞 6자리 또는 8자리(BIN)와 마스킹된 번호, 발급 국가, 매출전표 주소. 대여 결제마다 카드사·BIN·마스킹된 번호·소유주 유형 중 제공된 정보를 조합한 SHA-256 해시를 카드 식별값으로 보관합니다. 회사는 카드번호 전체나 카드 소유자 이름을 보관하지 않습니다.
-- **이용 기록**: 가입·로그인·결제 IP와 시각, CI 잡 실행 이력(저장소·워크플로·잡 이름·커밋·실행 시간·요금) (부정 이용 방지·분쟁 대응 증빙)
-- **결제 동의 기록**: 대여·연장 주문 시 동의한 시각, 접속 IP, 브라우저 정보(User-Agent), 동의한 이용약관·환불 규정의 버전과 원문 SHA-256 해시, 동의 체크박스 문구. 반납·시작 전 취소를 요청한 시각, 접속 IP, 브라우저 정보.
-- **고객 통지 기록**: 결제·환불·장애·복구·이용 정지 안내 메일을 보낸 시각, 수신 이메일 주소, 제목, 본문 SHA-256 해시. 본문 원문은 저장하지 않습니다.
-- **이용 정지 기록**: 카드사 이의제기(차지백)나 회사가 하지 않은 결제 취소가 확인되거나 운영자가 정지한 경우의 주문 번호, 결제 식별자, 카드 식별값, 계정에 연결된 GitHub 사용자 ID, 정지 시각과 사유. 같은 카드나 GitHub 계정의 재가입·재결제를 막는 데에만 사용합니다.
-- **서비스 운영 기록**: 로그인 토큰이나 CI 토큰으로 보낸 요청, 대여·결제 등 변경 요청, 거부된 요청과 서버 오류에 대해 요청 ID, 시각, 접속 IP, 경로, 응답 코드, 처리 시간, 브라우저 정보, 로그인 세션 번호, 고객·계정·주문·대여·빌드 번호. 빌드의 접수·배정·시작·종료 시각, 종료 코드와 사유, 사용 호스트와 Xcode 버전. 결제 승인·환불·호스트 상태 변화와 메일 발송 결과. 토큰·비밀값·카드번호는 저장 전에 가리고, 이메일은 앞 한 글자와 도메인만 남깁니다. 잘못된 인증 토큰은 원문 대신 해시 앞 12자만 남깁니다.
-- **API 요청 기록**: 고객 콘솔에서 볼 수 있도록 로그인 토큰이나 CI 토큰으로 보낸 요청마다 시각, 요청 ID, 요청 방식과 경로, 응답 코드, 오류 코드, 처리 시간, 로그인 세션 번호와 이름, 클라이언트 종류, 접속 IP 앞부분(IPv4는 앞 세 자리, IPv6는 앞 48비트), 고객과 조직 번호를 남깁니다. 오류로 끝난 요청과 실패한 빌드는 오류 코드, 원인 구분, 재시도 가능 여부, 빌드, 주문, 대여 번호와 함께 오류 기록에 따로 남깁니다. 토큰 값, 요청과 응답 본문, 헤더는 저장하지 않습니다. 서비스 운영 기록과는 따로 보관합니다.
-- **빌드 로그**: 빌드가 출력한 로그. 등록한 비밀값과 저장소 토큰은 가린 뒤 저장합니다. Mac 대여 빌드 로그는 30일, 구형 Linux 런타임 로그는 최대 90일 보관하며, macOS CI 잡의 로그는 잡이 끝나면 삭제합니다.
-- **활동 기록**: 서비스 운영과 장애 대응을 위해 API, MCP, CLI 호출과 빌드 단계의 기록(시각, 요청 번호, 요청 종류, 결과, 오류 코드, 소요 시간, 종료 코드, 실행한 명령 이름, 클라이언트 이름과 버전, 접속 IP의 해시값, 고객, 조직, 대여, 빌드 번호)을 남깁니다. API 키, 비밀값, 환경변수 값, 명령의 인자, 소스 코드와 로그 원문은 이 기록에 남기지 않습니다.
-- **빈자리 알림 신청**: 신청한 등급·대수와 알림을 받을 이메일 주소, 알림 발송·클릭 시각.
-- **빌드 도구 메타데이터**: 빌드에 사용한 도구·런타임 이름과 요청 버전·실제 설치된 버전, 설치 소요 시간(로그 원문은 저장하지 않음), 설치 성공·실패 여부
+- **Social login**: Sign-up and login are done with a GitHub account. We collect the GitHub unique user identifier, name, the email information you consented to provide, and the connection and login times. The access token used for login is used only temporarily to look up the user and is not stored. If the provider does not expressly state that it has verified the email, we do not treat the email as verified.
+- **Account**: The unique identifier, email, and name provided by the social login provider (the name can be changed in account settings); whether and when you consented to the Terms of Service, the Privacy Policy, and receipt of marketing communications; and the GitHub account creation date (record used to verify benefits from before October 3, 2026)
+- **When requesting a tax invoice (optional)**: Business Registration No. and business name
+- **Payment**: The payment identifier processed by the payment gateway (PortOne, Toss Payments), approval time, card issuer, the first 6 or 8 digits of the card (BIN) and the masked number, issuing country, and the sales slip URL. For each rental payment, we store as a card identifier a SHA-256 hash combining whichever of the card issuer, BIN, masked number, and owner type is provided. The Company does not store the full card number or the cardholder's name.
+- **Usage records**: IP addresses and times of sign-up, login, and payment; CI job execution history (repository, workflow, job name, commit, execution time, and fee) (as evidence for preventing fraudulent use and handling disputes)
+- **Payment consent records**: For rental and extension orders, the time of consent, the accessing IP, browser information (User-Agent), the versions and original-text SHA-256 hashes of the Terms of Service and refund rules consented to, and the wording of the consent checkbox. For return or pre-start cancellation requests, the time of the request, the accessing IP, and browser information.
+- **Customer notice records**: For emails notifying payments, refunds, outages, recovery, or suspension of use, the time sent, recipient email address, subject, and the SHA-256 hash of the body. The original body text is not stored.
+- **Suspension records**: Where a card issuer dispute (chargeback) or a payment cancellation not made by the Company is identified, or where an operator suspends use, the order number, payment identifier, card identifier, GitHub user ID linked to the account, and the time and reason for the suspension. These are used only to prevent re-registration and re-payment with the same card or GitHub account.
+- **Service operation records**: For requests sent with a login token or CI token, change requests such as rentals and payments, rejected requests, and server errors: the request ID, time, accessing IP, path, response code, processing time, browser information, login session number, and customer, account, order, rental, and build numbers. For builds: the times of receipt, assignment, start, and end; exit code and reason; and the host and Xcode version used. Changes in payment approval, refund, and host status, and email delivery results. Tokens, secrets, and card numbers are masked before storage, and only the first character and the domain of email addresses are kept. For invalid authentication tokens, only the first 12 characters of the hash are kept instead of the original.
+- **API request records**: So that they can be viewed in the customer console, for each request sent with a login token or CI token we record the time, request ID, request method and path, response code, error code, processing time, login session number and name, client type, the leading part of the accessing IP (the first three octets for IPv4, the first 48 bits for IPv6), and customer and organization numbers. Requests that ended in an error and failed builds are separately recorded in error records, together with the error code, cause category, whether retry is possible, and build, order, and rental numbers. Token values, request and response bodies, and headers are not stored. These are kept separately from service operation records.
+- **Build logs**: Logs output by builds. Registered secrets and repository tokens are masked before storage. Mac rental build logs are retained for 30 days and legacy Linux runtime logs for up to 90 days, and logs of macOS CI jobs are deleted when the job ends.
+- **Activity records**: For service operation and incident response, we record API, MCP, and CLI calls and build steps (time, request number, request type, result, error code, duration, exit code, name of the command executed, client name and version, hash of the accessing IP, and customer, organization, rental, and build numbers). API keys, secrets, environment variable values, command arguments, source code, and original log text are not recorded in these records.
+- **Availability alert requests**: The tier and number of units requested, the email address to receive alerts, and the times alerts were sent and clicked.
+- **Build tool metadata**: Names of the tools and runtimes used in builds, the requested versions and the versions actually installed, installation time (original log text is not stored), and whether installation succeeded or failed
 
-## 2. 이용 목적
+## 2. Purposes of Use
 
-맥 대여, 로그인 세션 관리, 빌드 실행, 결제와 환불, 장애 대응, 부정 이용 방지, 분쟁 처리, 세금계산서 발행과 법령상 의무 이행에 이용합니다.
+We use the information for Mac rentals, login session management, build execution, payments and refunds, incident response, prevention of fraudulent use, dispute handling, issuance of tax invoices, and performance of legal obligations.
 
-결제 동의 기록, 고객 통지 기록과 이용 정지 기록은 결제 분쟁과 차지백 대응, 같은 사람의 재가입·재결제 차단에 이용합니다. 서비스 운영 기록과 빌드 로그는 장애 원인 확인, 보안 침해 대응과 부정 이용 방지에 이용합니다.
+Payment consent records, customer notice records, and suspension records are used to respond to payment disputes and chargebacks and to block re-registration and re-payment by the same person. Service operation records and build logs are used to identify the causes of outages, respond to security breaches, and prevent fraudulent use.
 
-빌드 도구 메타데이터는 서비스 개선을 위해 어떤 도구 버전을 러너에 미리 설치할지 결정하는 데 이용합니다.
+Build tool metadata is used to improve the service by deciding which tool versions to preinstall on runners.
 
-## 3. 보관 기간
+## 3. Retention Periods
 
-- 계정 정보: CI 조직 소유·멤버십이 없는 장기 미접속 계정은 마지막 로그인 후 1년이 지나면 정리합니다. CI 이용 계정은 브라우저 로그인 여부만으로 자동 파기하지 않습니다. 삭제 요청 시 조직 소유권·구성원·실행 중 작업·예약금·유료 잔액·미확정 결제와 환불을 확인하고 정산 및 권한 이전 후 처리합니다. 처리 시 로그인 연결·세션·CI 토큰·GitHub 연결을 폐기하고 계정 개인정보를 익명화합니다.
-- 빌드 도구 메타데이터는 다른 잡 메타데이터와 같은 보관·삭제 기준을 따르며, 워크스페이스 또는 계정 삭제 처리 시 함께 삭제합니다.
-- 계약·결제·환불 기록과 그에 딸린 접속 증빙: 전자상거래 등에서의 소비자보호에 관한 법률에 따라 5년간 보관합니다(계정 파기 후에도 관련 주문·CI 원장·환불 및 감사 기록은 계정 개인정보와 구분하여 보존합니다).
-- 결제 동의 기록, 반납·취소 요청 기록, 고객 통지 기록, 카드 식별값, 이용 정지 기록: 전자상거래 등에서의 소비자보호에 관한 법률 제6조에 따라 5년간 보관합니다. 5년이 지나면 접속 IP, 브라우저 정보, 통지 수신 이메일 주소와 카드 식별값을 삭제하고 이용 정지 기록을 삭제합니다.
-- 서비스 운영 기록: 기록한 날부터 400일간 보관한 뒤 삭제합니다.
-- API 요청 기록: 기록한 날부터 30일간 보관한 뒤 삭제하며, 조직마다 최근 200,000건까지만 남기고 그보다 오래된 기록은 먼저 삭제합니다. 오류 기록은 90일간 보관한 뒤 삭제합니다.
-- 활동 기록은 90일 동안 보관한 뒤 매일 삭제합니다. 결제, 환불, 주문, 연장, 구독 요청에 관한 활동 기록은 계약, 결제 기록과 같이 5년 보관합니다.
-- 빌드 로그: Mac 대여 빌드 로그는 빌드 후 30일간 보관한 뒤 삭제합니다. 전체 Mac 대여 빌드 로그가 20GB를 넘으면 오래된 로그부터 먼저 삭제하고, 빌드 하나의 로그는 64MB까지만 저장합니다. 구형 Linux 런타임 로그는 잡이 끝난 뒤 최대 90일간 보관한 뒤 삭제합니다. macOS CI 잡의 로그는 잡이 끝나면 삭제합니다. 서버 동작 로그는 30일간 보관합니다.
-- 빈자리 알림 신청: 계정 정보와 같은 기준을 따릅니다.
-- 휴대폰 번호는 수집하지 않습니다. 이전에 번호를 인증한 계정은 계정을 삭제할 때까지 그 번호를 보관하며, 계정 찾기 인증번호 발송과 2026년 10월 3일 이전 혜택의 중복 지급 확인 기록에만 사용합니다. 계정 찾기 인증번호는 5분간 유효하며 원문 대신 HMAC을 저장하고, 과다 발송 방지 기록은 2일 뒤 자동 정리합니다.
+- Account information: Long-inactive accounts with no CI organization ownership or membership are cleaned up 1 year after the last login. Accounts using CI are not automatically destroyed based solely on whether they have logged in through a browser. Upon a deletion request, we check organization ownership, members, running jobs, deposits, paid balance, and unsettled payments and refunds, and process the request after settlement and transfer of permissions. When processing, we revoke login connections, sessions, CI tokens, and the GitHub connection, and anonymize the account's personal information.
+- Build tool metadata follows the same retention and deletion criteria as other job metadata and is deleted together when a workspace or account deletion is processed.
+- Contract, payment, and refund records and the related access evidence: retained for 5 years under the Act on the Consumer Protection in Electronic Commerce (even after an account is destroyed, related orders, CI ledgers, and refund and audit records are preserved separately from the account's personal information).
+- Payment consent records, return and cancellation request records, customer notice records, card identifiers, and suspension records: retained for 5 years under Article 6 of the Act on the Consumer Protection in Electronic Commerce. After 5 years, we delete the accessing IP, browser information, notice recipient email addresses, and card identifiers, and delete the suspension records.
+- Service operation records: retained for 400 days from the date recorded and then deleted.
+- API request records: retained for 30 days from the date recorded and then deleted; only the most recent 200,000 records per organization are kept, and older records are deleted first. Error records are retained for 90 days and then deleted.
+- Activity records are retained for 90 days and then deleted daily. Activity records relating to payment, refund, order, extension, and subscription requests are retained for 5 years, the same as contract and payment records.
+- Build logs: Mac rental build logs are retained for 30 days after the build and then deleted. If total Mac rental build logs exceed 20GB, the oldest logs are deleted first, and logs for a single build are stored only up to 64MB. Legacy Linux runtime logs are retained for up to 90 days after the job ends and then deleted. Logs of macOS CI jobs are deleted when the job ends. Server operation logs are retained for 30 days.
+- Availability alert requests: follow the same criteria as account information.
+- We do not collect mobile phone numbers. For accounts that previously verified a number, we retain that number until the account is deleted and use it only for sending account recovery verification codes and for records verifying duplicate grants of benefits from before October 3, 2026. Account recovery verification codes are valid for 5 minutes and are stored as an HMAC instead of the original, and records for preventing excessive sending are automatically cleaned up after 2 days.
 
-## 3-1. 파기 방법
+## 3-1. Method of Destruction
 
-보관 기간이 지난 정보는 서버가 6시간마다 확인해 데이터베이스에서 해당 행이나 항목을 지우고, 로그 파일은 삭제합니다. 데이터베이스 백업은 14일 뒤 삭제하므로 지운 정보는 늦어도 14일 안에 백업에서도 사라집니다. 종이 문서로는 보관하지 않습니다.
+The server checks every 6 hours for information whose retention period has expired, removes the relevant rows or items from the database, and deletes log files. Database backups are deleted after 14 days, so removed information also disappears from backups within 14 days at the latest. We do not retain information in paper documents.
 
-## 4. 실행 환경 데이터
+## 4. Execution Environment Data
 
-대여 기간 동안 한 회원이 맥 한 대를 단독으로 사용합니다. 초기 설정의 캐시 유지 선택을 따르며 대여 종료 후 VM과 캐시는 삭제됩니다. 빌드 요청·실행 상태·로그는 서비스의 빌드 화면과 API에서 확인합니다. macOS 잡이 끝나면 작업 디렉터리의 코드, 시크릿, 산출물은 삭제합니다. 실행 중 로그와 끝난 뒤 남는 기록의 보관 기간은 위 "빌드 로그"와 "활동 기록" 항목을 따릅니다. GitHub Actions 로그는 GitHub의 정책을 따릅니다.
+During the rental period, one Member uses one Mac exclusively. The cache retention choice made in the initial setup is followed, and the VM and cache are deleted after the rental ends. Build requests, execution status, and logs can be viewed on the service's build screen and through the API. When a macOS job ends, the code, secrets, and artifacts in the working directory are deleted. The retention periods for logs during execution and records remaining after completion follow the "Build logs" and "Activity records" items above. GitHub Actions logs follow GitHub's policies.
 
-## 5. 제3자 제공과 위탁
+## 5. Provision to Third Parties and Outsourcing
 
-결제 처리를 위해 결제대행사(포트원, 토스페이먼츠)에 결제에 필요한 최소 정보를 위탁합니다. 이메일 발송을 위해 설정된 SMTP 서비스 또는 Resend에 이메일 주소와 메일 본문을 전송합니다. 이전에 인증한 번호로 계정 찾기를 요청한 경우에만 솔라피(SOLAPI)를 통해 카카오 알림톡으로 인증번호를 보내며 SMS는 발송하지 않습니다. 혜택·알림 및 광고성 정보 수신은 별도 선택 동의가 있는 경우에만 처리합니다. 그 외 법령에 근거한 경우(결제 분쟁 시 카드사·결제대행사 제출 포함)를 제외하고 제3자에게 제공하지 않습니다.
+For payment processing, we entrust the minimum information necessary for payment to the payment gateway (PortOne, Toss Payments). For sending emails, we transmit email addresses and email bodies to the configured SMTP service or Resend. Only when account recovery is requested with a previously verified number do we send the verification code via KakaoTalk AlimTalk through SOLAPI, and we do not send SMS. Receipt of benefits, alerts, and advertising information is processed only where there is separate optional consent. Except where based on law (including submission to card issuers and payment gateways in payment disputes), we do not provide information to third parties.
 
-## 6. AI 상담
+## 6. AI Support
 
-AI 상담을 이용하면 질문과 선택적으로 첨부한 스크린샷·텍스트 빌드 로그가 AI 답변 생성을 위해 모델 제공자로 전송됩니다. 일반 대화 내역은 서비스 DB에 별도로 보관하지 않으며 이 브라우저의 세션 저장소에서만 이어서 볼 수 있습니다. AI 상담으로 해결되지 않으면 play@xenoci.com으로 별도 이메일을 보내실 수 있습니다. 기존 상담 티켓은 새로 접수하지 않으며 이전에 접수된 기록만 보관합니다. 부정 이용이 감지되면 해당 요청의 일부와 IP·고객 ID가 보안 기록에 남습니다. 답변 평가 시에는 질문 일부(최대 300자), 평가 결과와 고객 ID·IP를 보관합니다. 첨부한 스크린샷과 텍스트 빌드 로그의 원본은 상담 티켓에 첨부·보관하지 않습니다.
+When you use AI support, your questions and any optionally attached screenshots and text build logs are transmitted to the model provider to generate AI responses. General conversation history is not separately stored in the service DB and can be continued only from this browser's session storage. If AI support does not resolve your issue, you may send a separate email to play@xenoci.com. Existing support tickets are no longer accepted, and only previously submitted records are retained. If fraudulent use is detected, part of the relevant request and the IP and customer ID remain in security records. When you rate a response, we retain part of the question (up to 300 characters), the rating result, and the customer ID and IP. The originals of attached screenshots and text build logs are not attached to or retained in support tickets.
 
-## 7. 이용자의 권리
+## 7. Rights of Users
 
-이용자는 언제든 자신의 개인정보 열람·정정·삭제를 요청할 수 있습니다. 이름·사업자 정보·SSH 공개키는 계정 설정에서 직접 수정·삭제할 수 있고, 계정 삭제는 아래 이메일로 요청하면 3영업일 내 처리합니다.
+Users may at any time request access to, correction of, or deletion of their personal information. Name, business information, and SSH public keys can be edited or deleted directly in account settings, and account deletion is processed within 3 business days upon request to the email below.
 
-## 8. 개인정보 보호책임자
+## 8. Chief Privacy Officer
 
-주현수 · [play@xenoci.com](mailto:play@xenoci.com)
+Hyunsoo Ju · [play@xenoci.com](mailto:play@xenoci.com)
 
-## 9. 시행일과 변경 공지
+## 9. Effective Date and Notice of Changes
 
-이 개인정보처리방침은 아래 시행일부터 적용합니다. 이번 변경에서는 2026-10-11 API 키 폐지와 로그인 토큰 및 CI 토큰의 해시 보관을 반영했습니다. [English](/about/privacy-policy/en) 번역본이 있으며, 내용이 다를 때는 한국어판을 따릅니다.
+This Privacy Policy applies from the effective date below. This change reflects the discontinuation of API keys on 2026-10-11 and the storage of login tokens and CI tokens as hashes. An [English](/about/privacy-policy) translation is available, and if the content differs, the Korean version prevails.
 
-개인정보처리방침 버전 privacy-2026-10-11c, 시행일 2026-10-11.
+Privacy Policy Version privacy-2026-10-11c, effective 2026-10-11.
 
-아이디어랩(IDEALAB) · 대표 주현수 · 사업자등록번호 412-06-98811 · 통신판매업 신고 면제(간이과세자) · 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)

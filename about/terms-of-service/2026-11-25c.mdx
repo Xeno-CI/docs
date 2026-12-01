@@ -1,131 +1,133 @@
 ---
-title: "이용약관 (2026-11-25c)"
+title: "Terms of Service (2026-11-25c)"
 ---
 
-이 약관은 아이디어랩(이하 회사)이 운영하는 XenoCI 러너 서비스(GitHub Actions 잡을 회사의 Mac mini M4에서 실행하는 서비스, 이하 서비스)를 쓰는 조건을 정합니다
+Archived version. This is an English translation of the Korean original kept for the record.
 
-## 제1조 (서비스)
+These Terms set out the conditions for using the XenoCI runner service operated by IDEALAB (the "Company"), a service that runs GitHub Actions jobs on the Company's Mac mini M4 machines (the "Service").
 
-① 회사는 잡마다 새 macOS 가상 머신(VM)을 만들어 회원이 보낸 잡을 실행하고, 잡이 끝나면 그 VM과 그 안의 코드, 시크릿, 파일을 지웁니다
+## Article 1 (Service)
 
-② Mac 하드웨어는 회사가 운영하고 회원에게 넘기지 않습니다, 회원에게는 빌드와 테스트 잡을 실행하는 서비스를 제공합니다
+① For each job, the Company creates a new macOS virtual machine (VM) and runs the job sent by the Member. When the job ends, the Company deletes that VM and the code, secrets, and files in it.
 
-## 제2조 (조직 계정)
+② The Company operates the Mac hardware and does not hand it over to the Member. The Member is provided with a service that runs build and test jobs.
 
-① 서비스는 GitHub 조직(Organization) 계정으로만 씁니다, 개인 GitHub 계정에는 XenoCI GitHub App을 설치할 수 없고 개인 계정에서 온 잡은 시작하지 않습니다
+## Article 2 (Organization Accounts)
 
-② 회원은 GitHub 계정으로 로그인하고, XenoCI GitHub App을 설치한 GitHub 조직이 콘솔의 조직이 됩니다
+① The Service is used only with GitHub Organization accounts. The XenoCI GitHub App cannot be installed on a personal GitHub account, and jobs from personal accounts are not started.
 
-③ 회원은 워크플로의 runs-on에 XenoCI 러너 라벨을 적어 잡을 보내고, 콘솔에서 조직의 잡 상태, 로그, 사용량, 잔액을 봅니다
+② The Member logs in with a GitHub account, and the GitHub organization on which the XenoCI GitHub App is installed becomes the organization in the console.
 
-## 제3조 (요금)
+③ The Member sends jobs by entering the XenoCI runner label in the runs-on field of a workflow, and views the organization's job status, logs, usage, and balance in the console.
 
-① 러너 요금은 서비스 가격 페이지(https://runner.xenoci.com/pricing)에 표시한 대로(부가세 포함)이고, 요금을 바꾸면 그 페이지에 미리 알리고 제11조에 따라 알립니다
+## Article 3 (Fees)
 
-② 차감 시간은 VM 준비가 끝나고 잡이 시작된 때부터 끝난 때까지이고, 시작한 분마다 1분으로 셉니다, 예를 들어 10초 실행한 잡은 1분, 1분 1초 실행한 잡은 2분입니다, 접수, 대기, VM 준비 시간은 차감하지 않습니다
+① Runner fees are as displayed on the Service pricing page (https://runner.xenoci.com/pricing) (VAT included). If the fees change, the Company will give advance notice on that page and give notice under Article 11.
 
-③ 회사 쪽 장애로 실패한 잡은 차감하지 않고, 이미 차감했으면 그 금액을 잔액으로 돌려드립니다
+② Charged time runs from when VM preparation is complete and the job starts until the job ends, and each started minute counts as 1 minute. For example, a job that runs for 10 seconds is 1 minute, and a job that runs for 1 minute 1 second is 2 minutes. Time spent in intake, queueing, and VM preparation is not charged.
 
-④ 월정액, 기본료, 최소 약정은 없습니다
+③ Jobs that fail due to a failure on the Company's side are not charged, and if a charge has already been made, that amount is returned to the balance.
 
-## 제4조 (선불 충전)
+④ There is no monthly fee, base fee, or minimum commitment.
 
-① 서비스는 조직이 미리 충전한 잔액으로만 씁니다, 회사는 자동 결제, 후불 결제, 카드 저장을 하지 않으며 회원이 충전하지 않으면 결제되는 금액은 없습니다
+## Article 4 (Prepaid Top-up)
 
-② 충전은 그 GitHub 조직의 소유자가 콘솔의 결제 화면에서 결제대행사의 결제창으로 합니다, 충전 단위와 한 번에 충전할 수 있는 금액은 가격 페이지에 표시한 대로이고 결제한 금액이 그대로 잔액이 됩니다
+① The Service is used only with a balance that the organization has topped up in advance. The Company does not use automatic payments, deferred payments, or stored cards, and no amount is paid unless the Member tops up.
 
-③ 계좌 이체(무통장 입금)로 충전하려면 고객센터로 문의해 주세요
+② Top-ups are made by the owner of the GitHub organization through the payment gateway's payment window on the payment screen in the console. The top-up units and the amount that can be topped up at one time are as displayed on the pricing page, and the amount paid becomes the balance as is.
 
-④ 충전 잔액은 결제한 때부터 1년 동안 쓸 수 있고 1년이 지나면 남은 잔액은 사라집니다, 충전 잔액은 서비스 이용에만 쓰는 선불 수단입니다, 제8조의 청약철회를 빼고는 환불하거나 현금으로 바꿀 수 없고, 다른 조직에 양도하거나 넘길 수 없습니다
+③ To top up by bank transfer (deposit without a bankbook), please contact Customer Support.
 
-⑤ 회사가 조직에 따로 드리는 체험 크레딧은 잔액과 같이 쓸 수 있고 드릴 때 정한 기간이 지나면 사라집니다, 체험 크레딧은 환불하거나 현금으로 바꾸지 않습니다
+④ The top-up balance can be used for 1 year from the time of payment, and any remaining balance expires after 1 year. The top-up balance is a prepaid means used only for using the Service. Except for withdrawal (of subscription) under Article 8, it cannot be refunded or exchanged for cash, and it cannot be assigned or transferred to another organization.
 
-⑥ 충전마다 결제대행사의 결제 영수증이 발급됩니다, 현금영수증이 필요하면 고객센터로 요청해 주세요
+⑤ Trial credits that the Company separately grants to an organization can be used together with the balance and expire when the period set at the time of granting ends. Trial credits are not refunded or exchanged for cash.
 
-## 제5조 (잔액이 없을 때와 실행 한도)
+⑥ A payment receipt from the payment gateway is issued for each top-up. If you need a cash receipt, please request one from Customer Support.
 
-① 잔액이 0이면 새 잡을 시작하지 않고 차감하지 않으며, GitHub 실행 화면에 충전 안내를 남깁니다, 충전하면 그다음 잡부터 바로 실행합니다
+## Article 5 (When There Is No Balance, and Execution Limits)
 
-② 실행 중인 잡은 잔액으로 다음 1분의 요금을 낼 수 없게 되면 멈추고, 그때까지 실행한 분만 차감합니다, 잔액이 0이 되면 메일로 알립니다
+① If the balance is 0, new jobs are not started and nothing is charged, and a top-up notice is left on the GitHub run screen. After a top-up, jobs run immediately starting with the next job.
 
-③ 충전한 금액을 많이 쓰면 조직의 소유자와 관리자에게 메일로 알립니다
+② A running job stops when the balance can no longer pay the fee for the next 1 minute, and only the minutes run up to that point are charged. When the balance reaches 0, notice is given by email.
 
-④ 잡 하나의 최대 실행 시간과 시작하지 못한 잡을 자동으로 취소하는 기준은 가격 페이지에 표시한 대로입니다, 최대 실행 시간에 닿아 멈춘 잡은 그때까지만 차감하고 시작하지 못해 취소한 잡은 차감하지 않습니다
+③ When a large portion of the topped-up amount has been used, the owners and administrators of the organization are notified by email.
 
-## 제6조 (캐시와 저장 공간)
+④ The maximum execution time of a single job and the criteria for automatically canceling a job that could not start are as displayed on the pricing page. A job stopped upon reaching the maximum execution time is charged only up to that point, and a job canceled because it could not start is not charged.
 
-① 회사는 조직의 캐시와 저장 공간(Actions 캐시, 빌드 캐시)을 별도 요금 없이 자동으로 관리합니다, 회원이 따로 켜거나 고를 것은 없습니다
+## Article 6 (Cache and Storage)
 
-② 보관하는 용량과 쓰지 않은 캐시를 지우는 기준은 가격 페이지에 표시한 대로이고, 용량을 넘으면 가장 오래 쓰지 않은 것부터 지웁니다
+① The Company automatically manages the organization's cache and storage (Actions cache, build cache) at no separate charge. The Member does not need to turn anything on or make any selection.
 
-③ 캐시는 장비 고장이나 저장 공간 정리로 비워질 수 있습니다, 지운 캐시는 되살릴 수 없고 다음 잡은 빈 캐시로 시작합니다
+② The capacity retained and the criteria for deleting unused cache are as displayed on the pricing page. If the capacity is exceeded, the items that have gone unused the longest are deleted first.
 
-④ 캐시에는 워크플로가 지정한 파일이 그대로 저장되므로, 회원은 비밀값(토큰, 키, 인증서)이나 다른 사람의 개인정보가 담긴 파일을 캐시에 넣지 않아야 합니다
+③ The cache may be emptied due to equipment failure or storage cleanup. Deleted cache cannot be restored, and the next job starts with an empty cache.
 
-## 제7조 (기록과 보관)
+④ Because files designated by the workflow are stored in the cache as is, the Member must not put files containing secret values (tokens, keys, certificates) or other people's personal information into the cache.
 
-① 회사는 잡마다 저장소와 커밋, 워크플로와 잡 이름, 시작과 종료 시각, 실행 시간, 차감 금액, 실행 로그를 기록합니다, 잡 VM은 잡이 끝나면 지웁니다, 빌드를 빠르게 하려고 저장소 체크아웃(Git 미러)과 의존성, 빌드 결과를 조직별 캐시에 보관하고 이 캐시는 조직 사이에 공유하지 않으며 보관과 삭제 기준은 제6조와 개인정보처리방침을 따릅니다, 회사의 잡 기록과 로그 저장소에는 소스코드를 따로 저장하지 않습니다(실행 로그에 찍힌 내용은 빼고)
+## Article 7 (Records and Retention)
 
-② 실행 로그 원문의 보관 기간은 개인정보처리방침을 따릅니다, 실패 요약과 잡 메타데이터(저장소, 워크플로, 잡 이름, 브랜치, 커밋, 시각, 결과)는 서비스를 이용하는 동안 보관하고 그 뒤의 보관과 파기는 개인정보처리방침을 따릅니다
+① For each job, the Company records the repository and commit, workflow and job name, start and end times, execution time, amount charged, and execution logs. Job VMs are deleted when the job ends. To speed up builds, repository checkouts (Git mirrors), dependencies, and build outputs are retained in a per-organization cache. This cache is not shared between organizations, and the criteria for its retention and deletion follow Article 6 and the Privacy Policy. The Company does not separately store source code in its job records and log storage (except content printed in execution logs).
 
-③ 결과물(아티팩트)의 보관 기간도 개인정보처리방침을 따르고, 지운 데이터는 복구할 수 없습니다
+② The retention period for raw execution logs follows the Privacy Policy. Failure summaries and job metadata (repository, workflow, job name, branch, commit, times, result) are retained while the Service is being used, and retention and destruction after that follow the Privacy Policy.
 
-④ 결제, 환불, 사용 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년 동안 보관합니다
+③ The retention period for outputs (artifacts) also follows the Privacy Policy, and deleted data cannot be recovered.
 
-⑤ 회원은 콘솔의 사용량 화면에서 이 기록을 보고 내려받을 수 있습니다, 차감에 이의가 있으면 고객센터로 알려 주세요, 회사는 위 기록으로 확인하고 회사 잘못으로 확인된 금액은 돌려드립니다
+④ Payment, refund, and usage records are retained for 5 years in accordance with the Act on the Consumer Protection in Electronic Commerce.
 
-⑥ 개인정보의 처리는 개인정보처리방침을 따릅니다
+⑤ The Member can view and download these records on the usage screen in the console. If you have an objection to a charge, please inform Customer Support. The Company will verify it using the above records and return any amount confirmed to be the Company's fault.
 
-## 제8조 (청약철회와 환불)
+⑥ The processing of personal information follows the Privacy Policy.
 
-① 결제일부터 7일 안이고 그 충전 건을 한 번도 쓰지 않았으면 이메일(play@xenoci.com)로 청약철회(환불)를 신청할 수 있고, 회사가 확인한 뒤 그 충전 건의 결제 금액 전액을 결제한 수단으로 취소합니다
+## Article 8 (Withdrawal of Subscription and Refunds)
 
-② 그 밖의 환불 조건과 절차는 환불 정책을 따릅니다
+① If it is within 7 days from the payment date and that top-up has never been used, you may apply for withdrawal (of subscription) (a refund) by email (play@xenoci.com). After the Company verifies it, the full payment amount of that top-up is canceled to the means used for payment.
 
-③ 회사의 장애, 표시나 광고와 다른 서비스, 법령에 따른 청약철회와 해제는 관계 법령에 따라 처리합니다
+② Other refund conditions and procedures follow the Refund Policy.
 
-## 제9조 (금지 행위와 이용 정지)
+③ Withdrawal (of subscription) and rescission due to a failure of the Company, a service that differs from what was displayed or advertised, or under the law are handled in accordance with the relevant laws.
 
-① 회원은 서비스를 빌드와 테스트에만 쓰고 다음 행위를 하지 않습니다, 다른 시스템에 대한 공격, 허락받지 않은 포트나 취약점 스캔, 암호화폐 채굴, VM을 원격 접속 환경이나 프록시로 쓰는 행위, 권한 없는 다른 사람의 데이터에 접근하는 행위
+## Article 9 (Prohibited Acts and Suspension of Use)
 
-② 빌드에 필요한 의존성 다운로드와 회원 본인의 서버에 대한 배포와 테스트는 허용합니다
+① The Member uses the Service only for builds and tests and does not engage in the following acts: attacks on other systems, unauthorized port or vulnerability scanning, cryptocurrency mining, using a VM as a remote access environment or proxy, and accessing other people's data without authorization.
 
-③ 금지 행위가 확인되면 회사는 해당 잡을 멈추고 조직의 이용을 정지할 수 있으며, 사유를 알리고 소명 기회를 드립니다
+② Downloading dependencies needed for builds, and deploying to and testing against the Member's own servers, are permitted.
 
-## 제10조 (서비스 이용 종료)
+③ If a prohibited act is confirmed, the Company may stop the relevant job and suspend the organization's use, and will give notice of the reason and an opportunity to explain.
 
-① 서비스를 그만 쓰려면 GitHub 조직의 소유자가 GitHub에서 XenoCI GitHub App을 삭제(uninstall)하면 됩니다, 회사는 회원의 GitHub 조직과 저장소를 삭제하거나 바꾸지 않습니다
+## Article 10 (Termination of Service Use)
 
-② 앱이 삭제되면 GitHub가 회사에 알리고, 그 조직의 새 잡은 시작하지 않습니다
+① To stop using the Service, the owner of the GitHub organization uninstalls the XenoCI GitHub App on GitHub. The Company does not delete or change the Member's GitHub organization or repositories.
 
-③ 남은 충전 잔액의 환불은 제8조와 환불 정책을 따릅니다
+② When the app is uninstalled, GitHub notifies the Company, and new jobs for that organization are not started.
 
-④ 앱을 삭제한 뒤 기록의 보관과 파기는 제7조와 개인정보처리방침을 따릅니다
+③ Refunds of any remaining top-up balance follow Article 8 and the Refund Policy.
 
-## 제11조 (약관의 변경)
+④ Retention and destruction of records after the app is uninstalled follow Article 7 and the Privacy Policy.
 
-① 회사가 약관을 바꾸면 시행일 7일 전까지 콘솔과 이메일로 알립니다, 회원에게 불리한 변경은 30일 전까지 알립니다
+## Article 11 (Changes to the Terms)
 
-② 변경에 동의하지 않는 회원은 이용을 멈추고 제8조에 따라 환불을 신청하거나 제10조에 따라 GitHub에서 XenoCI GitHub App을 삭제할 수 있습니다
+① If the Company changes these Terms, it will give notice through the console and by email at least 7 days before the effective date. Changes unfavorable to the Member will be notified at least 30 days in advance.
 
-## 제12조 (회사의 책임)
+② A Member who does not agree to a change may stop using the Service and apply for a refund under Article 8, or uninstall the XenoCI GitHub App on GitHub under Article 10.
 
-① 회사는 서비스를 안정적으로 운영하기 위해 노력하고, 회사의 장애로 실패한 잡은 차감하지 않습니다
+## Article 12 (Company Responsibility)
 
-② 회사는 회원의 고의나 과실로 생긴 손해에 대해서는 책임지지 않습니다
+① The Company makes efforts to operate the Service stably, and jobs that fail due to a failure of the Company are not charged.
 
-## 부칙
+② The Company is not responsible for damages caused by the Member's intent or negligence.
 
-① 이 약관은 2026년 11월 25일부터 시행합니다
+## Addenda
 
-## 시행일과 버전
+① These Terms take effect on November 25, 2026.
 
-버전 runner-terms-2026-11-25d, 시행일 2026-11-25
+## Effective date and version
 
-[지금 시행 중인 약관](/about/terms-of-service)
+Version runner-terms-2026-11-25d, effective 2026-11-25
 
-## 고객센터
+[Terms of Service currently in effect](/about/terms-of-service)
+
+## Customer Support
 
 [play@xenoci.com](mailto:play@xenoci.com)
 
-아이디어랩(IDEALAB) · 대표 주현수 · 사업자등록번호 412-06-98811 · 통신판매업 신고 면제(간이과세자) · 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
