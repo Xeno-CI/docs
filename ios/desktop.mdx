@@ -1,0 +1,94 @@
+---
+title: Mac desktop
+description: See and use the desktop of a Mac session in your browser, and drive it from the command line or an agent.
+icon: "desktop"
+sidebarTitle: "Mac desktop"
+---
+
+A Mac session (`box start`) is a whole Mac. Besides `box exec` and `box ssh`, you can see its screen and use its
+keyboard and mouse:
+
+- `box desktop` opens the session's desktop in your browser.
+- `box input` clicks, types and presses keys on it.
+- `box screenshot --mac` saves a picture of its screen.
+
+Agents get the same through the MCP tools `mac_screenshot` and `mac_input`.
+
+Everything goes through box over HTTPS. Nothing on your side or on the Mac opens a port, and links never show the Mac's
+address.
+
+## Open the desktop in your browser
+
+```sh
+box desktop            # the last session
+box desktop bj_123abc  # a named session
+```
+
+box prints a link and opens it. In the browser:
+
+- Click, double-click, right-click and drag on the picture.
+- Scroll with the mouse wheel or trackpad.
+- Click the picture once, then type. Shortcuts such as `cmd+s` go to the Mac. Your browser keeps the few it never
+  hands to a page (`cmd+w`, `cmd+t`, `cmd+q`).
+- Use the text box under the picture to send a longer piece of text at once.
+
+The link needs no sign-in, so treat it like a password. It stops working after `--minutes` (default 60, at most 1440)
+or when the session ends, whichever comes first.
+
+| Option | What it does |
+| --- | --- |
+| `--view-only` | The link shows the screen only. Clicks and typing from it are refused. |
+| `--minutes N` | How long the link works, 1 to 1440 minutes. |
+| `--no-open` | Print the link without opening a browser. |
+
+The picture updates a few times a second while someone has the page open. The Mac stops sending when nobody watches.
+
+## Drive the desktop from the command line
+
+Positions are pixels of the picture `box screenshot --mac` saves. The top left corner is `0 0`.
+
+```sh
+box screenshot --mac                 # saves .box/out/<session>/mac-screen.png
+box screenshot --mac shot.png        # or a file you name
+box screenshot --mac --session bj_123abc
+
+box input click 640 400
+box input click 640 400 --double
+box input click 640 400 --right
+box input move 100 100
+box input drag 100 100 600 400
+box input scroll 5                   # down 5 steps; negative scrolls up
+box input scroll -3 640 400          # at a position
+box input type "hello world"
+box input key cmd+s
+box input key cmd+shift+4
+box input key return
+```
+
+To name a session, put its id first: `box input bj_123abc key cmd+tab`. Otherwise box uses your last session.
+
+Modifiers for `key` are `cmd`, `ctrl`, `option` (or `alt`) and `shift`. Named keys are `return`, `tab`, `space`,
+`escape`, `delete` (backspace), `forwarddelete`, `up`, `down`, `left`, `right`, `home`, `end`, `pageup`, `pagedown`
+and `f1` to `f12`. Any letter, digit or sign works as well.
+
+`box input` returns once the input is queued. The Mac runs inputs in the order you send them. Take another
+screenshot to see the result.
+
+## Agents (MCP)
+
+`mac_screenshot` returns the session's screen as a PNG. `mac_input` takes `action` (`click`, `move`, `drag`, `scroll`,
+`type`, `key`) and the same values as `box input`: `x`, `y`, `button`, `count`, `from`, `to`, `dy`, `text`, `keys`.
+Both take an optional `session`; without one they use the last session.
+
+A typical loop: take a screenshot, find the point to click in it, send the input, then take another screenshot.
+
+## Good to know
+
+- Only Mac sessions have a desktop. Build, test and run jobs do not; for an app running on a simulator, use
+  `box share` and the simulator tools.
+- Only your account can make a link or send input to your session.
+- macOS Screen Sharing is switched on inside the session's Mac when you first use any of these, for the session user
+  only. It signs in with the session password, the same one `box ssh --show-password` shows.
+- Typing outside plain ASCII (accented letters, Korean, emoji) goes through as Unicode keys. Most apps take it. If an
+  app does not, paste the text instead: put it in the clipboard with
+  `box ssh -- 'printf %s "text" | pbcopy'`, then send `box input key cmd+v`.

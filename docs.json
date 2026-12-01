@@ -56,7 +56,9 @@
             "group": "Mac sessions",
             "pages": [
               "ios/sessions",
-              "ios/ssh"
+              "ios/sync",
+              "ios/ssh",
+              "ios/desktop"
             ]
           },
           {

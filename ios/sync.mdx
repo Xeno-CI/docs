@@ -1,0 +1,90 @@
+---
+title: Sync and pull
+description: Send your local changes into an open Mac session, and bring files from the Mac back to your computer.
+icon: "arrows-rotate"
+sidebarTitle: "Sync and pull"
+---
+
+A Mac session (`box start`) gets your folder once, when it opens. While you keep working locally, `box sync` sends the files you changed into the session, and `box pull` copies files the Mac made, such as build output or logs, back to your computer. Both work the same on macOS, Linux and Windows, and neither needs rsync, tar or ssh on your computer.
+
+## Send your changes
+
+```bash
+box start
+# edit files locally
+box sync
+box exec xcodebuild -scheme App build
+```
+
+`box sync` looks at the folder the same way `box build` does, uploads only the files whose content changed, and waits until the Mac has written them into the session folder. It then prints what happened:
+
+```text
+box: synced into bj_...: 3 written, 0 removed, 3 uploaded
+```
+
+By default it syncs into the folder's open session. To pick another one, pass `--session <id>` (see `box status`).
+
+### Keep syncing while you work
+
+```bash
+box sync --watch
+```
+
+With `--watch`, box looks at the folder every second and syncs again once it has stayed unchanged for a second, so a save that touches several files goes over as one sync. Stop it with Ctrl+C.
+
+### Removing files
+
+By default `box sync` never removes anything on the Mac. With `--delete`, a file that an earlier sync of this session sent (or that the session started with) and that is no longer in your folder is removed on the Mac too. Files the Mac made itself, such as build products, are never removed, because box never sent them.
+
+### Files changed on the Mac
+
+If a command in the session changed a file after box last sent it, `box sync` leaves the Mac's version in place and names it:
+
+```text
+box: changed on the Mac, not overwritten: Sources/App/Generated.swift; use --force or box pull
+```
+
+To keep the Mac's version, copy it back with `box pull`. To replace it with yours, run `box sync --force`. The same check applies to `--delete`: a file changed on the Mac is not removed unless you pass `--force`.
+
+## What is never sent
+
+Every upload (`box sync`, `box build`, `box test`, `box start` and the other job commands) skips:
+
+- files matched by `.gitignore` and `.boxignore`
+- secret files: `.env` and `.env.*` (except `.env.example`, `.env.sample` and `.env.template`), `*.p8`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, SSH private keys (`id_rsa`, `id_ed25519`, `id_ecdsa`, `id_dsa`; their `.pub` files are sent), `.netrc`, and `*.pem` or `*.key` files that contain a private key
+
+The CLI prints each secret file it held back, by name only:
+
+```text
+box: secret, not sent: .env.local
+```
+
+`box build --dry-run` shows the full list of files that would be sent and the secrets that would be held back, without uploading anything.
+
+To send a file that one of these rules skips, add a `!` line for it to `.boxignore`, for example:
+
+```text
+# .boxignore
+!Config/test-signing.p12
+```
+
+A `!` line in `.boxignore` is an explicit opt-in and also overrides the secret rules for that path. Put real signing keys and API secrets into the job through its own options instead, for example `box ship` with your App Store Connect key.
+
+## Bring files back
+
+```bash
+box pull --from build/out --to ./from-mac
+```
+
+`--from` is a file or folder inside the session folder on the Mac, written with forward slashes (`build/out`, `Logs/run.txt`). box copies it into the local folder given by `--to` (the current folder by default), keeping its own name: the example above makes `./from-mac/out/`.
+
+The Mac only reads paths inside the session folder. A path that goes outside it, directly or through a symbolic link, is refused. Symbolic links inside the copied folder come back as links on macOS and Linux and are skipped on Windows.
+
+## Which commands take which options
+
+| Command | Options |
+| --- | --- |
+| `box sync [path]` | `--session <id>`, `--watch`, `--delete`, `--force`, `--project <name>`, `--json` |
+| `box pull --from <mac path>` | `--to <local folder>`, `--path <project folder>`, `--session <id>`, `--project <name>`, `--json` |
+
+Both commands work only on a Mac session of your own account. A job that is not a session, or a session that has ended, is refused.
