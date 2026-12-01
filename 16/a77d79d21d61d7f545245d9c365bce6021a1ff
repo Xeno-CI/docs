@@ -1,0 +1,14 @@
+setup.mdx
+  h_e90f0321dd544b 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "16a77d79d21d61d7f545245d9c365bce6021a1ff",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
