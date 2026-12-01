@@ -184,6 +184,30 @@ Run one shell command in the project folder on the Mac (or the Android machine).
 
 Empty this project’s workspace on the selected platform (build cache and source copy). Nothing is removed without `--yes`
 
+## App Store
+
+See [App Store](/ios/app-store). Each stops with exit 5 at a step only a person can take at Apple.
+
+### `box apple connect --key-id ID --issuer-id ID --key-file AuthKey_ID.p8`
+
+Check an App Store Connect team key at Apple and keep it sealed with your account key. `box apple` shows the key id and issuer, `box apple disconnect` removes it
+
+### `box sign`
+
+Register the bundle ids, make a distribution certificate when the team has none box can use, make App Store profiles and write `.box/signing/` (xcconfig, exportOptions.plist, profiles, .p12). `--team ID` when the project sets none
+
+### `box testflight [IPA]`
+
+Upload to App Store Connect and put the build on TestFlight for internal testers. `--notes TEXT`, `--encryption yes|no` (your answer to Apple's export compliance question), `--upload ID` to follow an earlier upload
+
+### `box review-lint`
+
+Check the App Store version the way App Review does: metadata, screenshot sizes, encryption answer, build, review contact
+
+### `box publish`
+
+Stage the version with the newest processed build and list what blocks review. `--confirm` submits it for App Review, only after the person approved
+
 ## Drive the running app
 
 ### `box ui describe`

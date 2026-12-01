@@ -60,6 +60,12 @@
               "ios/debug",
               "ios/web"
             ]
+          },
+          {
+            "group": "Ship",
+            "pages": [
+              "ios/app-store"
+            ]
           }
         ]
       },
