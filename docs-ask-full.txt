@@ -1542,6 +1542,23 @@ Set up XenoCI Box with https://docs.xenoci.com/setup
 - Agent setup in your browser, or curl https://docs.xenoci.com/setup.md for the markdown
 - llms.txt, the short index of these docs for agents
 
+## One file for agents (/agents/runbook#one-file-for-agents)
+
+xenoci.com/llms.txt is the whole flow in one plain text file, for an agent that is given only that address
+
+```
+curl -fsSL https://xenoci.com/llms.txt
+```
+
+1. Install: curl -fsSL https://xenoci.com/install.sh | sh, or irm https://xenoci.com/install.ps1 | iex on Windows
+2. Sign in: box login --no-browser prints a link for you, then box login --no-browser --wait returns once you press Continue with GitHub
+3. Connect: box setup
+4. Build, test and screenshot: box build, box test, box screenshot, with results in .box/out/<job>/
+5. A live app session: box run, box ui, box stop
+6. Price and balance: box status, box balance, box usage
+7. When the balance runs out, the agent asks you once, gives you the link from box topup --print and waits with box topup --wait. It never pays by itself
+8. Each exit code and error message, and what the agent does next
+
 ## What it covers (/agents/runbook#what-it-covers)
 
 1. Install the CLI, or use it through npx
