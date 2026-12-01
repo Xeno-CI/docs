@@ -2,140 +2,112 @@
 title: "Terms of Service"
 ---
 
-These Terms set out the conditions for using the XenoCI Runner service operated by IDEALAB (the "Company") (a service that runs GitHub Actions jobs on the Company's Mac mini M4 machines, the "Service"). They also set out the conditions for the top-up and refund of XenoCI Credits.
+These Terms set out the conditions for using XenoCI Box, run by IDEALAB (the "Company"): box.xenoci.com and the `box` command line tool, which run your app's build, test, screenshot and debug jobs on Macs the Company operates (the "Service"). They also set out the conditions for topping up and refunding XenoCI Credits. The [box Terms of Service](/about/box-terms) give the details of jobs, prices and AI features, and apply together with these Terms.
 
 ## Article 1 (Service)
 
-① For each job, the Company creates a new macOS virtual machine (VM) and runs the job sent by the Member. When the job ends, the Company deletes that VM and the code, secrets, and files in it.
+① The Service runs each job you send in its own macOS virtual machine (VM) and returns the log, test results and outputs. When the job ends, the Company deletes that VM.
 
-② The Company operates the Mac hardware and does not hand it over to the Member. The Member is provided with a service that runs build and test jobs.
+② The Company operates the Mac hardware and does not hand it over to you. You are provided with a service that runs build and test jobs.
 
-## Article 2 (Organization Accounts)
+## Article 2 (Account)
 
-① The Service is used only with GitHub Organization accounts. The XenoCI GitHub App cannot be installed on a personal GitHub account, and jobs from personal accounts are not started.
+① You sign in to the Service with your personal GitHub account. Organization accounts are not accepted.
 
-② The Member logs in with a GitHub account, and the GitHub Organization on which the XenoCI GitHub App is installed becomes the organization in the console.
-
-③ The Member sends jobs by entering the XenoCI runner label in runs-on of the workflow, and views the organization's job status, logs, usage, and balance in the console.
+② One person may have one account. Everything run with your box token is charged to your account.
 
 ## Article 3 (Fees)
 
-① Runner fees are as displayed on the Service pricing page (https://runner.xenoci.com/pricing) (VAT included). If the fees change, the Company will give advance notice on that page and give notice under Article 11.
+① Fees are as shown on the [pricing page](/reference/pricing) (VAT included). If the fees change, the Company gives notice on that page and under Article 10.
 
-② Charged time runs from when VM preparation is complete and the job starts until the job ends, and each started minute counts as 1 minute. For example, a job that runs for 10 seconds counts as 1 minute, and a job that runs for 1 minute and 1 second counts as 2 minutes. Time spent on intake, queuing, and VM preparation is not charged.
+② Charged time runs from when the job starts on the Mac until it ends, and each started minute counts as 1 minute. Upload, queue time and Mac start are not charged.
 
-③ Jobs that fail due to a failure on the Company's side are not charged, and if a charge has already been deducted, that amount is returned to the balance.
+③ Jobs that fail because of a problem on the Company's side are not charged, and if a charge was already deducted, that amount is returned to the balance.
 
-④ There are no monthly fees, base fees, or minimum commitments.
+④ There are no monthly fees, base fees or minimum commitments.
 
 ## Article 4 (XenoCI Credits and Prepaid Top-up)
 
-① The Service is used only with XenoCI Credits topped up in advance (the "credits"). Credits are denominated in US dollars (USD) and are used only in the Company's services (runner, review, box, and so on). They cannot be transferred to another person or exchanged for cash. Credits are not refundable after payment (Article 8).
+① The Service is used only with XenoCI Credits topped up in advance (the "credits"). Credits are in US dollars (USD), are used only in the Company's services, and cannot be transferred to another person or exchanged for cash. Credits are credited to your account immediately on payment and are not refundable after payment (Article 7).
 
-② Top-ups are made by the owner of the GitHub Organization through the payment gateway's payment window on the console's billing screen. The Member pays the amount of credits being topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same regardless of the payment method, and the Company charges no other fees.
+② You top up through the payment gateway's payment window on box.xenoci.com. You pay the amount of credits topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same for every payment method, and the Company charges no other fees.
 
-③ For domestic cards and simple payment (Toss Payments), the payment amount is converted into Korean won at the Export-Import Bank of Korea base exchange rate applicable at the time of payment (as published on the business day immediately before the payment date) (rounded to the nearest won) and paid in Korean won. PayPal payments are made in dollars. The Company offers prepaid top-ups only and does not store cards or make automatic or deferred payments. If the Member does not top up, no amount is charged.
+③ For Korean cards and simple payment (Toss Payments), the payment amount is converted into Korean won at the Export-Import Bank of Korea base exchange rate (published on the business day before the payment date, rounded to the nearest won) and paid in Korean won. PayPal payments are made in dollars. The Company offers prepaid top-ups only and does not store cards or make automatic or deferred payments. If you do not top up, nothing is charged.
 
-④ Top-ups can be made in amounts of $5 or more, in units of 1 dollar. The total credits held by one account, including starter credits, must not exceed $300, and a single domestic card payment must not exceed KRW 500,000.
+④ A top-up is at least $5, in steps of $1. The total credits held by one account, including starter credits, must not exceed $300, and a single Korean card payment must not exceed KRW 500,000.
 
-⑤ Topped-up credits can be used for 1 year from the payment date, and the Company will notify the Member by email 30 days before expiry. Credits whose validity period has passed expire and are not reimbursed.
+⑤ Topped-up credits can be used for 1 year from the payment date, and the Company notifies you by email 30 days before they expire. Credits past their validity period expire and are not paid back.
 
-⑥ Starter credits and free credits separately granted by the Company as part of promotions or compensation can be used together with topped-up credits and expire when the period set at the time of grant has passed. Free credits are not refunded or reimbursed and are not exchanged for cash.
+⑥ Starter credits and free credits the Company gives separately for promotions or compensation can be used together with topped-up credits and expire when the period set at the time of grant has passed. Free credits are not refunded, paid back or exchanged for cash.
 
-⑦ A payment receipt from the payment gateway is issued for each top-up. If you need a cash receipt, please request it from Customer Support.
+⑦ A payment receipt from the payment gateway is issued for each top-up. If you need a cash receipt, ask Customer Support.
 
-## Article 5 (Zero Balance and Execution Limits)
+## Article 5 (Zero Balance)
 
-① If the balance is 0, no new jobs are started and no charges are deducted, and a top-up notice is left on the GitHub run screen. Once a top-up is made, execution resumes immediately from the next job.
+① If the balance is 0, no new job starts and nothing is charged. Once you top up, the next job runs.
 
-② A running job stops when the balance can no longer pay the fee for the next 1 minute, and only the minutes run up to that point are charged. When the balance reaches 0, the Company will notify the Member by email.
+② A running job stops when the balance can no longer pay for the next minute, and only the minutes it ran are charged.
 
-③ When a large portion of the topped-up amount has been used, the Company will notify the organization's owners and administrators by email.
+## Article 6 (Records and Retention)
 
-④ The maximum execution time for a single job and the criteria for automatically canceling jobs that could not start are as displayed on the pricing page. A job that stops upon reaching the maximum execution time is charged only up to that point, and a job canceled because it could not start is not charged.
+① For each job, the Company records the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs. Their retention follows the [Privacy Policy](/about/privacy-policy).
 
-## Article 6 (Cache and Storage)
+② Payment and contract records required by Article 6 of the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce are kept for the period the law sets.
 
-① The Company automatically manages the organization's cache and storage (Actions cache, build cache) at no additional charge. The Member does not need to turn anything on or make any selection.
+③ If you object to a charge, tell Customer Support. The Company checks it against the records above and returns any amount confirmed to be the Company's fault.
 
-② The storage capacity and the criteria for deleting unused cache are as displayed on the pricing page. If the capacity is exceeded, the least recently used items are deleted first.
+④ Personal information is processed under the [Privacy Policy](/about/privacy-policy).
 
-③ The cache may be cleared due to equipment failure or storage cleanup. Deleted cache cannot be restored, and the next job starts with an empty cache.
+## Article 7 (Refunds)
 
-④ Because files specified by the workflow are stored in the cache as they are, the Member must not place in the cache any files containing secrets (tokens, keys, certificates) or other people's personal information.
+① Credit payment notice: credits are credited to your account immediately on payment and can be used right away, so they are not refundable after payment. If you have questions before paying, contact Customer Support (play@xenoci.com).
 
-## Article 7 (Records and Retention)
+② Credits are digital content credited to your account at the moment of payment. Refund questions go to Customer Support (play@xenoci.com). The [Refund Policy](/about/refund-policy) gives the details.
 
-① For each job, the Company records the repository and commit, workflow and job name, start and end times, execution time, amount charged, and execution logs. Job VMs are deleted when the job ends. To speed up builds, the repository checkout (Git mirror), dependencies, and build outputs are retained in a per-organization cache. This cache is not shared between organizations, and its retention and deletion criteria follow Article 6 and the Privacy Policy. The Company's job record and log storage does not separately store source code (except for content printed in the execution logs).
+## Article 8 (Prohibited Acts and Suspension)
 
-② The retention period for raw execution logs follows the Privacy Policy. Failure summaries and job metadata (repository, workflow, job name, branch, commit, time, result) are retained while the Service is in use, and their retention and destruction thereafter follow the Privacy Policy.
+① You use the Service only to build, test and run apps, and do not: attack or scan other systems, mine cryptocurrency, use the VM as a remote access environment or proxy, or access other people's data without permission.
 
-③ The retention period for outputs (artifacts) also follows the Privacy Policy, and deleted data cannot be recovered.
+② Downloading dependencies needed for builds, and deploying to and testing your own servers, are allowed.
 
-④ Payment and contract records specified in Article 6 of the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce are retained for the period prescribed by law.
+③ If a prohibited act is confirmed, the Company may stop the job and suspend the account, tell you the reason, and give you a chance to explain.
 
-⑤ The Member can view and download these records on the console's usage screen. If you have an objection to a charge, please notify Customer Support. The Company will verify it using the above records and will return any amount confirmed to be the Company's fault.
+## Article 9 (Ending Use)
 
-⑥ The processing of personal information follows the Privacy Policy.
+① You can stop using the Service at any time. To have your account and records deleted, email play@xenoci.com.
 
-## Article 8 (Refunds)
+② Remaining credits are not refunded (Article 7).
 
-① ※ Notice regarding credit payments: Credits are a product that is credited to the account immediately upon payment and can be used right away, so they are not refundable after payment. If you have any questions before payment, please contact Customer Support (play@xenoci.com).
+## Article 10 (Changes to These Terms)
 
-② Credits are digital content that is credited to the account at the same time as payment and can be used right away. Therefore, they are not refundable after payment. Please send any questions before payment or any other refund inquiries to Customer Support (play@xenoci.com).
+① If the Company changes these Terms, it gives notice on this site and by email at least 7 days before the effective date, and at least 30 days before for a change that is worse for you.
 
-## Article 9 (Prohibited Acts and Suspension of Use)
+② If you do not agree to a change, you can stop using the Service under Article 9.
 
-① The Member uses the Service only for builds and tests and does not engage in the following acts: attacks on other systems, unauthorized port or vulnerability scanning, cryptocurrency mining, using the VM as a remote access environment or proxy, and accessing other people's data without authorization.
+## Article 11 (Company's Responsibility)
 
-② Downloading dependencies needed for builds, and deployment to and testing of the Member's own servers, are permitted.
+① The Company works to keep the Service running reliably, and jobs that fail because of the Company are not charged.
 
-③ If a prohibited act is confirmed, the Company may stop the relevant job and suspend the organization's use, and will notify the Member of the reason and provide an opportunity to explain.
+② The Company is not responsible for damage caused by your intent or negligence.
 
-## Article 10 (Termination of Service Use)
+## Article 12 (Disputes and Inquiries)
 
-① To stop using the Service, the owner of the GitHub Organization uninstalls the XenoCI GitHub App on GitHub. The Company does not delete or change the Member's GitHub Organization or repositories.
-
-② When the app is uninstalled, GitHub notifies the Company, and new jobs for that organization are not started.
-
-③ Remaining credits are not refunded (Article 8).
-
-④ The retention and destruction of records after the app is uninstalled follow Article 7 and the Privacy Policy.
-
-## Article 11 (Amendment of the Terms)
-
-① If the Company amends these Terms, it will give notice through the console and by email at least 7 days before the effective date. Changes unfavorable to the Member will be notified at least 30 days in advance.
-
-② A Member who does not agree to the change may stop using the Service and request a refund under Article 8, or uninstall the XenoCI GitHub App on GitHub under Article 10.
-
-## Article 12 (Company's Responsibility)
-
-① The Company makes efforts to operate the Service stably, and jobs that fail due to the Company's failure are not charged.
-
-② The Company is not responsible for damages caused by the Member's intent or negligence.
-
-## Article 13 (Dispute Resolution and Inquiries)
-
-① Inquiries, complaints, and disputes regarding the Service and payments are received by email (play@xenoci.com) or telephone (010-5954-9915), and the Company will respond within 3 business days from the date of receipt.
+① Contact play@xenoci.com about the Service, payments, complaints or disputes; we reply by email within 3 business days.
 
 ## Addenda
 
 ① These Terms take effect on December 1, 2026.
 
-② The XenoCI Credits changes of November 27, 2026 (Article 4, Article 8, Article 10 Paragraph 3, Article 13, Refund Policy) take effect upon promulgation without the advance notice under Article 11, as there are currently no customers using the Service.
+② The XenoCI Credits changes of November 27, 2026 took effect on publication without the advance notice under Article 10, as there were no customers using the Service.
 
-③ The refund changes of December 1, 2026 (Article 4 Paragraphs 1 and 5, Article 7 Paragraph 4, Article 8, Article 10 Paragraph 3, Refund Policy) take effect upon posting.
+③ The refund changes of December 1, 2026 took effect on posting.
 
 ## Effective date and version
 
-Version runner-terms-2026-12-01b, effective 2026-12-01
-
-[Terms version effective 2026-11-27 (before the refund clause amendment)](/about/terms-of-service/2026-11-27b)
-
-[Terms version effective 2026-11-25 (before the dollar credit amendment)](/about/terms-of-service/2026-11-25c)
+Version xenoci-terms-2026-12-01c, effective 2026-12-01
 
 ## Customer Support
 
 [play@xenoci.com](mailto:play@xenoci.com)
 
-IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza) · [010-5954-9915](tel:010-5954-9915) · [play@xenoci.com](mailto:play@xenoci.com)
+IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Exempt from mail-order business registration (simplified taxpayer) · Unit 203, 1 Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)

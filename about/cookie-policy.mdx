@@ -2,22 +2,12 @@
 title: "Cookies"
 ---
 
-Last updated: October 21, 2026
+Last updated: December 1, 2026
 
 | Name | Location | Purpose |
 |---|---|---|
-| `xci_console` | Cookie (first-party, HttpOnly) | Console login session, 14 days, deleted upon logout |
-| `xci_signup` | Cookie (first-party, HttpOnly) | State during initial sign-up, 30 minutes, deleted when sign-up is completed |
-| `xci_oauth_bind_github` | Cookie (first-party, HttpOnly) | Short-lived state value for the console GitHub login process, 10 minutes, deleted when login is completed |
-| `xci_gh_install` | Cookie (first-party, HttpOnly) | Signed value that remembers the user who started installing the XenoCI app on a GitHub organization from the console until the installation is finished, 1 hour, deleted when the installation is completed, and expires after 1 hour if the installation is not completed |
-| `xci_pg_review_bind` | Cookie (first-party, HttpOnly) | Value that binds the test login used for payment gateway review to this browser, set when the console login screen is opened, 1 year |
-| `xeno_lang` | Cookie (first-party) | Language selection, 1 year, the public site determines the language by its URL and does not change the language based on this cookie |
-| `xenoci.console.ws.<org>, xenoci.console.rail, xenoci.console.groups, xenoci.console.usage.banner` | localStorage | The workspace last selected in the console, sidebar collapse and menu group expansion, dismissal of the usage notice, these are display preference settings and not cookies |
-| `box_live` | Cookie (box.xenoci.com first-party, HttpOnly) | Value that allows the live view of a box job to be viewed only for that job, 1 day |
-| `box-theme` | localStorage (box.xenoci.com) | Selection of light or dark display on the box site, this is a display preference setting and not a cookie |
-| `xenoci.console.next, xenoci.console.invite` | sessionStorage | The address to return to after login, and the invitation value when arriving via an invitation link, removed when the tab is closed |
-| `xeno_sess` | Cookie (first-party, HttpOnly) | Login session for former Mac rental customers, 14 days, the current console login does not use this cookie, because a legacy login path remains on the server, it is set when logging in through that path and deleted upon logout |
-| `__Host-xeno_oauth_<provider>, xeno_last_login_provider` | Cookie (first-party) | OAuth state value for the legacy login path (10 minutes, HttpOnly) and the last login method used (14 days), the former names \_\_Secure-xeno\_oauth\_&lt;provider&gt; and xeno\_signup are deleted if they remain |
-| `gs_sidebar, xeno_last_project` | Cookie (first-party) | Sidebar collapse and last project in the legacy interface, 1 year |
-| `xeno.ci.org, xeno.ci.logts, xeno.ci.log-wrap, xeno.global.sidebar.v2, xeno.project-sidebar.v1:<account>, xeno.lastLoginProvider` | localStorage | Last organization, log timestamp display and line wrapping, sidebar state, and last login method in the legacy interface, these are display preference settings and not cookies |
-| `xeno.lastLoginAttempt, xeno.phoneFindNumber` | sessionStorage | The login method selected on the legacy login screen, and the phone number passed to the account recovery screen, removed when the tab is closed |
+| `box_live` | Cookie (box.xenoci.com first-party, HttpOnly) | Lets the live view of a box job be opened only for that job, 1 day |
+| `box_login_state` | Cookie (box.xenoci.com first-party, HttpOnly) | Short-lived state value during GitHub sign-in on box.xenoci.com, 15 minutes, deleted when sign-in finishes |
+| `box-theme` | localStorage (box.xenoci.com) | Light or dark display on the box site; a display preference and not a cookie |
+
+We use no advertising or visitor analytics tools.

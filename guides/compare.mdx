@@ -1,6 +1,6 @@
 ---
-title: "box vs GitHub Actions macOS runners vs Expo Build vs hosted Macs"
-description: "Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub-hosted macOS runners, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page."
+title: "box vs GitHub Actions macOS vs Expo Build vs hosted Macs"
+description: "Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub Actions macOS machines, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page."
 icon: "scale-balanced"
 sidebarTitle: "Compare options"
 ---
@@ -9,12 +9,12 @@ sidebarTitle: "Compare options"
 
 A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simulator, so the build and the tests have to run on a Mac somewhere. These are the common ways to do that and how each one bills, as each provider states it.
 
-| | XenoCI Box | GitHub-hosted macOS runner | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
+| | XenoCI Box | GitHub Actions macOS machine | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
 |---|---|---|---|---|
 | What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac (iOS) or a Linux emulator (Android); results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
 | How it bills | Per started minute of build and test time: $0.05 iOS, $0.02 Android, prepaid | Per minute, rounded up to the whole minute: $0.062 for macOS 3-core or 4-core (M1 or Intel) | Per build after included credit: iOS $2 medium worker, $4 large worker | MacStadium: monthly or annual subscription. AWS EC2 Mac: per second with a 24-hour minimum allocation period |
 | Starts from your agent | Yes, one CLI and an MCP server for Claude Code, Codex and Cursor | Through a pushed workflow | Through the eas CLI | You connect to the machine and set it up |
-| Source | [Pricing](/reference/pricing) | [GitHub docs](https://docs.github.com/en/billing/reference/actions-runner-pricing) | [Expo usage-based pricing](https://docs.expo.dev/billing/usage-based-pricing/), [expo.dev/pricing](https://expo.dev/pricing) | [macstadium.com/pricing](https://www.macstadium.com/pricing), [aws.amazon.com/ec2/instance-types/mac](https://aws.amazon.com/ec2/instance-types/mac/) |
+| Source | [Pricing](/reference/pricing) | [GitHub docs](https://docs.github.com/billing/managing-billing-for-github-actions) | [Expo usage-based pricing](https://docs.expo.dev/billing/usage-based-pricing/), [expo.dev/pricing](https://expo.dev/pricing) | [macstadium.com/pricing](https://www.macstadium.com/pricing), [aws.amazon.com/ec2/instance-types/mac](https://aws.amazon.com/ec2/instance-types/mac/) |
 
 ## XenoCI Box
 
@@ -22,13 +22,13 @@ A coding agent on Linux, WSL or a cloud sandbox cannot run Xcode or the iOS simu
 
 box runs your build and tests on a real Mac and returns the log, the test result with file and line, and screenshots into the same agent session. It is prepaid: $0.05 per started minute of build and test time on iOS and $0.02 on Android. Upload, queue time and machine start are not billed. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See [Pricing](/reference/pricing).
 
-## GitHub-hosted macOS runners
+## GitHub Actions macOS machines
 
-{/* source: https://docs.github.com/en/billing/reference/actions-runner-pricing fetched 2026-11-30 */}
+{/* source: https://docs.github.com/billing/managing-billing-for-github-actions fetched 2026-11-30 */}
 
-GitHub lists $0.062 per minute for a macOS 3-core or 4-core (M1 or Intel) runner, $0.077 for macOS 12-core and $0.102 for macOS 5-core (M2 Pro), against $0.006 for Linux 2-core (x64). GitHub rounds each job up to the nearest whole minute. Source: [Actions runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing).
+GitHub lists $0.062 per minute for macOS 3-core or 4-core (M1 or Intel), $0.077 for macOS 12-core and $0.102 for macOS 5-core (M2 Pro), against $0.006 for Linux 2-core (x64). GitHub rounds each job up to the nearest whole minute. Source: [GitHub Actions billing](https://docs.github.com/billing/managing-billing-for-github-actions).
 
-A good fit when the build should run on every push in CI. To keep failing changes off the runner, see [Cut GitHub Actions macOS minutes](/guides/cut-macos-minutes).
+A good fit when the build should run on every push in CI. To keep failing changes off GitHub's Macs, see [Cut GitHub Actions macOS minutes](/guides/cut-macos-minutes).
 
 ## Expo Build (formerly EAS Build)
 
@@ -52,7 +52,7 @@ A good fit when you want a whole machine you manage, kept on all day.
 ## Which to pick
 
 - Your agent works on Linux and needs a build, a test run or a screenshot now: [box](/quickstart)
-- Every push should build in CI: a GitHub-hosted macOS runner
+- Every push should build in CI: a GitHub Actions macOS machine
 - An Expo app that also ships through Expo Submit and Expo Update: Expo Build
 - You need a Mac kept on all day under your own control: a dedicated hosted Mac
 

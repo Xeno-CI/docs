@@ -423,8 +423,33 @@
       "permanent": true
     },
     {
-      "source": "/about/privacy-policy/en",
+      "source": "/about/terms-of-service/:slug*",
+      "destination": "/about/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/about/privacy-policy/:slug*",
       "destination": "/about/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/about/refund-policy/:slug*",
+      "destination": "/about/refund-policy",
+      "permanent": true
+    },
+    {
+      "source": "/about/box-terms/:slug*",
+      "destination": "/about/box-terms",
+      "permanent": true
+    },
+    {
+      "source": "/about/cookie-policy/:slug*",
+      "destination": "/about/cookie-policy",
+      "permanent": true
+    },
+    {
+      "source": "/about/sub-processors/:slug*",
+      "destination": "/about/sub-processors",
       "permanent": true
     }
   ],

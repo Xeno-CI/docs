@@ -1,6 +1,6 @@
 ---
 title: "Cut GitHub Actions macOS minutes with a test before you push"
-description: "GitHub bills macOS minutes at 10 times the Linux rate (https://docs.github.com/en/billing/reference/actions-runner-pricing), and an agent that pushes on every change spends those minutes on builds that fail. Running the tests before the push means a failing change never reaches the runner."
+description: "GitHub bills macOS minutes at 10 times the Linux rate (https://docs.github.com/billing/managing-billing-for-github-actions), and an agent that pushes on every change spends those minutes on builds that fail. Running the tests before the push means a failing change never reaches CI."
 icon: "book-open"
 ---
 
@@ -32,6 +32,6 @@ $0.05 per minute of build and test time on iOS, every started minute, and only w
 
 ## How else people do this
 
-GitHub-hosted macOS runners cost 10 times the Linux per-minute rate ([https://docs.github.com/en/billing/reference/actions-runner-pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)). A pre-push test does not replace the runner. It stops failed pushes from using it.
+GitHub Actions macOS machines cost 10 times the Linux per-minute rate ([GitHub Actions billing](https://docs.github.com/billing/managing-billing-for-github-actions)). A pre-push test does not replace CI. It stops failed pushes from using it.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
