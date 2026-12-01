@@ -1,0 +1,43 @@
+---
+title: "Run iOS simulator tests in GitHub Actions"
+description: "Run xcodebuild tests for an iOS Simulator from GitHub Actions by switching the workflow runner to xenoci."
+icon: "book-open"
+---
+
+To run iOS simulator tests in GitHub Actions, keep your test command and change the job runner from `macos-latest` to `xenoci`. The connected Mac runner can run `xcodebuild test` with an iOS Simulator destination.
+
+## Connect GitHub
+
+Connect a personal account:
+
+```bash
+box ci connect --personal
+```
+
+For an organization, use `box ci connect --org`. See [GitHub Actions setup](/ci/github).
+
+## Set the runner and test destination
+
+Change the job's runner and retain your own scheme and simulator destination:
+
+```yaml
+jobs:
+  test:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+
+You can also use `[self-hosted, xenoci]` for the runner labels. See [box-examples migration guidance](https://github.com/Xeno-CI/box-examples/blob/main/MIGRATE.md).
+
+## Watch the job
+
+```bash
+box ci jobs
+box ci logs <job id> --follow
+```
+
+iOS CI costs $0.05 per started minute. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See [pricing](/reference/pricing).
+
+[Start with $10 of credit](https://xenoci.com/?ref=docs-github-actions-ios-simulator).
