@@ -89,7 +89,7 @@ error reports on: a failed command sends its name, exit code, step times, box ve
 
 ## AI features
 
-When a build or test fails, box sends its evidence (the end of the log, test results, crash stacks, and for `--compare` the changed screens) to an AI model on Microsoft Azure, or Anthropic when Azure does not answer, for the `ai:` line, `box why` and the `--compare` verdict. Tokens, keys, passwords and user folder paths are masked first. Source files and environment values are not sent, and neither uses it for training. `box ai off` stops it for your account. The [Terms](https://xenoci.com/terms#ai) and the [Privacy Policy](https://xenoci.com/privacy) have the details
+When a build or test fails, box sends its evidence (the end of the log, test results, crash stacks, and for `--compare` the changed screens) to an AI model on Microsoft Azure, or Anthropic when Azure does not answer, for the `ai:` line, `box why` and the `--compare` verdict. Tokens, keys, passwords and user folder paths are masked first. Source files and environment values are not sent, and neither uses it for training. `box ai off` stops it for your account. The [Terms](/about/box-terms#6-1-ai-features-and-your-data) and the [Privacy Policy](/about/privacy-policy) have the details
 
 ```text
 $ box ai status
