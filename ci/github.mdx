@@ -1,0 +1,57 @@
+---
+title: "GitHub Actions"
+description: "Connect a GitHub organization or personal account to box, then run macOS jobs with runs-on: xenoci"
+icon: "github"
+sidebarTitle: "GitHub Actions"
+---
+
+## 1. Connect
+
+An organization:
+
+```bash
+box ci connect --org
+```
+
+A personal account:
+
+```bash
+box ci connect --personal
+```
+
+box prints a GitHub install link and opens it. Pick the account and the repositories, press Install, and the command finishes when box sees the new connection.
+
+| App | Asks for | Why |
+| --- | --- | --- |
+| Organization | Self-hosted runners (read and write), Actions (read), Metadata (read) | Registers one runner per job in the organization |
+| Personal account | Administration (read and write), Actions (read), Metadata (read) | GitHub registers runners for personal accounts per repository, which needs Administration |
+
+Neither app can read or change your code, pull requests or workflow files.
+
+## 2. Change one line
+
+```yaml
+jobs:
+  build:
+    runs-on: xenoci
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+`runs-on: [self-hosted, xenoci]` works too. Jobs with any other label are left for other runners.
+
+## 3. Watch it
+
+```bash
+box ci jobs
+box ci logs <job id> --follow
+```
+
+## Disconnect
+
+```bash
+box ci disconnect <account name>
+```
+
+This removes the app installation from the account. Queued jobs that asked for `xenoci` stay queued on GitHub until you connect again or change `runs-on`.

@@ -119,6 +119,20 @@
         ]
       },
       {
+        "tab": "CI",
+        "icon": "arrows-spin",
+        "groups": [
+          {
+            "group": "CI on Macs",
+            "pages": [
+              "ci",
+              "ci/github",
+              "ci/gitlab"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Reference",
         "icon": "book",
         "groups": [
