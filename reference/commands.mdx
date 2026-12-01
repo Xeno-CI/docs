@@ -42,6 +42,9 @@ Every command of the XenoCI Box CLI, `box`, and its options, as `box --help` and
 | `--dark` | Dark appearance (the same as `--appearance dark`) |
 | `--appearance light\|dark` | Light (default) or dark |
 | `--locale LANG` | The app language and region, for example `ko_KR`, `ja`, `ar` (right to left), `zh-Hans` |
+| `--text-size SIZE` | `xs` to `xxxl`, `a11y-m` to `a11y-xxxl` (default `l`). See [Text size, location, network](/ios/environments) |
+| `--location LAT,LNG` | The simulated location, for example `37.5665,126.9780` |
+| `--network 3g\|lte\|offline\|loss` | Slow or cut the network while the app runs (`loss` iOS only) |
 
 What `--dry-run` printed for a small SwiftUI app
 
@@ -131,6 +134,7 @@ Build and run the tests on a fresh simulator. Takes the options above, `--device
 |---|---|
 | `--only-testing TEST` | Run one target, class or test, for example `AppTests/LoginTests` (iOS) |
 | `--screenshot [OUT]` | After the tests, launch the app in the same job and save a picture (one Mac job instead of two). Default `.box/out/<job>/screen.png` |
+| `--devices "A,B,C"` | Build once and run the tests on each named simulator or emulator profile in turn, with one result table. See [Test on several devices](/ios/devices) |
 
 ### `box screenshot [OUT]`
 
@@ -141,6 +145,7 @@ Launch the app and save a picture (default `.box/out/<job>/`). Takes the options
 | `--wait SECONDS` | Extra time after the screen settles before the picture |
 | `--record` | Also save a video of the screen from launch to the picture (`screen.mp4`) |
 | `--compare last` | Compare with this project’s last succeeded screenshot: a diff picture per changed screen and one line, intended or broken |
+| `--vary SETTINGS` | One more picture with other settings after one build, for example `--vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"` (up to 8) |
 
 ### `box run`
 

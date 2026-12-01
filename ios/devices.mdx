@@ -1,0 +1,42 @@
+---
+title: "Run your tests on several iPhones and iPads in one job"
+description: "box test --devices builds your tests once and runs them on each named simulator in turn, then prints one table."
+icon: "table"
+sidebarTitle: "Test on several devices"
+---
+
+## Run it
+
+```text
+box test --devices "iPhone SE (3rd generation),iPhone 17 Pro Max,iPad (A16)"
+```
+
+box builds the tests once, then runs them on each device in turn, each with its own result bundle. At the end it prints one table:
+
+```text
+box: tests on 3 devices
+DEVICE                      RUNTIME   RESULT         PASSED  FAILED  SKIPPED   TIME
+iPhone SE (3rd generation)  iOS 27.2  failed              2       1        0    41s
+iPhone 17 Pro Max           iOS 27.2  passed              3       0        0    38s
+iPad (A16)                  iOS 27.2  passed              3       0        0    44s
+  FAIL [iPhone SE (3rd generation)] AppTests/testLayout(): clipped
+```
+
+- Name 1 to 6 devices, separated by commas. `box devices` lists the simulators the Mac has. A device type the Mac knows but has no simulator for (such as iPhone SE (3rd generation)) is made on the newest iOS runtime for this job and deleted afterwards.
+- A device the Mac cannot provide gets a `not_available` row. The other devices still run.
+- The job's result is the worst row: a failed test fails the job (exit 1), then a device that was not available (exit 2). A device that could not start is a box machine problem (exit 75, not billed).
+- `--devices` goes with `--only-testing`, `--locale`, `--dark`, `--text-size`, `--location` and `--network`, which apply on every device. It does not go with `--device` or `--screenshot`.
+- With `--json`, the table is one `{"t": "matrix", "devices": [...]}` line. Each row has `device`, `runtime`, `result`, `passed`, `failed`, `skipped`, `seconds` and `failures`.
+- Each device's result bundle is saved as `test-<n>.xcresult.zip`, and the rows as `matrix.json`.
+
+In MCP, the `test` tool takes `devices` as a list of names.
+
+## Android
+
+On Android the names are emulator profiles. `box devices --platform android` lists them; today that is `box-android` (Android 14, API 34). The profiles run one after another, since the machine runs one emulator at a time. A name that is not on the machine gets a `not_available` row.
+
+Unit tests (the default) run on the JVM, not on an emulator. They run once, and that result is shown for every profile. Instrumentation tests run on each emulator.
+
+## What it costs
+
+The job's normal minutes: one build, then the test time on each device.

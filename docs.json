@@ -46,6 +46,7 @@
             "pages": [
               "ios/build",
               "ios/test",
+              "ios/devices",
               "ios/pre-push",
               "ios/why",
               "ios/exec",
@@ -56,6 +57,7 @@
             "group": "Drive the app",
             "pages": [
               "ios/screenshot",
+              "ios/environments",
               "ios/run",
               "ios/ui",
               "ios/debug",
@@ -88,6 +90,7 @@
             "group": "Drive the app",
             "pages": [
               "android/screenshot",
+              "ios/environments",
               "android/run",
               "ios/a11y"
             ]
