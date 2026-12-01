@@ -1,0 +1,46 @@
+---
+title: "Xcode on Windows: what works"
+description: "Xcode does not run on Windows. Keep editing on Windows and run iOS builds, simulator tests and screenshots on a real Mac with XenoCI Box."
+icon: "book-open"
+---
+
+Xcode is Apple's development environment for iOS apps, and it runs on macOS. You can't install or run Xcode on Windows. A virtual machine or compatibility layer doesn't turn a Windows PC into a supported Xcode environment.
+
+What does work is writing your app on Windows and sending its project to a real Mac for Xcode builds, tests and simulator screenshots. XenoCI Box runs those jobs remotely and brings the result back to your project.
+
+## Before you start
+
+Have an iOS project and PowerShell on Windows. Install box and sign in with GitHub:
+
+```powershell
+irm https://xenoci.com/install.ps1 | iex
+box login
+```
+
+The first sign-in adds $10 of credit to start, good for 1 year.
+
+## Build and test from Windows
+
+In PowerShell, change to your project folder, then build:
+
+```powershell
+box build
+```
+
+Run tests on a simulator with:
+
+```powershell
+box test
+```
+
+To capture the app on a simulator, use `box screenshot app.png`. A successful job prints its status and saves logs and any screenshot under `.box/out/<job>/`.
+
+## Troubleshooting
+
+`xcodebuild` won't be available in a normal Windows shell because Xcode isn't installed there. Run `box build` from the root of your project instead. If box can't find a project, check that the folder contains its `.xcodeproj`, `.xcworkspace` or supported project files. Read the saved build log for compiler errors.
+
+You can also run builds in GitHub Actions on XenoCI's Mac runner. Connect your account, then use `runs-on: xenoci` in the workflow. See [GitHub Actions](/ci/github).
+
+Related: [Build an iOS app on Windows](/guides/build-ios-app-on-windows), [iOS build on Linux](/guides/build-ios-from-linux), [Build](/ios/build), [Test](/ios/test).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-xcode-on-windows).

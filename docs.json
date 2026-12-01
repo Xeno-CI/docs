@@ -164,12 +164,17 @@
               "guides/compare",
               "guides/agent-simulator-screenshots",
               "guides/build-ios-from-linux",
+              "guides/build-ios-app-on-windows",
+              "guides/capacitor-ios-without-mac",
               "guides/cut-macos-minutes",
               "guides/expo-ios-without-eas",
               "guides/flutter-ios-from-windows",
               "guides/frameworks",
               "guides/lldb-from-a-sandbox",
+              "guides/react-native-ios-without-mac",
+              "guides/ship-ios-from-linux",
               "guides/xcodebuild-not-found",
+              "guides/xcode-on-windows",
               "guides/xctest-without-a-mac"
             ]
           }

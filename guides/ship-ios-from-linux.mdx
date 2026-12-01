@@ -1,0 +1,53 @@
+---
+title: "Ship an iOS app from Linux"
+description: "Build and test an iOS app from Linux on a real Mac, then sign and upload it through your own release process. XenoCI Box does not provide a TestFlight upload command."
+icon: "book-open"
+---
+
+Linux can't run Xcode, so it can't build or upload an iOS app directly. You can keep your source and workflow on Linux, run the Mac build remotely, then handle signing and distribution with your own Apple developer account and release process.
+
+## Before you start
+
+You need a Linux shell, an iOS project and a GitHub account to sign in to box. Apple's distribution steps require your own developer account and signing credentials. The first box sign-in adds $10 of credit to start, good for 1 year.
+
+## Install and sign in
+
+Install the CLI and sign in:
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+From the root of your project, build and test:
+
+```bash
+box build
+box test
+```
+
+## Prepare a device build
+
+To produce an unsigned Release build for a real iPhone, run:
+
+```bash
+box build --device-build
+```
+
+The resulting `device-build.zip` contains the app under `Payload/` and is saved in `.box/out/<job>/`. The build is unsigned. Retrieve it and sign it using your own release setup.
+
+If you use a custom archive script, `box exec` can run that command on the Mac and return files written to `$BOX_OUT`. For example, the documented pattern is:
+
+```bash
+box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
+```
+
+Use your own script and project paths. Box has no TestFlight upload command and does not keep signing files. Run your established signing and upload process with credentials managed in your own environment.
+
+## Troubleshooting
+
+If the build fails, inspect `.box/out/<job>/build.log`. A device build is unsigned by design, so it isn't ready for App Store Connect until your process signs it. See [Build](/ios/build) and [Exec](/ios/exec) for output and custom commands.
+
+Related: [iOS build on Linux](/guides/build-ios-from-linux), [Xcode build not found](/guides/xcodebuild-not-found), [Test](/ios/test), [GitHub Actions](/ci/github).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-ship-ios-from-linux).
