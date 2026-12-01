@@ -2446,7 +2446,9 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 
 # box Terms of Service (/about/box-terms)
 
-These terms apply together with the XenoCI Terms of Service. Version box-terms-2026-11-30a, effective 2026-11-30
+These terms apply together with the XenoCI Terms of Service. Version box-terms-2026-12-01a, effective 2026-12-01
+
+Changed 2026-12-01: section 4 now says credit is not refundable after payment, and the 5-year payback of expired credit and the 7-day withdrawal are gone. The earlier version box-terms-2026-11-30a had them
 
 Changed 2026-11-30: section 3 now says how a running job holds money: one minute of its price when it starts, a few minutes ahead within the balance while it runs, and only the minutes it ran are charged. The earlier version box-terms-2026-11-29a did not describe the hold
 
@@ -2478,11 +2480,11 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 
 - box is prepaid with XenoCI credit, in US dollars, and each job is paid from it. Credit works across XenoCI services and cannot be transferred or exchanged for cash
 - A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won at the Korea Eximbank rate; PayPal is charged in dollars
-- A top-up can be used for 1 year from the day you pay, and we email you 30 days before it expires. For 5 years from the day you paid, you can still ask for the unused part back: 90% of the unused share of what you paid for that top-up (95% if that top-up was over 50,000 won or its dollar amount)
-- Within 7 days of paying you can withdraw a top-up: an unused top-up is refunded in full, a partly used one by the unused share of what you paid
+- Credit payment notice: credit is added to your account the moment you pay and can be used right away, so it is not refundable after payment. If you have questions before paying, contact support (play@xenoci.com)
+- A top-up can be used for 1 year from the day you pay, and we email you 30 days before it expires. Credit that expires is gone and is not paid back
 - When you first sign up, each GitHub account gets $10 of credit once. The signup credit expires 1 year (365 days) after it is given, is used before your top-ups, and is never refunded or paid out as cash
 - One account can hold at most $300 of credit at a time, the signup credit and every top-up included. A top-up that would take the balance above $300 is refused
-- Everything else about withdrawals and refunds follows the XenoCI Terms of Service and the Refund Policy; for box, read “organization” there as your box account
+- Everything else about payments follows the XenoCI Terms of Service and the Refund Policy; for box, read “organization” there as your box account
 
 ## 5. Jobs that fail because of us (/about/box-terms#5-jobs-that-fail-because-of-us)
 
@@ -2520,7 +2522,7 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 
 ## 9. Changes to these terms (/about/box-terms#9-changes-to-these-terms)
 
-We post changes on this page with the date they take effect, at least 7 days before, and at least 30 days before if a change is worse for you (for example a higher price). The earlier version stays available. If you do not agree, you can stop using box and ask for a refund as section 4 says
+We post changes on this page with the date they take effect, at least 7 days before, and at least 30 days before if a change is worse for you (for example a higher price). The earlier version stays available. If you do not agree, you can stop using box; questions about your balance go to play@xenoci.com
 
 ## 10. Contact (/about/box-terms#10-contact)
 
