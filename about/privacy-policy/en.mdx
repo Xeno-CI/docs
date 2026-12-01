@@ -37,9 +37,9 @@ box (the Mac build CLI and box.xenoci.com) sign-in: through GitHub device sign-i
 
 box jobs: the project files you upload with box commands, the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs (screenshots, recordings, test results, build products)
 
-box error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with \`box telemetry off\` or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
+box error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with `box telemetry off` or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
 
-box feedback: the text you send with \`box feedback\` and its job ID
+box feedback: the text you send with `box feedback` and its job ID
 
 box IP address: used only in server memory to limit sign-in attempts, never stored
 
@@ -81,9 +81,9 @@ A cache unused for 7 days is deleted; when an organization goes over its storage
 
 Deleting the XenoCI GitHub App on GitHub does not delete these records before the periods above; to delete raw execution logs, failure summaries, job metadata or caches sooner, email play@xenoci.com, and we delete them within 30 days of the request
 
-Payment, refund and usage records are kept for 5 years under the Act on the Consumer Protection in Electronic Commerce; after 5 years, accounting records such as amounts, times and job IDs remain, while values that identify a person, such as email, IP address, browser information, receipt links, build scripts and environment variables, are deleted or replaced with irreversible values
+Payment and contract records that the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce (Article 6) requires are kept for the period the law sets
 
-Top-up balance can be used for 1 year from the top-up, and its top-up and deduction records follow the 5-year rule above
+Credit you top up can be used for 1 year from the payment day, and its payment records follow the legal rule above
 
 Other account and organization information is kept until we process your deletion request
 
@@ -91,11 +91,11 @@ Information past its retention period is deleted from the database or made unide
 
 box: uploaded project files and outputs are deleted after 7 days unused; box sign-in tokens expire after 90 days; raw execution logs follow the 7-day rule above
 
-box: job records, error reports and feedback are kept while the account exists; email play@xenoci.com to have them deleted, and we delete them within 30 days of the request; payment and usage records follow the 5-year rule above
+box: job records, error reports and feedback are kept while the account exists; email play@xenoci.com to have them deleted, and we delete them within 30 days of the request; payment records follow the legal rule above
 
-box: the GitHub primary email and profile name are kept while the account exists and received again from GitHub at every \`box login\`
+box: the GitHub primary email and profile name are kept while the account exists and received again from GitHub at every `box login`
 
-box: on your computer, box keeps the sign-in credentials (\~/.config/box/credentials, readable by you only) and error reports not yet sent (at most 20); remove them with \`box logout\` or by deleting the files
+box: on your computer, box keeps the sign-in credentials (\~/.config/box/credentials, readable by you only) and error reports not yet sent (at most 20); remove them with `box logout` or by deleting the files
 
 box AI features: the analysis text and usage records are kept with the job records while the account exists; the material sent to the AI companies follows the 7-day rule for execution logs and outputs above and is not kept separately
 
@@ -109,7 +109,7 @@ Sign-in information is received from GitHub Inc.; GitHub provides the Company wi
 
 Except where you consented under 4-1 below or where the law requires it (including material given to card companies and payment providers in a payment dispute), we do not provide personal information to third parties
 
-box servers: we entrust Amazon Web Services (Seoul region) with storing box accounts, job records, uploaded project files and outputs
+XenoCI service servers: we entrust Amazon Web Services (Seoul region) with storing and processing member accounts, organization and GitHub connection details, job records and execution logs, the payment and top-up ledger, and box project files and outputs
 
 box AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
 
@@ -119,7 +119,7 @@ Recipient: Toss Payments
 
 Items: payment order number, amount, billing email, name; card details are entered by you in the Toss Payments window and the Company neither receives nor stores them
 
-Purpose: card payment of top-up balance, cancellation for withdrawal within 7 days
+Purpose: card payment of credit top-ups and payment cancellation
 
 Retention: until the end of Toss Payments' legal retention period
 
@@ -135,7 +135,7 @@ How to refuse: each type of notification email can be turned off in the console'
 
 GitHub (United States) is the service you sign in with; the Company does not send personal information to GitHub but receives sign-in information from it
 
-box sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run \`box login\`, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run \`box login\`; nothing is sent, but you cannot use box
+box sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run `box login`, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run `box login`; nothing is sent, but you cannot use box
 
 box dollar top-ups paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, when and how sent over an encrypted connection from the payment window at payment, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period, how to refuse top up with a card and nothing is sent
 
@@ -173,11 +173,15 @@ box: sign-in tokens are stored only as hashes, and the job run key is stored enc
 
 ## 9. Privacy officer
 
-Name Hyunsoo Ju (CEO), IDEALAB, email play@xenoci.com; the phone number is in the business details at the bottom of this page
+Name Hyeonsu Ju (CEO), IDEALAB, email play@xenoci.com; the phone number is in the business details at the bottom of this page
 
 ## 10. Change history
 
-Effective November 28, 2026 (this version): added what box AI features (failure cause analysis, screen comparison) process, entrusted processing (Microsoft, Anthropic) and transfer abroad to Microsoft and Anthropic to each section
+Effective December 1, 2026 (this version): payment, refund and usage records are now kept as the payment and contract records the law (Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce, Article 6) requires, for the period it sets, and the Toss Payments purpose no longer names withdrawal, only payment cancellation
+
+Effective November 30, 2026: widened the Amazon Web Services entrustment from the box servers to all XenoCI service servers (member accounts, organization and GitHub connection details, job records and execution logs, the payment and top-up ledger)
+
+Effective November 28, 2026: added what box AI features (failure cause analysis, screen comparison) process, entrusted processing (Microsoft, Anthropic) and transfer abroad to Microsoft and Anthropic to each section
 
 Effective November 27, 2026: added what box (the Mac build CLI and box.xenoci.com) processes, its retention, entrusted processing (Amazon Web Services), PayPal provision, transfer abroad to GitHub and PayPal, and cookies to each section; added this English translation (/privacy?lang=en)
 
@@ -189,9 +193,11 @@ Effective November 14, 2026: added the organization information checked at GitHu
 
 ## Effective date and version
 
-Version runner-privacy-2026-11-28b, effective 2026-11-28
+Version runner-privacy-2026-12-01b, effective 2026-12-01
 
 [Korean version (legally binding)](/about/privacy-policy)
+
+[Earlier English translation (before the 2026-12-01 payment record wording change)](/about/privacy-policy/en-2026-11-28b)
 
 ## Contact
 

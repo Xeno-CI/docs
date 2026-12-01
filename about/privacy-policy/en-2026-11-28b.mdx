@@ -1,0 +1,201 @@
+---
+title: "Privacy Policy (English, 2026-11-28b)"
+---
+
+IDEALAB (the Company) processes only the personal information it needs to provide the XenoCI macOS build and test job service and box (the Mac build CLI), and gives the following notice under the Personal Information Protection Act of Korea
+
+This English translation is provided for convenience. The Korean version is the legally binding text, and it prevails if the two differ
+
+## 1. Information we collect
+
+Sign-in: you sign up and sign in with a GitHub account; from GitHub we receive the account's unique identifier, verified email, name, and profile image if returned
+
+GitHub organizations: at sign-in, with GitHub's organization read permission (read:org), we check which of your organizations XenoCI can see (name, identifier, profile image) and your membership and role in organizations where the XenoCI App is installed; we use this only to connect you to that organization and to suggest installing the App where it is missing, and replace the list with a fresh one at every sign-in
+
+Consent records: the time you agreed at sign-up and the versions of the Terms and this Privacy Policy
+
+Sign-in sessions: the session identifier (stored only as a hash), account and organization, IP address, creation and expiry time
+
+Organization details: organization name, members' emails and roles, invited emails, and the business registration number and country if you enter them
+
+Job records: request IP, requesting program (User-Agent), repository and commit, workflow and job name, start and end time, run time, amount charged, execution log
+
+Job network records: the domain and IP address, port, bytes sent and received, first and last connection time of each destination the job VM connected to, the organization and job, and whether the Company's proxy blocked it; URL paths, headers and transferred content are not stored
+
+Cache: the files and folders you choose to save in your workflow's cache step, with the cache key and repository name; the Company stores them in Korea
+
+Payments: the payment identifier processed by the payment provider, approval time, amount, and receipt address; card details such as the card number and expiry are entered by you in the payment window and the Company neither receives nor stores them, registers no card and receives no card key for automatic payment
+
+Notification records: the time and type of payment, refund, balance and job stop notification emails sent
+
+Inquiries: what you send us by email, including attached files
+
+Source code and cache: the job VM is deleted with the code, secrets and files in it when the job ends; to make builds faster, the repository checkout (Git mirror), dependencies and build outputs are kept in a per-organization cache that is never shared between organizations, kept and deleted as described in 3; the Company's job records and log storage do not store source code separately (except what is printed in the execution log)
+
+box (the Mac build CLI and box.xenoci.com) sign-in: through GitHub device sign-in we receive the GitHub login name, the account's unique number, the GitHub primary email (verified) and the GitHub profile name (the login when none); if you decline the email permission or have no verified email you sign in without an email; box accepts personal GitHub accounts only
+
+box jobs: the project files you upload with box commands, the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs (screenshots, recordings, test results, build products)
+
+box error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with \`box telemetry off\` or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
+
+box feedback: the text you send with \`box feedback\` and its job ID
+
+box IP address: used only in server memory to limit sign-in attempts, never stored
+
+box payments: the order number, amount, payment method (card or PayPal) and payment email of a dollar top-up; card details and PayPal account details are entered by you in the payment window and the Company neither receives nor stores them
+
+box AI features (failure cause analysis, screen comparison): under the terms you agree to when you sign in, the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against are analysed (except for accounts turned off with box ai off) with an AI model, and the analysis text, the model used, token counts and cost are recorded
+
+## 2. Purposes of use
+
+Sign-up and sign-in, organization and member management
+
+Running jobs and providing results, prepaid top-up payments and balance deduction, usage history
+
+Withdrawals and refunds, payment receipts and cash receipts
+
+Incident response, preventing fraud and criminal use, and dispute handling; job network records are used only for this purpose and only the Company's operators can view them
+
+Notification emails and customer support
+
+We do not use the information for any other purpose
+
+box: running jobs and providing results, dollar prepaid top-ups and balance deduction, and fixing CLI defects from error reports
+
+box: the GitHub primary email (verified) is used to send payment receipts and transaction notices, and the GitHub profile name (the login when none) to name you on the payment receipt
+
+box AI features: used only to tell you briefly why a job failed and where to fix it, and whether a changed screen is an intended change
+
+## 3. Retention and destruction
+
+The job VM is deleted as soon as the job ends; outputs (artifacts) are kept for 7 days after the job ends, sign-in sessions for 14 days
+
+Raw execution logs (copies of job logs received from GitHub and the log text written by the XenoCI runner) are kept for 7 days after the job ends and then deleted; logs of older jobs remain visible on GitHub's run page
+
+Failure summaries (failure category, name of the failed step, exit code, and at most the last 8 error lines with secrets masked and each line cut at 300 characters) and job metadata (repository, workflow, job name, branch, commit, times, result, test results) are kept while the organization exists
+
+Job network records are kept for 90 days from the day they are recorded and then deleted
+
+A cache unused for 7 days is deleted; when an organization goes over its storage allowance (shown on the pricing page), the least recently used caches are deleted first, and you can delete caches at any time
+
+Deleting the XenoCI GitHub App on GitHub does not delete these records before the periods above; to delete raw execution logs, failure summaries, job metadata or caches sooner, email play@xenoci.com, and we delete them within 30 days of the request
+
+Payment, refund and usage records are kept for 5 years under the Act on the Consumer Protection in Electronic Commerce; after 5 years, accounting records such as amounts, times and job IDs remain, while values that identify a person, such as email, IP address, browser information, receipt links, build scripts and environment variables, are deleted or replaced with irreversible values
+
+Top-up balance can be used for 1 year from the top-up, and its top-up and deduction records follow the 5-year rule above
+
+Other account and organization information is kept until we process your deletion request
+
+Information past its retention period is deleted from the database or made unidentifiable, and files are deleted; nothing is kept on paper
+
+box: uploaded project files and outputs are deleted after 7 days unused; box sign-in tokens expire after 90 days; raw execution logs follow the 7-day rule above
+
+box: job records, error reports and feedback are kept while the account exists; email play@xenoci.com to have them deleted, and we delete them within 30 days of the request; payment and usage records follow the 5-year rule above
+
+box: the GitHub primary email and profile name are kept while the account exists and received again from GitHub at every \`box login\`
+
+box: on your computer, box keeps the sign-in credentials (\~/.config/box/credentials, readable by you only) and error reports not yet sent (at most 20); remove them with \`box logout\` or by deleting the files
+
+box AI features: the analysis text and usage records are kept with the job records while the account exists; the material sent to the AI companies follows the 7-day rule for execution logs and outputs above and is not kept separately
+
+## 4. Entrusted processing
+
+For payment processing, we send PortOne the payment order number, amount, payment email and name, and entrust it with connecting the payment window and delivering payment results
+
+For notification emails, we send Resend (United States) the recipient's email and the message body
+
+Sign-in information is received from GitHub Inc.; GitHub provides the Company with the account's unique identifier, verified email, name, and profile image if returned
+
+Except where you consented under 4-1 below or where the law requires it (including material given to card companies and payment providers in a payment dispute), we do not provide personal information to third parties
+
+box servers: we entrust Amazon Web Services (Seoul region) with storing box accounts, job records, uploaded project files and outputs
+
+box AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
+
+## 4-1. Provision to third parties
+
+Recipient: Toss Payments
+
+Items: payment order number, amount, billing email, name; card details are entered by you in the Toss Payments window and the Company neither receives nor stores them
+
+Purpose: card payment of top-up balance, cancellation for withdrawal within 7 days
+
+Retention: until the end of Toss Payments' legal retention period
+
+You may refuse, but then you cannot top up the balance
+
+For a box dollar top-up paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period; if you refuse you cannot top up with PayPal, but you can with a card
+
+## 5. Transfer of personal information abroad
+
+Notification emails: recipient Resend (United States), items the recipient's email and the message body, when and how sent over the network each time an email is sent, purpose notification emails
+
+How to refuse: each type of notification email can be turned off in the console's notification settings; notices required for a transaction, such as a completed refund, cannot be turned off
+
+GitHub (United States) is the service you sign in with; the Company does not send personal information to GitHub but receives sign-in information from it
+
+box sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run \`box login\`, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run \`box login\`; nothing is sent, but you cannot use box
+
+box dollar top-ups paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, when and how sent over an encrypted connection from the payment window at payment, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period, how to refuse top up with a card and nothing is sent
+
+box AI features: recipient Microsoft Corporation (United States, Azure East US region, https://aka.ms/privacyresponse), items the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) when a job of an account that has not turned box AI features off fails or you ask for an analysis or a screen comparison, purpose failure cause analysis, retention Microsoft does not use what is sent to train models and does not keep it in the model after answering; only a part flagged by abuse monitoring may be kept for review in the same region (https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
+
+box AI features (fallback): recipient Anthropic, PBC (United States, privacy@anthropic.com), items as above (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) at the same moments, only when Azure does not answer, purpose failure cause analysis, retention Anthropic does not use what it receives through its API to train models (https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) and deletes it within 30 days of receiving it, keeping it up to 2 years if flagged for a usage policy violation (https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
+
+## 6. Your rights and how to exercise them
+
+You may at any time ask to see, correct, delete or stop the processing of your personal information; email play@xenoci.com and we handle it without delay and tell you the result
+
+You can change your name and organization details in the console; ending the service follows Article 10 of the Terms
+
+For help with a privacy infringement, you can contact the Personal Information Infringement Report Center (118), the Personal Information Dispute Mediation Committee (1833-6972), the Supreme Prosecutors' Office (1301) or the Korean National Police Agency (182)
+
+## 7. Cookies
+
+We use the sign-in session cookie (xci\_console, 14 days), short-lived state cookies during sign-up and GitHub connection, and a display language cookie; all are set by the Company's own site, and we use no advertising or visitor analytics tools
+
+You can block cookies in your browser settings, but you cannot sign in to the console if the sign-in session cookie is blocked; the full list is in the cookie notice (/cookies)
+
+box: watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), and box.xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools
+
+## 8. Security measures
+
+Sign-in session identifiers and access tokens are stored only as hashes, never in the original form
+
+Secrets printed in execution logs are masked (registered values and repository tokens) before the log is stored
+
+An organization's information is visible only to its members according to their role (owner, admin, developer), and job network records only to the Company's operators
+
+The sign-in cookie is set with the HttpOnly and Secure attributes, and the site is served over an encrypted connection (HTTPS)
+
+box: sign-in tokens are stored only as hashes, and the job run key is stored encrypted with AES-256-GCM
+
+## 9. Privacy officer
+
+Name Hyunsoo Ju (CEO), IDEALAB, email play@xenoci.com; the phone number is in the business details at the bottom of this page
+
+## 10. Change history
+
+Effective November 28, 2026 (this version): added what box AI features (failure cause analysis, screen comparison) process, entrusted processing (Microsoft, Anthropic) and transfer abroad to Microsoft and Anthropic to each section
+
+Effective November 27, 2026: added what box (the Mac build CLI and box.xenoci.com) processes, its retention, entrusted processing (Amazon Web Services), PayPal provision, transfer abroad to GitHub and PayPal, and cookies to each section; added this English translation (/privacy?lang=en)
+
+Effective November 25, 2026: rewritten as a whole for the prepaid service for organization accounts only; job network records, transfer abroad, cookies and security measures given their own sections
+
+Effective November 23, 2026: raw execution logs kept for 7 days, failure summaries and job metadata kept while the organization exists
+
+Effective November 14, 2026: added the organization information checked at GitHub sign-in (read:org)
+
+## Effective date and version
+
+Version runner-privacy-2026-11-28b, effective 2026-11-28
+
+[Current English translation](/about/privacy-policy/en)
+
+[Korean version (legally binding)](/about/privacy-policy)
+
+## Contact
+
+[play@xenoci.com](mailto:play@xenoci.com)
+
+IDEALAB, CEO Hyunsoo Ju, Business Registration No. 412-06-98811, 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한 프라자), [010-5954-9915](tel:010-5954-9915)
