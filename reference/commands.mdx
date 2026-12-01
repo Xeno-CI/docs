@@ -258,6 +258,28 @@ Cancel the job running now (default: the last one). The command that was followi
 
 Why a failed job failed: the file:line, the cause and the fix direction, read by AI from the crash reports, failing tests and log (default: the last job)
 
+## Ship to testers and users
+
+### `box share-build FILE`
+
+An install link for an `.ipa` (ad hoc or enterprise) or `.apk` that testers open without a box account. `--days N` (1 to 90, default 7), `--code CODE` (an access code asked on the page), `--group NAME` (mail it). `box share-build list`, `box share-build send ID --group NAME|--email ADDRESS [--code CODE]`, `box share-build revoke ID`. See [Share a test build](/guides/share-build)
+
+### `box testers add|remove|list`
+
+Tester groups: `box testers add GROUP EMAIL...` (up to 200 addresses), `box testers remove GROUP EMAIL...`, `box testers list`
+
+### `box ota init|apps|publish|rollback|releases`
+
+Over-the-air updates for Expo and Capacitor apps. `box ota init NAME --kind expo|capacitor [--certificate FILE]` prints the update URL; `box ota publish NAME [--runtime V] [--channel staging] [--platform ios|android] [--dist DIR] [--private-key FILE] [-m TEXT]` sends only new files; `box ota rollback NAME [--to RELEASE | --embedded --runtime V] [--platform P]`; `box ota releases NAME`. See [OTA updates](/guides/ota)
+
+### `box play upload AAB --package ID`
+
+Upload an Android App Bundle to a Google Play testing track from your machine. `--key FILE` (or `BOX_PLAY_KEY`), `--track internal|alpha|beta|NAME`, `--status completed|draft`, `--notes TEXT`. See [Upload to Google Play](/android/play-upload)
+
+### `box notify add|list|test|remove`
+
+One line in Slack, Discord or any https webhook when a job ends. `box notify add URL [--on all|failed]`. See [Slack and Discord alerts](/guides/notify)
+
 ## Money
 
 ### `box usage`

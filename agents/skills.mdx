@@ -38,11 +38,13 @@ npx skills add Xeno-CI/box-cli
 claude plugin marketplace add Xeno-CI/box-cli
 ```
 
+The skill in Xeno-CI/box-cli is the one `box setup` writes, copied from each CLI release, so both say the same thing. `box setup --print-skill` prints it
+
 <span id="says" />
 
 ## What the skill says
 
-Check `box status` and sign in, build with `--dry-run` first, test and screenshot, open the app with `box run` and drive it with `box ui`, read exit codes (1: fix the app; 3: box’s side, do not retry in a loop), and use `BOX_API_KEY` in cloud agents. Running `box setup` again brings an old skill up to date
+Check `box status` and sign in, build with `--dry-run` first, test and screenshot, open the app with `box run` and drive it with `box ui`, ship it (`box share-build` install links, `box ota` updates, `box play upload`, `box notify` webhooks), read exit codes (1: fix the app; 3: box’s side, do not retry in a loop), and use `BOX_API_KEY` in cloud agents. Running `box setup` again brings an old skill up to date
 
 <Frame>
   <img src="/images/docs-shelf-agent.png" alt="The picture box returned: the Shelf example app's screen on an iPhone simulator" style={{ maxWidth: "320px" }} />

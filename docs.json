@@ -60,6 +60,14 @@
               "ios/debug",
               "ios/web"
             ]
+          },
+          {
+            "group": "Ship to testers and users",
+            "pages": [
+              "guides/share-build",
+              "guides/ota",
+              "guides/notify"
+            ]
           }
         ]
       },
@@ -86,6 +94,12 @@
             "pages": [
               "android/screenshot",
               "android/run"
+            ]
+          },
+          {
+            "group": "Ship",
+            "pages": [
+              "android/play-upload"
             ]
           }
         ]

@@ -816,6 +816,190 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
 - --wait-for "#app" waits for a CSS selector before the pictures
 
+# Share a test build (/guides/share-build)
+box share-build turns an .ipa or .apk into an install link testers open without a box account, with an expiry and an optional access code
+
+When to use it. A tester, a client or a teammate should install the build you just made, and they have no box account and no TestFlight invite
+
+## Run it (/guides/share-build#run-it)
+
+```
+box share-build app-release.apk --days 7 --code 4821
+```
+
+```
+box: uploading app-release.apk
+https://box.xenoci.com/live/builds/bld_JL5lyaUy1XWS7Mll/mxevbb6w.l.jxo4vFgW3Lpmc0mqcEeUTDgrLfiRQHW8evZN-XDC6dQ
+box: bld_JL5lyaUy1XWS7Mll app-release.apk, link works until 2026-12-08T15:42:29.480Z
+box: access code 4821 (testers type it on the page)
+```
+
+The link opens a page with the app's name and a Download and install button. With --code, the page asks for the code first; the file and the iOS install manifest are not served without it
+
+| option | what it does |
+| --days N | How many days the link works, 1 to 90 (default 7). The file is deleted when the link expires |
+| --code CODE | An access code testers type on the page (4 to 40 letters, digits, - or _). box keeps only its hash |
+| --group NAME | Mail the link to a tester group right away |
+
+## iOS builds (/guides/share-build#ios-builds)
+
+An iPhone installs an .ipa from a link only when the build is signed for that device: an ad hoc build whose provisioning profile lists the tester's device, or an enterprise build. The page opens the iOS installer (itms-services) with the bundle id, version and name read from the .ipa. For testers outside your devices use TestFlight instead (box ship)
+
+## Android builds (/guides/share-build#android-builds)
+
+Any .apk installs from the link; the tester allows installs from their browser once. An .aab cannot be installed from a link: send it to Google Play with box play upload
+
+## Tester groups (/guides/share-build#tester-groups)
+
+```
+box testers add beta ana@example.com ben@example.com
+box share-build app-release.apk --code 4821 --group beta
+box share-build send bld_JL5lyaUy1XWS7Mll --group beta --code 4821   # mail an existing link again
+```
+
+```
+beta  ana@example.com, ben@example.com
+```
+
+A group holds up to 200 addresses. Each address gets one mail with the link (and the code, when you give it); a failed address is listed and the others still go. box testers remove beta ben@example.com takes an address out
+
+## Manage links (/guides/share-build#manage-links)
+
+```
+box share-build list                          # state, downloads, expiry and link
+box share-build revoke bld_JL5lyaUy1XWS7Mll   # turn the link off now and delete the file
+```
+
+```
+bld_JL5lyaUy1XWS7Mll  active    0 downloads  until 2026-12-08T15:42:29.480Z  app-release.apk  https://box.xenoci.com/live/builds/...
+box: bld_JL5lyaUy1XWS7Mll turned off; its link no longer opens
+```
+
+Sharing has no extra charge. Your agent has the same as the share_build MCP tool
+
+# iOS Over-the-air updates (/guides/ota)
+box ota publishes a new JavaScript bundle of an Expo or Capacitor app to devices without a store review, with channels, signed manifests and rollback
+
+When to use it. You fixed JavaScript, styles or images in a React Native (Expo) or Capacitor app and want people's installed apps to get it now, without a new store build
+
+An update changes the JavaScript bundle and assets only. A change to native code, permissions or a native library needs a new build through the store
+
+## Expo (expo-updates) (/guides/ota#expo-expo-updates)
+
+Make the app once and put its URL in app.json
+
+```
+npx expo-updates codesigning:generate --key-output-directory keys --certificate-output-directory certs --certificate-validity-duration-years 10 --certificate-common-name "My App"
+box ota init shop --kind expo --certificate certs/certificate.pem
+```
+
+```
+https://box.xenoci.com/live/ota/ota_OVYCjV-q1N9dAdL-/production
+box: ota_OVYCjV-q1N9dAdL- (expo, signed): put this in app.json expo.updates.url; another channel is the same URL ending in /staging
+```
+
+```
+{
+  "expo": {
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://box.xenoci.com/live/ota/ota_OVYCjV-q1N9dAdL-/production",
+      "codeSigningCertificate": "./certs/certificate.pem",
+      "codeSigningMetadata": { "keyid": "main", "alg": "rsa-v1_5-sha256" }
+    }
+  }
+}
+```
+
+Build the app once with this config (box build, EAS or your own Xcode/Gradle). From then on, publish updates
+
+```
+npx expo export
+box ota publish shop --runtime 1.0.0 --private-key keys/private-key.pem -m "fix checkout total"
+```
+
+```
+box: otr_qz1ZomIGh5xAPQbV published to production (ios, runtime 1.0.0, signed): 2 files, sent 0 new (0 KB of 19 KB)
+box: otr_xWndRf-7st6ySIr0 published to production (android, runtime 1.0.0, signed): 2 files, sent 1 new (0 KB of 19 KB)
+box: devices on https://box.xenoci.com/live/ota/ota_OVYCjV-q1N9dAdL-/production get it on their next check
+```
+
+- Only files box does not have yet are sent; an unchanged image costs nothing to publish again
+- Without --platform, every platform npx expo export wrote is published, one release each
+- An update reaches only builds with the same runtimeVersion
+- The manifest is signed on your computer with your private key; the key never goes to box, and the app refuses a manifest the certificate does not verify. An app made with a certificate refuses to publish without --private-key
+
+## Capacitor (@capgo/capacitor-updater) (/guides/ota#capacitor-@capgo/capacitor-updater)
+
+```
+box ota init web-shop --kind capacitor
+```
+
+Put the printed URL in capacitor.config as plugins.CapacitorUpdater.updateUrl (and statsUrl: "", channelUrl: ""), with autoUpdate: true. Then after each web build
+
+```
+npm run build
+box ota publish web-shop --dist dist --version 1.0.1
+```
+
+box zips the web folder, and the app downloads it on its next start, checks its checksum and switches to it
+
+## Channels (/guides/ota#channels)
+
+--channel staging publishes to a second channel; its URL is the production URL ending in /staging. Point a test build at it, try the update there, then publish the same files to production (nothing new is sent)
+
+## Roll back (/guides/ota#roll-back)
+
+```
+box ota rollback shop                 # the release before the current one, on every platform
+box ota rollback shop --to otr_txLAqIIBxNrNLRO- --platform ios
+box ota rollback shop --embedded --runtime 1.0.0 --platform ios   # Expo: run the bundle inside the app again
+box ota releases shop
+```
+
+```
+box: otr_HDiUO_MohHsV3UN1 on production (android) now serves the files of otr_xWndRf-7st6ySIr0; devices switch on their next check
+box: otr_bB8Z-2vfWJrzFJ7s on production (ios) now serves the files of otr_txLAqIIBxNrNLRO-; devices switch on their next check
+```
+
+A rollback is a new release with the old files, so the list keeps every step
+
+## How long releases are kept (/guides/ota#how-long-releases-are-kept)
+
+The newest 30 releases of each app, channel and platform stay, with their files; they are what installed apps download, so they do not expire like caches. OTA has no extra charge. Your agent has the same as the ota MCP tool
+
+# Job notifications in Slack or Discord (/guides/notify)
+box notify posts one line to a Slack or Discord webhook when a job ends, so you know without watching a screen
+
+When to use it. Your agent runs builds and tests while you are away, and you want a line in a channel when one finishes or fails
+
+## Run it (/guides/notify#run-it)
+
+```
+box notify add https://hooks.slack.com/services/T000/B000/XXXXXXXXXXXXXXXXXXXXabcd --on failed
+```
+
+```
+nh_VIQ6XNksTVYNNJBw  slack    on failed  hooks.slack.com …abcd  last -
+box: jobs that end now post here; box notify test nh_VIQ6XNksTVYNNJBw sends a line to check
+```
+
+- A Slack incoming webhook, a Discord channel webhook (https://discord.com/api/webhooks/...), or any other https URL, which gets the job as JSON
+- --on failed posts only failed jobs; the default all posts every job that ends
+- The line has the result, the command, the project, the minutes and cost, the job id and box logs <job>; a failed job adds the first line of why it failed. No code or full logs are sent
+- An account has up to 5 webhooks
+- box shows only the host and the last 4 characters of a webhook URL after you add it
+
+## Check and remove (/guides/notify#check-and-remove)
+
+```
+box notify test nh_VIQ6XNksTVYNNJBw     # send a test line now
+box notify list                         # your webhooks and their last delivery
+box notify remove nh_VIQ6XNksTVYNNJBw
+```
+
+Notifications are per account and have no extra charge. Your agent has the same as the notify MCP tool
+
 # Android emulator for coding agents (/android/quickstart)
 Give Claude Code, Codex or Cursor an Android emulator: box builds, tests and screenshots your Android app on a Linux emulator with the same commands as iOS, plus --platform android
 
@@ -1168,6 +1352,42 @@ bj_Qnms8eghutSBvzEE succeeded
 ```
 
 box debug (LLDB breakpoints) is iOS only and exits 2 on Android
+
+# Upload to Google Play (/android/play-upload)
+box play upload sends an Android App Bundle to a Google Play testing track with a service account key, from your machine
+
+When to use it. You have a release .aab and want it on Google Play's internal testing track (or another testing track) without opening Play Console
+
+## Once per app (/android/play-upload#once-per-app)
+
+1. In Google Cloud, make a service account and a JSON key for it
+2. In Play Console, Users and permissions → Invite new users, add the service account's email, and give it the app with Release to testing tracks
+3. Upload the very first .aab of a new app by hand in Play Console; Google's API cannot create the app
+
+## Run it (/android/play-upload#run-it)
+
+```
+./gradlew bundleRelease
+box play upload app/build/outputs/bundle/release/app-release.aab --package com.example.app --key play-service-account.json
+```
+
+The command runs on your computer and talks to Google directly: the key and the bundle never go to box, and nothing is billed. It opens an edit, uploads the bundle, puts its version code on the track and commits the edit
+
+| option | what it does |
+| --package ID | The app's package name (applicationId) |
+| --key FILE | The service account key (.json). Default: the BOX_PLAY_KEY variable, the file's path or its JSON (for CI and cloud agents) |
+| --track NAME | internal (default), alpha (closed testing), beta (open testing) or a closed track's name |
+| --status completed\|draft | completed rolls it out to the track's testers; draft for an app that is not published yet |
+| --notes TEXT | What's new, shown to testers (en-US) |
+
+## When Google says no (/android/play-upload#when-google-says-no)
+
+| Google's answer | What to do |
+| 401 or 403 | The service account is not invited to the app in Play Console, or lacks Release to testing tracks |
+| 404 | Wrong --package, or the app has no bundle yet: upload the first one by hand |
+| "Only releases with status draft may be created on draft app" | Add --status draft until the app is published |
+
+Your agent has the same as the play_upload MCP tool
 
 # Agents (/agents)
 Connect Claude Code, Codex or Cursor to box
@@ -1522,9 +1742,11 @@ npx skills add Xeno-CI/box-cli
 claude plugin marketplace add Xeno-CI/box-cli
 ```
 
+The skill in Xeno-CI/box-cli is the one box setup writes, copied from each CLI release, so both say the same thing. box setup --print-skill prints it
+
 ## What the skill says (/agents/skills#what-the-skill-says)
 
-Check box status and sign in, build with --dry-run first, test and screenshot, open the app with box run and drive it with box ui, read exit codes (1: fix the app; 3: box’s side, do not retry in a loop), and use BOX_API_KEY in cloud agents. Running box setup again brings an old skill up to date
+Check box status and sign in, build with --dry-run first, test and screenshot, open the app with box run and drive it with box ui, ship it (box share-build install links, box ota updates, box play upload, box notify webhooks), read exit codes (1: fix the app; 3: box’s side, do not retry in a loop), and use BOX_API_KEY in cloud agents. Running box setup again brings an old skill up to date
 
 The picture box returned: the Shelf example app's screen on an iPhone simulator
 
@@ -1805,6 +2027,28 @@ Cancel the job running now (default: the last one). The command that was followi
 ## box why [JOB] (/reference/commands#box-why-job)
 
 Why a failed job failed: the file:line, the cause and the fix direction, read by AI from the crash reports, failing tests and log (default: the last job)
+
+## Ship to testers and users (/reference/commands#ship-to-testers-and-users)
+
+## box share-build FILE (/reference/commands#box-share-build-file)
+
+An install link for an .ipa (ad hoc or enterprise) or .apk that testers open without a box account. --days N (1 to 90, default 7), --code CODE (an access code asked on the page), --group NAME (mail it). box share-build list, box share-build send ID --group NAME|--email ADDRESS [--code CODE], box share-build revoke ID. See Share a test build
+
+## box testers add|remove|list (/reference/commands#box-testers-add|remove|list)
+
+Tester groups: box testers add GROUP EMAIL... (up to 200 addresses), box testers remove GROUP EMAIL..., box testers list
+
+## box ota init|apps|publish|rollback|releases (/reference/commands#box-ota-init|apps|publish|rollback|releases)
+
+Over-the-air updates for Expo and Capacitor apps. box ota init NAME --kind expo|capacitor [--certificate FILE] prints the update URL; box ota publish NAME [--runtime V] [--channel staging] [--platform ios|android] [--dist DIR] [--private-key FILE] [-m TEXT] sends only new files; box ota rollback NAME [--to RELEASE | --embedded --runtime V] [--platform P]; box ota releases NAME. See OTA updates
+
+## box play upload AAB --package ID (/reference/commands#box-play-upload-aab-package-id)
+
+Upload an Android App Bundle to a Google Play testing track from your machine. --key FILE (or BOX_PLAY_KEY), --track internal|alpha|beta|NAME, --status completed|draft, --notes TEXT. See Upload to Google Play
+
+## box notify add|list|test|remove (/reference/commands#box-notify-add|list|test|remove)
+
+One line in Slack, Discord or any https webhook when a job ends. box notify add URL [--on all|failed]. See Slack and Discord alerts
 
 ## Money (/reference/commands#money)
 

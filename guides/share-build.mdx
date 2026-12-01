@@ -1,0 +1,79 @@
+---
+title: "Share a test build"
+description: "box share-build turns an .ipa or .apk into an install link testers open without a box account, with an expiry and an optional access code"
+icon: "link"
+sidebarTitle: "Share a test build"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.** A tester, a client or a teammate should install the build you just made, and they have no box account and no TestFlight invite
+</Note>
+
+<span id="run" />
+
+## Run it
+
+```bash
+box share-build app-release.apk --days 7 --code 4821
+```
+
+```text
+box: uploading app-release.apk
+https://box.xenoci.com/live/builds/bld_JL5lyaUy1XWS7Mll/mxevbb6w.l.jxo4vFgW3Lpmc0mqcEeUTDgrLfiRQHW8evZN-XDC6dQ
+box: bld_JL5lyaUy1XWS7Mll app-release.apk, link works until 2026-12-08T15:42:29.480Z
+box: access code 4821 (testers type it on the page)
+```
+
+The link opens a page with the app's name and a **Download and install** button. With `--code`, the page asks for the code first; the file and the iOS install manifest are not served without it
+
+| option | what it does |
+|---|---|
+| `--days N` | How many days the link works, 1 to 90 (default 7). The file is deleted when the link expires |
+| `--code CODE` | An access code testers type on the page (4 to 40 letters, digits, `-` or `_`). box keeps only its hash |
+| `--group NAME` | Mail the link to a tester group right away |
+
+<span id="ios" />
+
+## iOS builds
+
+An iPhone installs an `.ipa` from a link only when the build is signed for that device: an **ad hoc** build whose provisioning profile lists the tester's device, or an **enterprise** build. The page opens the iOS installer (`itms-services`) with the bundle id, version and name read from the `.ipa`. For testers outside your devices use TestFlight instead (`box ship`)
+
+<span id="android" />
+
+## Android builds
+
+Any `.apk` installs from the link; the tester allows installs from their browser once. An `.aab` cannot be installed from a link: send it to Google Play with [box play upload](/android/play-upload)
+
+<span id="testers" />
+
+## Tester groups
+
+```bash
+box testers add beta ana@example.com ben@example.com
+box share-build app-release.apk --code 4821 --group beta
+box share-build send bld_JL5lyaUy1XWS7Mll --group beta --code 4821   # mail an existing link again
+```
+
+```text
+beta  ana@example.com, ben@example.com
+```
+
+A group holds up to 200 addresses. Each address gets one mail with the link (and the code, when you give it); a failed address is listed and the others still go. `box testers remove beta ben@example.com` takes an address out
+
+<span id="manage" />
+
+## Manage links
+
+```bash
+box share-build list                          # state, downloads, expiry and link
+box share-build revoke bld_JL5lyaUy1XWS7Mll   # turn the link off now and delete the file
+```
+
+```text
+bld_JL5lyaUy1XWS7Mll  active    0 downloads  until 2026-12-08T15:42:29.480Z  app-release.apk  https://box.xenoci.com/live/builds/...
+box: bld_JL5lyaUy1XWS7Mll turned off; its link no longer opens
+```
+
+Sharing has no extra charge. Your agent has the same as the `share_build` MCP tool

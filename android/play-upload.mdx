@@ -1,0 +1,51 @@
+---
+title: "Upload to Google Play"
+description: "box play upload sends an Android App Bundle to a Google Play testing track with a service account key, from your machine"
+icon: "google-play"
+sidebarTitle: "Upload to Google Play"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.** You have a release `.aab` and want it on Google Play's internal testing track (or another testing track) without opening Play Console
+</Note>
+
+<span id="once" />
+
+## Once per app
+
+1. In Google Cloud, make a service account and a JSON key for it
+2. In Play Console, **Users and permissions** → **Invite new users**, add the service account's email, and give it the app with **Release to testing tracks**
+3. Upload the very first `.aab` of a new app by hand in Play Console; Google's API cannot create the app
+
+<span id="run" />
+
+## Run it
+
+```bash
+./gradlew bundleRelease
+box play upload app/build/outputs/bundle/release/app-release.aab --package com.example.app --key play-service-account.json
+```
+
+The command runs on your computer and talks to Google directly: the key and the bundle never go to box, and nothing is billed. It opens an edit, uploads the bundle, puts its version code on the track and commits the edit
+
+| option | what it does |
+|---|---|
+| `--package ID` | The app's package name (applicationId) |
+| `--key FILE` | The service account key (.json). Default: the `BOX_PLAY_KEY` variable, the file's path or its JSON (for CI and cloud agents) |
+| `--track NAME` | `internal` (default), `alpha` (closed testing), `beta` (open testing) or a closed track's name |
+| `--status completed\|draft` | `completed` rolls it out to the track's testers; `draft` for an app that is not published yet |
+| `--notes TEXT` | What's new, shown to testers (en-US) |
+
+<span id="errors" />
+
+## When Google says no
+
+| Google's answer | What to do |
+|---|---|
+| 401 or 403 | The service account is not invited to the app in Play Console, or lacks **Release to testing tracks** |
+| 404 | Wrong `--package`, or the app has no bundle yet: upload the first one by hand |
+| "Only releases with status draft may be created on draft app" | Add `--status draft` until the app is published |
+
+Your agent has the same as the `play_upload` MCP tool

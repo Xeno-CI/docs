@@ -1,0 +1,108 @@
+---
+title: "Over-the-air updates"
+description: "box ota publishes a new JavaScript bundle of an Expo or Capacitor app to devices without a store review, with channels, signed manifests and rollback"
+icon: "cloud-arrow-down"
+sidebarTitle: "OTA updates"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.** You fixed JavaScript, styles or images in a React Native (Expo) or Capacitor app and want people's installed apps to get it now, without a new store build
+</Note>
+
+An update changes the JavaScript bundle and assets only. A change to native code, permissions or a native library needs a new build through the store
+
+<span id="expo" />
+
+## Expo (expo-updates)
+
+Make the app once and put its URL in `app.json`
+
+```bash
+npx expo-updates codesigning:generate --key-output-directory keys --certificate-output-directory certs --certificate-validity-duration-years 10 --certificate-common-name "My App"
+box ota init shop --kind expo --certificate certs/certificate.pem
+```
+
+```text
+https://box.xenoci.com/live/ota/ota_OVYCjV-q1N9dAdL-/production
+box: ota_OVYCjV-q1N9dAdL- (expo, signed): put this in app.json expo.updates.url; another channel is the same URL ending in /staging
+```
+
+```json
+{
+  "expo": {
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://box.xenoci.com/live/ota/ota_OVYCjV-q1N9dAdL-/production",
+      "codeSigningCertificate": "./certs/certificate.pem",
+      "codeSigningMetadata": { "keyid": "main", "alg": "rsa-v1_5-sha256" }
+    }
+  }
+}
+```
+
+Build the app once with this config (`box build`, EAS or your own Xcode/Gradle). From then on, publish updates
+
+```bash
+npx expo export
+box ota publish shop --runtime 1.0.0 --private-key keys/private-key.pem -m "fix checkout total"
+```
+
+```text
+box: otr_qz1ZomIGh5xAPQbV published to production (ios, runtime 1.0.0, signed): 2 files, sent 0 new (0 KB of 19 KB)
+box: otr_xWndRf-7st6ySIr0 published to production (android, runtime 1.0.0, signed): 2 files, sent 1 new (0 KB of 19 KB)
+box: devices on https://box.xenoci.com/live/ota/ota_OVYCjV-q1N9dAdL-/production get it on their next check
+```
+
+- Only files box does not have yet are sent; an unchanged image costs nothing to publish again
+- Without `--platform`, every platform `npx expo export` wrote is published, one release each
+- An update reaches only builds with the same `runtimeVersion`
+- The manifest is signed on your computer with your private key; the key never goes to box, and the app refuses a manifest the certificate does not verify. An app made with a certificate refuses to publish without `--private-key`
+
+<span id="capacitor" />
+
+## Capacitor (@capgo/capacitor-updater)
+
+```bash
+box ota init web-shop --kind capacitor
+```
+
+Put the printed URL in `capacitor.config` as `plugins.CapacitorUpdater.updateUrl` (and `statsUrl: ""`, `channelUrl: ""`), with `autoUpdate: true`. Then after each web build
+
+```bash
+npm run build
+box ota publish web-shop --dist dist --version 1.0.1
+```
+
+box zips the web folder, and the app downloads it on its next start, checks its checksum and switches to it
+
+<span id="channels" />
+
+## Channels
+
+`--channel staging` publishes to a second channel; its URL is the production URL ending in `/staging`. Point a test build at it, try the update there, then publish the same files to production (nothing new is sent)
+
+<span id="rollback" />
+
+## Roll back
+
+```bash
+box ota rollback shop                 # the release before the current one, on every platform
+box ota rollback shop --to otr_txLAqIIBxNrNLRO- --platform ios
+box ota rollback shop --embedded --runtime 1.0.0 --platform ios   # Expo: run the bundle inside the app again
+box ota releases shop
+```
+
+```text
+box: otr_HDiUO_MohHsV3UN1 on production (android) now serves the files of otr_xWndRf-7st6ySIr0; devices switch on their next check
+box: otr_bB8Z-2vfWJrzFJ7s on production (ios) now serves the files of otr_txLAqIIBxNrNLRO-; devices switch on their next check
+```
+
+A rollback is a new release with the old files, so the list keeps every step
+
+<span id="keep" />
+
+## How long releases are kept
+
+The newest 30 releases of each app, channel and platform stay, with their files; they are what installed apps download, so they do not expire like caches. OTA has no extra charge. Your agent has the same as the `ota` MCP tool

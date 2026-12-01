@@ -1,0 +1,43 @@
+---
+title: "Job notifications in Slack or Discord"
+description: "box notify posts one line to a Slack or Discord webhook when a job ends, so you know without watching a screen"
+icon: "bell"
+sidebarTitle: "Slack and Discord alerts"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.** Your agent runs builds and tests while you are away, and you want a line in a channel when one finishes or fails
+</Note>
+
+<span id="run" />
+
+## Run it
+
+```bash
+box notify add https://hooks.slack.com/services/T000/B000/XXXXXXXXXXXXXXXXXXXXabcd --on failed
+```
+
+```text
+nh_VIQ6XNksTVYNNJBw  slack    on failed  hooks.slack.com …abcd  last -
+box: jobs that end now post here; box notify test nh_VIQ6XNksTVYNNJBw sends a line to check
+```
+
+- A Slack incoming webhook, a Discord channel webhook (`https://discord.com/api/webhooks/...`), or any other https URL, which gets the job as JSON
+- `--on failed` posts only failed jobs; the default `all` posts every job that ends
+- The line has the result, the command, the project, the minutes and cost, the job id and `box logs <job>`; a failed job adds the first line of why it failed. No code or full logs are sent
+- An account has up to 5 webhooks
+- box shows only the host and the last 4 characters of a webhook URL after you add it
+
+<span id="manage" />
+
+## Check and remove
+
+```bash
+box notify test nh_VIQ6XNksTVYNNJBw     # send a test line now
+box notify list                         # your webhooks and their last delivery
+box notify remove nh_VIQ6XNksTVYNNJBw
+```
+
+Notifications are per account and have no extra charge. Your agent has the same as the `notify` MCP tool
