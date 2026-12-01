@@ -1,0 +1,46 @@
+---
+title: "Build a Capacitor iOS app without a Mac"
+description: "Build and test a Capacitor iOS app from Windows or Linux by running the documented iOS workflow on a real Mac with XenoCI Box."
+icon: "book-open"
+---
+
+Capacitor's iOS app uses Apple's Xcode toolchain, which runs on macOS. You can develop on Windows or Linux and use XenoCI Box to build, test and capture the iOS app on a real Mac.
+
+## Before you start
+
+Have a Capacitor project with `capacitor.config.ts`, `.js` or `.json`, and keep `@capacitor/cli` in your project dependencies. Make sure the project has an iOS target. You'll also need GitHub sign-in for box. Your first sign-in adds $10 of credit to start, good for 1 year.
+
+## Install and sign in
+
+On Linux:
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+On Windows PowerShell:
+
+```powershell
+irm https://xenoci.com/install.ps1 | iex
+box login
+```
+
+## Build and test
+
+Run these commands from the project root:
+
+```text
+box build --platform ios
+box test --platform ios
+```
+
+For a simulator screenshot, run `box screenshot --platform ios app.png`. Box detects Capacitor, installs the project dependencies on the Mac, runs the build script when present, syncs the iOS project, and builds it. Job logs and screenshots are under `.box/out/<job>/`.
+
+## Troubleshooting
+
+Keep `@capacitor/cli` in your dependencies and check that the project has its iOS target. If you customized the native build steps, use a `.box/setup` script or run your own Mac command with `box exec`; see [Exec](/ios/exec). Check `build.log` for errors from the package install, sync or Xcode build.
+
+Related: [Framework builds](/guides/frameworks), [Build an iOS app on Windows](/guides/build-ios-app-on-windows), [Xcode on Windows](/guides/xcode-on-windows), [Build](/ios/build).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-capacitor-ios-without-mac).

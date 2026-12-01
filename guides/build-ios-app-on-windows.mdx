@@ -1,0 +1,51 @@
+---
+title: "Build an iOS app on Windows"
+description: "Xcode cannot run on Windows, but you can build and test an iOS project from Windows by sending it to a real Mac with XenoCI Box."
+icon: "book-open"
+---
+
+Windows can't run Xcode, so an iOS build must run on a Mac. XenoCI Box gives your Windows project a remote Mac build while you keep using your editor and coding agent.
+
+## Before you start
+
+You need a Windows PC, an iOS project, PowerShell, and a GitHub account to sign in. The first sign-in adds $10 of credit to start, good for 1 year.
+
+## Install and sign in
+
+Open PowerShell and install box:
+
+```powershell
+irm https://xenoci.com/install.ps1 | iex
+```
+
+Then sign in:
+
+```powershell
+box login
+```
+
+Approve the GitHub sign-in page opened by the command. From your project folder, run:
+
+```powershell
+box build
+```
+
+## Check the result
+
+A successful build reports `** BUILD SUCCEEDED **` and saves its log under `.box/out/<job>/build.log`. To run project tests on an iOS simulator, use:
+
+```powershell
+box test
+```
+
+For a simulator screenshot, run `box screenshot app.png`. The image is saved under that job's output folder.
+
+## Troubleshooting
+
+If PowerShell says `box` is not recognized, open a new PowerShell window so the updated PATH is loaded. Run the command from the project root, where the Xcode project or workspace is located. If the build fails, read `build.log` and see [Why it failed](/ios/why).
+
+For GitHub Actions, connect an account with `box ci connect --personal` or `box ci connect --org`, then set the workflow runner to `runs-on: xenoci`. See [GitHub Actions](/ci/github).
+
+Related: [Xcode on Windows](/guides/xcode-on-windows), [iOS build on Linux](/guides/build-ios-from-linux), [Install and sign in](/ios/install), [Build](/ios/build).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-build-ios-app-on-windows).

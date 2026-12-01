@@ -1,0 +1,48 @@
+---
+title: "Build a React Native iOS app without a Mac"
+description: "Develop a React Native app on Windows or Linux and run its iOS build and simulator tests on a real Mac with XenoCI Box."
+icon: "book-open"
+---
+
+You can write React Native code on Windows or Linux, but the iOS app still needs Apple's Xcode toolchain on a Mac. XenoCI Box runs the Mac-side build and tests while your source stays in your local project.
+
+## Before you start
+
+Prepare a React Native project with its iOS native project and dependencies described by your project files. You'll need Node and your package manager locally to work on the app, plus GitHub sign-in for box. The first sign-in adds $10 of credit to start, good for 1 year.
+
+## Install box
+
+On Linux, install and sign in with:
+
+```bash
+curl -fsSL https://xenoci.com/install.sh | sh
+box login
+```
+
+On Windows, use PowerShell:
+
+```powershell
+irm https://xenoci.com/install.ps1 | iex
+box login
+```
+
+## Build and test the iOS project
+
+From the project root, where the native iOS project is available, run:
+
+```text
+box build --platform ios
+box test --platform ios
+```
+
+For a simulator screenshot, run `box screenshot --platform ios app.png`. Jobs return their logs and screenshot under `.box/out/<job>/`.
+
+## Troubleshooting
+
+If the project has no generated `ios/` folder, run your framework's documented native-project generation step before building. Box detects documented frameworks such as Flutter and Capacitor, but React Native is not listed among the automatic framework detections. For a React Native project, follow its own setup and build instructions, and make sure the Xcode project, workspace and dependencies are present for the Mac build.
+
+Read the job's `build.log` if Xcode reports a build error. See [Build](/ios/build), [Exec](/ios/exec) for running your own Mac command, and [GitHub Actions](/ci/github) for the `xenoci` Mac runner.
+
+Related: [Build an iOS app on Windows](/guides/build-ios-app-on-windows), [Xcode on Windows](/guides/xcode-on-windows), [iOS build on Linux](/guides/build-ios-from-linux).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-react-native-ios-without-mac).
