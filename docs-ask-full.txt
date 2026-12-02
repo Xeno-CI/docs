@@ -2520,6 +2520,9 @@ Debug an iOS app with LLDB from a cloud sandbox
 Build a React Native iOS app without a Mac
 React Native iOS build with GitHub Actions
 Ship an iOS app from Linux
+Upload an IPA to App Store Connect without Xcode
+Fix &quot;maximum number of certificates generated&quot;
+Fix &quot;provisioning profile doesn't include signing certificate&quot;
 Fix &quot;xcodebuild: command not found&quot; on Linux CI
 Xcode on Windows: what works
 Xcode without a Mac: run xcodebuild and XCTest from Linux
@@ -3284,6 +3287,136 @@ Use your own script and project paths. Box has no TestFlight upload command and 
 If the build fails, inspect .box/out/<job>/build.log. A device build is unsigned by design, so it isn't ready for App Store Connect until your process signs it. See Build and Exec for output and custom commands.
 
 Related: iOS build on Linux, Xcode build not found, Test, GitHub Actions.
+
+Start with $10 of credit, good for 1 year.
+
+# Upload an IPA to App Store Connect without Xcode (/guides/upload-ipa-without-xcode)
+Ways to upload a signed IPA to App Store Connect from Windows, Linux or a Mac without opening Xcode: Apple's Transporter command line and the App Store Connect API.
+
+Uploading a signed IPA doesn't need Xcode. Apple offers a command-line uploader for Windows, Linux and macOS, and an API you can call from any system. Building and signing the IPA still needs a Mac. Uploading it does not.
+
+## Before you upload (/guides/upload-ipa-without-xcode#before-you-upload)
+
+- A signed IPA. An App Store build must be signed with your Apple Distribution certificate and an App Store provisioning profile. An unsigned build is rejected.
+- An app record in App Store Connect with the same bundle ID.
+- A build number higher than any build you've already uploaded for that version.
+- An App Store Connect API key (issuer ID, key ID and the .p8 file) or your account credentials, depending on the tool.
+
+## Option 1: Transporter on the command line (/guides/upload-ipa-without-xcode#option-1-transporter-on-the-command-line)
+
+Apple's iTMSTransporter runs on macOS, Windows and Linux. Apple's App Store Connect help says so, and its Transporter User Guide has the download and the options. The guide is the reference for flags, which change between versions.
+
+## Option 2: the App Store Connect API (/guides/upload-ipa-without-xcode#option-2-the-app-store-connect-api)
+
+The App Store Connect API has Build Uploads resources. You create a build upload, upload the file parts to the addresses the API returns, and then confirm the upload. You authenticate with a JWT signed by your .p8 key, so it works from any CI system. It takes more code than Transporter, and it gives you full control over the steps.
+
+## Option 3: tools you may already use (/guides/upload-ipa-without-xcode#option-3-tools-you-may-already-use)
+
+fastlane's [upload_to_app_store](https://docs.fastlane.tools/actions/upload_to_app_store/) and upload_to_testflight actions upload builds with an API key. Expo's EAS Submit does the same for Expo projects. Use whichever one your release process already has.
+
+## After the upload (/guides/upload-ipa-without-xcode#after-the-upload)
+
+Processing takes a few minutes before the build appears under TestFlight. If it never appears, check the email Apple sends to the account holder. Most rejections at this step are a reused build number, a missing usage description in Info.plist, or a signing mismatch. For the last one, see Provisioning profile doesn't include signing certificate.
+
+## Where box fits (/guides/upload-ipa-without-xcode#where-box-fits)
+
+box covers the part that needs a Mac before the upload. box build and box test build and test on a real Mac. box build --device-build returns an unsigned Release build. box exec runs your own archive script and returns the IPA it writes to $BOX_OUT. box has no upload command and keeps no signing files, so you sign and upload with your own credentials using one of the options above. See Build and Exec.
+
+Related: Ship an iOS app from Linux, Build an iOS app on Windows, Maximum number of certificates generated.
+
+Start with $10 of credit, good for 1 year.
+
+# Maximum number of certificates generated (/guides/maximum-number-of-certificates)
+Why Apple says the maximum number of Apple Development or Apple Distribution certificates has been reached, what usually causes it in CI, and how to stop it coming back.
+
+The error means your team already has as many certificates of that type as Apple allows, so Xcode or your CI could not create a new one. It shows up most often in CI, where every run starts on a clean machine with an empty keychain.
+
+## Why it keeps happening in CI (/guides/maximum-number-of-certificates#why-it-keeps-happening-in-ci)
+
+Apple's certificates overview explains the split:
+
+- Apple Development certificates belong to individuals, and each machine that creates one adds a new entry named after that computer.
+- Apple Distribution certificates belong to the team, and only one of each distribution type is allowed per team.
+
+When a build uses automatic signing with -allowProvisioningUpdates and there is no certificate with a private key in the runner's keychain, Xcode asks Apple for a new one. A throwaway runner never keeps that key, so the next run asks again. After enough runs the team reaches the limit and archiving fails.
+
+## Fix it now (/guides/maximum-number-of-certificates#fix-it-now)
+
+1. Sign in to your Apple developer account and open Certificates, Identifiers & Profiles.
+2. Under Certificates, look for entries created by API or named after CI machines. Their creation dates usually line up with your CI runs.
+3. Revoke the ones no machine uses any more. Revoking a development certificate doesn't affect apps already on the App Store.
+
+Be careful with Apple Distribution. The same overview says that builds signed with a revoked distribution certificate can be marked invalid if they were uploaded but not yet submitted for review. Revoke a distribution certificate only when you're sure no pending build depends on it.
+
+## Stop it coming back (/guides/maximum-number-of-certificates#stop-it-coming-back)
+
+Create one certificate on purpose and give CI that same identity on every run instead of letting each run create its own:
+
+1. Create the certificate once and export it with its private key as a .p12 file.
+2. Store the .p12 (base64) and its password as CI secrets, along with the provisioning profile if you sign manually.
+3. At the start of each run, import the .p12 into a temporary keychain and install the profile.
+4. Archive with that identity. Leave out -allowProvisioningUpdates, or keep it only with an identity already in the keychain, so the build can't silently create a new certificate.
+5. Make the job fail with a clear message when the secrets are missing. Without that, it falls back to creating a new certificate again.
+
+To check which identity a runner sees before archiving:
+
+```
+security find-identity -v -p codesigning
+```
+
+## Where box fits (/guides/maximum-number-of-certificates#where-box-fits)
+
+box runs the Xcode build or your own archive script on a Mac and returns the files. It keeps no certificates or profiles and has no secrets option. box build --device-build makes an unsigned Release build that you sign with your own identity. If you use GitHub Actions with runs-on: xenoci, signing works the same way as on any other macOS runner: your workflow imports your one identity from your secrets. See Build, Exec and GitHub Actions.
+
+Related: Ship an iOS app from Linux, Provisioning profile doesn't include signing certificate, Upload an IPA without Xcode.
+
+Start with $10 of credit, good for 1 year.
+
+# Provisioning profile doesn't include signing certificate (/guides/provisioning-profile-missing-certificate)
+What the Xcode error 'provisioning profile doesn't include signing certificate' means, how to see which certificate a profile expects, and how to fix it locally and in CI.
+
+A provisioning profile lists the exact certificates allowed to sign with it. Xcode shows this error when the identity it picked from the keychain isn't on that list. The certificate may be valid. It's just not one this profile was made for.
+
+## Common causes (/guides/provisioning-profile-missing-certificate#common-causes)
+
+- The profile was created before you made a new certificate (after a revoke, an expiry or a new machine), so it still lists only the old one.
+- CI imported one certificate but installed a profile that was made for another person's or another machine's development certificate.
+- The build picked the wrong identity type, such as an Apple Development identity with an App Store profile.
+- Several copies of the same profile exist on the machine, and Xcode used an older one.
+
+## See what the profile expects (/guides/provisioning-profile-missing-certificate#see-what-the-profile-expects)
+
+On a Mac, decode the profile and list the certificates inside it:
+
+```
+security cms -D -i MyApp.mobileprovision > profile.plist
+/usr/libexec/PlistBuddy -c 'Print :Name' -c 'Print :TeamIdentifier:0' profile.plist
+/usr/libexec/PlistBuddy -c 'Print :DeveloperCertificates:0' profile.plist | openssl x509 -inform DER -noout -subject -enddate
+```
+
+Then list the identities the keychain can actually sign with:
+
+```
+security find-identity -v -p codesigning
+```
+
+The certificate subject from the profile must match one of those identities, including the team ID.
+
+## Fix it (/guides/provisioning-profile-missing-certificate#fix-it)
+
+1. In your Apple developer account, open the profile under Profiles and edit it so it includes the certificate you sign with. Save, then download it again. Editing creates a new copy, and the old file on your machine stays stale.
+2. Remove old copies of the profile from the machine so only the new one is used.
+3. Make sure the build asks for the matching identity type: Apple Distribution for App Store and TestFlight profiles, and Apple Development for development profiles.
+
+## In CI (/guides/provisioning-profile-missing-certificate#in-ci)
+
+Keep the certificate and the profile together as a pair in your secrets. When you change one, regenerate and store the other in the same step. Install only that profile on the runner, and set the profile name or UUID explicitly when you sign manually, so the runner can't pick up something else. If the error started right after a "maximum number of certificates" cleanup, the profile still points at a certificate you revoked. See Maximum number of certificates generated.
+
+## Where box fits (/guides/provisioning-profile-missing-certificate#where-box-fits)
+
+box keeps no certificates or profiles. box build --device-build returns an unsigned Release build for you to sign with your own pair. box exec runs your own archive or signing script on the Mac with files from your project folder, and returns what it writes to $BOX_OUT. See Build and Exec.
+
+Related: Upload an IPA without Xcode, Ship an iOS app from Linux, Xcode build not found.
 
 Start with $10 of credit, good for 1 year.
 
