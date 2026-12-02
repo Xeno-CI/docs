@@ -1,0 +1,26 @@
+docs.json
+  h_e90f0321dd544b 167-168,174-175,177
+guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 1-51
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 1-46
+guides/index.mdx
+  h_e90f0321dd544b 11-12,17-18,20
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 1-48
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 1-53
+guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3e4cdca205e58f29c7e64a2da800727fc5428cf",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

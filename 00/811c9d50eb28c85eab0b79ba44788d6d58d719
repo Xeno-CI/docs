@@ -1,0 +1,20 @@
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 9-10
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 7-8
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 7-8
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "00811c9d50eb28c85eab0b79ba44788d6d58d719",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
