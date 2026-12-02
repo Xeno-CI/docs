@@ -177,6 +177,20 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: `safari-mac
 | `--wait-for SELECTOR` | Wait until this CSS selector is on the page before the pictures |
 | `--device NAME\|UDID` | The iPhone simulator (default iPhone 17) |
 
+### `box proof`
+
+Build the base branch and your working tree, run the same checkpoints (`.box/proof.json` or `--maestro`) on both, and print one link of before and after screenshots with a verdict. iOS and Android (`--platform android`). See [Proof](/ios/proof)
+
+| option | what it does |
+|---|---|
+| `--base REF` | The before side (default: merge base with the default branch) |
+| `--steps FILE` | The checkpoints file (default `.box/proof.json`) |
+| `--maestro FLOW` | A Maestro flow; each `takeScreenshot` is a checkpoint |
+| `--device NAME` | A device; repeat for up to 4 |
+| `--appearance light\|dark\|both` | Default `light` |
+| `--title TEXT` | The page title |
+| `--pr N`, `--no-pr` | The pull request to comment on in GitHub Actions, or no comment |
+
 ### `box devices`
 
 List the simulators (iOS: name, runtime, udid) or emulator profiles (Android) that `--device` takes. A short job, billed like any other

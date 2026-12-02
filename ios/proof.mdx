@@ -1,0 +1,155 @@
+---
+title: "Proof"
+description: "box proof builds your base branch and your working tree, runs the same steps on both, and shares one page of before and after screenshots with a verdict"
+icon: "images"
+sidebarTitle: "Prove a change"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.** Your agent says it fixed a screen, and you want to see it rather than read a claim. One job builds the base branch and your current working tree on the same machine, runs the same steps on both, and takes a screenshot at every checkpoint. You get one link with a before and after slider per checkpoint, a check table, a verdict and comments, that anyone can open without signing in
+</Note>
+
+It works on iOS (iPhone simulator on a Mac) and Android (emulator) with the same command and the same page. It is billed as a normal job, per started minute of build and test time ([Pricing](/reference/pricing)); there is no separate charge.
+
+<span id="run" />
+
+## Run it
+
+Write the steps once, in `.box/proof.json` at the top of your project
+
+```json
+{
+  "title": "Cart total rounds to two decimals",
+  "checkpoints": [
+    { "name": "home" },
+    { "name": "cart", "expect": "Total shows $0.30",
+      "steps": [
+        { "action": "tap", "id": "add-item" },
+        { "action": "tap", "label": "Cart" },
+        { "action": "wait", "seconds": 1 }
+      ] }
+  ]
+}
+```
+
+Then run
+
+```bash
+box proof
+```
+
+box finds the base (the commit where your branch left the repository's default branch), uploads both trees, builds each one, runs the checkpoints in order on both, and prints the link and the verdict
+
+```text
+[box] proof: iphone-16-light home
+[box] proof: iphone-16-light cart
+https://xenoci.com/live/proof/pf_…/…
+verdict: pass
+```
+
+The exit code is 0 when the verdict is pass and 1 when it is partial or fail, so a CI step fails when a picture is missing or a build broke. The link is printed either way.
+
+For Android, add `--platform android`. The steps are the same.
+
+<span id="steps" />
+
+## Steps
+
+Each checkpoint runs its steps in order, then takes the screenshot. The app is installed fresh and launched once per build and target, so checkpoints build on each other, like a person tapping through the app.
+
+| Step | Fields | What it does |
+|---|---|---|
+| `tap` | `id`, `label`, or `x` and `y` | Taps an element by accessibility id or label, or a point |
+| `type` | `text` | Types into the focused field |
+| `swipe` | `from: [x, y]`, `to: [x, y]` | Swipes between two points |
+| `button` | `button`: `home`, `lock`, `side` or `siri` | Presses a hardware button |
+| `wait` | `seconds`: 1 to 30 | Waits before the next step |
+| `launch` | | Starts the app again |
+| `openurl` | `url` | Opens a link, for example a deep link |
+
+Up to 20 checkpoints with up to 30 steps each. `expect` is optional text shown next to the pictures, for whoever reviews the page.
+
+Already have Maestro flows? Use them instead of steps: every `takeScreenshot: <name>` in the flow becomes a checkpoint
+
+```bash
+box proof --maestro flows/checkout.yaml
+```
+
+<span id="targets" />
+
+## Devices and dark mode
+
+One job can cover several devices and both appearances. Each device and appearance is a target; every checkpoint is taken on every target, before and after
+
+```bash
+box proof --device "iPhone 16" --device "iPhone SE (3rd generation)" --appearance both
+```
+
+Up to 4 devices. `box devices` lists the names (`box devices --platform android` for emulator profiles).
+
+<span id="base" />
+
+## What is compared
+
+| Side | Source |
+|---|---|
+| Before (base) | The commit `--base <ref>` names, or by default the merge base of `HEAD` and the default branch |
+| After (final) | Your folder as it is now, including uncommitted changes, sent the same way as every box job ([what gets sent](/reference/what-gets-sent)) |
+
+The base is read with `git archive`, so it holds only committed files at that commit.
+
+<span id="page" />
+
+## The page
+
+The link opens one page, with no sign-in:
+
+- The verdict (pass, partial or fail), the title, the base and final refs, and counts
+- For each checkpoint and target, a slider over the before and after pictures (drag it, or use the arrow keys), or both side by side
+- A filter by device and appearance
+- The check table: target, input, before, after, expected, pass or fail
+- Comments on each checkpoint or on the whole proof
+- **PDF**: your browser's print dialog, with every checkpoint side by side; choose **Save as PDF**
+
+A picture that could not be taken on one side is shown as missing, with the reason. The verdict is pass when every pair has both pictures, partial when some are missing, and fail when a build failed.
+
+The link works for 30 days. `box proof` prints a new one each run, and the `POST /v1/proofs/{id}/share` API issues a new link that lasts 1 to 90 days and turns off the old one.
+
+<span id="pr" />
+
+## On a pull request
+
+In a GitHub Actions job on a pull request, `box proof` also puts the verdict, the counts and the link on the pull request as one comment, and edits that comment on the next run. Give the workflow `permissions: pull-requests: write`. Use `--pr <number>` to name the pull request, or `--no-pr` to skip the comment.
+
+<span id="agents" />
+
+## From your agent
+
+The MCP server has four tools for an agent that drives the app itself and wants to record what it saw:
+
+| Tool | What it does |
+|---|---|
+| `proof_start` | Opens a proof with a title, optionally from a finished `box proof` job (`job_id`) |
+| `proof_checkpoint` | Adds a before and after pair from the PNG files of two of your jobs, for example two `box screenshot` jobs |
+| `proof_check` | Adds a row to the check table: target, input, before, after, expected, pass or fail |
+| `proof_end` | Sets the verdict and summary and returns the link |
+
+Ask your agent: "Prove the checkout fix with box proof and send me the link".
+
+<span id="options" />
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `--base <ref>` | The before side (default: merge base with the default branch) |
+| `--steps <file>` | The steps file (default `.box/proof.json`) |
+| `--maestro <flow>` | A Maestro flow instead of steps; repeat for more |
+| `--device <name>` | A device; repeat for up to 4 |
+| `--appearance light\|dark\|both` | Default `light` |
+| `--platform android` | Run on an Android emulator |
+| `--title <text>` | The page title |
+| `--pr <number>`, `--no-pr` | The pull request to comment on, or no comment |
+| `--json` | One JSON event per line; the last is `{"t": "result", ...}` with the proof, its link and the verdict |
