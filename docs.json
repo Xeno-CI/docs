@@ -187,6 +187,7 @@
               "guides/xcode-cloud-without-mac",
               "guides/maximum-number-of-certificates",
               "guides/provisioning-profile-missing-certificate",
+              "guides/rotate-mobile-ci-secrets",
               "guides/xcode-cloud-alternative",
               "guides/xcodebuild-not-found",
               "guides/xcode-on-windows",
