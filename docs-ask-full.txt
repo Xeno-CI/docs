@@ -1786,6 +1786,8 @@ Give your agent one line:
 Move our macOS CI jobs to XenoCI Box with https://docs.xenoci.com/ci/agent
 ```
 
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 The rest of this page is written for the agent. The person does one thing: press Install on a GitHub page, or make one GitLab runner token. The agent installs box, connects the account, changes the workflow and watches the first job.
 
 ## Rules for agents (/ci/agent#rules-for-agents)
@@ -2771,6 +2773,14 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 # iOS build on Linux with Claude Code, Codex or Cursor (/guides/build-ios-from-linux)
 An iOS build on Linux stops because there is no Xcode. box runs the build on a real Mac for Claude Code, Codex or Cursor and streams the log back into the same session.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 ## Run it (/guides/build-ios-from-linux#run-it)
 
 From the project folder:
@@ -2801,6 +2811,14 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 
 # Build an iOS app on Windows (/guides/build-ios-app-on-windows)
 Xcode cannot run on Windows, but you can build and test an iOS project from Windows by sending it to a real Mac with XenoCI Box.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 Windows can't run Xcode, so an iOS build must run on a Mac. XenoCI Box gives your Windows project a remote Mac build while you keep using your editor and coding agent.
 
@@ -2850,6 +2868,14 @@ Start with $10 of credit, good for 1 year.
 
 # Build a Capacitor iOS app without a Mac (/guides/capacitor-ios-without-mac)
 Build and test a Capacitor iOS app from Windows or Linux by running the documented iOS workflow on a real Mac with XenoCI Box.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 Capacitor's iOS app uses Apple's Xcode toolchain, which runs on macOS. You can develop on Windows or Linux and use XenoCI Box to build, test and capture the iOS app on a real Mac.
 
@@ -2934,6 +2960,14 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 # Build an Expo iOS app without waiting in the build queue (/guides/expo-ios-without-eas)
 Expo's free plan builds iOS apps on a low-priority queue, behind other builds. Running the build on a Mac you start yourself skips that queue.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 Example project: Xeno-CI/expo-ios-without-mac is a plain Expo app with a GitHub Actions workflow that uses runs-on: xenoci.
 
 ## Run it (/guides/expo-ios-without-eas#run-it)
@@ -2958,6 +2992,14 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 
 # Test a Flutter iOS app from Windows (/guides/flutter-ios-from-windows)
 Flutter builds an iOS app only where Xcode is installed, so flutter build ios on Windows stops with a message that iOS builds need a Mac. box runs the command on a real Mac.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 Example project: Xeno-CI/flutter-ios-without-mac is a plain Flutter app with a GitHub Actions workflow that uses runs-on: xenoci.
 
@@ -3155,6 +3197,14 @@ Start with $10 of credit, good for 1 year.
 # GitHub Actions macOS runner alternative (/guides/github-actions-macos-runner-alternative)
 If GitHub Actions macOS jobs are slow, queued or costly, switch the runner line to xenoci and keep your workflow steps.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 When an iOS workflow waits for a macOS runner or you want a different way to pay for Mac build time, you can keep the GitHub Actions workflow and change its runner label to xenoci.
 
 ## Connect GitHub (/guides/github-actions-macos-runner-alternative#connect-github)
@@ -3239,6 +3289,14 @@ Start with $10 of credit.
 # Flutter build iOS with GitHub Actions (/guides/flutter-build-ios-github-actions)
 Build and test a Flutter iOS app in GitHub Actions with the Flutter action and a xenoci runner.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 Use the Flutter steps from your workflow and run them on a xenoci runner to build an iOS Simulator app with GitHub Actions.
 
 ## Connect GitHub (/guides/flutter-build-ios-github-actions#connect-github)
@@ -3276,6 +3334,14 @@ Start with $10 of credit.
 
 # React Native iOS build with GitHub Actions (/guides/react-native-ios-github-actions)
 Build a React Native iOS app in GitHub Actions with npm, CocoaPods, and xcodebuild on a xenoci runner.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 Run a React Native iOS build from GitHub Actions by setting the job runner to xenoci and keeping the app's install, CocoaPods, and Xcode steps.
 
@@ -3356,6 +3422,14 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 # Build a React Native iOS app without a Mac (/guides/react-native-ios-without-mac)
 Develop a React Native app on Windows or Linux and run its iOS build and simulator tests on a real Mac with XenoCI Box.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 You can write React Native code on Windows or Linux, but the iOS app still needs Apple's Xcode toolchain on a Mac. XenoCI Box runs the Mac-side build and tests while your source stays in your local project.
 
 Example project: Xeno-CI/react-native-ios-without-mac is a plain React Native app with a GitHub Actions workflow that uses runs-on: xenoci.
@@ -3403,6 +3477,14 @@ Start with $10 of credit, good for 1 year.
 
 # Ship an iOS app from Linux (/guides/ship-ios-from-linux)
 Build and test an iOS app from Linux on a real Mac, then sign and upload it through your own release process. XenoCI Box does not provide a TestFlight upload command.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 Linux can't run Xcode, so it can't build or upload an iOS app directly. You can keep your source and workflow on Linux, run the Mac build remotely, then handle signing and distribution with your own Apple developer account and release process.
 
@@ -3490,6 +3572,14 @@ Start with $10 of credit, good for 1 year.
 
 # CocoaPods trunk is read-only: what changes for your iOS build (/guides/cocoapods-trunk-read-only)
 CocoaPods trunk stopped accepting new pods and versions on December 2, 2026. Existing builds keep working. How to find the pods that will stop updating and move Flutter and React Native apps to Swift Package Manager.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 On December 2, 2026 CocoaPods trunk switched to read-only: it no longer accepts new podspecs, so no new pods and no new versions of existing pods are published there. The CocoaPods team announced the plan on the CocoaPods blog, with a test run in early November.
 
@@ -3775,6 +3865,14 @@ Start with $10 of credit, good for 1 year.
 # Fix "xcodebuild: command not found" on Linux CI (/guides/xcodebuild-not-found)
 xcodebuild ships with Xcode, and Xcode only runs on a Mac, so Linux CI says command not found. box runs the same xcodebuild on a real Mac and returns the log.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 xcodebuild ships with Xcode, and Xcode only runs on a Mac. On a Linux machine the shell says so directly:
 
 ```
@@ -3820,6 +3918,14 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 # Xcode on Windows: what works (/guides/xcode-on-windows)
 Xcode does not run on Windows. Keep editing on Windows and run iOS builds, simulator tests and screenshots on a real Mac with XenoCI Box.
 
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+
 Xcode is Apple's development environment for iOS apps, and it runs on macOS. You can't install or run Xcode on Windows. A virtual machine or compatibility layer doesn't turn a Windows PC into a supported Xcode environment.
 
 What does work is writing your app on Windows and sending its project to a real Mac for Xcode builds, tests and simulator screenshots. XenoCI Box runs those jobs remotely and brings the result back to your project.
@@ -3863,6 +3969,14 @@ Start with $10 of credit, good for 1 year.
 
 # Xcode without a Mac: run xcodebuild and XCTest from Linux (/guides/xctest-without-a-mac)
 No Mac on your desk? box runs your Xcode build and XCTest on a simulator on a real Mac and returns the results to Windows, Linux or a cloud agent. From Linux alone the test command fails before a single test starts.
+
+Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 
 ## Run it (/guides/xctest-without-a-mac#run-it)
 
