@@ -1,0 +1,57 @@
+---
+title: "CocoaPods trunk is read-only: what changes for your iOS build"
+description: "CocoaPods trunk stopped accepting new pods and versions on December 2, 2026. Existing builds keep working. How to find the pods that will stop updating and move Flutter and React Native apps to Swift Package Manager."
+icon: "book-open"
+---
+
+On December 2, 2026 CocoaPods trunk switched to read-only: it no longer accepts new podspecs, so no new pods and no new versions of existing pods are published there. The CocoaPods team announced the plan on the [CocoaPods blog](https://blog.cocoapods.org/CocoaPods-Specs-Repo/), with a test run in early November.
+
+{/* read from https://blog.cocoapods.org/CocoaPods-Specs-Repo/ on 2026-12-02 */}
+
+## What keeps working
+
+- `pod install` with an existing `Podfile.lock` still resolves. The Specs repo and its CDN stay up, so versions that were published before the switch can still be downloaded.
+- Pods from your own specs repo, or pods vendored into the repository (React Native's `node_modules` pods with `:path`), are not affected.
+
+## What stops
+
+- New versions of a pod that is only published to trunk. Security fixes included.
+- `pod repo update` brings in nothing new from trunk, so `pod update` only moves between versions that already existed on December 2.
+- SDKs that moved to Swift Package Manager publish there only. Some of them stopped publishing to CocoaPods before the switch.
+
+## Find the pods that will stop updating
+
+Only the pods that `Podfile.lock` lists under `SPEC REPOS` > `trunk:` come from trunk. Pods installed with `:path` (React Native's own, and most pods from `node_modules`) are not in that list and are not affected.
+
+```bash
+sed -n '/^SPEC REPOS:/,/^$/p' ios/Podfile.lock
+cd ios && pod outdated
+```
+
+Then, for each trunk pod, check whether the project ships a `Package.swift`. A pod that has one can move to Swift Package Manager. A pod without one will stay at its current version until the maintainer adds SwiftPM support or you vendor it.
+
+## Flutter
+
+Flutter 3.44 and later use Swift Package Manager by default for iOS and macOS plugins, and keep CocoaPods in maintenance mode for plugins that don't support SwiftPM yet. A plugin takes part only if it ships `ios/<plugin_name>/Package.swift`. See Flutter's [Swift Package Manager for app developers](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers).
+
+```bash
+flutter --version
+flutter config --enable-swift-package-manager   # only if you turned it off earlier
+flutter build ios --no-codesign
+```
+
+If the build still creates a `Podfile`, at least one plugin has no SwiftPM support. The build output names it.
+
+{/* read from https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-plugin-authors on 2026-12-02 */}
+
+## React Native and Expo
+
+React Native still uses CocoaPods for iOS, and installs its own pods and most library pods from `node_modules` with `:path`, which trunk's switch does not affect. Swift Package Manager support in React Native is experimental; the plan is in the community [RFC on Swift Package Manager](https://github.com/react-native-community/discussions-and-proposals/pull/994). The pods to check are the few under `trunk:` in `Podfile.lock`, usually native SDKs such as analytics, ads or animation libraries. When such an SDK's iOS release notes say it moved to Swift Package Manager, follow the SDK's React Native instructions for the new version rather than pinning the last pod.
+
+{/* RFC state read from https://github.com/react-native-community/discussions-and-proposals/pull/994 on 2026-12-02 (open) */}
+
+## Check it on a Mac
+
+All of the checks above end in an iOS build, which needs macOS. With box, `box build` builds your project on a real Mac from any system, and `box exec` runs commands such as `pod outdated` or `flutter build ios --no-codesign` there. See [Build](/ios/build) and [Exec](/ios/exec).
+
+Related: [React Native iOS builds on GitHub Actions](/guides/react-native-ios-github-actions), [Ship an iOS app from Linux](/guides/ship-ios-from-linux), [Build an iOS app on Windows](/guides/build-ios-app-on-windows).
