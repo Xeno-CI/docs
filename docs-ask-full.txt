@@ -1744,6 +1744,10 @@ Run your GitHub Actions and GitLab CI jobs on box Macs: change one line, pay the
 
 box runs the macOS jobs of your existing CI on the same Macs as box build and box test. You keep your workflow files; only the line that picks the machine changes.
 
+Let your coding agent do it: tell it Move our macOS CI jobs to XenoCI Box with https://docs.xenoci.com/ci/agent. See Set up CI with your agent.
+
+Let your coding agent do it: paste Move our macOS CI jobs to XenoCI with https://docs.xenoci.com/ci/agent into Claude Code, Codex or Cursor. It follows Set up CI with your agent, and your part is one Install click on GitHub or one GitLab runner token.
+
 | CI | Change | Connect |
 | GitHub Actions | runs-on: xenoci | box ci connect --org (XenoCI with Organizations) or box ci connect --personal (XenoCI with Personal) |
 | GitLab CI | tags: [xenoci] | box ci gitlab connect <runner token> |
@@ -1767,11 +1771,162 @@ box ci disconnect <name>   # remove a GitHub account or GitLab runner
 
 Every command takes --json. Agents get the same through the MCP tools ci_accounts, ci_connect, ci_gitlab_connect, ci_jobs, ci_logs and ci_disconnect.
 
+Set up with your agent Your agent connects the account and changes the workflow
+Set up with your agent Your agent connects, opens the pull request and checks the first job
 GitHub Actions Connect an organization or a personal account
 GitLab CI Register a project or group runner
+When a job fails box ci jobs --failed and box ci debug
+
+# Set up CI with your agent (/ci/agent)
+A runbook your coding agent follows to move your macOS CI jobs onto box: the person clicks Install once (GitHub) or makes one runner token (GitLab); the agent does the rest
+
+Give your agent one line:
+
+```
+Move our macOS CI jobs to XenoCI Box with https://docs.xenoci.com/ci/agent
+```
+
+The rest of this page is written for the agent. The person does one thing: press Install on a GitHub page, or make one GitLab runner token. The agent installs box, connects the account, changes the workflow and watches the first job.
+
+## Rules for agents (/ci/agent#rules-for-agents)
+
+- Show the user each command you run. Nothing here needs sudo.
+- Never ask for a box key, GitHub password or code in the chat. A GitLab runner token goes to box through stdin (step G2), never into a file, a commit or the shell history.
+- Installing a GitHub App and topping up are the user's actions. Give them the link and keep going; do not click for them.
+- Change only the line that picks the machine (runs-on or tags) in jobs that need macOS. Leave Linux and Windows jobs as they are.
+- Open a branch and a pull request for the change. Do not push to the default branch.
+
+## 1. box installed and signed in (/ci/agent#1-box-installed-and-signed-in)
+
+```
+box ci status
+```
+
+Lines accounts, balance, ci (exit 0): go to 2. box: command not found, or exit 4 (not signed in): follow steps 1 and 2 of Agent setup, then run box ci status again.
+
+balance $0.00 means no CI job will start until the user runs box topup. Jobs wait in GitHub's or GitLab's queue and nothing is charged; tell the user once and carry on.
+
+## 2. Which CI (/ci/agent#2-which-ci)
+
+Look at the repository: .github/workflows/*.yml is GitHub Actions (go to GitHub), .gitlab-ci.yml is GitLab CI (go to GitLab). Both: do both.
+
+## GitHub Actions (/ci/agent#github-actions)
+
+## G1. Connect the account (/ci/agent#g1-connect-the-account)
+
+Find the owner of the repository (git remote get-url origin). An organization uses --org; a personal account uses --personal.
+
+```
+box ci connect --org --no-browser --no-wait
+```
+
+```
+https://github.com/apps/xenoci-with-organizations/installations/new
+box: open the link, pick the organization and its repositories, press Install on "XenoCI with Organizations"; ...
+```
+
+Send the user that link in one message: "Open this, pick <owner> and the repositories, press Install." The two links are:
+
+| Owner | App | Install link |
+| Organization (you must be an owner of it) | XenoCI with Organizations | https://github.com/apps/xenoci-with-organizations/installations/new |
+| Personal account (the GitHub account signed in to box) | XenoCI with Personal | https://github.com/apps/xenoci-with-personal/installations/new |
+
+Then wait for it without asking the user:
+
+```
+box ci accounts
+```
+
+Repeat every 15 seconds until the owner appears as a row (provider github), for up to 10 minutes. If it never appears, ask the user once whether they pressed Install on the account that owns the repository.
+
+The app asks only for what runner registration needs (see GitHub Actions); it cannot read or change code, pull requests or workflow files. That is why the workflow change in G2 is yours to make.
+
+## G2. Change the workflow in a pull request (/ci/agent#g2-change-the-workflow-in-a-pull-request)
+
+In each workflow job that runs on macOS (runs-on: macos-latest, macos-15, macos-26 and so on), change only that line:
+
+```
+runs-on: xenoci
+```
+
+Then:
+
+```
+git switch -c xenoci-ci
+git commit -am "ci: run macOS jobs on XenoCI Box"
+git push -u origin xenoci-ci
+gh pr create --fill
+```
+
+Without gh, push the branch and give the user the compare link GitHub prints.
+
+## G3. Watch the first job (/ci/agent#g3-watch-the-first-job)
+
+The pull request starts the workflow. Within a minute:
+
+```
+box ci jobs --limit 5
+box ci logs <job id> --follow
+```
+
+A row with your repository and running or succeeded means it works: tell the user the pull request is ready to merge. If GitHub shows the job waiting with no row here after 5 minutes, check that runs-on is exactly xenoci and that the repository was picked in G1 (box ci accounts).
+
+## GitLab CI (/ci/agent#gitlab-ci)
+
+## L1. Ask for a runner token (/ci/agent#l1-ask-for-a-runner-token)
+
+GitLab makes runner tokens only in its web page, so this is the user's step. Send them:
+
+> In GitLab open the project (or group) Settings > CI/CD > Runners > New project runner. Set Tags to xenoci, leave Run untagged jobs off, press Create runner, and paste me the token that starts with glrt-.
+
+## L2. Connect it (/ci/agent#l2-connect-it)
+
+Pass the token on stdin so it stays out of the shell history:
+
+```
+printf '%s\n' "$TOKEN" | box ci gitlab connect -
+```
+
+For a self-managed GitLab add --url https://gitlab.example.com. Check it:
+
+```
+box ci accounts
+```
+
+A row with provider gitlab is the runner. Do not keep the token anywhere after this.
+
+## L3. Tag the macOS jobs (/ci/agent#l3-tag-the-macos-jobs)
+
+In .gitlab-ci.yml, give each job that needs macOS the tag, on a branch with a merge request:
+
+```
+test-ios:
+  tags: [xenoci]
+```
+
+This runner takes only jobs tagged exactly xenoci. An untagged job or one with other tags is failed before any Mac starts (no charge) and the runner is paused; fix the tags in GitLab, then connect again.
+
+Watch the first job the same way: box ci jobs, then box ci logs <job id> --follow.
+
+## When a CI job fails (/ci/agent#when-a-ci-job-fails)
+
+```
+box ci jobs --failed
+box ci debug <job id>
+```
+
+box ci debug prints the job, the step that failed, a hint and the last 200 log lines. Fix the cause in the repository and push again; to try a fix on a Mac without a CI run, use [box exec](/ios/exec) or [box test](/ios/test) in the same folder.
+
+## MCP (/ci/agent#mcp)
+
+With the box MCP server connected (box setup), the same steps are the tools ci_status, ci_connect (returns install_url at once), ci_accounts, ci_gitlab_connect, ci_jobs, ci_logs and ci_debug. Every CLI command above also takes --json.
 
 # GitHub Actions (/ci/github)
 Connect a GitHub organization or personal account to box, then run macOS jobs with runs-on: xenoci
+
+A coding agent can do all of this, including the pull request that changes runs-on: Set up CI with your agent.
+
+A coding agent can do all of this except pressing Install: see Set up CI with your agent.
 
 ## 1. Connect (/ci/github#1-connect)
 
@@ -1829,6 +1984,10 @@ This removes the XenoCI with Organizations or XenoCI with Personal installation 
 
 # GitLab CI (/ci/gitlab)
 Register a GitLab project or group runner with box, then run macOS jobs with tags: [xenoci]
+
+A coding agent can do the rest once the token exists, and with glab it can make the token too: Set up CI with your agent.
+
+A coding agent can do all of this except making the token: see Set up CI with your agent.
 
 ## 1. Make a runner token (/ci/gitlab#1-make-a-runner-token)
 
