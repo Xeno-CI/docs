@@ -1,0 +1,42 @@
+ci/agent.mdx
+  h_e90f0321dd544b 14-15
+guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 7-16
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 7-16
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 7-16
+guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 7-16
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 7-16
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 7-16
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 7-16
+guides/github-actions-macos-runner-alternative.mdx
+  h_e90f0321dd544b 7-16
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 7-16
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 7-16
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 7-16
+guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 7-16
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 7-16
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 7-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2fd1e719c0555bd76c43ce88f080f921adb59749",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
