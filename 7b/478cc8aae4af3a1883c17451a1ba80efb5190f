@@ -1,0 +1,18 @@
+docs.json
+  h_e90f0321dd544b 190
+guides/index.mdx
+  h_e90f0321dd544b 28
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b478cc8aae4af3a1883c17451a1ba80efb5190f",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
