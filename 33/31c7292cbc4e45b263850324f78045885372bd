@@ -1,0 +1,22 @@
+docs.json
+  h_e90f0321dd544b 183-185
+guides/index.mdx
+  h_e90f0321dd544b 22-24
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 1-50
+guides/provisioning-profile-missing-certificate.mdx
+  h_e90f0321dd544b 1-50
+guides/upload-ipa-without-xcode.mdx
+  h_e90f0321dd544b 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3331c7292cbc4e45b263850324f78045885372bd",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
