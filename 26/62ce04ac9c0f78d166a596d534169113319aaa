@@ -1,0 +1,22 @@
+ci.mdx
+  h_e90f0321dd544b 10-13,39-40,43
+ci/agent.mdx
+  h_e90f0321dd544b 1-148
+ci/github.mdx
+  h_e90f0321dd544b 8-13
+ci/gitlab.mdx
+  h_e90f0321dd544b 8-13
+docs.json
+  h_e90f0321dd544b 132,247-257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2662ce04ac9c0f78d166a596d534169113319aaa",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
