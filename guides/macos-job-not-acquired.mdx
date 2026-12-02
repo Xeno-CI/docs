@@ -1,0 +1,62 @@
+---
+title: "macOS job was not acquired by Runner of type hosted"
+description: "What the GitHub Actions macOS queue cancellation means, why it hits arm64 macOS jobs, and the ways to keep iOS checks from stalling a merge."
+icon: "book-open"
+---
+
+<Note>
+**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+</Note>
+
+A GitHub Actions job on `macos-latest`, `macos-15` or `macos-26` sits in the queue, no step ever runs, and the run ends as cancelled with annotations like these:
+
+```text
+The job was not acquired by Runner of type hosted even after multiple attempts
+Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.
+```
+
+## What it means
+
+GitHub never found a hosted macOS machine for the job. Your code did not fail; nothing ran. When the job also has `timeout-minutes`, the time spent waiting can use up the budget and the job is cancelled with zero steps recorded.
+
+The effect is the same either way: a required check stays red or missing, branch protection blocks the merge, and someone has to re-run the workflow.
+
+## Ways to handle it
+
+**Re-run only the failed jobs.** In the run page, use *Re-run failed jobs*, or from a terminal:
+
+```bash
+gh run rerun <run id> --failed
+```
+
+This is fine for an occasional miss. It does not help when the queue is long for hours.
+
+**Move jobs that do not need a Mac.** Linting, formatting, Swift package resolution checks and many unit tests of pure logic can run on `ubuntu-latest`. Fewer macOS jobs per pull request means fewer chances to wait.
+
+**Keep macOS for the jobs that need it.** If a job builds with Xcode, runs the iOS Simulator or signs and uploads to TestFlight, it needs a Mac. Running those on push to the main branch only, instead of every pull request, cuts the number of queued macOS jobs, at the cost of later feedback.
+
+**Run the macOS jobs somewhere else.** Your own Mac as a self-hosted runner removes the hosted queue but needs care on public repositories (fork pull requests run code on that machine) and a plan for when it is offline. See [Fall back from a self-hosted runner](/guides/self-hosted-runner-fallback).
+
+**Use box as the runner.** Connect the repository once and change the runner line of the macOS jobs:
+
+```bash
+box ci connect --personal
+```
+
+```yaml
+jobs:
+  ios-tests:
+    runs-on: xenoci
+```
+
+For an organization, use `box ci connect --org`. Each job gets a fresh Mac. Up to 2 CI jobs run at once per account, and further jobs stay in GitHub's queue until a slot opens. See [GitHub Actions setup](/ci/github).
+
+Related: [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Cut macOS minutes](/guides/cut-macos-minutes), [CI on Macs](/ci).
+
+[Start with $10 of credit, about 200 Mac minutes](https://docs.xenoci.com/setup?ref=docs-macos-job-not-acquired).

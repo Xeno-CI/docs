@@ -175,6 +175,8 @@
               "guides/codemagic-bitrise-alternative",
               "guides/eas-build-queue",
               "guides/github-actions-macos-runner-alternative",
+              "guides/macos-job-not-acquired",
+              "guides/self-hosted-runner-fallback",
               "guides/github-actions-ios-simulator",
               "guides/flutter-build-ios-github-actions",
               "guides/react-native-ios-github-actions",
