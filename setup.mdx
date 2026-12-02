@@ -8,13 +8,13 @@ icon: "square-terminal"
 <Note>
 **Here to try box yourself?** Builds, tests and screenshots of your iOS app on a real Mac, from Windows, Linux or a Mac. Your first GitHub sign-in adds $10 of credit (about 200 iOS minutes, once per GitHub account); no card.
 
-In a terminal (needs Node 18+), this installs box and opens the GitHub sign-in:
+In a terminal (no Node needed), this installs box:
 
 ```bash
-npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
+curl -fsSL https://xenoci.com/install.sh | sh
 ```
 
-No Node? `curl -fsSL https://xenoci.com/install.sh | sh` (Windows PowerShell: `irm https://xenoci.com/install.ps1 | iex`), then `box login`.
+Windows PowerShell: `irm https://xenoci.com/install.ps1 | iex`. Then `box login` opens the GitHub sign-in (the installer prints the exact line).
 
 Then, in your app's folder: `box build` (or `box test`, `box screenshot`). Using Claude Code, Codex or Cursor? Paste this line into it instead and it does all of the above:
 
