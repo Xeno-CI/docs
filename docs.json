@@ -182,6 +182,7 @@
               "guides/ship-ios-from-linux",
               "guides/upload-ipa-without-xcode",
               "guides/cocoapods-trunk-read-only",
+              "guides/cocoapods-to-spm",
               "guides/maximum-number-of-certificates",
               "guides/provisioning-profile-missing-certificate",
               "guides/xcode-cloud-alternative",
