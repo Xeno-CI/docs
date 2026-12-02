@@ -1,0 +1,36 @@
+---
+title: "Can you use Xcode Cloud without a Mac?"
+description: "Xcode Cloud builds run on Apple's Macs, but the first setup has to happen in Xcode on a Mac. What you can do afterwards from App Store Connect and its API, and what to use when you have no Mac for the first step."
+icon: "book-open"
+---
+
+Short answer: not for the first step. Apple's guide to [configuring your first Xcode Cloud workflow](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow) says to use Xcode to configure a project for Xcode Cloud. After the first build has completed, you can create and edit workflows in either Xcode or App Store Connect.
+
+{/* read from https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow and https://developer.apple.com/documentation/xcode/xcode-cloud-workflow-reference on 2026-12-02 */}
+
+## What needs a Mac
+
+- **The first setup.** Connecting the project to Xcode Cloud, granting access to your Git provider and starting the first build happen in Xcode.
+- **Fixing a build that fails only in Xcode Cloud.** You read the logs in App Store Connect, but reproducing the failure, changing build settings, schemes or `ci_scripts`, and checking the fix usually means running the same `xcodebuild` steps on a Mac.
+
+## What works without a Mac, after the first build
+
+- **App Store Connect on the web.** Create, edit and start workflows, read build logs and test results, and download artifacts.
+- **The App Store Connect API.** The [Xcode Cloud workflows and builds](https://developer.apple.com/documentation/appstoreconnectapi/xcode-cloud-workflows-and-builds) resources let you read products, workflows and builds, create workflows (`POST /v1/ciWorkflows`) and start builds (`POST /v1/ciBuildRuns`) from any system, with a JWT signed by your API key.
+- **Git pushes and pull requests.** Workflows with a branch or pull request start condition run on every push, so day-to-day work only needs Git.
+
+## Compute hours
+
+Apple Developer Program membership includes 25 compute hours a month, and Apple sells monthly plans for more. See Apple's [Xcode Cloud overview](https://developer.apple.com/xcode-cloud/) for current plans.
+
+{/* read from https://developer.apple.com/xcode-cloud/ on 2026-12-02 */}
+
+## If you have no Mac for the first step
+
+You need macOS once, for about the length of a first build. Options:
+
+- Borrow a Mac for the setup, then work from App Store Connect and Git.
+- Use a different CI service that does not need a local Mac to set up, such as GitHub Actions macOS runners. See [Xcode Cloud alternative for iOS builds](/guides/xcode-cloud-alternative).
+- Use box. `box exec` runs commands on a real Mac from Windows or Linux, and `box build` builds your project there. box does not open the Xcode user interface, so it can't do the Xcode Cloud setup itself; it covers the build and test steps instead of Xcode Cloud. See [Build](/ios/build) and [Exec](/ios/exec).
+
+Related: [Xcode Cloud alternative for iOS builds](/guides/xcode-cloud-alternative), [Upload an IPA to App Store Connect without Xcode](/guides/upload-ipa-without-xcode), [Ship an iOS app from Linux](/guides/ship-ios-from-linux).
