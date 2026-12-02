@@ -14,6 +14,8 @@ In a terminal (needs Node 18+), this installs box and opens the GitHub sign-in:
 npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
 ```
 
+No Node? `curl -fsSL https://xenoci.com/install.sh | sh` (Windows PowerShell: `irm https://xenoci.com/install.ps1 | iex`), then `box login`.
+
 Then, in your app's folder: `box build` (or `box test`, `box screenshot`). Using Claude Code, Codex or Cursor? Paste this line into it instead and it does all of the above:
 
 ```text
