@@ -129,6 +129,7 @@
             "group": "CI on Macs",
             "pages": [
               "ci",
+              "ci/agent",
               "ci/github",
               "ci/gitlab"
             ]
@@ -243,6 +244,17 @@
       "label": "Agent setup",
       "href": "/setup"
     }
+  },
+  "markdown": {
+    "instructions": [
+      "## XenoCI Box CI",
+      "To move a repository's macOS CI jobs onto box, follow https://docs.xenoci.com/ci/agent.md. The user only presses Install on GitHub or makes one GitLab runner token; the agent does the rest.",
+      "- Check: `box ci status` (exit 4: sign in first, https://docs.xenoci.com/setup.md).",
+      "- GitHub organization: `box ci connect --org --no-browser --no-wait`, give the user the printed link (https://github.com/apps/xenoci-with-organizations/installations/new), then repeat `box ci accounts` until the owner appears. Personal account: `--personal` (https://github.com/apps/xenoci-with-personal/installations/new).",
+      "- GitHub workflow: change only `runs-on: macos-*` to `runs-on: xenoci` on a branch and open a pull request.",
+      "- GitLab: the user makes a project runner with tag `xenoci` and gives you the `glrt-` token; pipe it to `box ci gitlab connect -` (self-managed: `--url <gitlab url>`), then add `tags: [xenoci]` to the macOS jobs.",
+      "- Watch: `box ci jobs`, `box ci logs <job id> --follow`. Failed job: `box ci jobs --failed`, then `box ci debug <job id>` (failing step, hint, last 200 log lines)."
+    ]
   },
   "search": {
     "prompt": "Search the XenoCI Box docs"

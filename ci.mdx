@@ -7,6 +7,10 @@ sidebarTitle: "Overview"
 
 box runs the macOS jobs of your existing CI on the same Macs as `box build` and `box test`. You keep your workflow files; only the line that picks the machine changes.
 
+Let your coding agent do it: tell it `Move our macOS CI jobs to XenoCI Box with https://docs.xenoci.com/ci/agent`. See [Set up CI with your agent](/ci/agent).
+
+Let your coding agent do it: paste `Move our macOS CI jobs to XenoCI with https://docs.xenoci.com/ci/agent` into Claude Code, Codex or Cursor. It follows [Set up CI with your agent](/ci/agent), and your part is one Install click on GitHub or one GitLab runner token.
+
 | CI | Change | Connect |
 | --- | --- | --- |
 | GitHub Actions | `runs-on: xenoci` | `box ci connect --org` (XenoCI with Organizations) or `box ci connect --personal` (XenoCI with Personal) |
@@ -32,6 +36,9 @@ box ci disconnect <name>   # remove a GitHub account or GitLab runner
 Every command takes `--json`. Agents get the same through the MCP tools `ci_accounts`, `ci_connect`, `ci_gitlab_connect`, `ci_jobs`, `ci_logs` and `ci_disconnect`.
 
 <CardGroup cols={2}>
+  <Card title="Set up with your agent" icon="robot" href="/ci/agent">Your agent connects the account and changes the workflow</Card>
+  <Card title="Set up with your agent" icon="robot" href="/ci/agent">Your agent connects, opens the pull request and checks the first job</Card>
   <Card title="GitHub Actions" icon="github" href="/ci/github">Connect an organization or a personal account</Card>
   <Card title="GitLab CI" icon="gitlab" href="/ci/gitlab">Register a project or group runner</Card>
+  <Card title="When a job fails" icon="bug" href="/ci/agent#when-a-job-fails">box ci jobs --failed and box ci debug</Card>
 </CardGroup>
