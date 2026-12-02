@@ -2524,6 +2524,8 @@ Fix &quot;xcodebuild: command not found&quot; on Linux CI
 Xcode on Windows: what works
 Xcode without a Mac: run xcodebuild and XCTest from Linux
 
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
+
 # box vs GitHub Actions macOS vs Expo Build vs hosted Macs (/guides/compare)
 Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI Box, GitHub Actions macOS machines, Expo Build (EAS Build) and dedicated hosted Macs, compared on how each one bills, with links to each provider's pricing page.
 
@@ -2597,6 +2599,8 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 
 Taking the screenshot in Xcode needs a Mac. GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing) and are built for a workflow file, not for an agent that wants one picture.
 
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
+
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # iOS build on Linux with Claude Code, Codex or Cursor (/guides/build-ios-from-linux)
@@ -2625,6 +2629,8 @@ $0.05 per minute of build and test time on iOS, every started minute. Upload, qu
 ## How else people do this (/guides/build-ios-from-linux#how-else-people-do-this)
 
 GitHub Actions bills macOS minutes at 10 times the Linux per-minute rate (GitHub Actions billing). box charges for the minutes the build spends on the Mac, not for a machine that stays up between jobs.
+
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2756,6 +2762,8 @@ $0.05 per minute of build and test time on iOS, every started minute, and only w
 
 GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing). A pre-push test does not replace CI. It stops failed pushes from using it.
 
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
+
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Build an Expo iOS app without waiting in the build queue (/guides/expo-ios-without-eas)
@@ -2778,6 +2786,8 @@ $0.05 per minute of build and test time on iOS, every started minute.
 ## How else people do this (/guides/expo-ios-without-eas#how-else-people-do-this)
 
 Expo's free plan includes 15 iOS builds a month on a low-priority queue. The Starter plan is $19 a month plus usage and includes $45 of build credit on a high-priority queue (https://expo.dev/pricing). The build still needs a Mac, which is what box provides.
+
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2810,6 +2820,8 @@ $0.05 per minute of build and test time on iOS, every started minute. The minute
 ## How else people do this (/guides/flutter-ios-from-windows#how-else-people-do-this)
 
 Codemagic prices its macOS build minutes at $0.095 to $0.114 a minute depending on the machine (https://codemagic.io/pricing/). GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing).
+
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
@@ -2850,6 +2862,8 @@ On Android, box builds the first app module it finds: app, composeApp or android
 ## Your own steps (/guides/frameworks#your-own-steps)
 
 If your project has .box/setup, or you pass --workspace, box runs your steps instead of the ones above.
+
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
 
 # Automate App Store screenshots in CI (/guides/app-store-screenshots-automation)
 Build an iOS app and capture simulator screenshots in a repeatable box job, with options for named devices and screen appearance.
@@ -3170,6 +3184,8 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 
 Debugging in Xcode needs a Mac. GitHub Actions macOS machines cost 10 times the Linux per-minute rate and do not give you an LLDB session (GitHub Actions billing).
 
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
+
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Build a React Native iOS app without a Mac (/guides/react-native-ios-without-mac)
@@ -3354,6 +3370,8 @@ $0.05 per minute of build and test time on iOS, every started minute. A job that
 
 GitHub Actions macOS machines include Xcode and cost 10 times the Linux per-minute rate (GitHub Actions billing).
 
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
+
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
 # Xcode on Windows: what works (/guides/xcode-on-windows)
@@ -3428,6 +3446,8 @@ $0.05 per minute of build and test time on iOS, every started minute. The run ab
 ## How else people do this (/guides/xctest-without-a-mac#how-else-people-do-this)
 
 Xcode Cloud runs tests on Apple's Macs and is billed in compute hours (https://developer.apple.com/xcode-cloud/). GitHub Actions macOS machines cost 10 times the Linux per-minute rate (GitHub Actions billing).
+
+To try it, paste Set up XenoCI Box with https://docs.xenoci.com/setup into Claude Code, Codex or Cursor, or follow the Quickstart. Start with $10 of credit, good for 1 year.
 
 Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
 
