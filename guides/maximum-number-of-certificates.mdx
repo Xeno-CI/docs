@@ -43,7 +43,7 @@ security find-identity -v -p codesigning
 
 ## Where box fits
 
-box runs the Xcode build or your own archive script on a Mac and returns the files. It keeps no certificates or profiles and has no secrets option. `box build --device-build` makes an unsigned Release build that you sign with your own identity. If you use GitHub Actions with `runs-on: xenoci`, signing works the same way as on any other macOS runner: your workflow imports your one identity from your secrets. See [Build](/ios/build), [Exec](/ios/exec) and [GitHub Actions](/ci/github).
+box runs the Xcode build or your own archive script on a Mac and returns the files. It doesn't create certificates or profiles for you. If you want box jobs to sign with your one identity, store the `.p12` and its password with `box secrets set` (sealed on your computer before upload, never readable by box). `box build --device-build` makes an unsigned Release build that you sign with your own identity. If you use GitHub Actions with `runs-on: xenoci`, signing works the same way as on any other macOS runner: your workflow imports your one identity from your secrets. See [Build](/ios/build), [Exec](/ios/exec) and [GitHub Actions](/ci/github).
 
 Related: [Ship an iOS app from Linux](/guides/ship-ios-from-linux), [Provisioning profile doesn't include signing certificate](/guides/provisioning-profile-missing-certificate), [Upload an IPA without Xcode](/guides/upload-ipa-without-xcode).
 
