@@ -1,0 +1,42 @@
+---
+title: "Upload an IPA to App Store Connect without Xcode"
+description: "Ways to upload a signed IPA to App Store Connect from Windows, Linux or a Mac without opening Xcode: Apple's Transporter command line and the App Store Connect API."
+icon: "book-open"
+---
+
+Uploading a signed IPA doesn't need Xcode. Apple offers a command-line uploader for Windows, Linux and macOS, and an API you can call from any system. Building and signing the IPA still needs a Mac. Uploading it does not.
+
+## Before you upload
+
+- A **signed** IPA. An App Store build must be signed with your Apple Distribution certificate and an App Store provisioning profile. An unsigned build is rejected.
+- An app record in App Store Connect with the same bundle ID.
+- A build number higher than any build you've already uploaded for that version.
+- An App Store Connect API key (issuer ID, key ID and the `.p8` file) or your account credentials, depending on the tool.
+
+## Option 1: Transporter on the command line
+
+Apple's iTMSTransporter runs on macOS, Windows and Linux. Apple's App Store Connect help says so, and its [Transporter User Guide](https://help.apple.com/itc/transporteruserguide/en.lproj/static.html) has the download and the options. The guide is the reference for flags, which change between versions.
+
+{/* platforms read from https://developer.apple.com/help/app-store-connect/manage-asset-packs/upload-apple-hosted-asset-packs on 2026-12-02 */}
+
+## Option 2: the App Store Connect API
+
+The App Store Connect API has [Build Uploads](https://developer.apple.com/documentation/appstoreconnectapi/build-uploads) resources. You create a build upload, upload the file parts to the addresses the API returns, and then confirm the upload. You authenticate with a JWT signed by your `.p8` key, so it works from any CI system. It takes more code than Transporter, and it gives you full control over the steps.
+
+{/* read from https://developer.apple.com/documentation/appstoreconnectapi/build-uploads on 2026-12-02 */}
+
+## Option 3: tools you may already use
+
+fastlane's [`upload_to_app_store`](https://docs.fastlane.tools/actions/upload_to_app_store/) and `upload_to_testflight` actions upload builds with an API key. Expo's EAS Submit does the same for Expo projects. Use whichever one your release process already has.
+
+## After the upload
+
+Processing takes a few minutes before the build appears under **TestFlight**. If it never appears, check the email Apple sends to the account holder. Most rejections at this step are a reused build number, a missing usage description in `Info.plist`, or a signing mismatch. For the last one, see [Provisioning profile doesn't include signing certificate](/guides/provisioning-profile-missing-certificate).
+
+## Where box fits
+
+box covers the part that needs a Mac before the upload. `box build` and `box test` build and test on a real Mac. `box build --device-build` returns an unsigned Release build. `box exec` runs your own archive script and returns the IPA it writes to `$BOX_OUT`. box has no upload command and keeps no signing files, so you sign and upload with your own credentials using one of the options above. See [Build](/ios/build) and [Exec](/ios/exec).
+
+Related: [Ship an iOS app from Linux](/guides/ship-ios-from-linux), [Build an iOS app on Windows](/guides/build-ios-app-on-windows), [Maximum number of certificates generated](/guides/maximum-number-of-certificates).
+
+[Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-upload-ipa-without-xcode).
