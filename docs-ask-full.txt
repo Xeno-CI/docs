@@ -2521,6 +2521,7 @@ Build a React Native iOS app without a Mac
 React Native iOS build with GitHub Actions
 Ship an iOS app from Linux
 Upload an IPA to App Store Connect without Xcode
+CocoaPods trunk is read-only: what changes for your iOS build
 Fix &quot;maximum number of certificates generated&quot;
 Fix &quot;provisioning profile doesn't include signing certificate&quot;
 Fix &quot;xcodebuild: command not found&quot; on Linux CI
@@ -3325,6 +3326,55 @@ box covers the part that needs a Mac before the upload. box build and box test b
 Related: Ship an iOS app from Linux, Build an iOS app on Windows, Maximum number of certificates generated.
 
 Start with $10 of credit, good for 1 year.
+
+# CocoaPods trunk is read-only: what changes for your iOS build (/guides/cocoapods-trunk-read-only)
+CocoaPods trunk stopped accepting new pods and versions on December 2, 2026. Existing builds keep working. How to find the pods that will stop updating and move Flutter and React Native apps to Swift Package Manager.
+
+On December 2, 2026 CocoaPods trunk switched to read-only: it no longer accepts new podspecs, so no new pods and no new versions of existing pods are published there. The CocoaPods team announced the plan on the CocoaPods blog, with a test run in early November.
+
+## What keeps working (/guides/cocoapods-trunk-read-only#what-keeps-working)
+
+- pod install with an existing Podfile.lock still resolves. The Specs repo and its CDN stay up, so versions that were published before the switch can still be downloaded.
+- Pods from your own specs repo, or pods vendored into the repository (React Native's node_modules pods with :path), are not affected.
+
+## What stops (/guides/cocoapods-trunk-read-only#what-stops)
+
+- New versions of a pod that is only published to trunk. Security fixes included.
+- pod repo update brings in nothing new from trunk, so pod update only moves between versions that already existed on December 2.
+- SDKs that moved to Swift Package Manager publish there only. Some of them stopped publishing to CocoaPods before the switch.
+
+## Find the pods that will stop updating (/guides/cocoapods-trunk-read-only#find-the-pods-that-will-stop-updating)
+
+Only the pods that Podfile.lock lists under SPEC REPOS > trunk: come from trunk. Pods installed with :path (React Native's own, and most pods from node_modules) are not in that list and are not affected.
+
+```
+sed -n '/^SPEC REPOS:/,/^$/p' ios/Podfile.lock
+cd ios && pod outdated
+```
+
+Then, for each trunk pod, check whether the project ships a Package.swift. A pod that has one can move to Swift Package Manager. A pod without one will stay at its current version until the maintainer adds SwiftPM support or you vendor it.
+
+## Flutter (/guides/cocoapods-trunk-read-only#flutter)
+
+Flutter 3.44 and later use Swift Package Manager by default for iOS and macOS plugins, and keep CocoaPods in maintenance mode for plugins that don't support SwiftPM yet. A plugin takes part only if it ships ios/<plugin_name>/Package.swift. See Flutter's Swift Package Manager for app developers.
+
+```
+flutter --version
+flutter config --enable-swift-package-manager   # only if you turned it off earlier
+flutter build ios --no-codesign
+```
+
+If the build still creates a Podfile, at least one plugin has no SwiftPM support. The build output names it.
+
+## React Native and Expo (/guides/cocoapods-trunk-read-only#react-native-and-expo)
+
+React Native still uses CocoaPods for iOS, and installs its own pods and most library pods from node_modules with :path, which trunk's switch does not affect. Swift Package Manager support in React Native is experimental; the plan is in the community RFC on Swift Package Manager. The pods to check are the few under trunk: in Podfile.lock, usually native SDKs such as analytics, ads or animation libraries. When such an SDK's iOS release notes say it moved to Swift Package Manager, follow the SDK's React Native instructions for the new version rather than pinning the last pod.
+
+## Check it on a Mac (/guides/cocoapods-trunk-read-only#check-it-on-a-mac)
+
+All of the checks above end in an iOS build, which needs macOS. With box, box build builds your project on a real Mac from any system, and box exec runs commands such as pod outdated or flutter build ios --no-codesign there. See Build and Exec.
+
+Related: React Native iOS builds on GitHub Actions, Ship an iOS app from Linux, Build an iOS app on Windows.
 
 # Maximum number of certificates generated (/guides/maximum-number-of-certificates)
 Why Apple says the maximum number of Apple Development or Apple Distribution certificates has been reached, what usually causes it in CI, and how to stop it coming back.
