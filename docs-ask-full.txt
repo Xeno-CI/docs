@@ -1622,6 +1622,8 @@ box mcp
 npx -y @xenoci/box mcp
 ```
 
+box is listed in the official MCP Registry as io.github.Xeno-CI/box and on mcpservers.org.
+
 Claude Code asked in plain English: it reads box help and runs one box job
 
 ## The tools (/agents/mcp#the-tools)
