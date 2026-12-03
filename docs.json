@@ -104,6 +104,7 @@
           {
             "group": "Connect your agent",
             "pages": [
+              "setup",
               "agents",
               "agents/claude-code",
               "agents/codex",
