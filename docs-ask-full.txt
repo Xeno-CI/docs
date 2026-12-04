@@ -208,6 +208,8 @@ To install it yourself on Linux or macOS, run this. It checks the file against t
 curl -fsSL https://xenoci.com/install.sh | sh
 ```
 
+A bare container (the ubuntu and debian images) has no curl: run apt-get update && apt-get install -y curl ca-certificates first
+
 On Windows, run this in PowerShell (from cmd: powershell -ExecutionPolicy Bypass -c "irm https://xenoci.com/install.ps1 | iex"). It checks the file the same way, puts it at %USERPROFILE%\.local\bin\box.exe and adds that folder to your PATH
 
 ```
