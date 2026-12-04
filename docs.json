@@ -60,6 +60,7 @@
               "ios/environments",
               "ios/run",
               "ios/ui",
+              "ios/proof",
               "ios/debug",
               "ios/web",
               "ios/a11y"
@@ -92,6 +93,7 @@
               "android/screenshot",
               "ios/environments",
               "android/run",
+              "ios/proof",
               "ios/a11y"
             ]
           }
