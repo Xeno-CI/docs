@@ -28,10 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://docs.xenoci.com'
 OUT = ROOT / 'docs-ask-index.json'
 
-# The opening of a section is what a search matches; cutting there keeps the file small (docs_search.py, BODY_CHARS).
 BODY_CHARS = 1200
 PLATFORM_TABS = ('iOS', 'Android')
-# A box command with up to two words, or a long flag (docs_search.py, CMD).
 CMD = re.compile(r'\bbox(?: (?!--)[a-z][a-z-]*){1,2}|--[a-z][a-z0-9-]+')
 FENCE = re.compile(r'^\s*(`{3,}|~{3,})')
 HEADING = re.compile(r'^(#{2,3}) +(.*?)\s*$')
@@ -41,7 +39,6 @@ LINK = re.compile(r'!?\[([^\]]*)\]\([^)]*\)')
 CODE = re.compile(r'`([^`]*)`')
 CUSTOM_ID = re.compile(r'\s*\{#([^}]+)\}\s*$')
 SPAN_ID = re.compile(r'^\s*<span id="([^"]+)"\s*/>\s*$')
-# What Mintlify drops from a heading anchor; a period becomes a hyphen instead (see mint_slug).
 DROPPED = re.compile(r'[\[\](){}"“”:;,!?*`]')
 
 
@@ -215,8 +212,6 @@ def cmds_of(lines):
 def page_records(page, title, description, tab, group, secs):
     """One page as its records: the page (title, lede, opening text), then one per h2/h3, in source order."""
     url = page_url(page)
-    # The assistant's search weighs the title most and reads neither tab nor group, so a platform page whose title is one
-    # word (Build, Test, Run) carries its platform in the title: "iOS build" then finds iOS > Build first.
     if tab in PLATFORM_TABS and tab.lower() not in title.lower() and len(title.split()) <= 3 and group != 'Get started':
         title = f'{tab} {title}'
     base = {'u': url, 't': title, 'tab': tab, 'g': group}
@@ -233,8 +228,6 @@ def page_records(page, title, description, tab, group, secs):
                 anchor = f'{anchor}-{seen[anchor]}'
         body = squash(' '.join(text))
         if not body:
-            # A heading that only opens a list of smaller headings (Account, Jobs) is still a passage: its own words and
-            # the headings under it are what a question about that part of the page matches.
             below = []
             for deeper, sub, *_ in sections[i + 1:]:
                 if deeper <= level:
@@ -275,15 +268,11 @@ def build(root=ROOT):
     return {'v': 1, 'r': rows}
 
 
-# The whole docs as one text for the assistant's prompt (docs-ask-full.txt). Every page in navigation order: a "# title
-# (url)" line, its description, then its words as the reader sees them, line by line, with fenced code kept as code and
-# each h2/h3 as "## heading (url#anchor)", the same anchor its index record has, so an answer can name the exact section.
 FULL_OUT = ROOT / 'docs-ask-full.txt'
 WRAPPED = re.compile(r'\{"([^"{}]*)"\}')
 
 
 def page_full(page, title, description, lines, start, records):
-    # Paths, not whole addresses: the site is the same for every page and every token here is in every question.
     path = page_url(page)[len(SITE):] or '/'
     anchors = iter([r['a'] for r in records if r.get('a')])
     out = [f'# {title} ({path})', squash(description), '']

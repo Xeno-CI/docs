@@ -1,0 +1,22 @@
+name: no-comments
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  no-comments:
+    runs-on: xenoci
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: No new code comments (현수 2026-12-04)
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE=$(git rev-parse HEAD^ 2>/dev/null || git hash-object -t tree /dev/null); fi
+          node .github/check-no-comments.mjs "$BASE"

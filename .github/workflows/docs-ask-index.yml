@@ -1,10 +1,5 @@
 name: docs-ask-index
 
-# The docs assistant (box's POST /v1/docs/ask) reads docs-ask-index.json, the passages of every page in this repository,
-# and docs-ask-full.txt, the whole docs it answers from, from https://raw.githubusercontent.com/Xeno-CI/docs/main/ and
-# re-reads both every ten minutes. This workflow keeps them current: a push to main that changes a page, the navigation or the generator rebuilds it and
-# commits it. The generated file is not a trigger (it is not in `paths`), so the commit this workflow makes cannot start
-# another run.
 on:
   push:
     branches: [main]
@@ -32,7 +27,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      # Standard library only: nothing to install.
       - name: Build the index
         run: python3 scripts/docs_ask_index.py
 
@@ -49,8 +43,6 @@ jobs:
           pages = {r['u'] for r in rows}
           print(f'{len(pages)} pages, {len(rows)} passages')
           full = pathlib.Path('docs-ask-full.txt').read_text(encoding='utf-8')
-          # A page starts with '# Title (/path)' (scripts/docs_ask_index.py); a '# ' line inside a page's code block
-          # (what-gets-sent's .boxignore example, PR #17) is not a page.
           heads = [line for line in full.splitlines() if re.fullmatch(r'# .+ \(/[^ ()]*\)', line)]
           assert len(heads) == len(pages), f'docs-ask-full.txt has {len(heads)} pages, the index {len(pages)}'
           print(f'docs-ask-full.txt: {len(full)} characters')

@@ -1,19 +1,5 @@
 window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';
-// The docs assistant (docs-ask 11-29): the "Ask XenoCI" button of a docs page opens a panel on the right where a
-// question about box is answered from the docs, with the pages it came from under the answer.
-//
-// Works on its own: it needs only the places docs_shell.py puts on every docs page (#docs-ask-open, #docs-ask-bar,
-// #docs-overlay-root), brings its own styles, and reads the site's colour variables so light and dark follow the page.
-// Nothing shows until GET /api/v1/docs/ask/status answers 200: with the server switch off that is a 404 and the buttons
-// stay hidden. No cookie, no storage, no outside script.
-//
-// Mintlify (Xeno-CI/docs, every .js at the repo root runs on every page): the page has none of the places above, so the
-// script makes its own floating button, lays the panel over the page and uses Mintlify's colours (.dask-mint). The API
-// is on another origin there, set by window.XENOCI_DOCS_ASK_API before this file runs. The docs repo copy is this file
-// with that one line in front; regenerate it from the box checkout with:
-//   { echo "window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';"; cat box/web/docs-ask.js; } > ../docs/docs-ask.js
 (() => {
-  // Mintlify's client-side navigation can run a page's scripts again; one assistant per window.
   if (window.__xenociDocsAsk) return;
   window.__xenociDocsAsk = true;
   const API = window.XENOCI_DOCS_ASK_API || '/api/v1/docs/ask';
@@ -21,8 +7,6 @@ window.XENOCI_DOCS_ASK_API = 'https://api.xenoci.com/api/v1/docs/ask';
   const bar = document.getElementById('docs-ask-bar');
   const mint = !open && !bar;
 
-  // On docs.xenoci.com a docs page is /<slug>, not /docs/<slug> (box/server/pages.js docsHostHtml). Absolute links
-  // (the Mintlify index: https://docs.xenoci.com/ios/build#signing) stay as they are.
   const docsHost = location.hostname.startsWith('docs.');
   const pageUrl = (u) => (/^https?:/.test(u) || !(docsHost || mint) ? u : u.replace(/^\/docs(?=\/|$)/, '') || '/');
 
@@ -135,8 +119,6 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
   };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  // The answer's Markdown, the little of it the model is asked to write: fenced code, `code`, **bold**, lists, links to
-  // docs pages and [n] citations of the numbered sources. Everything else is text.
   function render(md, sources) {
     const out = [];
     const parts = md.split(/```[^\n]*\n?/);
@@ -246,7 +228,6 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
     panel.classList.add('on');
     panel.setAttribute('aria-hidden', 'false');
     document.body.classList.add('dask-open');
-    // Mintlify's header and sidebars are fixed, so padding the body would not move them: there the panel lies over the page.
     if (!mint && innerWidth > 1100) document.body.classList.add('dask-docked');
     if (mint && innerWidth >= 1024) document.documentElement.classList.add('xask-docked');
     open?.setAttribute('aria-expanded', 'true');
@@ -346,7 +327,6 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
             answer.innerHTML = render(text, sources);
             log.scrollTop = log.scrollHeight;
           } else if (name === 'replace') {
-            // The server took back what it had shown: only this text stays, with no sources.
             text = v.t;
             sources = [];
             answer.innerHTML = render(text, sources);
@@ -397,8 +377,6 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
       maxQuestion = s.max_question || maxQuestion;
       addStyle();
       if (mint) {
-        // The same entry Mintlify draws in its header when its own assistant is on: next to the search button,
-        // same classes, sparkle icon and shortcut label. Only the answers come from our API.
         const key = /Mac|iP/.test(navigator.platform) ? '⌘J' : 'Ctrl+J';
         const make = () => {
           const b = el('button', { type: 'button', id: 'xenoci-ask-entry', 'aria-label': 'Ask XenoCI', 'aria-keyshortcuts': 'Control+J Meta+J',
@@ -416,14 +394,12 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
         };
         open = place();
         if (!open) {
-          // The header renders after this script on some pages: try for a few seconds, then fall back to a floating button.
           for (let i = 0; i < 20 && !open; i++) { await new Promise((r) => setTimeout(r, 150)); open = place(); }
         }
         if (!open) {
           open = el('button', { type: 'button', class: 'dask-fab dask-mint', 'aria-keyshortcuts': 'Control+I Meta+I' }, `${SPARK}<span>Ask XenoCI</span><kbd>${key}</kbd>`);
           document.body.append(open);
         }
-        // Mintlify re-renders its header on navigation: put the entry back when it disappears.
         new MutationObserver(() => { if (!document.getElementById('xenoci-ask-entry') && document.querySelector('[data-layout-item="search-entry"]')) { const b = place(); if (b && b !== open) { open = b; b.addEventListener('click', () => (panel?.classList.contains('on') ? hide() : show())); } } }).observe(document.body, { childList: true, subtree: true });
       }
       if (open) {
@@ -432,7 +408,6 @@ html.xask-docked .dask,html.xask-docked .dask.wide{width:var(--xask-w,368px);tra
         open.addEventListener('click', () => (panel?.classList.contains('on') ? hide() : show()));
       }
       barField();
-      // Capture on window so Mintlify's own Ctrl+I (its assistant) does not take the key first.
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'j') {
           e.preventDefault();
