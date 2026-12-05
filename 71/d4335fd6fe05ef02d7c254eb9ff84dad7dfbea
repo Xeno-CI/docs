@@ -1,0 +1,52 @@
+agents/claude-code.mdx
+  h_e90f0321dd544b 2-3
+agents/codex.mdx
+  h_e90f0321dd544b 2-3
+agents/cursor.mdx
+  h_e90f0321dd544b 2-3
+agents/mcp.mdx
+  h_e90f0321dd544b 29-30,35-36,48,56
+docs.json
+  h_e90f0321dd544b 5,384,389-419
+guides/compare.mdx
+  h_e90f0321dd544b 14-15,23
+guides/frameworks.mdx
+  h_e90f0321dd544b 16,23,32
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 3,7
+index.mdx
+  h_e90f0321dd544b 3,52,85
+ios/a11y.mdx
+  h_e90f0321dd544b 3,12,19
+ios/environments.mdx
+  h_e90f0321dd544b 3,21,23-25
+ios/install.mdx
+  h_e90f0321dd544b 68,71
+ios/metrics.mdx
+  h_e90f0321dd544b 16,18,26
+quickstart.mdx
+  h_e90f0321dd544b 62,66
+reference/commands.mdx
+  h_e90f0321dd544b 20-21,40,127,137,182,186,190
+reference/exit-codes.mdx
+  h_e90f0321dd544b 28
+reference/pricing.mdx
+  h_e90f0321dd544b 29,41-42,52,71
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 73
+scripts/docs_ask_index.py
+  h_e90f0321dd544b 33
+setup.mdx
+  h_e90f0321dd544b 56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "71d4335fd6fe05ef02d7c254eb9ff84dad7dfbea",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
