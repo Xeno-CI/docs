@@ -1,6 +1,6 @@
 ---
 title: Accessibility audit
-description: "box a11y checks iOS and Android app screens for missing labels, small touch targets and low contrast, with a fix line per issue"
+description: "box a11y checks iOS app screens for missing labels, small touch targets and low contrast, with a fix line per issue"
 icon: "universal-access"
 sidebarTitle: "Accessibility audit"
 ---
@@ -9,14 +9,14 @@ sidebarTitle: "Accessibility audit"
 
 ```sh
 box a11y
-box a11y --platform android
+box a11y
 box a11y --screen "Settings"
 box a11y --min-contrast 7 --min-target 48 --json
 ```
 
 The launch screen is always checked first. Each `--screen LABEL` taps the matching control, then checks the screen that opens. Repeat the option to visit a flow one screen at a time. The command reuses this folder's open `box run` session, or starts and stops a session for the audit. A session it reuses stays open; stop it with `box stop` when you are done.
 
-The report uses a 44 by 44 point minimum on iOS and 48 by 48 dp on Android unless you pass `--min-target`. Text contrast is measured from the two most frequent pixel colors inside each text element's frame. The default WCAG threshold is 4.5:1; elements at least 24 points high use 3:1. Duplicate labels are warnings; missing labels, undersized controls and low contrast are errors.
+The report uses a 44 by 44 point minimum unless you pass `--min-target`. Text contrast is measured from the two most frequent pixel colors inside each text element's frame. The default WCAG threshold is 4.5:1; elements at least 24 points high use 3:1. Duplicate labels are warnings; missing labels, undersized controls and low contrast are errors.
 
 Text output shows an issue table. `--json` prints screen reports and counts as JSON. The report and screenshots are saved in `.box/out/<run-job-id>/a11y.json` and `a11y-<screen>.png`. An audit with errors exits 1, and so does a build that fails or a `--screen` label that cannot be tapped. An invalid option exits 2.
 

@@ -26,14 +26,14 @@ What `box mcp` 0.1.46 answered to `tools/list`, in that order, with the first li
 
 | Tool | What it does |
 |---|---|
-| `build` | Build an iOS project on a Mac or an Android project on Linux. |
-| `test` | Build and run tests on the selected platform's simulator or emulator. |
+| `build` | Build an iOS project on a Mac. |
+| `test` | Build and run tests on an iOS simulator. |
 | `screenshot` | Build, launch on a simulator and return a screenshot (PNG). |
 | `run` | Build the app and keep it open on a simulator for this folder (no separate build before it). |
 | `debug` | Build and launch the app on a simulator under LLDB, stop at the breakpoints and return the stack and variables at each stop. |
 | `web` | Open a web page in Safari on a Mac and in Safari on an iPhone simulator and return both pictures (safari-mac.png, safari-ios.png) with the page's JavaScript errors, console.error lines and failed requests (web.json). |
-| `devices` | The simulators (iOS: name, runtime, udid) or emulator profiles (Android) a build machine has, for the device argument of test, run, screenshot and web. |
-| `exec` | Run a shell command in the project folder on the selected platform (bash). |
+| `devices` | The iOS simulators (name, runtime, udid) for the device argument of test, run, screenshot and web. |
+| `exec` | Run a shell command in the project folder on the Mac (bash). |
 | `describe` | List the elements on the simulator screen, one short line each: role, label, value and the ref that tap's id takes. |
 | `find` | Print the one element whose label, value or ref contains text, in the same line describe prints. |
 | `tap` | Tap an element by id or label, or a point x,y. |
@@ -45,7 +45,7 @@ What `box mcp` 0.1.46 answered to `tools/list`, in that order, with the first li
 | `report_problem` | Tell the box team about a problem with box itself (not your app), with a job attached (default: the last job). |
 | `report_job` | Report one job for a refund. |
 | `claims` | Your job reports and their results: open, refunded with the amount, or declined with the reason. |
-| `status` | Balance in US dollars, iOS and Android build minutes left at the configured per-started-minute rates, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
+| `status` | Balance in US dollars, iOS build minutes left at the configured per-started-minute rate, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
 | `why` | Why a failed job failed (default: the last job): three lines, where (file:line), why and fix, read by AI from what only the Mac has (crash reports symbolicated with the build's dSYM, failing tests with their locations, the log). |
 | `ai` | box AI for this account: state on, off or status (default status). |
 | `logs` | The log of a job (default: the last one) as text. |
@@ -53,7 +53,7 @@ What `box mcp` 0.1.46 answered to `tools/list`, in that order, with the first li
 | `login` | Sign in. |
 | `topup` | The top-up link for the account wallet (opens nothing; give it to the user). |
 
-Job tools take `platform` (ios or android) like `--platform`. `topup` only makes a link: the tool tells the agent to ask you first
+Job tools take `platform` (`ios`) like `--platform`. `topup` only makes a link: the tool tells the agent to ask you first
 
 <Frame>
   <img src="/images/docs-shelf-agent.png" alt="The picture box returned: the Shelf example app's screen on an iPhone simulator" style={{ maxWidth: "320px" }} />

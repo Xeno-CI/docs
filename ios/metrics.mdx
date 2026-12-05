@@ -13,9 +13,9 @@ box: app 12.4 MB (+300 KB since bj_x1Y2z3), cold launch 820 ms (-40 ms)
 
 ## What is measured
 
-- **App size.** On iOS, the exact byte size of the built `.app`, every file in it. On Android, the size of the debug APK.
+- **App size.** The exact byte size of the built `.app`, every file in it.
 - **Device build size.** With `box build --device-build` on iOS, the size of `device-build.zip` is shown too.
-- **Cold launch time.** `box screenshot` and `box run` stop the app, launch it and time it. On iOS this is the time from the launch to the first frame that is not the home screen. On Android it is the `TotalTime` that `am start -W` reports.
+- **Cold launch time.** `box screenshot` and `box run` stop the app, launch it and time it from launch to the first frame that is not the home screen.
 
 A build of a Debug app on a simulator or emulator is not your release app on a phone. Use the numbers to compare builds with each other, not as your store size or real-device launch time.
 
@@ -23,7 +23,7 @@ A build of a Debug app on a simulator or emulator is not your release app on a p
 
 ```sh
 box metrics
-box metrics --project shop --platform android --limit 20
+box metrics --project shop --limit 20
 box metrics --json
 ```
 

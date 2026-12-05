@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "XenoCI Box",
-  "description": "XenoCI Box runs the iOS and Android builds, tests and screenshots of your coding agent on real machines",
+  "description": "XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on real Macs",
   "colors": {
     "primary": "#393C00",
     "light": "#393C00",
@@ -62,36 +62,6 @@
               "ios/ui",
               "ios/debug",
               "ios/web",
-              "ios/a11y"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Android",
-        "icon": "android",
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "android/quickstart"
-            ]
-          },
-          {
-            "group": "Build and test",
-            "pages": [
-              "android/build",
-              "android/test",
-              "android/exec",
-              "ios/metrics"
-            ]
-          },
-          {
-            "group": "Drive the app",
-            "pages": [
-              "android/screenshot",
-              "ios/environments",
-              "android/run",
               "ios/a11y"
             ]
           }
@@ -411,12 +381,42 @@
     },
     {
       "source": "/android",
-      "destination": "/android/quickstart",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/docs/android",
-      "destination": "/android/quickstart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/android/build",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/android/exec",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/android/quickstart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/android/run",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/android/screenshot",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/android/test",
+      "destination": "/",
       "permanent": true
     },
     {

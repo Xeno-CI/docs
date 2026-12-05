@@ -31,12 +31,6 @@ iPad (A16)                  iOS 27.2  passed              3       0        0    
 
 In MCP, the `test` tool takes `devices` as a list of names.
 
-## Android
-
-On Android the names are emulator profiles. `box devices --platform android` lists them; today that is `box-android` (Android 14, API 34). The profiles run one after another, since the machine runs one emulator at a time. A name that is not on the machine gets a `not_available` row.
-
-Unit tests (the default) run on the JVM, not on an emulator. They run once, and that result is shown for every profile. Instrumentation tests run on each emulator.
-
 ## What it costs
 
 The job's normal minutes: one build, then the test time on each device.

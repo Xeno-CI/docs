@@ -17,8 +17,8 @@ Every command of the XenoCI Box CLI, `box`, and its options, as `box --help` and
 |---|---|
 | `--path PATH` | The project folder (default: the current folder) |
 | `--project NAME` | The project name on box (default: the folder name). Jobs of the same project share a workspace and build cache |
-| `--platform ios\|android` | Which platform to run on (default: `.box.toml`, else what the folder holds) |
-| `--xcode VERSION` | iOS only; exits 2 with `--platform android`. Picking a version is not available yet, see [Not available yet](/reference/not-available-yet) |
+| `--platform ios` | Which platform to run on (default: `.box.toml`, else iOS) |
+| `--xcode VERSION` | Picking a version is not available yet, see [Not available yet](/reference/not-available-yet) |
 | `--timeout MINUTES` | End the job after this many minutes, from 1 to 360 |
 | `--detach` | Put the job in and print its id without following the log; `box logs` follows it later |
 | `--json` | One JSON event per line instead of text, ending with a `result` that has `billed_seconds` |
@@ -37,7 +37,7 @@ Every command of the XenoCI Box CLI, `box`, and its options, as `box --help` and
 
 | option | what it does |
 |---|---|
-| `--device NAME\|UDID` | A simulator from `box devices` (default iPhone 17 on the newest runtime); on Android an emulator profile |
+| `--device NAME\|UDID` | A simulator from `box devices` (default iPhone 17 on the newest runtime) |
 | `--bundle-id ID` | The app to launch when box can not tell it from the project |
 | `--dark` | Dark appearance (the same as `--appearance dark`) |
 | `--appearance light\|dark` | Light (default) or dark |
@@ -124,7 +124,7 @@ Build for the simulator. Takes the options above and
 
 | option | what it does |
 |---|---|
-| `--device-build` | An unsigned Release build for a device, saved as `device-build.zip` (Android: `app-release-unsigned.apk` and `app-release.aab`) |
+| `--device-build` | An unsigned Release build for a device, saved as `device-build.zip` |
 
 ### `box test`
 
@@ -134,7 +134,7 @@ Build and run the tests on a fresh simulator. Takes the options above, `--device
 |---|---|
 | `--only-testing TEST` | Run one target, class or test, for example `AppTests/LoginTests` (iOS) |
 | `--screenshot [OUT]` | After the tests, launch the app in the same job and save a picture (one Mac job instead of two). Default `.box/out/<job>/screen.png` |
-| `--devices "A,B,C"` | Build once and run the tests on each named simulator or emulator profile in turn, with one result table. See [Test on several devices](/ios/devices) |
+| `--devices "A,B,C"` | Build once and run the tests on each named simulator in turn, with one result table. See [Test on several devices](/ios/devices) |
 
 ### `box screenshot [OUT]`
 
@@ -179,15 +179,15 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: `safari-mac
 
 ### `box devices`
 
-List the simulators (iOS: name, runtime, udid) or emulator profiles (Android) that `--device` takes. A short job, billed like any other
+List the simulators (name, runtime, udid) that `--device` takes. A short job, billed like any other
 
 ### `box exec -- COMMAND`
 
-Run one shell command in the project folder on the Mac (or the Android machine). Files it puts in `$BOX_OUT` or `box-out/` come back to `.box/out/<job>/`
+Run one shell command in the project folder on the Mac. Files it puts in `$BOX_OUT` or `box-out/` come back to `.box/out/<job>/`
 
 ### `box purge --yes`
 
-Empty this project’s workspace on the selected platform (build cache and source copy). Nothing is removed without `--yes`
+Empty this project’s workspace (build cache and source copy). Nothing is removed without `--yes`
 
 ## Drive the running app
 

@@ -53,7 +53,7 @@ The user asked you to install XenoCI Box. Each step below is one shell command; 
   Success: a `box: mcp claude ...` and a `box: mcp codex ...` line, each saying `added` or `kept` (`skipped` means that agent is not installed; the line prints the command to run once it is). MCP tools appear after the agent restarts; keep using the CLI until then.
   </Step>
   <Step title="First build">
-  Run it from the root of an app project, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build` (Android: add `--platform android`). No app yet: use the public example in [Quickstart](https://docs.xenoci.com/quickstart) (`git clone https://github.com/barreiro-max/TODOListMVVM`), or point at a project with `--workspace path/App.xcodeproj`.
+  Run it from the root of an iOS app project, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build`. No app yet: use the public example in [Quickstart](https://docs.xenoci.com/quickstart) (`git clone https://github.com/barreiro-max/TODOListMVVM`), or point at a project with `--workspace path/App.xcodeproj`.
 
   Success: a line `box: <id> succeeded, <n>s billed` and exit 0. Exit 1: fix the compile errors it lists and build again. Exit 2 in an empty folder means there was no app project to build; nothing was uploaded or billed. On failure read `.box/out/<job>/why.txt`.
   </Step>
