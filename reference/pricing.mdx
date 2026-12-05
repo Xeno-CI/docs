@@ -14,10 +14,6 @@ XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.05 / min"}</div>
     Build, test and screenshot on a real Mac
   </Card>
-  <Card title="Android" icon="android">
-    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.02 / min"}</div>
-    One size, 4 vCPU / 16 GB, on a Linux emulator
-  </Card>
   <Card title="First GitHub sign-in" icon="gift">
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$10 credit"}</div>
     Once per GitHub account, valid for 1 year
@@ -30,7 +26,7 @@ XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it
 
 A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
 
-When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
+When a job starts, one minute of its price ($0.05) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
 
 <CardGroup cols={2}>
   <Card title="A 5 minute iOS build" icon="hammer">
@@ -41,13 +37,9 @@ When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is h
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.10"}</div>
     90 s rounds up to 2 minutes x {"$0.05"}
   </Card>
-  <Card title="A 10 minute Android test run" icon="flask-vial">
-    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.20"}</div>
-    10 minutes x {"$0.02"}
-  </Card>
   <Card title="What the $10 credit buys" icon="calculator">
-    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"200 or 500 min"}</div>
-    200 iOS minutes, or 500 Android minutes
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"200 min"}</div>
+    About 200 iOS minutes
   </Card>
 </CardGroup>
 
@@ -57,11 +49,10 @@ When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is h
 
 <CardGroup cols={2}>
   <Card title="Billed" icon="check">
-    - The minutes a job runs on the Mac or the Android machine, each started minute rounded up
+    - The minutes a job runs on the Mac, each started minute rounded up
   </Card>
   <Card title="Not billed" icon="xmark">
     - Upload, time in the queue and the Mac or VM starting up
-    - The Android emulator boot
     - A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see [Support](/support#refund)
     - The workspace and the build cache kept between jobs
   </Card>
@@ -77,7 +68,7 @@ When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is h
 
 <Steps>
   <Step title="See what is left">
-    `box status` prints your balance and about how many iOS or Android build minutes it buys
+    `box status` prints your balance and about how many iOS build minutes it buys
 
     ```bash
     box status

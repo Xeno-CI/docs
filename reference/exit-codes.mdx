@@ -25,16 +25,9 @@ Exit 2, a value the option does not take. It stops before anything is uploaded
 ```text
 $ box build --platform windows
 error: invalid value 'windows' for '--platform <PLATFORM>'
-  [possible values: ios, android]
+  [possible values: ios]
 
 For more information, try '--help'.
-```
-
-Exit 2, a command the platform does not have
-
-```text
-$ box debug --platform android --break x
-box: debug is only available for ios; an Android build returns app-debug.apk
 ```
 
 Exit 4, not signed in

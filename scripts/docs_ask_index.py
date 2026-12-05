@@ -30,7 +30,7 @@ OUT = ROOT / 'docs-ask-index.json'
 
 # The opening of a section is what a search matches; cutting there keeps the file small (docs_search.py, BODY_CHARS).
 BODY_CHARS = 1200
-PLATFORM_TABS = ('iOS', 'Android')
+PLATFORM_TABS = ('iOS',)
 # A box command with up to two words, or a long flag (docs_search.py, CMD).
 CMD = re.compile(r'\bbox(?: (?!--)[a-z][a-z-]*){1,2}|--[a-z][a-z0-9-]+')
 FENCE = re.compile(r'^\s*(`{3,}|~{3,})')
