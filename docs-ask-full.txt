@@ -1,5 +1,5 @@
 # XenoCI Box docs (/)
-XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, and Android on an emulator, from Windows, Linux or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit
+XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on a real Mac, from Windows, Linux or a Mac. Start by pasting one line into your agent; your first GitHub sign-in adds $10 of credit
 
 Quickstart
 Install, sign in, build and get a screenshot in four steps
@@ -36,11 +36,8 @@ A page in Safari on a Mac and on an iPhone simulator, both screens saved (box we
 A shell on the Mac
 One command on the Mac, or an unsigned Release build for a device (box build --device-build)
 
-Android
-Android apps on a Linux emulator, with the same commands and --platform android
-
 Prepaid by the minute
-$0.05 an iOS minute, $0.02 an Android minute, $10 of credit at your first sign-in
+$0.05 per started minute, $10 of credit at your first sign-in
 
 ## What XenoCI Box is (/#what-xenoci-box-is)
 
@@ -65,7 +62,7 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
 
 ## Who it is for (/#who-it-is-for)
 
-- You write an iOS or Android app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
+- You write an iOS app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
 - You work on Windows, Linux, or a Mac you don’t want to fill with Xcode and simulators
 - You want your tests to pass on a Mac before you push, instead of waiting for CI
 
@@ -120,10 +117,10 @@ The box sign-in page: the code from the terminal and a Continue with GitHub butt
 
 ```
 box: signed in as your-github-login
-box: balance $10.00 (about 200 iOS or 500 Android build minutes)
+  box: balance $10.00 (about 200 iOS build minutes)
 ```
 
-Your first sign-in adds $10 of credit, good for 1 year (once per GitHub account). That is about 200 iOS minutes or 500 Android minutes.
+Your first sign-in adds $10 of credit, good for 1 year (once per GitHub account). That is about 200 iOS minutes.
 
 Run your first build
 
@@ -237,9 +234,9 @@ box signs you in with your personal GitHub account. It only learns who you are a
 box login
 ```
 
-It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. box status shows your account, balance, about how many iOS or Android build minutes it buys and the minutes used today
+It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. box status shows your account, balance, about how many iOS build minutes it buys and the minutes used today
 
-Your first sign-in adds $10 of credit, good for 1 year (once per GitHub account). That is about 200 iOS minutes or 500 Android minutes.
+Your first sign-in adds $10 of credit, good for 1 year (once per GitHub account). That is about 200 iOS minutes.
 
 Connect your agent
 
@@ -462,12 +459,6 @@ iPad (A16)                  iOS 27.2  passed              3       0        0    
 
 In MCP, the test tool takes devices as a list of names.
 
-## Android (/ios/devices#android)
-
-On Android the names are emulator profiles. box devices --platform android lists them; today that is box-android (Android 14, API 34). The profiles run one after another, since the machine runs one emulator at a time. A name that is not on the machine gets a not_available row.
-
-Unit tests (the default) run on the JVM, not on an emulator. They run once, and that result is shown for every profile. Instrumentation tests run on each emulator.
-
 ## What it costs (/ios/devices#what-it-costs)
 
 The job's normal minutes: one build, then the test time on each device.
@@ -643,7 +634,6 @@ Job bj_STF4GX2ZsG8dmBWM on the production Mac: 60 s billed, $0.05
 - The command’s whole output is saved as exec.log
 - The command’s own exit code decides the job: anything but 0 is a failed job and box exits with 1
 - box keeps no signing files and has no secrets option; the command sees only your project folder. .env is never uploaded
-- Add --platform android to run it on the Android machine instead
 
 # App size and cold launch time (/ios/metrics)
 box records your app size and cold launch time on every build and shows the change since the last one
@@ -656,9 +646,9 @@ box: app 12.4 MB (+300 KB since bj_x1Y2z3), cold launch 820 ms (-40 ms)
 
 ## What is measured (/ios/metrics#what-is-measured)
 
-- App size. On iOS, the exact byte size of the built .app, every file in it. On Android, the size of the debug APK.
+- App size. The exact byte size of the built .app, every file in it.
 - Device build size. With box build --device-build on iOS, the size of device-build.zip is shown too.
-- Cold launch time. box screenshot and box run stop the app, launch it and time it. On iOS this is the time from the launch to the first frame that is not the home screen. On Android it is the TotalTime that am start -W reports.
+- Cold launch time. box screenshot and box run stop the app, launch it and time it from launch to the first frame that is not the home screen.
 
 A build of a Debug app on a simulator or emulator is not your release app on a phone. Use the numbers to compare builds with each other, not as your store size or real-device launch time.
 
@@ -666,7 +656,7 @@ A build of a Debug app on a simulator or emulator is not your release app on a p
 
 ```
 box metrics
-box metrics --project shop --platform android --limit 20
+box metrics --project shop --limit 20
 box metrics --json
 ```
 
@@ -720,7 +710,7 @@ Shelf in Korean, saved by box screenshot screenshots/iphone-17-pro-max-ko.png --
 Shelf's Library screen in Korean on an iPhone 17 Pro Max, as box saved it
 
 # Test your app with large text, another location and a slow network (/ios/environments)
-box sets the simulator or emulator's text size, location and network before your app starts, and --vary takes several pictures with different settings after one build.
+box sets the simulator's text size, location and network before your app starts, and --vary takes several pictures with different settings after one build.
 
 ## Run it (/ios/environments#run-it)
 
@@ -735,17 +725,15 @@ box test --network offline
 box run --text-size xl
 ```
 
-| Option | Values | iOS simulator | Android emulator |
-| --text-size | xs, s, m, l (default), xl, xxl, xxxl, a11y-m, a11y-l, a11y-xl, a11y-xxl, a11y-xxxl | Dynamic Type size (a11y-* are the Accessibility sizes) | font scale 0.85 to 2.0 |
-| --location LAT,LNG | degrees, e.g. 37.5665,126.9780 | simulated location | simulated GPS fix |
-| --network | 3g, lte, offline, loss | the Mac's link is slowed or cut while the app runs; the status bar shows 3G or LTE | emulator network profile; offline turns Wi-Fi and mobile data off |
+| Option | Values | iOS simulator |
+| --text-size | xs, s, m, l (default), xl, xxl, xxxl, a11y-m, a11y-l, a11y-xl, a11y-xxl, a11y-xxxl | Dynamic Type size (a11y-* are the Accessibility sizes) |
+| --location LAT,LNG | degrees, e.g. 37.5665,126.9780 | simulated location |
+| --network | 3g, lte, offline, loss | the Mac's link is slowed or cut while the app runs; the status bar shows 3G or LTE |
 | --dark, --locale | as before | | |
 
 - 3g is about 780 kbit/s down, 330 kbit/s up and 100 ms of delay. lte is about 12 Mbit/s with 50 ms. loss drops 10% of packets.
 - offline blocks new web connections and name lookups while the app runs. The build and the upload of results are not affected.
-- loss is iOS only. The Android emulator cannot drop packets, so box refuses --network loss for Android before the job starts, with no charge (android_network_unsupported).
 - box run --network offline is refused: a run session needs the network so box ui can reach it.
-- With box test on iOS, --locale sets the test run's language and region. On Android, unit tests run on the JVM and see none of the device settings; instrumentation tests do.
 - Every setting is put back when the job ends.
 
 ## Several pictures from one build (/ios/environments#several-pictures-from-one-build)
@@ -950,20 +938,20 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --wait-for "#app" waits for a CSS selector before the pictures
 
 # iOS Accessibility audit (/ios/a11y)
-box a11y checks iOS and Android app screens for missing labels, small touch targets and low contrast, with a fix line per issue
+box a11y checks iOS app screens for missing labels, small touch targets and low contrast, with a fix line per issue
 
 box a11y runs your app and checks its accessibility tree and screen image. It reports unlabeled controls, small touch targets, low-contrast text and duplicate control labels.
 
 ```
 box a11y
-box a11y --platform android
+box a11y
 box a11y --screen "Settings"
 box a11y --min-contrast 7 --min-target 48 --json
 ```
 
 The launch screen is always checked first. Each --screen LABEL taps the matching control, then checks the screen that opens. Repeat the option to visit a flow one screen at a time. The command reuses this folder's open box run session, or starts and stops a session for the audit. A session it reuses stays open; stop it with box stop when you are done.
 
-The report uses a 44 by 44 point minimum on iOS and 48 by 48 dp on Android unless you pass --min-target. Text contrast is measured from the two most frequent pixel colors inside each text element's frame. The default WCAG threshold is 4.5:1; elements at least 24 points high use 3:1. Duplicate labels are warnings; missing labels, undersized controls and low contrast are errors.
+The report uses a 44 by 44 point minimum unless you pass --min-target. Text contrast is measured from the two most frequent pixel colors inside each text element's frame. The default WCAG threshold is 4.5:1; elements at least 24 points high use 3:1. Duplicate labels are warnings; missing labels, undersized controls and low contrast are errors.
 
 Text output shows an issue table. --json prints screen reports and counts as JSON. The report and screenshots are saved in .box/out/<run-job-id>/a11y.json and a11y-<screen>.png. An audit with errors exits 1, and so does a build that fails or a --screen label that cannot be tapped. An invalid option exits 2.
 
@@ -986,359 +974,6 @@ launch       low_contrast     error     Low contrast
 ```
 
 The default blue "Open" buttons on a white background measure 3.52:1, below the 4.5:1 minimum for text under 24 points.
-
-# Android emulator for coding agents (/android/quickstart)
-Give Claude Code, Codex or Cursor an Android emulator: box builds, tests and screenshots your Android app on a Linux emulator with the same commands as iOS, plus --platform android
-
-XenoCI Box builds, tests and screenshots Android apps on a Linux Android emulator with the same commands as iOS. Add --platform android, or let box find settings.gradle or gradlew in your project
-
-Install and sign in
-
-The same CLI and the same account as iOS. If box is already set up, skip to the next step
-
-```
-curl -fsSL https://xenoci.com/install.sh | sh
-box login
-```
-
-Every way to install and sign in is on Install and sign in
-
-Build
-
-From the folder with settings.gradle or gradlew. Here it is the public sample android/compose-samples JetLagged (Apache 2.0)
-
-```
-git clone https://github.com/android/compose-samples
-cd compose-samples/JetLagged
-```
-
-Android: box build, box test and box screenshot, ending on the screen the job saved
-
-```
-$ box build --platform android
-box: upload: 74 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fi48kxrK-WMRe3F3)
-box: queue: job bj__ad3mDX3BXh16XQO (build, android, $0.02/min) submitted
-box: status: queued
-box: machine: assigned, starting its VM (billed from when the VM is ready)
-box: status: running
-[box] kind=build platform=android project=jetlagged
-…
-BUILD SUCCESSFUL in 11s
-37 actionable tasks: 37 up-to-date
-[box] BOX_BUILD_SECONDS=12 rc=0
-box: build: done in 12s
-box: status: succeeded
-box: results: saved to ./.box/out/bj__ad3mDX3BXh16XQO/ (app-debug.apk, build.log)
-box: bj__ad3mDX3BXh16XQO succeeded, 60s billed, $0.02
-```
-
-See the app
-
-```
-$ box screenshot --platform android
-box: queue: job bj_62GxzEFVpVFdUKgf (screenshot, android, $0.02/min) submitted
-…
-box: build: done in 11s
-[box] emulator ready (4.5s)
-Performing Streamed Install
-Success
-Starting: Intent { cmp=com.example.jetlagged/.MainActivity }
-…
-[box] screenshot box-out/screen.png
-box: status: succeeded
-box: results: saved to ./.box/out/bj_62GxzEFVpVFdUKgf/ (app-debug.apk, build.log, emulator.log, screen.png)
-box: bj_62GxzEFVpVFdUKgf succeeded, 60s billed, $0.02
-```
-
-The JetLagged sample on an Android emulator: the Sleep chart for the week, as box saved it
-
-The picture box saved, made smaller for this page
-
-## What to look at next (/android/quickstart#what-to-look-at-next)
-
-Test
-Run your JVM unit tests and read what failed
-
-Run and tap
-Keep the app open and drive it with box ui
-
-Exec
-Any Gradle task or shell command on the machine
-
-Pricing
-What an Android minute costs
-
-## How it differs from iOS (/android/quickstart#how-it-differs-from-ios)
-
-- Every job command takes --platform ios or --platform android, and so does every MCP job tool (platform)
-- Without it, box looks at the project folder: an Xcode project, project.yml, Package.swift or an ios/ folder means iOS; settings.gradle, gradlew or an android/ folder means Android
-- When both are there (Flutter, React Native, Expo), box picks neither and exits 2 asking for --platform, so no job runs on the platform you did not mean
-- To fix the choice for a project, put platform = "android" (or "ios") in .box.toml. --platform still wins
-- Android has one size: 4 vCPU / 16 GB. It runs on a Linux Android emulator, and the emulator boot time is not billed
-- --xcode is for iOS only; with --platform android it exits 2
-- box debug and box build --device-build are iOS only and exit 2 on Android. box test runs every unit test (Gradle testDebugUnitTest), so --only-testing is not used
-- The debug APK is saved as .box/out/<job>/app-debug.apk. The Gradle cache stays between jobs of the same project, so the next build is incremental
-
-Android costs $0.02 per minute on the one Android size (4 vCPU / 16 GB), from the same US dollar balance as the Mac. The emulator boot time is not billed. The current rate is at xenoci.com/api/v1/pricing, and every job prints its rate when it is submitted
-
-# Android Build (/android/build)
-Gradle assembleDebug on a Linux machine; the debug APK comes back
-
-When to use it. Your agent changed Kotlin or Gradle files and you want to know they compile, without an Android SDK on your machine
-
-## Run it (/android/build#run-it)
-
-```
-box build --platform android
-```
-
-box build --platform android running Gradle and saving the APK
-
-XenoCI Box uploads the changed files, runs Gradle assembleDebug and saves the debug APK. Here on android/compose-samples JetLagged (Apache 2.0)
-
-```
-$ box build --platform android
-box: upload: 74 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fi48kxrK-WMRe3F3)
-box: queue: job bj__ad3mDX3BXh16XQO (build, android, $0.02/min) submitted
-box: status: queued
-box: machine: assigned, starting its VM (billed from when the VM is ready)
-box: status: running
-[box] kind=build platform=android project=jetlagged
-…
-BUILD SUCCESSFUL in 11s
-37 actionable tasks: 37 up-to-date
-[box] BOX_BUILD_SECONDS=12 rc=0
-box: build: done in 12s
-box: status: succeeded
-box: results: saved to ./.box/out/bj__ad3mDX3BXh16XQO/ (app-debug.apk, build.log)
-box: bj__ad3mDX3BXh16XQO succeeded, 60s billed, $0.02
-```
-
-Job bj__ad3mDX3BXh16XQO on a production Android machine: 60s billed, $0.02
-
-The JetLagged build running on an Android emulator
-
-## What you get (/android/build#what-you-get)
-
-- .box/out/<job>/app-debug.apk, the debug APK, and build.log, the whole Gradle log
-- The Gradle cache stays between jobs of the same project, so the next build is incremental (the run above: 37 tasks up to date)
-- A failed build exits 1 and prints Gradle’s errors; box why reads the log for the cause
-
-box build --device-build is iOS only and exits 2 with --platform android
-
-# Android Test (/android/test)
-Your JVM unit tests on a clean machine, each failure by name
-
-When to use it. Before you push, run the project’s unit tests on a clean machine and get the failing test by name
-
-## Run it (/android/test#run-it)
-
-```
-box test --platform android
-```
-
-box test --platform android: 1 passed, 0 failed
-
-XenoCI Box runs Gradle testDebugUnitTest: every JVM unit test under src/test. Instrumented tests under src/androidTest do not run, and --only-testing is not used on Android
-
-JetLagged ships only instrumented tests, so for this page we added one test file to the sample, with one test that fails on purpose (and testImplementation(libs.junit) in app/build.gradle.kts)
-
-```
-package com.example.jetlagged
-
-import org.junit.Assert.assertEquals
-import org.junit.Test
-
-class SleepMathTest {
-    @Test
-    fun hoursAddUp() {
-        assertEquals(8, 7 + 1)
-    }
-
-    @Test
-    fun weekHasSevenDays() {
-        assertEquals(7, listOf("Fri", "Sat", "Sun", "Mon", "Tue", "Wed").size)
-    }
-}
-```
-
-```
-$ box test --platform android
-box: upload: 75 files checked, 2 new (6 KB), .gitignore respected, .env never sent (snapshot snap_tiQkLXWoiPBpBJ4o)
-box: queue: job bj_n-iRg8tpNO0S3RD5 (test, android, $0.02/min) submitted
-…
-SleepMathTest > weekHasSevenDays FAILED
-    java.lang.AssertionError at SleepMathTest.kt:14
-2 tests completed, 1 failed
-…
-box: status: failed
-box: results: saved to ./.box/out/bj_n-iRg8tpNO0S3RD5/ (test.log, test-summary.json)
-box: tests 1 passed, 1 failed
-  FAIL com.example.jetlagged.SleepMathTest/weekHasSevenDays
-box: bj_n-iRg8tpNO0S3RD5 failed, 60s billed, $0.02
-```
-
-Job bj_n-iRg8tpNO0S3RD5 on a production Android machine: 60s billed, $0.02
-
-## What you get (/android/test#what-you-get)
-
-- One line per failing test (FAIL class/test) and a count; the job exits 1 when a test fails
-- .box/out/<job>/test.log, the Gradle log, and test-summary.json, the counts and the failing test names
-- --json prints one JSON event per line, so an agent reads the result without parsing text
-
-The JetLagged sample the tests ran against, open on an Android emulator
-
-# Android Exec (/android/exec)
-One shell command in your project folder on the Android machine
-
-When to use it. For anything that is not a build, test or screenshot: a Gradle task, a lint run, a look at the machine
-
-## Run it (/android/exec#run-it)
-
-```
-box exec --platform android -- ./gradlew projects
-```
-
-box exec --platform android -- ./gradlew projects
-
-Everything after -- runs with bash in the project folder on the Android machine. Here on android/compose-samples JetLagged (Apache 2.0)
-
-```
-$ box exec --platform android -- ./gradlew projects
-box: queue: job bj_347PSgyO24qq1FWb (exec, android, $0.02/min) submitted
-…
-[box] kind=exec platform=android project=jetlagged
-Projects:
-------------------------------------------------------------
-Root project 'JetLagged'
-------------------------------------------------------------
-Location: /home/<user>/xenoci-box-android/src
-Project hierarchy:
-Root project 'JetLagged'
-\--- Project ':app'
-…
-box: status: succeeded
-box: results: saved to ./.box/out/bj_347PSgyO24qq1FWb/ (exec.log)
-box: bj_347PSgyO24qq1FWb succeeded, 60s billed, $0.02
-```
-
-Job bj_347PSgyO24qq1FWb on a production Android machine: 60s billed, $0.02
-
-The output is also saved as .box/out/<job>/exec.log. The command’s exit code is the job’s
-
-The JetLagged sample on an Android emulator
-
-# Android Screenshot (/android/screenshot)
-Build, install, launch and save the screen in one command
-
-When to use it. Your agent changed a screen and needs to see it. One command builds, installs, launches and saves the first screen
-
-## Run it (/android/screenshot#run-it)
-
-```
-box screenshot --platform android
-```
-
-box screenshot --platform android installing the APK and saving the screen
-
-Here on android/compose-samples JetLagged (Apache 2.0). The emulator boot is not billed
-
-```
-$ box screenshot --platform android
-box: queue: job bj_62GxzEFVpVFdUKgf (screenshot, android, $0.02/min) submitted
-…
-box: build: done in 11s
-[box] emulator ready (4.5s)
-Performing Streamed Install
-Success
-Starting: Intent { cmp=com.example.jetlagged/.MainActivity }
-…
-[box] screenshot box-out/screen.png
-box: status: succeeded
-box: results: saved to ./.box/out/bj_62GxzEFVpVFdUKgf/ (app-debug.apk, build.log, emulator.log, screen.png)
-box: bj_62GxzEFVpVFdUKgf succeeded, 60s billed, $0.02
-```
-
-Job bj_62GxzEFVpVFdUKgf on a production Android machine: 60s billed, $0.02
-
-The JetLagged sample on an Android emulator: the Sleep chart for the week, as box saved it
-
-The picture box saved, made smaller for this page. Pass a file name (box screenshot --platform android out.png) to save it somewhere else too
-
-# Android Run and tap (/android/run)
-Keep the app open, read the screen, tap and type
-
-When to use it. Your agent needs to reach a screen behind a tap, check a label or follow a flow. box run keeps the app open on an emulator; box ui drives it
-
-## Open the app (/android/run#open-the-app)
-
-```
-$ box run --platform android
-box: queue: job bj_Qnms8eghutSBvzEE (run, android, $0.02/min) submitted
-box: live view: https://xenoci.com/live/bj_Qnms8eghutSBvzEE (sign in with this GitHub account; it closes when the session ends)
-bj_Qnms8eghutSBvzEE
-```
-
-box ui on an Android box run session: describe, tap Increment, then the screen showing Count 1
-
-The live view link shows the emulator in your browser while the session is open
-
-## Read the screen (/android/run#read-the-screen)
-
-```
-$ box ui describe --platform android
-box: queue: job bj_wamBRW8mDzPeqqVD (ui, android, $0.02/min) submitted
-[box] waiting for the app session bj_dNZMc4UDgCTt9_4K to open (VM, build, simulator, launch; usually 1-4 minutes); this action runs in it then. Do not cancel the session.
-[box] ui describe rc=0
-box: bj_wamBRW8mDzPeqqVD succeeded, 0s billed, $0.00
-…
-android.widget.TextView "JetLagged"
-android.widget.TextView "Sleep"
-android.widget.TextView "Day"
-android.widget.TextView "Week"
-android.widget.TextView "Month"
-android.widget.TextView "6M"
-…
-android.widget.TextView "AVE TIME IN BED"
-android.widget.TextView "8h42min"
-```
-
-JetLagged open on an Android emulator: the Sleep chart for the week
-
-## Tap and look (/android/run#tap-and-look)
-
-```
-$ box ui tap --platform android --label Month
-box: queue: job bj_oM0xWBt00WSw692G (ui, android, $0.02/min) submitted
-[box] ui tap rc=0
-[box] screenshot box-out/screen.png
-box: results: saved to ./.box/out/bj_oM0xWBt00WSw692G/ (screen.png)
-box: bj_oM0xWBt00WSw692G succeeded, 0s billed, $0.00
-```
-
-JetLagged after box ui tap --label Month: the Month range is selected
-
-The picture saved after the tap, made smaller for this page: Month is selected. Actions in an open session are not billed again; the session is billed from when it opens until box stop
-
-## Every action (/android/run#every-action)
-
-| Command | What it does |
-| box ui describe | Every element on screen, one line each: class, label and the ref tap --id takes |
-| box ui find --text T | The one element whose label or value contains T |
-| box ui tap --label T, --id REF or X Y | Tap an element or a point |
-| box ui type TEXT | Type into the focused field; single-line ASCII text on Android |
-| box ui swipe X1 Y1 X2 Y2 | Swipe from one point to another |
-| box ui button home | Press a hardware button |
-| box ui screen out.png | A picture of the screen now |
-
-## Close it (/android/run#close-it)
-
-```
-$ box stop
-bj_Qnms8eghutSBvzEE succeeded
-```
-
-box debug (LLDB breakpoints) is iOS only and exits 2 on Android
 
 # Agents (/agents)
 Connect Claude Code, Codex or Cursor to box
@@ -1396,8 +1031,8 @@ box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 
 The picture box returned: the Shelf example app's screen on an iPhone simulator
 
-# Claude Code with an iOS simulator and Android emulator (/agents/claude-code)
-One command connects Claude Code in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac and on an Android emulator
+# Claude Code with an iOS simulator (/agents/claude-code)
+One command connects Claude Code in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac
 
 Connect it once
 
@@ -1460,8 +1095,8 @@ box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
 
 The picture box returned: the Shelf example app's screen on an iPhone simulator
 
-# Codex with an iOS simulator and Android emulator (/agents/codex)
-One command connects Codex in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac and on an Android emulator
+# Codex with an iOS simulator (/agents/codex)
+One command connects Codex in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac
 
 Connect it once
 
@@ -1514,8 +1149,8 @@ box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 
 The example app the tests ran against: Hello from box with a counter
 
-# Cursor with an iOS simulator and Android emulator (/agents/cursor)
-A rule and the MCP server per repository let Cursor build, test and screenshot your app on an iOS simulator on a real Mac and on an Android emulator
+# Cursor with an iOS simulator (/agents/cursor)
+A rule and the MCP server per repository let Cursor build, test and screenshot your app on an iOS simulator on a real Mac
 
 Connect a repository
 
@@ -1633,14 +1268,14 @@ Claude Code asked in plain English: it reads box help and runs one box job
 What box mcp 0.1.46 answered to tools/list, in that order, with the first line of each description
 
 | Tool | What it does |
-| build | Build an iOS project on a Mac or an Android project on Linux. |
-| test | Build and run tests on the selected platform's simulator or emulator. |
+| build | Build an iOS project on a Mac. |
+| test | Build and run tests on an iOS simulator. |
 | screenshot | Build, launch on a simulator and return a screenshot (PNG). |
 | run | Build the app and keep it open on a simulator for this folder (no separate build before it). |
 | debug | Build and launch the app on a simulator under LLDB, stop at the breakpoints and return the stack and variables at each stop. |
 | web | Open a web page in Safari on a Mac and in Safari on an iPhone simulator and return both pictures (safari-mac.png, safari-ios.png) with the page's JavaScript errors, console.error lines and failed requests (web.json). |
-| devices | The simulators (iOS: name, runtime, udid) or emulator profiles (Android) a build machine has, for the device argument of test, run, screenshot and web. |
-| exec | Run a shell command in the project folder on the selected platform (bash). |
+| devices | The iOS simulators (name, runtime, udid) for the device argument of test, run, screenshot and web. |
+| exec | Run a shell command in the project folder on the Mac (bash). |
 | describe | List the elements on the simulator screen, one short line each: role, label, value and the ref that tap's id takes. |
 | find | Print the one element whose label, value or ref contains text, in the same line describe prints. |
 | tap | Tap an element by id or label, or a point x,y. |
@@ -1652,7 +1287,7 @@ What box mcp 0.1.46 answered to tools/list, in that order, with the first line o
 | report_problem | Tell the box team about a problem with box itself (not your app), with a job attached (default: the last job). |
 | report_job | Report one job for a refund. |
 | claims | Your job reports and their results: open, refunded with the amount, or declined with the reason. |
-| status | Balance in US dollars, iOS and Android build minutes left at the configured per-started-minute rates, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
+| status | Balance in US dollars, iOS build minutes left at the configured per-started-minute rate, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
 | why | Why a failed job failed (default: the last job): three lines, where (file:line), why and fix, read by AI from what only the Mac has (crash reports symbolicated with the build's dSYM, failing tests with their locations, the log). |
 | ai | box AI for this account: state on, off or status (default status). |
 | logs | The log of a job (default: the last one) as text. |
@@ -1660,7 +1295,7 @@ What box mcp 0.1.46 answered to tools/list, in that order, with the first line o
 | login | Sign in. |
 | topup | The top-up link for the account wallet (opens nothing; give it to the user). |
 
-Job tools take platform (ios or android) like --platform. topup only makes a link: the tool tells the agent to ask you first
+Job tools take platform (ios) like --platform. topup only makes a link: the tool tells the agent to ask you first
 
 The picture box returned: the Shelf example app's screen on an iPhone simulator
 
@@ -2041,8 +1676,8 @@ build, test, screenshot, run, debug, web, devices, exec, purge and every box ui 
 | option | what it does |
 | --path PATH | The project folder (default: the current folder) |
 | --project NAME | The project name on box (default: the folder name). Jobs of the same project share a workspace and build cache |
-| --platform ios\|android | Which platform to run on (default: .box.toml, else what the folder holds) |
-| --xcode VERSION | iOS only; exits 2 with --platform android. Picking a version is not available yet, see Not available yet |
+| --platform ios | Which platform to run on (default: .box.toml, else iOS) |
+| --xcode VERSION | Picking a version is not available yet, see Not available yet |
 | --timeout MINUTES | End the job after this many minutes, from 1 to 360 |
 | --detach | Put the job in and print its id without following the log; box logs follows it later |
 | --json | One JSON event per line instead of text, ending with a result that has billed_seconds |
@@ -2059,7 +1694,7 @@ build, test, screenshot, run and debug also take
 test, screenshot, run, debug and every box ui command also take (test only --device)
 
 | option | what it does |
-| --device NAME\|UDID | A simulator from box devices (default iPhone 17 on the newest runtime); on Android an emulator profile |
+| --device NAME\|UDID | A simulator from box devices (default iPhone 17 on the newest runtime) |
 | --bundle-id ID | The app to launch when box can not tell it from the project |
 | --dark | Dark appearance (the same as --appearance dark) |
 | --appearance light\|dark | Light (default) or dark |
@@ -2141,7 +1776,7 @@ Run box as a local MCP server over stdio. box setup registers it; you rarely run
 Build for the simulator. Takes the options above and
 
 | option | what it does |
-| --device-build | An unsigned Release build for a device, saved as device-build.zip (Android: app-release-unsigned.apk and app-release.aab) |
+| --device-build | An unsigned Release build for a device, saved as device-build.zip |
 
 ## box test (/reference/commands#box-test)
 
@@ -2150,7 +1785,7 @@ Build and run the tests on a fresh simulator. Takes the options above, --device 
 | option | what it does |
 | --only-testing TEST | Run one target, class or test, for example AppTests/LoginTests (iOS) |
 | --screenshot [OUT] | After the tests, launch the app in the same job and save a picture (one Mac job instead of two). Default .box/out/<job>/screen.png |
-| --devices "A,B,C" | Build once and run the tests on each named simulator or emulator profile in turn, with one result table. See Test on several devices |
+| --devices "A,B,C" | Build once and run the tests on each named simulator in turn, with one result table. See Test on several devices |
 
 ## box screenshot [OUT] (/reference/commands#box-screenshot-out)
 
@@ -2192,15 +1827,15 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: safari-mac.
 
 ## box devices (/reference/commands#box-devices)
 
-List the simulators (iOS: name, runtime, udid) or emulator profiles (Android) that --device takes. A short job, billed like any other
+List the simulators (name, runtime, udid) that --device takes. A short job, billed like any other
 
 ## box exec -- COMMAND (/reference/commands#box-exec-command)
 
-Run one shell command in the project folder on the Mac (or the Android machine). Files it puts in $BOX_OUT or box-out/ come back to .box/out/<job>/
+Run one shell command in the project folder on the Mac. Files it puts in $BOX_OUT or box-out/ come back to .box/out/<job>/
 
 ## box purge --yes (/reference/commands#box-purge-yes)
 
-Empty this project’s workspace on the selected platform (build cache and source copy). Nothing is removed without --yes
+Empty this project’s workspace (build cache and source copy). Nothing is removed without --yes
 
 ## Drive the running app (/reference/commands#drive-the-running-app)
 
@@ -2376,16 +2011,9 @@ Exit 2, a value the option does not take. It stops before anything is uploaded
 ```
 $ box build --platform windows
 error: invalid value 'windows' for '--platform <PLATFORM>'
-  [possible values: ios, android]
+  [possible values: ios]
 
 For more information, try '--help'.
-```
-
-Exit 2, a command the platform does not have
-
-```
-$ box debug --platform android --break x
-box: debug is only available for ios; an Android build returns app-debug.apk
 ```
 
 Exit 4, not signed in
@@ -2466,7 +2094,7 @@ box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, .env never 
 
 ## How long it is kept (/reference/what-gets-sent#how-long-it-is-kept)
 
-- The workspace on the Mac or Android machine is kept between jobs of the same project, so the next build is incremental
+- The workspace on the Mac is kept between jobs of the same project, so the next build is incremental
 - A workspace is kept for up to 7 days without use. When storage runs low, the least recently used workspaces are deleted first, so one can go at any time; a project you build often keeps its workspace. box purge --yes empties it now
 - Results come back to .box/out/<job>/ on your machine
 
@@ -2497,10 +2125,6 @@ iOS
 $0.05 / min
 Build, test and screenshot on a real Mac
 
-Android
-$0.02 / min
-One size, 4 vCPU / 16 GB, on a Linux emulator
-
 First GitHub sign-in
 $10 credit
 Once per GitHub account, valid for 1 year
@@ -2509,7 +2133,7 @@ Once per GitHub account, valid for 1 year
 
 A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
 
-When a job starts, one minute of its price ($0.05 on iOS, $0.02 on Android) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
+When a job starts, one minute of its price ($0.05) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
 
 A 5 minute iOS build
 $0.25
@@ -2519,22 +2143,17 @@ A 90 second iOS screenshot
 $0.10
 90 s rounds up to 2 minutes x $0.05
 
-A 10 minute Android test run
-$0.20
-10 minutes x $0.02
-
 What the $10 credit buys
-200 or 500 min
-200 iOS minutes, or 500 Android minutes
+200 min
+About 200 iOS minutes
 
 ## What is billed and what is not (/reference/pricing#what-is-billed-and-what-is-not)
 
 Billed
-- The minutes a job runs on the Mac or the Android machine, each started minute rounded up
+- The minutes a job runs on the Mac, each started minute rounded up
 
 Not billed
 - Upload, time in the queue and the Mac or VM starting up
-- The Android emulator boot
 - A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see Support
 - The workspace and the build cache kept between jobs
 
@@ -2543,7 +2162,7 @@ There is no daily usage limit. One account holds at most $300 at a time, the sig
 ## Top up and check your balance (/reference/pricing#top-up-and-check-your-balance)
 
 See what is left
-box status prints your balance and about how many iOS or Android build minutes it buys
+box status prints your balance and about how many iOS build minutes it buys
 
 ```
 box status
@@ -2586,7 +2205,6 @@ Every box job runs in its own virtual machine on hardware we own. These are the 
 | iOS (macOS VM) | Apple M4 | 10 | 14 GB | $0.05 |
 | iOS (macOS VM) | Apple M4 | 10 | 22 GB | $0.05 |
 | iOS (macOS VM) | Apple M5 Pro | 7 | 11 GB | $0.05 |
-| Android (Linux emulator) | AMD Ryzen 9 9950X3D | 4 | 16 GB | $0.02 |
 
 A session is one job's virtual machine. The vCPU and memory are what the job sees inside it, not the whole machine
 
@@ -2601,7 +2219,6 @@ New capacity is M5 Pro class or higher. We add Macs only at that level or above,
 There is no runs-on label or flag that picks a machine in box. Each job goes to a free machine of its platform as soon as one opens up, least busy first
 
 - box build, box test, box screenshot and the other iOS commands run on one of the Macs above. Any of them can take the job, so one run can get 10 vCPU and the next 7
-- Every Android command runs on the Linux emulator machine, always 4 vCPU / 16 GB, the one Android size
 
 Every iOS machine has the same price, so the price does not depend on which Mac runs the job; see Pricing
 
@@ -2613,7 +2230,6 @@ What XenoCI Box does not do today, so you can tell before you start
 - Picking an Xcode or iOS version. Jobs use the Xcode on the Mac; box devices lists the simulators and runtimes you can pick with --device
 - Physical iPhones (simulators only). box build --device-build makes an unsigned Release build you can sign yourself
 - Team or organization accounts. box signs you in with your personal GitHub account
-- box debug on Android. An Android build returns app-debug.apk instead
 
 Missing something you need? box feedback "..." sends it to the team
 
@@ -2702,14 +2318,14 @@ Ways to build and test an iOS app when your coding agent runs on Linux: XenoCI B
 A coding agent on Windows, Linux or a cloud sandbox cannot run Xcode or the iOS simulator, so the build and the tests have to run on a Mac somewhere. These are the common ways to do that and how each one bills, as each provider states it.
 
 | | XenoCI Box | GitHub Actions macOS machine | Expo Build (EAS Build) | Dedicated hosted Mac (for example MacStadium, AWS EC2 Mac) |
-| What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac (iOS) or a Linux emulator (Android); results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
-| How it bills | Per started minute of build and test time: $0.05 iOS, $0.02 Android, prepaid | Per minute, rounded up to the whole minute: $0.062 for macOS 3-core or 4-core (M1 or Intel) | Per build after included credit: iOS $2 medium worker, $4 large worker | MacStadium: monthly or annual subscription. AWS EC2 Mac: per second with a 24-hour minimum allocation period |
+| What you get | Your agent's build, test, screenshot and debug jobs run on a real Mac for iOS; results come back to the session | A CI job in a GitHub Actions workflow | A build of an Expo or React Native app in Expo's cloud | A whole machine you manage yourself |
+| How it bills | $0.05 per started minute of build and test time, prepaid | Per minute, rounded up to the whole minute: $0.062 for macOS 3-core or 4-core (M1 or Intel) | Per build after included credit: iOS $2 medium worker, $4 large worker | MacStadium: monthly or annual subscription. AWS EC2 Mac: per second with a 24-hour minimum allocation period |
 | Starts from your agent | Yes, one CLI and an MCP server for Claude Code, Codex and Cursor | Through a pushed workflow | Through the eas CLI | You connect to the machine and set it up |
 | Source | Pricing | GitHub docs | Expo usage-based pricing, expo.dev/pricing | macstadium.com/pricing, aws.amazon.com/ec2/instance-types/mac |
 
 ## XenoCI Box (/guides/compare#xenoci-box)
 
-box runs your build and tests on a real Mac and returns the log, the test result with file and line, and screenshots into the same agent session. It is prepaid: $0.05 per started minute of build and test time on iOS and $0.02 on Android. Upload, queue time and machine start are not billed. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See Pricing.
+box runs your build and tests on a real Mac and returns the log, the test result with file and line, and screenshots into the same agent session. It is prepaid: $0.05 per started minute of build and test time. Upload, queue time and machine start are not billed. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See Pricing.
 
 ## GitHub Actions macOS machines (/guides/compare#github-actions-macos-machines)
 
@@ -3045,14 +2661,14 @@ box detects these frameworks from your files and prepares the project on the mac
 | Capacitor | capacitor.config.ts, .js or .json | ios/App/App.xcworkspace |
 | Kotlin Multiplatform | the multiplatform plugin in build.gradle.kts, or iosApp/*.xcodeproj | iosApp |
 
-When a folder has both an iOS and an Android app, pass --platform ios or --platform android. The error names the framework it found.
+When a folder has multiple iOS projects, pass --platform ios to select the iOS app. The error names the framework it found.
 
 ## Flutter (/guides/frameworks#flutter)
 
 ```
 box build
 box test
-box screenshot --platform android
+box screenshot
 ```
 
 The first iOS job installs the Flutter SDK on your project's disk, about 2 GB. That takes 2 to 3 minutes once. Later jobs reuse it. box uses the version in .fvmrc, .flutter-version or an exact flutter: version under environment: in pubspec.yaml. Otherwise it uses the current stable version. Then it runs flutter pub get, flutter precache --ios and pod install.
@@ -3061,13 +2677,11 @@ box test runs flutter test and needs no simulator. It reports passed and failed 
 
 ## Capacitor (/guides/frameworks#capacitor)
 
-box runs npm ci (or npm install without a lockfile), then npm run build when your package.json has a build script, then npx cap sync ios or npx cap sync android. Keep @capacitor/cli in your dependencies.
+box runs npm ci (or npm install without a lockfile), then npm run build when your package.json has a build script, then npx cap sync ios. Keep @capacitor/cli in your dependencies.
 
 ## Kotlin Multiplatform (/guides/frameworks#kotlin-multiplatform)
 
 On iOS, box builds the Xcode project in iosApp/ with Java 17. Gradle and Kotlin/Native downloads stay on your project's disk, so the next build is faster.
-
-On Android, box builds the first app module it finds: app, composeApp or androidApp.
 
 ## Your own steps (/guides/frameworks#your-own-steps)
 
@@ -3963,9 +3577,9 @@ Related: Upload an IPA without Xcode, Ship an iOS app from Linux, Xcode build no
 Start with $10 of credit, good for 1 year.
 
 # Rotate mobile CI secrets after a provider incident (/guides/rotate-mobile-ci-secrets)
-Which iOS and Android CI secrets to rotate first after your CI provider reports a security incident, how to replace each one, and what each change breaks if you do it in the wrong order.
+Which iOS CI secrets to rotate first after your CI provider reports a security incident, how to replace each one, and what each change breaks if you do it in the wrong order.
 
-When a CI provider asks every customer to rotate what they stored with it, a mobile team usually has more to replace than a web team: an App Store Connect API key, a signing certificate with its private key, provisioning profiles, an Android upload keystore, store service accounts, and the Git connection itself. This page puts them in an order that keeps releases working while you rotate.
+When a CI provider asks every customer to rotate what they stored with it, a mobile team usually has more to replace than a web team: an App Store Connect API key, a signing certificate with its private key, provisioning profiles, store service accounts, and the Git connection itself. This page puts them in an order that keeps releases working while you rotate.
 
 Bitrise's incident of 13 November 2026 is the current example. Its preliminary review asks customers to rotate secrets, tokens and certificates stored in Bitrise and the Git credentials connected to it, as a precaution. The same review says that outside the 15 workspaces it contacted directly, its analysis found no evidence that customer secrets, code-signing files, build artifacts or source code were in what the attacker reached.
 
@@ -3982,7 +3596,6 @@ Start with what an attacker could use without your involvement, and leave the sl
 1. Git access. Personal access tokens, deploy keys and app installations that let CI read or write your repositories. A leaked write token can change code before any build runs.
 2. App Store Connect API key. It can upload builds and change app metadata. Generate a new key first, store it in CI, run one upload, then revoke the old key. Apple's App Store Connect API page says a revoked key can't be reinstated, so switch over before you revoke.
 3. Store and service credentials. Google Play service account keys, Firebase tokens, crash-reporting upload tokens, Slack or chat webhooks. These are quick to reissue and rarely break a release.
-4. Android upload key. With Play App Signing, the key that signs what users install stays with Google, and only your upload key is at risk. Google's Play App Signing page says Google can reset a compromised or lost upload key for you.
 5. Apple Distribution certificate. Revoke it last and on purpose (see the next section).
 
 ## 3. Replace the Apple Distribution certificate without surprises (/guides/rotate-mobile-ci-secrets#3-replace-the-apple-distribution-certificate-without-surprises)
