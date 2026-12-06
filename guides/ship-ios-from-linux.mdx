@@ -1,6 +1,6 @@
 ---
 title: "Ship an iOS app from Linux"
-description: "Build and test an iOS app from Linux on a real Mac, then sign and upload it through your own release process. XenoCI Box does not provide a TestFlight upload command."
+description: "Build and test an iOS app from Linux on a real Mac, then archive, sign and upload it to TestFlight with box ship and your own App Store Connect API key."
 icon: "book-open"
 ---
 
@@ -14,7 +14,7 @@ Set up XenoCI Box with https://docs.xenoci.com/setup
 Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
 </Note>
 
-Linux can't run Xcode, so it can't build or upload an iOS app directly. You can keep your source and workflow on Linux, run the Mac build remotely, then handle signing and distribution with your own Apple developer account and release process.
+Linux can't run Xcode, so it can't build or upload an iOS app directly. You can keep your source and workflow on Linux, run the Mac build remotely, then let `box ship` archive, sign and upload the build to TestFlight with your own App Store Connect API key.
 
 ## Before you start
 
@@ -52,11 +52,25 @@ If you use a custom archive script, `box exec` can run that command on the Mac a
 box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
 ```
 
-Use your own script and project paths. Box has no TestFlight upload command and does not keep signing files. Run your established signing and upload process with credentials managed in your own environment.
+Use your own script and project paths. A script that needs signing files or tokens reads them from your account secrets: store each once with `box secrets set NAME` (or `--file` for a `.p12`), and every job gets it as `$NAME` with the value hidden in the log.
+
+## Upload to TestFlight
+
+`box ship` archives a Release build on the Mac, signs it and uploads it to App Store Connect for TestFlight. It needs an App Store Connect API key (App Store Connect > Users and Access > Integrations > App Store Connect API, Admin access so Xcode can create the distribution certificate):
+
+```bash
+export BOX_ASC_KEY_ID=AB12CD34EF
+export BOX_ASC_ISSUER_ID=69a6de70-03db-47e3-e053-5b8c7c11a4d1
+export BOX_ASC_KEY_PATH=~/keys/AuthKey_AB12CD34EF.p8
+box ship --dry-run
+box ship --group "Internal" --notes "What to test in this build"
+```
+
+`--key-id`, `--issuer-id` and `--key-file` do the same as the three variables. `--dry-run` checks the key and lists what would be sent, then stops; nothing is uploaded or billed. The key goes only with that ship job, as the job's environment, and is not stored with your project. The build number is the current UTC second unless you pass `--build-number`. `--group` adds the build to a TestFlight group once App Store Connect has processed it. `box ship` is for iOS only.
 
 ## Troubleshooting
 
-If the build fails, inspect `.box/out/<job>/build.log`. A device build is unsigned by design, so it isn't ready for App Store Connect until your process signs it. See [Build](/ios/build) and [Exec](/ios/exec) for output and custom commands.
+If the build fails, inspect `.box/out/<job>/build.log`. A device build is unsigned by design; use `box ship` when you want a signed upload. See [Build](/ios/build) and [Exec](/ios/exec) for output and custom commands.
 
 Related: [iOS build on Linux](/guides/build-ios-from-linux), [Xcode build not found](/guides/xcodebuild-not-found) and [Test](/ios/test).
 

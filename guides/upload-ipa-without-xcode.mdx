@@ -35,7 +35,7 @@ Processing takes a few minutes before the build appears under **TestFlight**. If
 
 ## Where box fits
 
-box covers the part that needs a Mac before the upload. `box build` and `box test` build and test on a real Mac. `box build --device-build` returns an unsigned Release build. `box exec` runs your own archive script and returns the IPA it writes to `$BOX_OUT`. box has no upload command and keeps no signing files, so you sign and upload with your own credentials using one of the options above. See [Build](/ios/build) and [Exec](/ios/exec).
+box covers the part that needs a Mac before the upload. `box build` and `box test` build and test on a real Mac. `box build --device-build` returns an unsigned Release build. `box exec` runs your own archive script and returns the IPA it writes to `$BOX_OUT`. `box ship` archives a Release build on a Mac, signs it and uploads it to App Store Connect for TestFlight with your App Store Connect API key (`--key-id`, `--issuer-id`, `--key-file`, or `BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`); `box ship --dry-run` checks the key first and uploads nothing. See [Ship an iOS app from Linux](/guides/ship-ios-from-linux). See [Build](/ios/build) and [Exec](/ios/exec).
 
 Related: [Ship an iOS app from Linux](/guides/ship-ios-from-linux), [Build an iOS app on Windows](/guides/build-ios-app-on-windows), [Maximum number of certificates generated](/guides/maximum-number-of-certificates).
 
