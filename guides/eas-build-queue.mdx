@@ -6,7 +6,7 @@ icon: "book-open"
 
 Expo's EAS Build provides hosted builds for Expo and React Native projects. When your iOS build is waiting in its queue, box can run the Expo iOS build steps on a Mac from your project instead.
 
-For the full Expo project setup and the steps box runs, see [Build an Expo iOS app without waiting in the build queue](/guides/expo-ios-without-eas). This page covers a direct build and a CI option.
+For the full Expo project setup and the steps box runs, see [Build an Expo iOS app without waiting in the build queue](/guides/expo-ios-without-eas). This page covers a direct build and how your agent gets the output.
 
 ## Run a build from your project
 
@@ -24,20 +24,14 @@ box screenshot --platform ios out.png
 
 Logs and output are returned under `.box/out/<job>/`.
 
-## Run it from GitHub Actions
+## Let your agent run it
 
-Connect GitHub with `box ci connect --personal` or `box ci connect --org`, then change the workflow runner to:
-
-```yaml
-runs-on: xenoci
-```
-
-See [GitHub Actions](/ci/github) for connection steps.
+Claude Code, Codex or Cursor can run `box build --platform ios` and `box test --platform ios` from the project folder, read `build.log` when a job fails, fix the code and run again. To get a file only the Mac can make, such as an IPA from your own archive script, run it with `box exec --platform ios` and copy the file into `$BOX_OUT`; it comes back to `.box/out/<job>/`. See [Exec](/ios/exec).
 
 ## Know the price before running
 
 Box charges $0.05 per started minute for iOS jobs from a prepaid balance, with no subscription. Your first GitHub sign-in adds $10 of credit valid for 1 year. See [pricing](/reference/pricing).
 
-Related: [Expo iOS without EAS](/guides/expo-ios-without-eas), [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Build](/ios/build), [Pricing](/reference/pricing).
+Related: [Expo iOS without EAS](/guides/expo-ios-without-eas), [Exec](/ios/exec), [Build](/ios/build), [Pricing](/reference/pricing).
 
 [Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-eas-build-queue).

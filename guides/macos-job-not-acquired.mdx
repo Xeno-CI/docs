@@ -41,22 +41,17 @@ This is fine for an occasional miss. It does not help when the queue is long for
 
 **Keep macOS for the jobs that need it.** If a job builds with Xcode, runs the iOS Simulator or signs and uploads to TestFlight, it needs a Mac. Running those on push to the main branch only, instead of every pull request, cuts the number of queued macOS jobs, at the cost of later feedback.
 
-**Run the macOS jobs somewhere else.** Your own Mac as a self-hosted runner removes the hosted queue but needs care on public repositories (fork pull requests run code on that machine) and a plan for when it is offline. See [Fall back from a self-hosted runner](/guides/self-hosted-runner-fallback).
+**Run the macOS jobs somewhere else.** Your own Mac as a self-hosted runner removes the hosted queue but needs care on public repositories (fork pull requests run code on that machine) and a plan for when it is offline.
 
-**Use box as the runner.** Connect the repository once and change the runner line of the macOS jobs:
+**Build and test on a Mac before you push.** Your coding agent can run the iOS build and tests with box from the project folder, so a change that would fail never waits in the macOS queue:
 
 ```bash
-box ci connect --personal
+box build
+box test
 ```
 
-```yaml
-jobs:
-  ios-tests:
-    runs-on: xenoci
-```
+Logs and test results come back to `.box/out/<job>/`. `box setup --pre-push` runs `box test` before every push. See [Cut macOS minutes](/guides/cut-macos-minutes).
 
-For an organization, use `box ci connect --org`. Each job gets a fresh Mac. Up to 2 CI jobs run at once per account, and further jobs stay in GitHub's queue until a slot opens. See [GitHub Actions setup](/ci/github).
-
-Related: [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Cut macOS minutes](/guides/cut-macos-minutes), [CI on Macs](/ci).
+Related: [Cut macOS minutes](/guides/cut-macos-minutes), [Test](/ios/test), [Build iOS from Linux](/guides/build-ios-from-linux).
 
 [Start with $10 of credit, about 200 Mac minutes](https://docs.xenoci.com/setup?ref=docs-macos-job-not-acquired).

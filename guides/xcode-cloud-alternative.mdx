@@ -1,6 +1,6 @@
 ---
 title: "Xcode Cloud alternative for iOS builds"
-description: "When Xcode Cloud hours run out or a build is waiting, run your iOS build, tests or simulator screenshot with box from your project or CI."
+description: "When Xcode Cloud hours run out or a build is waiting, run your iOS build, tests or simulator screenshot with box from your project or your coding agent."
 icon: "book-open"
 ---
 
@@ -27,20 +27,14 @@ box screenshot shot.png
 
 The job runs on a Mac. Read the build log and find returned files under `.box/out/<job>/`.
 
-## Use your existing GitHub Actions workflow
+## Let your agent run it
 
-Connect your GitHub account, then change the runner line in the workflow:
-
-```yaml
-runs-on: xenoci
-```
-
-See [GitHub Actions](/ci/github) for setup. Up to 2 CI jobs can run at once per box account; additional jobs wait in your CI queue.
+Claude Code, Codex or Cursor can run `box build`, `box test` and `box screenshot` from the project folder and read the results. To get an archive or IPA from your own script, run it with `box exec` and copy the file into `$BOX_OUT`; it comes back to `.box/out/<job>/`. See [Exec](/ios/exec).
 
 ## Compare the billing model
 
 Box is prepaid, with no subscription. iOS jobs cost $0.05 per started minute, and your first GitHub sign-in adds $10 of credit valid for 1 year. Queue time and upload time aren't billed. See [pricing](/reference/pricing).
 
-Related: [GitHub Actions macOS runner alternative](/guides/github-actions-macos-runner-alternative), [Build](/ios/build), [Test](/ios/test), [Pricing](/reference/pricing).
+Related: [Exec](/ios/exec), [Build](/ios/build), [Test](/ios/test), [Pricing](/reference/pricing).
 
 [Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-xcode-cloud-alternative).
