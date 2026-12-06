@@ -48,6 +48,7 @@
               "ios/test",
               "ios/devices",
               "ios/pre-push",
+              "ios/github-actions",
               "ios/why",
               "ios/exec",
               "ios/metrics"
