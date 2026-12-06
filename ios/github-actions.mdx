@@ -24,6 +24,8 @@ From a folder where `box login` is done:
 box ci connect OWNER/NAME
 ```
 
+`OWNER` can be your user or an organization, for example `box ci connect acme/app`. The repository is tied to the box account that connected it, and that account pays for its runs; set the step's `account` input to that account's login.
+
 By default every ref of the repository may build, from the workflow file `.github/workflows/box.yml`. Narrow it with `--ref` and `--workflow`, each repeatable:
 
 ```bash
