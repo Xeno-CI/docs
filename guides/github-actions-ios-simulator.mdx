@@ -1,43 +1,29 @@
 ---
-title: "Run iOS simulator tests in GitHub Actions"
-description: "Run xcodebuild tests for an iOS Simulator from GitHub Actions by switching the workflow runner to xenoci."
+title: "Run iOS simulator tests without a GitHub Actions macOS runner"
+description: "Let your coding agent run xcodebuild tests on an iOS Simulator with box, and keep failing changes out of the GitHub Actions macOS queue."
 icon: "book-open"
 ---
 
-To run iOS simulator tests in GitHub Actions, keep your test command and change the job runner from `macos-latest` to `xenoci`. The connected Mac runner can run `xcodebuild test` with an iOS Simulator destination.
+Simulator tests need a Mac, and a GitHub Actions macOS job can wait in the queue before it runs. Your coding agent can run the same tests on a Mac with box from the project folder, before the change is pushed.
 
-## Connect GitHub
+## Run the tests
 
-Connect a personal account:
-
-```bash
-box ci connect --personal
-```
-
-For an organization, use `box ci connect --org`. See [GitHub Actions setup](/ci/github).
-
-## Set the runner and test destination
-
-Change the job's runner and retain your own scheme and simulator destination:
-
-```yaml
-jobs:
-  test:
-    runs-on: xenoci
-    steps:
-      - uses: actions/checkout@v4
-      - run: xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'
-```
-
-You can also use `[self-hosted, xenoci]` for the runner labels. See [box-examples migration guidance](https://github.com/Xeno-CI/box-examples/blob/main/MIGRATE.md).
-
-## Watch the job
+Install box and sign in as shown in [Install](/ios/install), then run from the project folder:
 
 ```bash
-box ci jobs
-box ci logs <job id> --follow
+box test
 ```
 
-iOS CI costs $0.05 per started minute. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See [pricing](/reference/pricing).
+Pass `--scheme` or `--workspace` when the project has more than one. To run them on several simulators, use `box test --devices "iPhone SE (3rd generation),iPhone 17 Pro Max"`. See [Test](/ios/test) and [Test on several devices](/ios/devices).
+
+## Read the result
+
+Logs and test results come back to `.box/out/<job>/`. A failed build or test exits with 1, with each error as `file:line:col` and `why.txt`, so the agent can fix the code and run again. See [Exit codes](/reference/exit-codes).
+
+## Run them before every push
+
+`box setup --pre-push` adds a git hook that runs `box test` and stops the push when the tests fail. See [Cut macOS minutes](/guides/cut-macos-minutes).
+
+iOS jobs cost $0.05 per started minute. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See [pricing](/reference/pricing).
 
 [Start with $10 of credit](https://xenoci.com/?ref=docs-github-actions-ios-simulator).
