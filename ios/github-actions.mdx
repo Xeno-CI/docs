@@ -30,7 +30,13 @@ By default every ref of the repository may build, from the workflow file `.githu
 box ci connect OWNER/NAME --ref refs/heads/main --ref 'refs/tags/v*' --workflow .github/workflows/box.yml
 ```
 
-`box ci repos` lists the connected repositories with their last use. `box ci disconnect OWNER/NAME` stops them.
+To cap what one repository's runs may spend, add `--monthly-usd`. When the repository's runs have spent that much in the last 30 days, the next run stops before it starts with `ci_cap_reached` and nothing is billed. Connecting again without the flag removes the cap.
+
+```bash
+box ci connect OWNER/NAME --monthly-usd 40
+```
+
+`box ci repos` lists the connected repositories with their 30-day cap and last use. `box ci disconnect OWNER/NAME` stops them.
 
 ## Add the step
 
