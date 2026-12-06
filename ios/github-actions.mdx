@@ -1,0 +1,117 @@
+---
+title: "Use box from GitHub Actions (no API key)"
+description: "Run the iOS step of a GitHub Actions workflow on a box Mac with GitHub's OIDC token: no API key, no GitHub App, no runner to register"
+icon: "github"
+sidebarTitle: "GitHub Actions"
+---
+
+<span id="when" />
+
+<Note>
+  **When to use it.**
+
+  - Your workflow already runs on GitHub's Linux runners and only the iOS build or test needs a Mac
+  - You do not want an API key in your repository secrets, a GitHub App on your organization, or a self-hosted runner
+</Note>
+
+Linux jobs stay as they are. Only the Mac (iOS) step runs on box. GitHub gives each job a short OIDC token that says which repository, workflow and ref it runs for. box checks that token against the repositories you connected to your account, then runs the job on your account.
+
+## Connect the repository
+
+From a folder where `box login` is done:
+
+```bash
+box ci connect OWNER/NAME
+```
+
+By default every ref of the repository may build, from the workflow file `.github/workflows/box.yml`. Narrow it with `--ref` and `--workflow`, each repeatable:
+
+```bash
+box ci connect OWNER/NAME --ref refs/heads/main --ref 'refs/tags/v*' --workflow .github/workflows/box.yml
+```
+
+`box ci repos` lists the connected repositories with their last use. `box ci disconnect OWNER/NAME` stops them.
+
+## Add the step
+
+From the root of the repository:
+
+```bash
+box ci init
+```
+
+It writes `.github/workflows/box.yml` with the app folder, workspace, scheme and Xcode version it finds. Use `--print` to see it first, and `--force` to replace an existing file. The file looks like this:
+
+```yaml
+name: box
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: box-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Xeno-CI/box-build@v1
+        with:
+          account: YOUR_BOX_LOGIN
+          command: test
+```
+
+`permissions: id-token: write` lets the job ask GitHub for the token. Without it the step stops with exit code 2.
+
+## What a run does
+
+- Uploads only the files that changed since the repository's last run. Dependency caches (SwiftPM, CocoaPods, DerivedData, node_modules) stay on the Mac for the repository.
+- Waits for the Mac job and ends the step with its result, so the pull request check shows the iOS result. With `wait: false` the step only submits the job and fails on purpose, so a submission is never read as a pass.
+- Shows the job's Mac seconds and cost in the job summary. A new push cancels the previous run through `concurrency`.
+- On a failed build, puts the first error line on the run as an annotation and uploads the logs and outputs as a workflow artifact.
+- Runs a job once more when it fails on box's side. A job that fails on box's side is not charged.
+
+## Pull requests and TestFlight
+
+A pull request run builds and tests on a simulator only. box refuses signing, TestFlight and secrets for it. Pull requests from forks get no OIDC token, so they cannot build on your account, and `pull_request_target` runs are refused.
+
+To ship to TestFlight from a tag, add a job with `command: ship` that runs only for tags and waits for approval through a GitHub environment:
+
+```yaml
+  testflight:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: ios
+    runs-on: ubuntu-latest
+    environment: testflight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Xeno-CI/box-build@v1
+        with:
+          account: YOUR_BOX_LOGIN
+          command: ship
+```
+
+`box ci check-signing` tells you whether your account has what TestFlight needs (an App Store Connect key and a distribution certificate with its private key). It shows names and dates only, never a value, and exits with 2 when something is missing.
+
+## Inputs
+
+| Input | Default | |
+|---|---|---|
+| `account` | | The box account that pays. The repository must be connected to it. |
+| `command` | `test` | `test` or `build` on a simulator, or `ship` to TestFlight. |
+| `path` | `.` | The app folder. |
+| `workspace` | | The `.xcworkspace` or `.xcodeproj`. |
+| `scheme` | | The Xcode scheme. |
+| `xcode` | | The Xcode version. |
+| `wait` | `true` | `false` only submits the job, and the step fails. |
+
+Exit codes are the same as `box`: see [Exit codes](/reference/exit-codes).
