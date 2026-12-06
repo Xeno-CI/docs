@@ -1,0 +1,18 @@
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 3,17,21,39-60,76,80
+ios/exec.mdx
+  h_e90f0321dd544b 62
+reference/commands.mdx
+  h_e90f0321dd544b 188-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cf786f755e1933002b672510dded17f8445df674",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
