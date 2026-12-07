@@ -1058,6 +1058,36 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
 - --wait-for "#app" waits for a CSS selector before the pictures
 
+## Drive Safari without an app (/ios/web#drive-safari-without-an-app)
+
+Open a URL in Safari on the iPhone simulator for this folder's Mac session. The command prints a link you can use to drive the session. No app is needed.
+
+```
+box web --interactive https://example.com
+```
+
+Use box ui to inspect and interact with the page. describe lists the elements on screen, tap activates an element, and type enters text into a focused field or a field from the numbered screen.
+
+```
+box ui describe
+box ui tap 3
+box ui type "Search text"
+```
+
+To copy a file downloaded by Safari from the Mac session to your computer, use box pull --from sim-downloads. To let someone watch the live screen without controlling it, create a view-only link with box share --view-only. Run box stop when you're done.
+
+```
+box pull --from sim-downloads
+box share --view-only
+box stop
+```
+
+For a local development server running on your computer, use box tunnel to make it available to the session's Mac. Add --open / to open it in simulator Safari.
+
+```
+box tunnel 3000 --open /
+```
+
 ## Your own dev server, live in the simulator (/ios/web#your-own-dev-server-live-in-the-simulator)
 
 Keep the dev server on your computer and open it in the iPhone simulator of a session. Nothing is uploaded and there is no public address: only you and that session reach it, and it closes when you stop it or the session ends
@@ -1531,7 +1561,8 @@ build, test, screenshot, run, debug, web, devices, exec, purge and every box ui 
 | --path PATH | The project folder (default: the current folder) |
 | --project NAME | The project name on box (default: the folder name). Jobs of the same project share a workspace and build cache |
 | --platform ios | Which platform to run on (default: .box.toml, else iOS) |
-| --xcode VERSION | Picking a version is not available yet, see Not available yet |
+| --xcode VERSION | Xcode version (default: .box.toml xcode, else the Mac's default; box xcodes lists available versions) |
+| --runtime IOS_VERSION | iOS simulator runtime, for example 26.5 (default: .box.toml runtime, else the newest runtime this Xcode runs) |
 | --timeout MINUTES | End the job after this many minutes, from 1 to 360 |
 | --detach | Put the job in and print its id without following the log; box logs follows it later |
 | --json | One JSON event per line instead of text, ending with a result that has billed_seconds |
@@ -1623,6 +1654,14 @@ Run box as a local MCP server over stdio. box setup registers it; you rarely run
 | option | what it does |
 | --path PATH | The project folder the tools act on (default: the current folder) |
 
+## box new KIND NAME (/reference/commands#box-new-kind-name)
+
+Start an iOS (SwiftUI + XcodeGen), Android (Kotlin) or Expo app in a new folder, then open it on a simulator and print its link. The remote machine makes the project files that only it can create.
+
+## box xcodes (/reference/commands#box-xcodes)
+
+List the Xcode versions available on the Macs. Choose one with --xcode VERSION or xcode = "VERSION" in .box.toml.
+
 ## Jobs (/reference/commands#jobs)
 
 ## box build (/reference/commands#box-build)
@@ -1655,6 +1694,54 @@ Launch the app and save a picture (default .box/out/<job>/). Takes the options a
 ## box run (/reference/commands#box-run)
 
 Build the app and keep it open on a simulator for box ui, until the next build, test, run or stop. Two folders run at once; a third waits. Takes the options above and the app options
+
+## box start (/reference/commands#box-start)
+
+Open or reuse a Mac session for this folder. box exec runs inside the session until box stop or a limit.
+
+## box sync (/reference/commands#box-sync)
+
+Send this folder's changed files to its open Mac session. Secrets, .gitignore and .boxignore are never sent. --watch syncs after each change, --delete removes files previously sent by box sync that are now gone here, and --force overwrites files changed on the Mac.
+
+## box ssh [SESSION] [-- COMMAND...] (/reference/commands#box-ssh-session-command)
+
+Open a shell on a session's Mac or run a command there using your system's ssh.
+
+## box share [JOB] (/reference/commands#box-share-job)
+
+Create a link to the open app session's live screen for someone without a box sign-in. They can watch and tap in a browser. --view-only refuses taps and typing.
+
+## box desktop [SESSION] (/reference/commands#box-desktop-session)
+
+Open or print a signed link to a session Mac's desktop in a browser. The link works until --minutes pass or the session ends; --view-only refuses clicks and typing.
+
+## box share-build (/reference/commands#box-share-build)
+
+Give testers a link to install an .ipa or .apk without a box account. Use its list, send and revoke commands to manage links.
+
+## box ota (/reference/commands#box-ota)
+
+Publish over-the-air JavaScript updates for Expo and Capacitor apps to a channel, or roll back an update without store review.
+
+## box eas build (/reference/commands#box-eas-build)
+
+Run an eas.json build profile on a box Mac for iOS or Linux for Android, without an Expo sign-in. Signed profiles read credentials.json when eas.json uses credentialsSource: local; the .app, .ipa, .apk or .aab returns to .box/out/<job>/.
+
+## box sign (/reference/commands#box-sign)
+
+Sign the project in the specified folder (default current folder), using the Apple team ID given by --team when the project does not set one.
+
+## box ship (/reference/commands#box-ship)
+
+Archive a Release build, sign it and upload it to App Store Connect for TestFlight with your App Store Connect API key. --group NAME selects a TestFlight group, --notes TEXT sets “What to Test”, and --dry-run checks the key and lists what would be sent without uploading or billing.
+
+## box testflight (/reference/commands#box-testflight)
+
+Upload an .ipa to TestFlight or follow an upload already sent. --notes TEXT sets “What to Test”; --encryption yes|no supplies the answer to Apple's export compliance question.
+
+## box publish (/reference/commands#box-publish)
+
+Update the App Store listing metadata for a build. --confirm submits it for App Review after the listing is approved and blockers are gone.
 
 ## box debug --break FILE:LINE (/reference/commands#box-debug-break-fileline)
 
@@ -2085,7 +2172,6 @@ What XenoCI Box does not do today
 
 What XenoCI Box does not do today, so you can tell before you start
 
-- Picking an Xcode or iOS version. Jobs use the Xcode on the Mac; box devices lists the simulators and runtimes you can pick with --device
 - Physical iPhones (simulators only). box build --device-build makes an unsigned Release build you can sign yourself
 - Team or organization accounts. box signs you in with your personal GitHub account
 
@@ -2901,7 +2987,7 @@ Related: Build an iOS app on Windows, Xcode on Windows, iOS build on Linux.
 Start with $10 of credit, good for 1 year.
 
 # Ship an iOS app from Linux (/guides/ship-ios-from-linux)
-Build and test an iOS app from Linux on a real Mac, then sign and upload it through your own release process. XenoCI Box does not provide a TestFlight upload command.
+Build and test an iOS app from Linux on a real Mac, then ship it to TestFlight with box ship.
 
 Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
 
@@ -2949,7 +3035,7 @@ If you use a custom archive script, box exec can run that command on the Mac and
 box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
 ```
 
-Use your own script and project paths. Box has no TestFlight upload command and does not keep signing files. Run your established signing and upload process with credentials managed in your own environment.
+Use your own script and project paths. To archive a Release build, sign it and upload it to App Store Connect for TestFlight with your App Store Connect API key, run box ship. You can set the TestFlight group with --group NAME and the "What to Test" text with --notes TEXT. Use --dry-run to check the key and list what would be sent without uploading or billing.
 
 ## Troubleshooting (/guides/ship-ios-from-linux#troubleshooting)
 
