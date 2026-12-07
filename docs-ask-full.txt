@@ -775,7 +775,7 @@ Job bj_STF4GX2ZsG8dmBWM on the production Mac: 60 s billed, $0.05
 - The command runs in a copy of your project on the Mac. A file written anywhere else does not come back; write it to $BOX_OUT. A box-out/ folder inside the project comes back too
 - The command’s whole output is saved as exec.log
 - The command’s own exit code decides the job: anything but 0 is a failed job and box exits with 1
-- box keeps no signing files and has no secrets option; the command sees only your project folder. .env is never uploaded
+- The command sees your project folder and the secrets you stored with box secrets set, as environment variables. .env is never uploaded
 
 # App size and cold launch time (/ios/metrics)
 box records your app size and cold launch time on every build and shows the change since the last one
@@ -3385,7 +3385,7 @@ security find-identity -v -p codesigning
 
 ## Where box fits (/guides/maximum-number-of-certificates#where-box-fits)
 
-box runs the Xcode build or your own archive script on a Mac and returns the files. It doesn't create certificates or profiles for you. If you want box jobs to sign with your one identity, store the .p12 and its password with box secrets set (sealed on your computer before upload, never readable by box). box build --device-build makes an unsigned Release build that you sign with your own identity. See Build and Exec.
+box runs the Xcode build or your own archive script on a Mac and returns the files. It doesn't create certificates or profiles for you. If you want box jobs to sign with your one identity, store the .p12 and its password with box secrets set (sealed on your computer before upload and stored sealed; a job gets the opened values only while it runs). box build --device-build makes an unsigned Release build that you sign with your own identity. See Build and Exec.
 
 Related: Ship an iOS app from Linux, Provisioning profile doesn't include signing certificate, Upload an IPA without Xcode.
 
@@ -3496,7 +3496,7 @@ Providers often revoke their own tokens during an incident, which breaks the con
 
 ## Where box fits (/guides/rotate-mobile-ci-secrets#where-box-fits)
 
-box doesn't rotate anything for you, and it doesn't create Apple certificates or profiles. If you run your jobs on box, box secrets set seals each value with your account key on your own computer before it's uploaded. The server keeps only bytes it can't open, and a value is decrypted only by your CLI when it starts a job. After you rotate a value, run box secrets set NAME again with the new one, or box secrets rm NAME to stop sending it to jobs. See Build and Exec.
+box doesn't rotate anything for you, and it doesn't create Apple certificates or profiles. If you run your jobs on box, box secrets set seals each value with your account key on your own computer before it's uploaded. The server stores only the sealed bytes. When a job starts, your CLI opens the values it needs and sends them with that job to the Mac that runs it, and box keeps no copy once the job ends. After you rotate a value, run box secrets set NAME again with the new one, or box secrets rm NAME to stop sending it to jobs. See Build and Exec.
 
 Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
 
@@ -3692,7 +3692,7 @@ Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc.
 
 # Terms of Service (/about/terms-of-service)
 
-These Terms set out the conditions for using XenoCI Box, run by IDEALAB (the "Company"): box.xenoci.com and the box command line tool, which run your app's build, test, screenshot and debug jobs on Macs the Company operates (the "Service"). They also set out the conditions for topping up and refunding XenoCI Credits. The box Terms of Service give the details of jobs, prices and AI features, and apply together with these Terms.
+These Terms set out the conditions for using XenoCI Box, run by IDEALAB (the "Company"): xenoci.com and the box command line tool, which run your app's build, test, screenshot and debug jobs on Macs the Company operates (the "Service"). They also set out the conditions for topping up and refunding XenoCI Credits. The box Terms of Service give the details of jobs, prices and AI features, and apply together with these Terms.
 
 ## Article 1 (Service) (/about/terms-of-service#article-1-service)
 
@@ -3720,7 +3720,7 @@ These Terms set out the conditions for using XenoCI Box, run by IDEALAB (the "Co
 
 ① The Service is used only with XenoCI Credits topped up in advance (the "credits"). Credits are in US dollars (USD), are used only in the Company's services, and cannot be transferred to another person or exchanged for cash. Credits are credited to your account immediately on payment and are not refundable after payment (Article 7).
 
-② You top up through the payment gateway's payment window on box.xenoci.com. You pay the amount of credits topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same for every payment method, and the Company charges no other fees.
+② You top up through the payment gateway's payment window on xenoci.com. You pay the amount of credits topped up plus a service fee of 5.5% of that amount (minimum $0.80) (VAT included, the "payment amount"). The service fee is the same for every payment method, and the Company charges no other fees.
 
 ③ For Korean cards and simple payment (Toss Payments), the payment amount is converted into Korean won at the Export-Import Bank of Korea base exchange rate (published on the business day before the payment date, rounded to the nearest won) and paid in Korean won. PayPal payments are made in dollars. The Company offers prepaid top-ups only and does not store cards or make automatic or deferred payments. If you do not top up, nothing is charged.
 
@@ -3816,7 +3816,7 @@ Changed 2026-11-28: section 6-1 (AI features and your data) is new. The earlier 
 
 ## 1. These terms and the XenoCI terms (/about/box-terms#1-these-terms-and-the-xenoci-terms)
 
-These terms are the service terms for box (box.xenoci.com and the box command line tool), run by IDEALAB, the company behind XenoCI. box also follows the XenoCI Terms of Service, which cover accounts, the prepaid wallet, top-ups, refunds and liability
+These terms are the service terms for box (xenoci.com and the box command line tool), run by IDEALAB, the company behind XenoCI. box also follows the XenoCI Terms of Service, which cover accounts, the prepaid wallet, top-ups, refunds and liability
 
 Where these terms say something different from the XenoCI Terms of Service, these terms apply to box. Anything these terms do not cover follows the XenoCI Terms of Service.
 
@@ -3888,7 +3888,7 @@ Questions about these terms: play@xenoci.com
 
 # Privacy Policy (/about/privacy-policy)
 
-IDEALAB (the Company) processes only the personal information it needs to provide XenoCI Box (box.xenoci.com and the box command line tool), and gives the following notice under the Personal Information Protection Act of Korea
+IDEALAB (the Company) processes only the personal information it needs to provide XenoCI Box (xenoci.com and the box command line tool), and gives the following notice under the Personal Information Protection Act of Korea
 
 ## 1. Information we collect (/about/privacy-policy#1-information-we-collect)
 
@@ -3956,7 +3956,7 @@ For payment processing, we send PortOne the payment order number, amount, paymen
 
 For notification emails, we send Resend (United States) the recipient's email and the message body
 
-Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, docs assistant questions and database backups, and with delivering box.xenoci.com and its API (Amazon CloudFront)
+Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, docs assistant questions and database backups, and with delivering xenoci.com and its API (Amazon CloudFront)
 
 File storage: we entrust Cloudflare, Inc. (United States) with storing the project files you upload and job outputs in Cloudflare R2, and with answering the DNS of xenoci.com
 
@@ -4008,7 +4008,7 @@ For help with a privacy infringement, you can contact the Personal Information I
 
 ## 7. Cookies (/about/privacy-policy#7-cookies)
 
-Watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), GitHub sign-in on box.xenoci.com uses a short-lived state cookie (box\_login\_state, 15 minutes, HttpOnly), and box.xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools. The full list is in the cookie notice
+Watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), GitHub sign-in on xenoci.com uses a short-lived state cookie (box\_login\_state, 15 minutes, HttpOnly), and xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools. The full list is in the cookie notice
 
 ## 8. Security measures (/about/privacy-policy#8-security-measures)
 
@@ -4016,7 +4016,7 @@ Sign-in tokens are stored only as hashes, and the job run key is stored encrypte
 
 The database and its backups are stored encrypted by Amazon Web Services, and uploaded files and outputs are stored encrypted by Cloudflare R2; these are storage-level encryption, so the Company's servers can read uploaded project files to run your jobs
 
-Secrets you store with box secrets set are sealed with your account key on your own computer before they are uploaded
+Secrets you store with box secrets set are sealed with your account key on your own computer before they are uploaded; when a job runs, your computer opens them and sends them with that job to the Mac that runs it, and they are not kept after the job
 
 Secrets are masked before anything is sent to the AI features, as described in 5
 
@@ -4077,9 +4077,9 @@ IDEALAB · CEO Hyunsoo Ju · Business Registration No. 412-06-98811 · Phone 010
 Last updated: December 1, 2026
 
 | Name | Location | Purpose |
-| box_live | Cookie (box.xenoci.com first-party, HttpOnly) | Lets the live view of a box job be opened only for that job, 1 day |
-| box_login_state | Cookie (box.xenoci.com first-party, HttpOnly) | Short-lived state value during GitHub sign-in on box.xenoci.com, 15 minutes, deleted when sign-in finishes |
-| box-theme | localStorage (box.xenoci.com) | Light or dark display on the box site; a display preference and not a cookie |
+| box_live | Cookie (xenoci.com first-party, HttpOnly) | Lets the live view of a box job be opened only for that job, 1 day |
+| box_login_state | Cookie (xenoci.com first-party, HttpOnly) | Short-lived state value during GitHub sign-in on xenoci.com, 15 minutes, deleted when sign-in finishes |
+| box-theme | localStorage (xenoci.com) | Light or dark display on the box site; a display preference and not a cookie |
 
 We use no advertising or visitor analytics tools.
 
@@ -4092,7 +4092,7 @@ Last updated: December 8, 2026
 | PortOne | Payment window integration for top-up balance and delivery of payment result notifications (webhooks) | Payment order number, payment amount, payment email, name | Republic of Korea |
 | Resend | Sending notification emails | Recipient's email address, email body | United States |
 | GitHub | Sign-in to box (OAuth) | GitHub login name, account unique number, primary verified email, profile name | United States |
-| Amazon Web Services | box servers, database and backups, and delivery of box.xenoci.com and its API (Amazon CloudFront) | box account (GitHub login name, unique account number, email, profile name), job records, execution logs, payment and top-up ledger, docs assistant questions | Republic of Korea (Seoul region) |
+| Amazon Web Services | box servers, database and backups, and delivery of xenoci.com and its API (Amazon CloudFront) | box account (GitHub login name, unique account number, email, profile name), job records, execution logs, payment and top-up ledger, docs assistant questions | Republic of Korea (Seoul region) |
 | Cloudflare, Inc. (from 2026-12-07) | Storage of uploaded project files and job outputs (Cloudflare R2), DNS of xenoci.com (overseas transfer of personal information) | Uploaded project files, job outputs (screenshots, recordings, test results, build products), a database backup copy | Asia-Pacific location hint (no country commitment); company in the United States |
 | OpenRouter, Inc. | Docs assistant on docs.xenoci.com: passes the question to Anthropic (overseas transfer of personal information) | Question, earlier turns of the conversation, attached files | United States |
 | Mintlify, Inc. | Hosting of docs.xenoci.com | Connection details of docs visitors | United States |
