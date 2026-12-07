@@ -71,6 +71,11 @@ box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
 | `--wait` | `--no-browser`와 함께 사용하면 로그인이 끝날 때까지 기다려요 |
 | `--timeout SECONDS` | 지정한 초만큼 기다린 뒤 멈춰요(기본값 110초, 많은 에이전트 셸의 2분 제한보다 짧아요). 같은 링크를 계속 쓸 수 있으니 다시 실행하세요 |
 | `--token box_…` | 토큰으로 로그인해요. 환경 변수의 `BOX_API_KEY`를 사용해도 같아요 |
+| `--approve` | 계정 키가 있는 컴퓨터에서 새 컴퓨터의 6자리 코드를 대조하고 승인해요. [계정 키](/ko/ios/account-key) 참고 |
+| `--recover` | 12단어 복구 문구로 계정 키를 열어요(표준 입력에서 읽어요) |
+| `--passkey` | 키가 있는 컴퓨터에서 패스키를 저장해요. 새 컴퓨터는 그 패스키로 키를 받아요 |
+| `--passkey-off` | 계정의 패스키를 box 에서 모두 지워요 |
+| `--reset-key` | 키를 가진 컴퓨터와 문구를 모두 잃었을 때 키와 그 키로 봉인한 비밀값을 지우고 여기서 새 키를 만들어요 |
 
 ### `box key create`
 

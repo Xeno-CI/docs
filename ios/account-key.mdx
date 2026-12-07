@@ -1,0 +1,54 @@
+---
+title: "Your account key on a new computer"
+description: "Get your box account key onto a second computer with a passkey, an approval or the 12-word phrase, what runs without it, and how to start over when every computer and the phrase are lost."
+icon: "key"
+---
+
+box seals your secrets (`box secrets`, the Apple distribution certificate box makes for `box ship`) with an account key that only your computers hold. The box servers keep the sealed bytes and cannot open them.
+
+## What runs without the key
+
+A computer that is signed in but does not hold the key still runs `box build`, `box test`, `box exec`, `box web`, `box devices` and `box start`. A job that could use your secrets runs without them and prints one line naming the secrets it did not pass:
+
+```
+box: secrets: API_TOKEN not passed, this computer has no account key (get it: `box login --approve` on a computer that has it, or `box login --recover` here)
+```
+
+`box ship` signs with your secrets, so on such a computer it stops before uploading or billing anything and tells you how to get the key. A machine that signs in with `BOX_API_KEY` (a CI job, a cloud agent) never holds the key.
+
+## Get the key on a new computer
+
+Run `box login` in a terminal on the new computer. After you sign in with GitHub, box offers the ways below.
+
+| Way | What you need | Command |
+|---|---|---|
+| Passkey | A passkey you saved for box earlier | `box login` opens the passkey page on this computer |
+| Approval | Another computer that has the key | `box login --approve` on that computer, then compare the 6-digit code |
+| Recovery phrase | The 12 words shown on your first computer | `box login --recover` here |
+
+### Save a passkey
+
+On a computer that has the key, run:
+
+```bash
+box login --passkey
+```
+
+A page opens on that computer. Continue only if it shows the same 6-digit code as your terminal, then use your passkey. The passkey has to support the WebAuthn `prf` extension: iCloud Keychain (Safari 18 and later), Google Password Manager, Windows Hello and FIDO2 security keys do. If yours does not, box keeps nothing and tells you so.
+
+From then on, `box login` on a new computer opens the passkey page in a browser on that same computer. The key reaches the box command on that computer directly (through `127.0.0.1`); the box servers never receive it. Never use a passkey link someone sent you: box only uses the link your own terminal printed.
+
+To turn the passkey way off, run `box login --passkey-off`. It removes every passkey of your account from box; new computers then need an approval or the phrase.
+
+## Lost every computer and the phrase
+
+If no computer holds the key and the 12 words are gone, nobody can open the secrets sealed with it, box included. You can start over:
+
+```bash
+box login
+box login --reset-key
+```
+
+`box login --reset-key` asks you to type `reset <your GitHub login>`. It needs a GitHub sign-in from the last 10 minutes on this computer; an API key cannot reset. It deletes the old account key and every secret, computer and passkey tied to it, then makes a new key and a new 12-word phrase here. Your jobs, files and billing stay. Set your secrets again with `box secrets set`, and run `box apple connect` again before the next `box ship`.
+
+Write the new phrase down, and save a passkey with `box login --passkey` so the next new computer does not need it.
