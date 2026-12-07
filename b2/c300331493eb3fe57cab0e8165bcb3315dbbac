@@ -1,0 +1,23 @@
+ko/agents/mcp.mdx
+  s_bd29ed2c86f6d2::t_41e542ecfbcfcf 1-60
+ko/agents/runbook.mdx
+  s_bd29ed2c86f6d2::t_b09df320d4d66b 1-51
+ko/quickstart.mdx
+  s_bd29ed2c86f6d2::t_b66c041e33c89e 1-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b2c300331493eb3fe57cab0e8165bcb3315dbbac",
+  "prompts": {},
+  "sessions": {
+    "s_bd29ed2c86f6d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5200ae0-aa09-46b5-838f-62c2fd1f1129",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
