@@ -22,7 +22,7 @@ box is listed in the [official MCP Registry](https://registry.modelcontextprotoc
 
 ## The tools
 
-What `box mcp` 0.1.46 answered to `tools/list`, in that order, with the first line of each description
+What `box mcp` answers to `tools/list`, in that order, with the first line of each description
 
 | Tool | What it does |
 |---|---|
@@ -36,11 +36,11 @@ What `box mcp` 0.1.46 answered to `tools/list`, in that order, with the first li
 | `exec` | Run a shell command in the project folder on the Mac (bash). |
 | `describe` | List the elements on the simulator screen, one short line each: role, label, value and the ref that tap's id takes. |
 | `find` | Print the one element whose label, value or ref contains text, in the same line describe prints. |
-| `tap` | Tap an element by id or label, or a point x,y. |
+| `tap` | Tap element n of the last numbered screen (build, run, look and every numbered tap return one), or an element by id or label, or a point x,y. |
 | `type` | Type text into the focused field (any language, Korean included). |
 | `swipe` | Swipe from one point to another. |
 | `press_button` | Press a hardware button: home, lock, side or siri. |
-| `look` | A picture of the simulator screen right now (PNG). |
+| `look` | A picture of the simulator screen right now (PNG) with a number on every element you can tap, and the same numbers as a list (web page controls are in the list). |
 | `stop` | Stop a job or the open app session (default: the last job). |
 | `report_problem` | Tell the box team about a problem with box itself (not your app), with a job attached (default: the last job). |
 | `report_job` | Report one job for a refund. |
