@@ -47,3 +47,28 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - `--serve "npm run dev" --port 3000` uploads this folder and starts your dev server on the Mac first, then opens the path you give (default `/`)
 - `--width` sets the Mac window width (default 1280), `--dark` the iPhone appearance, `--device` the simulator
 - `--wait-for "#app"` waits for a CSS selector before the pictures
+
+<span id="tunnel" />
+
+## Your own dev server, live in the simulator
+
+Keep the dev server on your computer and open it in the iPhone simulator of a session. Nothing is uploaded and there is no public address: only you and that session reach it, and it closes when you stop it or the session ends
+
+```bash
+box start
+box tunnel 3000 --open /
+```
+
+```text
+box: tunnel open: localhost:3000 here is http://localhost:3000 on the Mac of bj_nQvOc0zIDCVCyUzP (only that session sees it); Ctrl-C closes it
+box: Safari on iPhone 17 opened http://localhost:3000/; box ui screen shows it
+```
+
+<Frame>
+  <img src="/images/docs-feature-tunnel-ios.png" alt="A page served from the developer's own computer, open in Safari on the session's iPhone simulator" style={{ maxWidth: "320px" }} />
+</Frame>
+
+Save a file and reload: the simulator shows the change at once. `box ui screen` takes a picture, `box desktop` shows the whole Mac in your browser
+
+- `--open PATH` opens that path in Safari on the simulator (`--device` picks which one, default iPhone 17)
+- `--remote-port PORT` uses another port on the Mac; ports below 1024 need it
