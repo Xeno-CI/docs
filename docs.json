@@ -115,6 +115,7 @@
                 "pages": [
                   "agents/mcp",
                   "agents/skills",
+                  "agents/free-ios-skills",
                   "agents/runbook"
                 ]
               }
@@ -291,6 +292,7 @@
                 "pages": [
                   "ko/agents/mcp",
                   "ko/agents/skills",
+                  "ko/agents/free-ios-skills",
                   "ko/agents/runbook"
                 ]
               }

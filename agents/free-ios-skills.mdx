@@ -1,0 +1,67 @@
+---
+title: "Free iOS skills"
+description: "Open source agent skills that find why an iOS build, signing setup or TestFlight upload will fail. They run on your computer, on Linux, Windows or macOS, and need no account."
+icon: "stethoscope"
+sidebarTitle: "Free iOS skills"
+---
+
+Four agent skills for Claude Code, Codex, Cursor and other agents. They read your project files on your own computer and tell your agent what will break and which line to change. No account, no sign-in, nothing is sent anywhere. MIT licensed.
+
+<span id="install" />
+
+## Install
+
+From your project folder:
+
+```bash
+npx skills add Xeno-CI/skills
+```
+
+Pick the skills and your agent when asked. Add `-g` to install them for every project, or `--skill testflight-preflight` to install one. The installer is the open `skills` CLI and needs Node.js; set `DISABLE_TELEMETRY=1` to turn off its anonymous usage data. The skills themselves need only Python 3.9 or newer.
+
+<span id="skills" />
+
+## The skills
+
+| Skill | Ask your agent | What it checks |
+|---|---|---|
+| `ios-build-doctor` | "Why does my iOS build fail?" | Which workspace, scheme and configuration to build, the Xcode version the project needs, steps like `pod install` or `tuist generate`, missing Info.plist or xcconfig files, schemes CI cannot see, and what each error in a build log means |
+| `ios-signing-check` | "Check signing before I archive" | Bundle IDs of the app and its extensions, team, signing style, entitlements, and provisioning profiles: expiry, team, type, and every entitlement the app asks for |
+| `testflight-preflight` | "Will this pass TestFlight?" | Version and build numbers, launch screen, the 1024px App Store icon and its transparency, privacy manifest and required-reason APIs (ITMS-91053), purpose strings for camera, microphone, photos, location and more (ITMS-90683) |
+| `ios-without-mac` | "Can I build this iOS app on Windows?" | Flutter, React Native, Expo, Capacitor, .NET MAUI or native: which steps need a Mac, what to run now without one, and mismatches like a Capacitor `appId` that differs from the iOS bundle ID |
+
+<span id="results" />
+
+## Reading the results
+
+Every finding has one of three labels:
+
+- **FAIL**: certain from your files. It names the file and line and the change to make.
+- **WARN**: likely trouble that depends on something the skill cannot see.
+- **UNVERIFIED**: not checked, with what is missing and how to check it.
+
+The skills never report a guess as a failure and never say a build or upload will pass. A real run on the open source Wikipedia app:
+
+```text
+$ python3 skills/testflight-preflight/scripts/preflight.py .
+testflight-preflight: project Wikipedia.xcodeproj, target Wikipedia, scheme Wikipedia, configuration Release
+FAIL [ITMS-91053] required reason API WMFData/Sources/WMFData/Store/WMFSharedContainerCache.swift:108: file timestamps is used here but no privacy manifest declares NSPrivacyAccessedAPICategoryFileTimestamp.
+  fix: Add an NSPrivacyAccessedAPITypes entry for NSPrivacyAccessedAPICategoryFileTimestamp with the approved reason code that matches this use.
+```
+
+And the build map of the open source Ice Cubes app:
+
+```text
+$ python3 skills/ios-build-doctor/scripts/project_map.py .
+ios-build-doctor project map: OK (0 FAIL, 0 WARN, 0 UNVERIFIED)
+App: IceCubesApp in IceCubesApp.xcodeproj, scheme IceCubesApp, configuration Release
+  bundle id com.thomasricouard.IceCubesApp, minimum iOS 18.5, Swift 6.0
+Xcode needed: 26.0 or newer (Packages/Account/Package.swift swift-tools-version 6.2)
+Build command: xcodebuild -project 'IceCubesApp.xcodeproj' -scheme 'IceCubesApp' -configuration Release -destination 'generic/platform=iOS Simulator' build
+```
+
+<span id="mac" />
+
+## When a Mac is needed
+
+Compiling, signing with a keychain, archiving and uploading need Xcode on macOS. When that is the next step and you are not on a Mac, the report says so in one line. XenoCI Box runs that step on a Mac from Linux or Windows: see [Install and sign in](/ios/install). Everything the skills check works without it.
