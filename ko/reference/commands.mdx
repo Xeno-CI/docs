@@ -18,7 +18,8 @@ XenoCI Box CLI인 `box`의 모든 명령어와 옵션이에요. 아래 내용은
 | `--path PATH` | 프로젝트 폴더(기본값: 현재 폴더) |
 | `--project NAME` | box에서 사용할 프로젝트 이름(기본값: 폴더 이름). 같은 프로젝트의 잡은 작업 공간과 빌드 캐시를 공유해요 |
 | `--platform ios` | 실행할 플랫폼(기본값: `.box.toml`, 없으면 iOS) |
-| `--xcode VERSION` | 버전 선택은 아직 지원하지 않아요. [아직 지원하지 않는 기능](/ko/reference/not-available-yet)을 참고하세요 |
+| `--xcode VERSION` | Xcode 버전이에요(기본값: `.box.toml`의 xcode, 없으면 Mac의 기본값). `box xcodes`에서 사용 가능한 버전을 확인할 수 있어요 |
+| `--runtime IOS_VERSION` | iOS 시뮬레이터 런타임이에요. 예: `26.5`(기본값: `.box.toml`의 runtime, 없으면 이 Xcode에서 실행 가능한 최신 런타임) |
 | `--timeout MINUTES` | 지정한 시간이 지나면 잡을 끝내요. 1분에서 360분까지 설정할 수 있어요 |
 | `--detach` | 잡을 시작하고 로그를 따라가지 않은 채 ID를 출력해요. 나중에 `box logs`로 확인할 수 있어요 |
 | `--json` | 텍스트 대신 줄마다 JSON 이벤트를 출력하고, 마지막에는 `billed_seconds`가 포함된 `result`를 출력해요 |
@@ -116,6 +117,14 @@ stdio를 통해 box를 로컬 MCP 서버로 실행해요. `box setup`이 등록�
 |---|---|
 | `--path PATH` | 도구가 사용할 프로젝트 폴더(기본값: 현재 폴더) |
 
+### `box new KIND NAME`
+
+iOS(SwiftUI + XcodeGen), Android(Kotlin) 또는 Expo 앱을 새 폴더에 만들고 시뮬레이터에서 연 다음 링크를 출력해요. 원격 머신에서만 만들 수 있는 프로젝트 파일도 생성해요.
+
+### `box xcodes`
+
+Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` 또는 `.box.toml`의 `xcode = "VERSION"`으로 선택할 수 있어요.
+
 ## 잡
 
 ### `box build`
@@ -151,6 +160,54 @@ stdio를 통해 box를 로컬 MCP 서버로 실행해요. `box setup`이 등록�
 ### `box run`
 
 앱을 빌드하고 시뮬레이터에서 열어 둬요. 다음 빌드, 테스트, 실행 또는 중지 때까지 `box ui`에서 사용할 수 있어요. 폴더 두 개까지 동시에 실행하며 세 번째는 대기해요. 위 옵션과 앱 옵션을 사용할 수 있어요
+
+### `box start`
+
+이 폴더의 Mac 세션을 열거나 기존 세션을 재사용해요. `box exec`는 `box stop`을 실행하거나 제한 시간에 도달할 때까지 세션 안에서 실행돼요.
+
+### `box sync`
+
+이 폴더에서 변경된 파일을 열려 있는 Mac 세션으로 보내요. 비밀 파일, `.gitignore`, `.boxignore`는 보내지 않아요. `--watch`는 변경될 때마다 동기화하고, `--delete`는 이전에 `box sync`가 보냈지만 여기서 삭제된 파일을 제거하며, `--force`는 Mac에서 변경된 파일을 덮어써요.
+
+### `box ssh [SESSION] [-- COMMAND...]`
+
+세션의 Mac에서 셸을 열거나 시스템의 `ssh`를 사용해 명령을 실행해요.
+
+### `box share [JOB]`
+
+box에 로그인하지 않은 사람도 브라우저에서 보고 탭할 수 있도록 열려 있는 앱 세션의 실시간 화면 링크를 만들어요. `--view-only`를 사용하면 탭과 입력을 거부해요.
+
+### `box desktop [SESSION]`
+
+세션 Mac의 데스크톱을 브라우저에서 여는 서명된 링크를 열거나 출력해요. 링크는 `--minutes`가 지나거나 세션이 끝날 때까지 유효해요. `--view-only`는 클릭과 입력을 거부해요.
+
+### `box share-build`
+
+box 계정 없이 `.ipa` 또는 `.apk`를 설치할 수 있는 링크를 테스터에게 제공해요. 목록, 전송, 취소 명령으로 링크를 관리해요.
+
+### `box ota`
+
+Expo 및 Capacitor 앱의 JavaScript 업데이트를 채널에 무선 배포하거나 업데이트를 되돌려요. 스토어 심사는 필요하지 않아요.
+
+### `box eas build`
+
+Expo 로그인 없이 `eas.json` 빌드 프로필을 실행해요. iOS는 box Mac에서, Android는 Linux에서 빌드해요. `eas.json`에서 `credentialsSource: local`을 사용하면 서명 프로필은 `credentials.json`을 읽어요. `.app`, `.ipa`, `.apk` 또는 `.aab` 파일은 `.box/out/<job>/`으로 돌아와요.
+
+### `box sign`
+
+지정한 폴더의 프로젝트에 서명해요(기본값: 현재 폴더). 프로젝트에 Apple 팀 ID가 없으면 `--team`으로 지정해요.
+
+### `box ship`
+
+App Store Connect API 키를 사용해 Release 빌드를 아카이브하고 서명한 뒤 TestFlight용으로 업로드해요. `--group NAME`으로 TestFlight 그룹을 선택하고 `--notes TEXT`로 "What to Test" 내용을 설정해요. `--dry-run`은 키를 확인하고 전송할 항목을 나열한 뒤 업로드나 요금 청구 없이 끝나요.
+
+### `box testflight`
+
+`.ipa`를 TestFlight에 업로드하거나 이미 보낸 업로드를 계속 확인해요. `--notes TEXT`로 "What to Test" 내용을 설정하고 `--encryption yes|no`로 Apple 수출 규정 준수 질문에 답해요.
+
+### `box publish`
+
+빌드의 App Store 등록 정보를 업데이트해요. 등록 정보 승인과 차단 항목 해결 후 `--confirm`으로 App Review를 제출해요.
 
 ### `box debug --break FILE:LINE`
 

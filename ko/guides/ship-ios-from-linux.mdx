@@ -1,6 +1,6 @@
 ---
 title: "Linux에서 iOS 앱 출시하기"
-description: "실제 Mac에서 Linux의 iOS 앱을 빌드하고 테스트한 뒤 자체 출시 절차로 서명하고 업로드해요. XenoCI Box에는 TestFlight 업로드 명령이 없어요."
+description: "Linux의 iOS 앱을 실제 Mac에서 빌드하고 테스트한 뒤 box ship으로 TestFlight에 배포해요."
 icon: "book-open"
 ---
 
@@ -52,7 +52,7 @@ box build --device-build
 box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
 ```
 
-자체 스크립트와 프로젝트 경로를 사용하세요. Box에는 TestFlight 업로드 명령이 없고 서명 파일도 보관하지 않아요. 자체 환경에서 관리하는 자격 증명으로 기존 서명 및 업로드 절차를 실행하세요.
+자체 스크립트와 프로젝트 경로를 사용하세요. Release 빌드를 아카이브하고 서명해 App Store Connect에 업로드하려면 App Store Connect API 키와 함께 `box ship`을 실행하세요. `--group NAME`으로 TestFlight 그룹을 지정하고 `--notes TEXT`로 "What to Test" 내용을 설정할 수 있어요. `--dry-run`을 사용하면 키를 확인하고 전송할 항목을 나열한 뒤 업로드나 요금 청구 없이 끝나요.
 
 ## 문제 해결
 
