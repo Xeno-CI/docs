@@ -1,18 +1,26 @@
 ---
 title: "Pricing"
-description: "Prepaid in US dollars, per started minute of build and test time"
+description: "Prepaid in US dollars, billed per second for build and test time"
 icon: "circle-dollar"
 sidebarTitle: "Pay only for minutes used"
 ---
 
 <span id="price" />
 
-XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran, by the started minute. No subscription, no card on file, no automatic charges
+XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran. iOS costs $0.05 per minute, billed per second, and Android costs $0.02 per minute, billed per second. No subscription, no card on file, no automatic charges
 
 <CardGroup cols={3}>
   <Card title="iOS" icon="apple">
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.05 / min"}</div>
-    Build, test and screenshot on a real Mac
+    Build, test and screenshot on a real Mac, billed per second
+  </Card>
+  <Card title="Android" icon="android">
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.02 / min"}</div>
+    Build, test and exec on an Android machine, billed per second
+  </Card>
+  <Card title="Android" icon="android">
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.02 / min"}</div>
+    Build, test and exec on an Android machine, billed per second
   </Card>
   <Card title="First GitHub sign-in" icon="gift">
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$10 credit"}</div>
@@ -24,18 +32,18 @@ XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it
 
 ## How much will it cost
 
-A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
+A job is billed per second, rounded up to the whole second, with no one-minute minimum. A 7-second failed build costs 7 seconds. Job time runs from when the job starts on the machine until it ends. Fractions of a cent carry over to the account's next job, so splitting work into short jobs costs the same as one long job. The total never differs by more than 1 cent from seconds multiplied by the rate.
 
-When a job starts, one minute of its price ($0.05) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
+When a job starts, its cost is held from your balance, with more held as it runs, never more than the balance. When it ends only the time it ran is charged and the rest goes back.
 
 <CardGroup cols={2}>
   <Card title="A 5 minute iOS build" icon="hammer">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.25"}</div>
-    5 minutes x {"$0.05"}
+    300 seconds x {"$0.05"} per minute
   </Card>
   <Card title="A 90 second iOS screenshot" icon="camera">
-    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.10"}</div>
-    90 s rounds up to 2 minutes x {"$0.05"}
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.075"}</div>
+    90 s x {"$0.05"} per minute, billed per second
   </Card>
   <Card title="What the $10 credit buys" icon="calculator">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"200 min"}</div>
@@ -49,10 +57,10 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
 
 <CardGroup cols={2}>
   <Card title="Billed" icon="check">
-    - The minutes a job runs on the Mac, each started minute rounded up
+    - The seconds a job runs on the machine, rounded up to the whole second
   </Card>
   <Card title="Not billed" icon="xmark">
-    - Upload, time in the queue and the Mac or VM starting up
+    - Upload, time in the queue, and the Mac, VM or Android emulator starting up
     - A job that fails because of us (the Mac, the network, maintenance or box itself). If it was already charged, the amount goes back to your balance; see [Support](/support#refund)
     - The workspace and the build cache kept between jobs
   </Card>
