@@ -288,7 +288,7 @@ box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
 
 Job bj_IT3ANGI6EQ0D6NpQ on the production Mac: 60 s billed, $0.05
 
-The whole log is in .box/out/<job>/build.log. When the build fails, each compile error comes as file:line:col with your local path and the lines around it, and box exits with 1. Add --scheme, --configuration or --workspace when the project has more than one
+After a simulator build box opens the app and sends back its first screen with a number on everything you can tap, ready for box ui tap N (Tap by number); box build --no-show skips that. The whole log is in .box/out/<job>/build.log. When the build fails, each compile error comes as file:line:col with your local path and the lines around it, and box exits with 1. Add --scheme, --configuration or --workspace when the project has more than one
 
 A .box/setup script at the project root runs on the build machine before box build, box test and box run, once until its contents change. If it fails, the build does not start. Put framework downloads and .xcconfig copies there; it is not a place for secrets, and .env is never uploaded. box build --dry-run lists what would be sent and says whether it would run
 
@@ -965,12 +965,16 @@ box ui tap --id saveButton
 
 While box run keeps the app open, box ui jobs use that session: 78 of the 79 box ui jobs behind this page's examples were 0 s billed
 
+## Tap by number (/ios/ui#tap-by-number)
+
+box build now opens the app on a simulator when the build is done and sends back its first screen with a number on every button, field, switch, cell and link it finds, plus the same numbers as a list (controls inside a web page, in Safari or a WKWebView, are listed too). Tap one with box ui tap 3 or fill a field with box ui type "ada@example.com" --into 2: no coordinates and no reading pixels, so a small model can drive the app. Just before acting, box reads the screen again and finds that element where it is now, so a keyboard that pushed the form up or a scroll does not send the tap to the wrong place. Every numbered tap and box ui screen returns the next numbered screen. box build --no-show builds without opening the app; the MCP build, tap, type and look tools do the same with show and n
+
 ## Commands (/ios/ui#commands)
 
 - box ui describe lists the elements, --tree nests them under their parent, --json prints all fields
 - box ui find TEXT prints the one element whose label, value or ref contains TEXT
-- box ui tap --label TEXT, --id REF or a point X Y
-- box ui type "text" types into the focused field
+- box ui tap N taps element N of the last numbered screen; --label TEXT, --id REF or a point X Y also work
+- box ui type "text" types into the focused field, --into N into field N
 - box ui swipe X1 Y1 X2 Y2, box ui button home (or lock, side, siri)
 - box ui screen out.png saves a picture of the screen
 
@@ -1053,6 +1057,27 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - --serve "npm run dev" --port 3000 uploads this folder and starts your dev server on the Mac first, then opens the path you give (default /)
 - --width sets the Mac window width (default 1280), --dark the iPhone appearance, --device the simulator
 - --wait-for "#app" waits for a CSS selector before the pictures
+
+## Your own dev server, live in the simulator (/ios/web#your-own-dev-server-live-in-the-simulator)
+
+Keep the dev server on your computer and open it in the iPhone simulator of a session. Nothing is uploaded and there is no public address: only you and that session reach it, and it closes when you stop it or the session ends
+
+```
+box start
+box tunnel 3000 --open /
+```
+
+```
+box: tunnel open: localhost:3000 here is http://localhost:3000 on the Mac of bj_nQvOc0zIDCVCyUzP (only that session sees it); Ctrl-C closes it
+box: Safari on iPhone 17 opened http://localhost:3000/; box ui screen shows it
+```
+
+A page served from the developer's own computer, open in Safari on the session's iPhone simulator
+
+Save a file and reload: the simulator shows the change at once. box ui screen takes a picture, box desktop shows the whole Mac in your browser
+
+- --open PATH opens that path in Safari on the simulator (--device picks which one, default iPhone 17)
+- --remote-port PORT uses another port on the Mac; ports below 1024 need it
 
 # iOS Accessibility audit (/ios/a11y)
 box a11y checks iOS app screens for missing labels, small touch targets and low contrast, with a fix line per issue
@@ -1382,7 +1407,7 @@ Claude Code asked in plain English: it reads box help and runs one box job
 
 ## The tools (/agents/mcp#the-tools)
 
-What box mcp 0.1.46 answered to tools/list, in that order, with the first line of each description
+What box mcp answers to tools/list, in that order, with the first line of each description
 
 | Tool | What it does |
 | build | Build an iOS project on a Mac. |
@@ -1395,11 +1420,11 @@ What box mcp 0.1.46 answered to tools/list, in that order, with the first line o
 | exec | Run a shell command in the project folder on the Mac (bash). |
 | describe | List the elements on the simulator screen, one short line each: role, label, value and the ref that tap's id takes. |
 | find | Print the one element whose label, value or ref contains text, in the same line describe prints. |
-| tap | Tap an element by id or label, or a point x,y. |
+| tap | Tap element n of the last numbered screen (build, run, look and every numbered tap return one), or an element by id or label, or a point x,y. |
 | type | Type text into the focused field (any language, Korean included). |
 | swipe | Swipe from one point to another. |
 | press_button | Press a hardware button: home, lock, side or siri. |
-| look | A picture of the simulator screen right now (PNG). |
+| look | A picture of the simulator screen right now (PNG) with a number on every element you can tap, and the same numbers as a list (web page controls are in the list). |
 | stop | Stop a job or the open app session (default: the last job). |
 | report_problem | Tell the box team about a problem with box itself (not your app), with a job attached (default: the last job). |
 | report_job | Report one job for a refund. |
@@ -1602,9 +1627,10 @@ Run box as a local MCP server over stdio. box setup registers it; you rarely run
 
 ## box build (/reference/commands#box-build)
 
-Build for the simulator. Takes the options above and
+Build for the simulator, then open the app and return its first screen with a number on every element you can tap (see Tap by number). Takes the options above and
 
 | option | what it does |
+| --no-show | Build only: do not open the app afterwards |
 | --device-build | An unsigned Release build for a device, saved as device-build.zip |
 
 ## box test (/reference/commands#box-test)
@@ -1654,6 +1680,15 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: safari-mac.
 | --wait-for SELECTOR | Wait until this CSS selector is on the page before the pictures |
 | --device NAME\|UDID | The iPhone simulator (default iPhone 17) |
 
+## box tunnel PORT [SESSION] (/reference/commands#box-tunnel-port-session)
+
+Open your computer's dev server inside a session's Mac: localhost:PORT here is http://localhost:PORT there, so Safari on its iPhone simulator loads your page without uploading it. Only you and that session reach it; it closes on Ctrl-C or when the session ends
+
+| option | what it does |
+| --open PATH | Open http://localhost:PORT plus this path in Safari on an iPhone simulator of the session |
+| --device NAME | The simulator --open uses (default iPhone 17) |
+| --remote-port PORT | The port on the Mac (default: the same as PORT; 1024 or above) |
+
 ## box devices (/reference/commands#box-devices)
 
 List the simulators (name, runtime, udid) that --device takes. A short job, billed like any other
@@ -1681,11 +1716,11 @@ The one element whose label, value or ref contains TEXT
 
 ## box ui tap (/reference/commands#box-ui-tap)
 
-Tap an element by --id ID or --label LABEL, or a point X Y
+Tap element N of the last numbered screen (box ui tap 3), an element by --id ID or --label LABEL, or a point X Y
 
 ## box ui type TEXT (/reference/commands#box-ui-type-text)
 
-Type into the focused field
+Type into the focused field, or with --into N into field N of the last numbered screen (a web page's field too)
 
 ## box ui swipe X1 Y1 X2 Y2 (/reference/commands#box-ui-swipe-x1-y1-x2-y2)
 
