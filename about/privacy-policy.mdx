@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 ---
 
-IDEALAB (the Company) processes only the personal information it needs to provide XenoCI Box (box.xenoci.com and the `box` command line tool), and gives the following notice under the Personal Information Protection Act of Korea
+IDEALAB (the Company) processes only the personal information it needs to provide XenoCI Box (xenoci.com and the `box` command line tool), and gives the following notice under the Personal Information Protection Act of Korea
 
 ## 1. Information we collect
 
@@ -70,7 +70,7 @@ For payment processing, we send PortOne the payment order number, amount, paymen
 
 For notification emails, we send Resend (United States) the recipient's email and the message body
 
-Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, docs assistant questions and database backups, and with delivering box.xenoci.com and its API (Amazon CloudFront)
+Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, docs assistant questions and database backups, and with delivering xenoci.com and its API (Amazon CloudFront)
 
 File storage: we entrust Cloudflare, Inc. (United States) with storing the project files you upload and job outputs in Cloudflare R2, and with answering the DNS of xenoci.com
 
@@ -122,7 +122,7 @@ For help with a privacy infringement, you can contact the Personal Information I
 
 ## 7. Cookies
 
-Watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), GitHub sign-in on box.xenoci.com uses a short-lived state cookie (box\_login\_state, 15 minutes, HttpOnly), and box.xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools. The full list is in the [cookie notice](/about/cookie-policy)
+Watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), GitHub sign-in on xenoci.com uses a short-lived state cookie (box\_login\_state, 15 minutes, HttpOnly), and xenoci.com keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools. The full list is in the [cookie notice](/about/cookie-policy)
 
 ## 8. Security measures
 
@@ -130,7 +130,7 @@ Sign-in tokens are stored only as hashes, and the job run key is stored encrypte
 
 The database and its backups are stored encrypted by Amazon Web Services, and uploaded files and outputs are stored encrypted by Cloudflare R2; these are storage-level encryption, so the Company's servers can read uploaded project files to run your jobs
 
-Secrets you store with `box secrets set` are sealed with your account key on your own computer before they are uploaded
+Secrets you store with `box secrets set` are sealed with your account key on your own computer before they are uploaded; when a job runs, your computer opens them and sends them with that job to the Mac that runs it, and they are not kept after the job
 
 Secrets are masked before anything is sent to the AI features, as described in 5
 
