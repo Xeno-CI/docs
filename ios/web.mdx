@@ -48,6 +48,36 @@ Safari on the Mac, then Safari on the iPhone simulator, made smaller for this pa
 - `--width` sets the Mac window width (default 1280), `--dark` the iPhone appearance, `--device` the simulator
 - `--wait-for "#app"` waits for a CSS selector before the pictures
 
+## Drive Safari without an app
+
+Open a URL in Safari on the iPhone simulator for this folder's Mac session. The command prints a link you can use to drive the session. No app is needed.
+
+```bash
+box web --interactive https://example.com
+```
+
+Use `box ui` to inspect and interact with the page. `describe` lists the elements on screen, `tap` activates an element, and `type` enters text into a focused field or a field from the numbered screen.
+
+```bash
+box ui describe
+box ui tap 3
+box ui type "Search text"
+```
+
+To copy a file downloaded by Safari from the Mac session to your computer, use `box pull --from sim-downloads`. To let someone watch the live screen without controlling it, create a view-only link with `box share --view-only`. Run `box stop` when you're done.
+
+```bash
+box pull --from sim-downloads
+box share --view-only
+box stop
+```
+
+For a local development server running on your computer, use `box tunnel` to make it available to the session's Mac. Add `--open /` to open it in simulator Safari.
+
+```bash
+box tunnel 3000 --open /
+```
+
 <span id="tunnel" />
 
 ## Your own dev server, live in the simulator
