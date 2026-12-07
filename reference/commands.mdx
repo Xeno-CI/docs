@@ -177,6 +177,16 @@ Open a page in Safari on a Mac and in Safari on an iPhone simulator: `safari-mac
 | `--wait-for SELECTOR` | Wait until this CSS selector is on the page before the pictures |
 | `--device NAME\|UDID` | The iPhone simulator (default iPhone 17) |
 
+### `box tunnel PORT [SESSION]`
+
+Open your computer's dev server inside a session's Mac: `localhost:PORT` here is `http://localhost:PORT` there, so Safari on its iPhone simulator loads your page without uploading it. Only you and that session reach it; it closes on Ctrl-C or when the session ends
+
+| option | what it does |
+|---|---|
+| `--open PATH` | Open `http://localhost:PORT` plus this path in Safari on an iPhone simulator of the session |
+| `--device NAME` | The simulator `--open` uses (default iPhone 17) |
+| `--remote-port PORT` | The port on the Mac (default: the same as PORT; 1024 or above) |
+
 ### `box devices`
 
 List the simulators (name, runtime, udid) that `--device` takes. A short job, billed like any other
