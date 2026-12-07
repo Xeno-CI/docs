@@ -381,13 +381,16 @@ See [One App Store Connect key for your GitHub organization](/ios/org-apple-key)
 
 ### `box apple key set`
 
-Owner only: add or replace the organization's key, checked with App Store Connect first
+Owner only: add or replace the organization's key in a one-time browser page (30 minutes, works once), checked with App Store Connect first
 
 | option | what it does |
 |---|---|
-| `--key-id ID` | The 10-character key id (default `BOX_ASC_KEY_ID`) |
-| `--issuer-id UUID` | The issuer id (default `BOX_ASC_ISSUER_ID`) |
-| `--p8 FILE` | The `AuthKey_<key id>.p8` file (default `BOX_ASC_KEY_PATH`) |
+| `--no-open` | Print the page link without opening a browser |
+| `--key-id ID`, `--issuer-id UUID`, `--p8 FILE` | All three together: send the key directly instead (automation) |
+
+### `box apple settings`
+
+Owner only: `--members-ship on|off` and `--members-submit on|off` decide whether members (and their agents) may ship and submit for review. No option shows the settings
 
 ### `box apple key show`
 

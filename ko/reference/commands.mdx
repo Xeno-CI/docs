@@ -381,13 +381,16 @@ Mac, 시간 제한, 연결 끊김 등 XenoCI 측 문제로 실패했거나 요�
 
 ### `box apple key set`
 
-소유자만: 조직 키를 넣거나 바꿔요. 먼저 App Store Connect 에 확인해요
+소유자만: 일회용 브라우저 쪽(30분, 한 번만)에서 조직 키를 넣거나 바꿔요. 먼저 App Store Connect 에 확인해요
 
 | option | 기능 |
 |---|---|
-| `--key-id ID` | 10자리 키 id (기본 `BOX_ASC_KEY_ID`) |
-| `--issuer-id UUID` | issuer id (기본 `BOX_ASC_ISSUER_ID`) |
-| `--p8 FILE` | `AuthKey_<key id>.p8` 파일 (기본 `BOX_ASC_KEY_PATH`) |
+| `--no-open` | 브라우저를 열지 않고 링크만 보여 줘요 |
+| `--key-id ID`, `--issuer-id UUID`, `--p8 FILE` | 셋을 같이 주면 키를 바로 보내요(자동화) |
+
+### `box apple settings`
+
+소유자만: `--members-ship on|off`, `--members-submit on|off` 로 멤버(와 그 에이전트)가 올리기와 심사 제출을 할 수 있는지 정해요. 옵션이 없으면 설정을 보여 줘요
 
 ### `box apple key show`
 

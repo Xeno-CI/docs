@@ -26,12 +26,25 @@ sidebarTitle: "조직 Apple 키"
 App Store Connect 에서 **Admin** 역할 API 키를 만들어요(Users and Access, Integrations, Team Keys). 그다음 조직 저장소에서 실행해요.
 
 ```bash
-box apple key set --key-id ABCDE12345 --issuer-id 69a6de70-03db-47e3-e053-5b8c7c11a4d1 --p8 AuthKey_ABCDE12345.p8
+box apple key set
 ```
 
-조직은 청구처럼 저장소 `origin` 에서 골라요. 다른 조직은 `--org NAME` 으로 정해요. box 는 저장하기 전에 App Store Connect 에 키를 확인해요. `box apple key show` 는 가린 키 id, 넣은 사람과 시각을 보여 주고, `box apple key rm` 은 키를 지워요. 다음 잡부터 그 키를 못 써요.
+일회용 쪽(30분, 한 번만)이 열려요. 거기서 키 id 와 issuer id 를 넣고 `.p8` 파일을 골라요. 키는 브라우저에서 box 로 바로 가고, 터미널, 셸 기록, 에이전트 대화를 지나지 않아요. 조직은 청구처럼 저장소 `origin` 에서 골라요. 다른 조직은 `--org NAME` 으로 정해요. box 는 저장하기 전에 App Store Connect 에 키를 확인하고, 거절된 키는 저장하지 않아요.
+
+자동화에서는 `box apple key set --key-id ID --issuer-id UUID --p8 FILE` 로 키를 바로 보내요. `box apple key show` 는 가린 키 id, 넣은 사람과 시각을 보여 주고, `box apple key rm` 은 키를 지워요. 다음 잡부터 그 키를 못 써요.
 
 `box apple key set` 을 다시 실행하면 키가 바뀌어요. 그 뒤에 시작한 잡은 새 키를 써요.
+
+## 멤버가 할 수 있는 일 (소유자)
+
+기본으로 모든 멤버가 올리기와 심사 제출을 할 수 있어요. 소유자는 둘 중 하나를 소유자만 하게 바꿀 수 있어요.
+
+```bash
+box apple settings --members-ship off
+box apple settings --members-submit off
+```
+
+에이전트는 그 사람의 box 로그인으로 일하니, 이 설정이 멤버의 에이전트가 할 수 있는 일도 정해요. 옵션 없이 `box apple settings` 를 실행하면 지금 설정을 보여 줘요. 테스터 관리는 어느 쪽이든 모든 멤버가 해요.
 
 ## 올리기 (멤버 누구나)
 
@@ -81,6 +94,7 @@ box apple audit --limit 50
 |---|---|
 | `org_no_asc_key` | 소유자에게 `box apple key set --org NAME` 실행을 부탁해요 |
 | `org_owner_required` | GitHub 조직 소유자만 할 수 있어요 |
+| `org_owner_only` | 소유자가 올리기나 제출을 소유자만 하게 해 두었어요. 소유자에게 부탁하거나, 소유자가 `box apple settings` 로 켜요 |
 | `not_org_member` | GitHub 에서 조직에 들어가거나, 속한 조직 저장소에서 실행해요 |
 | `build_number_taken` | 다른 `--build-number` 로 올리거나 빼고 올려요 |
 | `teams_removed` | `box team` 명령은 이 쪽의 명령으로 바뀌었어요 |
