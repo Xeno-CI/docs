@@ -292,6 +292,31 @@ After a simulator build box opens the app and sends back its first screen with a
 
 A .box/setup script at the project root runs on the build machine before box build, box test and box run, once until its contents change. If it fails, the build does not start. Put framework downloads and .xcconfig copies there; it is not a place for secrets, and .env is never uploaded. box build --dry-run lists what would be sent and says whether it would run
 
+## See the plan before you pay (/ios/build#see-the-plan-before-you-pay)
+
+box build --dry-run reads only your files, sends nothing and bills nothing. Next to the file list it prints what the Mac would build and why:
+
+```
+plan (nothing is sent or billed by --dry-run):
+  platform   ios
+  project    NetNewsWire.xcodeproj (the only .xcodeproj (no .xcworkspace))
+  scheme     NetNewsWire iOS Share Extension (the first of 3 shared schemes of NetNewsWire, by name)
+  config     Debug (the default; --configuration Release picks another)
+  xcode      the Mac's default Xcode; box xcodes lists them, --xcode or xcode = "26.6" in .box.toml pins one
+  runtime    the newest iOS simulator runtime this Xcode runs; --runtime or runtime in .box.toml pins one
+  simulator  iPhone 17 (the default; --device NAME picks another (box devices lists them))
+  before     none (nothing to generate: the Mac builds the project as uploaded)
+  upload     1431 files, 82.3 MB (only files changed since the last job are uploaded)
+  billing    per started minute of the machine, when the job starts on the machine, preparation steps included; box status shows your price per minute and balance
+  warning    3 shared schemes: box builds NetNewsWire iOS Share Extension unless you pass --scheme NAME (NetNewsWire-iOS, NetNewsWire)
+```
+
+- project and scheme: the workspace or project and the scheme the Mac picks, with the reason. With several shared schemes the others are listed with --scheme NAME
+- xcode and runtime: from --xcode and --runtime, else .box.toml, else the Mac's defaults
+- before: what runs before the build, in order: .box/setup, xcodegen generate (project.yml), flutter pub get, npx cap sync ios, npx expo prebuild, pod install (Podfile)
+- warning: Tuist (Project.swift) and Carthage (Cartfile) are not run by box. Put tuist install && tuist generate --no-open or carthage bootstrap --use-xcframeworks --platform iOS in .box/setup, or commit what they generate
+- box test, box screenshot and box run take --dry-run too. --json adds the same plan under plan, and the MCP build, test, screenshot and run tools return it with dry_run: true
+
 Each job prints one line per step, from your source to the results
 
 Upload
@@ -846,6 +871,8 @@ box run --text-size xl
 | --text-size | xs, s, m, l (default), xl, xxl, xxxl, a11y-m, a11y-l, a11y-xl, a11y-xxl, a11y-xxxl | Dynamic Type size (a11y-* are the Accessibility sizes) |
 | --location LAT,LNG | degrees, e.g. 37.5665,126.9780 | simulated location |
 | --network | 3g, lte, offline, loss | the Mac's link is slowed or cut while the app runs; the status bar shows 3G or LTE |
+| --orientation | portrait (default), landscape | the simulator is turned before the app opens (Xcode 27.1 or later; otherwise the job says landscape was not applied) |
+| --timezone | an IANA name such as Asia/Seoul, America/New_York, UTC | the time zone the app reads |
 | --dark, --locale | as before | | |
 
 - 3g is about 780 kbit/s down, 330 kbit/s up and 100 ms of delay. lte is about 12 Mbit/s with 50 ms. loss drops 10% of packets.
@@ -861,7 +888,7 @@ box run --text-size xl
 box screenshot --vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"
 ```
 
-Each --vary is a comma-separated list of dark, light, locale=LANG, text-size=SIZE, network=3g|lte|offline|loss and location=LAT,LNG, up to 8 variants. A variant starts from the job's own settings and changes only what it names.
+A variant keeps the job's --orientation and --timezone. Each --vary is a comma-separated list of dark, light, locale=LANG, text-size=SIZE, network=3g|lte|offline|loss and location=LAT,LNG, up to 8 variants. A variant starts from the job's own settings and changes only what it names.
 
 The results are saved next to screen.png, which is the picture with the job's own settings:
 
@@ -875,7 +902,7 @@ variants.json
 
 variants.json lists each picture with the settings it was taken with, and ok: false with an error for a variant that could not be captured. The other variants still run.
 
-In MCP, the screenshot tool takes the same settings as text_size, location ({"lat": 37.5, "lng": 127.0}), network and variants (a list of objects with those keys plus appearance and locale). The test and run tools take text_size, location and network.
+In MCP, the screenshot tool takes the same settings as text_size, location ({"lat": 37.5, "lng": 127.0}), network and variants (a list of objects with those keys plus appearance and locale). The test and run tools take text_size, location and network. All three take orientation and timezone. box web has the same settings for Safari: Web in Safari.
 
 ## What it costs (/ios/environments#what-it-costs)
 
@@ -1087,6 +1114,32 @@ For a local development server running on your computer, use box tunnel to make 
 ```
 box tunnel 3000 --open /
 ```
+
+## Language, place, network and devices (/ios/web#language-place-network-and-devices)
+
+The same settings as the app commands, on the iPhone simulator's Safari:
+
+```
+box web https://example.com --locale ko_KR --timezone Asia/Seoul --location 37.5665,126.9780 --network 3g
+box web https://example.com --devices "iPhone SE (3rd generation),iPad Air 11-inch (M3)" --orientation landscape
+box web https://example.com --full-page --record
+```
+
+| Option | Values | What changes |
+| --locale | ko_KR, ja, ar, zh-Hans | the simulator's language and region: Safari sends it as Accept-Language |
+| --timezone | an IANA name such as Asia/Seoul, America/New_York, UTC | the time zone the page's Date and Intl read |
+| --location LAT,LNG | degrees, e.g. 37.5665,126.9780 | what the page's geolocation returns |
+| --network | 3g, lte, offline, loss | the link while the page loads on the simulator |
+| --orientation | portrait (default), landscape | the simulator is turned before the page opens (Xcode 27.1 or later) |
+| --devices | up to 4 iPhone or iPad simulator names, comma separated | one job, one picture per device: safari-ios-<device>.png |
+| --record | | a video of Safari on each simulator: safari-ios.mp4 |
+| --full-page | | the whole page in Safari on the Mac: safari-mac-full.png |
+
+- A wrong value stops before anything is sent, and the message lists the values it takes
+- web.json has one entry per device under devices. A setting the Mac could not apply is named in not_applied, for example landscape on an Xcode older than 27.1, instead of a portrait picture passed off as landscape
+- The simulator has no whole-page capture, so --full-page takes the whole page on the Mac only
+- Every setting is put back when the job ends. --orientation and --timezone also work with box screenshot, box run and box test (Text size, location, network)
+- In MCP the web tool takes locale, timezone, location ({"lat": 37.5, "lng": 127.0}), network, orientation, devices, record and full_page
 
 ## Your own dev server, live in the simulator (/ios/web#your-own-dev-server-live-in-the-simulator)
 
