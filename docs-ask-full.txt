@@ -3906,6 +3906,8 @@ Payments: the order number, amount, payment method (card or PayPal) and payment 
 
 AI features (failure cause analysis, screen comparison): under the terms you agree to when you sign in, the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against are analysed (except for accounts turned off with box ai off) with an AI model, and the analysis text, the model used, token counts and cost are recorded
 
+Docs assistant: the question you type into the Ask Assistant panel on docs.xenoci.com, the two earlier turns of the same conversation and any files you attach to it (up to 3; text files cut to 8,000 characters, images up to 1.5 MB); you do not sign in to use it, and the address you ask from is counted only in server memory to limit questions, never stored
+
 Notification records: the time and type of payment, refund and balance notification emails sent
 
 Inquiries: what you send us by email, including attached files
@@ -3928,7 +3930,11 @@ We do not use the information for any other purpose
 
 ## 3. Retention and destruction (/about/privacy-policy#3-retention-and-destruction)
 
-uploaded project files and outputs are deleted after 7 days unused; box sign-in tokens expire after 90 days; raw execution logs follow the 7-day rule above; raw execution logs are kept for 7 days after the job ends and then deleted
+uploaded project files are deleted after 7 days unused, outputs 7 days after their job was created, and when an account holds more than 10 GiB of them the oldest are deleted first; box sign-in tokens expire after 90 days; raw execution logs are kept for 7 days after the job ends and then deleted
+
+Docs assistant questions are kept for 30 days and then deleted; attached files are not stored
+
+Database backups are stored encrypted in Amazon Web Services (Seoul region) and kept for 7 days; a backup copy may also be held in the Cloudflare R2 storage described in 4
 
 job records, error reports and feedback are kept while the account exists; email play@xenoci.com to have them deleted, and we delete them within 30 days of the request; payment records follow the legal rule above
 
@@ -3950,7 +3956,13 @@ For payment processing, we send PortOne the payment order number, amount, paymen
 
 For notification emails, we send Resend (United States) the recipient's email and the message body
 
-Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, and project files and outputs
+Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, docs assistant questions and database backups, and with delivering box.xenoci.com and its API (Amazon CloudFront)
+
+File storage: we entrust Cloudflare, Inc. (United States) with storing the project files you upload and job outputs in Cloudflare R2, and with answering the DNS of xenoci.com
+
+Docs site: docs.xenoci.com is hosted by Mintlify, Inc. (United States), which receives the connection details of visitors to the docs
+
+Docs assistant: we entrust answering docs questions to OpenRouter, Inc. (United States), which passes them to Anthropic, PBC (United States), and to Microsoft Corporation (United States, Azure) when OpenRouter does not answer
 
 AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
 
@@ -3971,6 +3983,12 @@ You may refuse, but then you cannot top up with a Korean card
 For a dollar top-up paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period; if you refuse you cannot top up with PayPal, but you can with a card
 
 ## 5. Transfer of personal information abroad (/about/privacy-policy#5-transfer-of-personal-information-abroad)
+
+The transfers below are entrusted processing and storage needed to provide box under your contract with the Company, and are disclosed in this policy under Article 28-8(1)(3)(a) of the Personal Information Protection Act. For each: the recipient and its contact, the country, when and how the data is sent, the items, the purpose, how long the recipient keeps it, and how to refuse and what happens if you do
+
+File storage: recipient Cloudflare, Inc. (United States, 101 Townsend St, San Francisco, CA 94107, dpo@cloudflare.com), country: stored in Cloudflare R2 with the Asia-Pacific location hint; Cloudflare treats a location hint as best effort and does not commit to a country (https://developers.cloudflare.com/r2/reference/data-location/), items the project files you upload with box commands and job outputs (screenshots, recordings, test results, build products), and a database backup copy, when and how sent over an encrypted connection (HTTPS) when you upload files or a job saves its outputs, purpose storing files for jobs and downloads, retention until deleted under 3 (Cloudflare encrypts stored objects with AES-256), how to refuse do not upload files or run jobs; nothing is sent, but you cannot run jobs
+
+Docs assistant: recipient OpenRouter, Inc. (United States, https://openrouter.ai/privacy) and through it Anthropic, PBC (United States, privacy@anthropic.com), and Microsoft Corporation (United States, Azure East US region, https://aka.ms/privacyresponse) when OpenRouter does not answer, items the question, earlier turns and attached files described in 1, when and how sent over an encrypted connection (HTTPS) each time you ask, purpose answering the question from the docs, retention under each company's API terms (Anthropic: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data; Microsoft: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy), how to refuse do not use Ask Assistant; nothing is sent and the docs work as before
 
 Notification emails: recipient Resend (United States), items the recipient's email and the message body, when and how sent over the network each time an email is sent, purpose notification emails; notices required for a transaction cannot be turned off
 
@@ -3996,6 +4014,10 @@ Watching a job's live screen uses a cookie that opens only that job (box\_live, 
 
 Sign-in tokens are stored only as hashes, and the job run key is stored encrypted with AES-256-GCM
 
+The database and its backups are stored encrypted by Amazon Web Services, and uploaded files and outputs are stored encrypted by Cloudflare R2; these are storage-level encryption, so the Company's servers can read uploaded project files to run your jobs
+
+Secrets you store with box secrets set are sealed with your account key on your own computer before they are uploaded
+
 Secrets are masked before anything is sent to the AI features, as described in 5
 
 The live-screen cookie is set with the HttpOnly attribute, and the site is served over an encrypted connection (HTTPS)
@@ -4006,11 +4028,13 @@ Name Hyunsoo Ju (CEO), IDEALAB, email play@xenoci.com
 
 ## 10. Change history (/about/privacy-policy#10-change-history)
 
-Effective December 1, 2026 (this version): narrowed to XenoCI Box, the only service the Company runs; payment, refund and usage records are kept as the payment and contract records the law requires, for the period it sets
+Effective December 8, 2026 (this version): uploaded files and outputs stored in Cloudflare R2, the docs assistant, retention of outputs and backups, and storage encryption added to 1, 3, 4, 5 and 8
+
+Effective December 1, 2026: narrowed to XenoCI Box, the only service the Company runs; payment, refund and usage records are kept as the payment and contract records the law requires, for the period it sets
 
 ## Effective date and version (/about/privacy-policy#effective-date-and-version)
 
-Version xenoci-privacy-2026-12-01c, effective 2026-12-01
+Version xenoci-privacy-2026-12-08a, effective 2026-12-08
 
 ## Customer Support (/about/privacy-policy#customer-support)
 
@@ -4061,14 +4085,17 @@ We use no advertising or visitor analytics tools.
 
 # Sub-processors (/about/sub-processors)
 
-Last updated: December 1, 2026
+Last updated: December 8, 2026
 
 | Processor | Purpose | Data | Region |
 | Toss Payments | Card payments and payment cancellations for top-up balance (provision of personal information to third parties) | Payment order number, payment amount, billing email, name; card information is entered directly in the payment window | Republic of Korea |
 | PortOne | Payment window integration for top-up balance and delivery of payment result notifications (webhooks) | Payment order number, payment amount, payment email, name | Republic of Korea |
 | Resend | Sending notification emails | Recipient's email address, email body | United States |
 | GitHub | Sign-in to box (OAuth) | GitHub login name, account unique number, primary verified email, profile name | United States |
-| Amazon Web Services | box servers (box accounts, job records, uploaded project files and outputs, payment and top-up ledger) | box account (GitHub login name, unique account number), job records, execution logs, uploaded project files and outputs | Republic of Korea (Seoul region) |
+| Amazon Web Services | box servers, database and backups, and delivery of box.xenoci.com and its API (Amazon CloudFront) | box account (GitHub login name, unique account number, email, profile name), job records, execution logs, payment and top-up ledger, docs assistant questions | Republic of Korea (Seoul region) |
+| Cloudflare, Inc. (from 2026-12-07) | Storage of uploaded project files and job outputs (Cloudflare R2), DNS of xenoci.com (overseas transfer of personal information) | Uploaded project files, job outputs (screenshots, recordings, test results, build products), a database backup copy | Asia-Pacific location hint (no country commitment); company in the United States |
+| OpenRouter, Inc. | Docs assistant on docs.xenoci.com: passes the question to Anthropic (overseas transfer of personal information) | Question, earlier turns of the conversation, attached files | United States |
+| Mintlify, Inc. | Hosting of docs.xenoci.com | Connection details of docs visitors | United States |
 | PayPal Pte. Ltd. | PayPal payments and cancellations for box dollar top-ups (provision of personal information to third parties, overseas transfer) | Payment order number, payment amount; PayPal account information is entered directly in the payment window | Singapore |
 | Microsoft Corporation (Azure) (from 2026-11-28) | Analysis of failure causes for box AI features (DeepSeek model operated on Azure, overseas transfer of personal information) | Failed jobs of accounts with box AI features turned on: end of execution logs, crash reports (symbolicated), names and stack traces of failed tests, simulator screenshots at the moment of failure; secrets and tokens are masked before sending | United States (Azure East US) |
 | Anthropic, PBC (from 2026-11-28) | Analysis of failure causes for box AI features (fallback path when Azure does not respond, overseas transfer of personal information) | Failed jobs of accounts with box AI features turned on: end of execution logs, crash reports (symbolicated), names and stack traces of failed tests, simulator screenshots at the moment of failure; secrets and tokens are masked before sending | United States |
