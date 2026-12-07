@@ -185,6 +185,18 @@ List the simulators (name, runtime, udid) that `--device` takes. A short job, bi
 
 Run one shell command in the project folder on the Mac. Files it puts in `$BOX_OUT` or `box-out/` come back to `.box/out/<job>/`
 
+### `box ship`
+
+Archive a Release build on the Mac, sign it and upload it to TestFlight with your App Store Connect API key. See [Ship an iOS app from Linux](/guides/ship-ios-from-linux)
+
+| option | what it does |
+|---|---|
+| `--group NAME` | The TestFlight group to add the build to once Apple has processed it |
+| `--notes TEXT` | The TestFlight "What to Test" text |
+| `--build-number N` | The build number for this upload (default: the UTC second) |
+| `--key-id`, `--issuer-id`, `--key-file` | The App Store Connect key (default: `BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`) |
+| `--dry-run` | Check the key and list what would be sent. Nothing is uploaded or billed |
+
 ### `box purge --yes`
 
 Empty this project’s workspace (build cache and source copy). Nothing is removed without `--yes`
