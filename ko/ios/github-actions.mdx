@@ -14,17 +14,17 @@ sidebarTitle: "GitHub Actions"
   - 저장소 비밀 정보에 API 키를 넣거나 조직에 GitHub App을 설치하거나 자체 호스팅 러너를 등록하고 싶지 않을 때
 </Note>
 
-Linux 잡은 그대로 유지돼요. Mac을 쓰는 iOS 단계만 box에서 실행돼요. GitHub는 각 잡에 저장소, 워크플로, ref 정보가 담긴 짧은 수명의 OIDC 토큰을 제공해요. box는 이 토큰을 계정에 연결된 저장소와 대조한 뒤 해당 계정으로 잡을 실행해요.
+Linux 잡은 그대로 유지돼요. Mac을 쓰는 iOS 단계만 box에서 실행돼요. GitHub는 각 잡에 저장소, 워크플로, ref 정보가 담긴 짧은 수명의 OIDC 토큰을 제공해요. box는 이 토큰을 GitHub 조직에 연결된 저장소와 대조한 뒤 잡을 실행하고 그 조직에 비용을 청구해요.
 
 ## 저장소 연결하기
 
-`box login`을 완료한 폴더에서 실행하세요.
+`box login`을 완료한 폴더에서 실행하세요. `GH_TOKEN`, `GITHUB_TOKEN` 또는 `gh auth token`에 저장소에 push할 수 있는 GitHub 토큰이 있어야 해요. 이 토큰은 권한 확인에 한 번만 쓰고 저장하지 않아요.
 
 ```bash
 box ci connect OWNER/NAME
 ```
 
-`OWNER`에는 사용자 이름이나 조직 이름을 쓸 수 있어요. 예를 들어 `box ci connect acme/app`처럼 실행해요. 저장소는 연결한 box 계정에 묶이고 해당 계정에서 실행 비용을 내요. 단계의 `account` 입력에는 그 계정의 로그인 이름을 지정하세요.
+`OWNER`는 GitHub 조직이어야 해요. 예를 들어 `box ci connect acme/app`처럼 실행해요. 개인 저장소는 지원하지 않아요. [조직을 만들고](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch) [저장소를 조직으로 옮기세요](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository). 저장소는 조직에 연결되고, 누가 연결했든 실행 비용은 조직 잔액에서 나가요. 조직은 GitHub 숫자 id로 찾으므로 조직 이름을 바꿔도 연결은 그대로예요.
 
 기본적으로 저장소의 모든 ref가 `.github/workflows/box.yml` 워크플로 파일을 통해 빌드될 수 있어요. `--ref`와 `--workflow`를 반복해서 범위를 좁히세요.
 
@@ -38,7 +38,7 @@ box ci connect OWNER/NAME --ref refs/heads/main --ref 'refs/tags/v*' --workflow 
 box ci connect OWNER/NAME --monthly-usd 40
 ```
 
-`box ci repos`는 연결된 저장소와 각 저장소의 30일 한도, 마지막 사용 시점을 보여줘요. `box ci disconnect OWNER/NAME`은 연결을 해제해요.
+`box ci repos`는 연결된 저장소와 각 저장소의 30일 한도, 마지막 사용 시점을 보여줘요. `box ci disconnect OWNER/NAME`은 연결을 해제해요. 조직 관리자가 실행해요.
 
 ## 단계 추가하기
 
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
-          account: YOUR_BOX_LOGIN
+          account: YOUR_ORG
           command: test
 ```
 
@@ -104,7 +104,7 @@ pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. b
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
-          account: YOUR_BOX_LOGIN
+          account: YOUR_ORG
           command: ship
 ```
 
@@ -114,7 +114,7 @@ pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. b
 
 | 입력 | 기본값 | |
 |---|---|---|
-| `account` | | 비용을 내는 box 계정이에요. 저장소를 이 계정에 연결해야 해요. |
+| `account` | | GitHub 조직 로그인 이름이에요. 비용은 저장소를 가진 조직이 내요. |
 | `command` | `test` | 시뮬레이터에서 실행하는 `test` 또는 `build`, TestFlight에 배포하는 `ship`이에요. |
 | `path` | `.` | 앱 폴더예요. |
 | `workspace` | | `.xcworkspace` 또는 `.xcodeproj`예요. |

@@ -14,17 +14,17 @@ sidebarTitle: "GitHub Actions"
   - You do not want an API key in your repository secrets, a GitHub App on your organization, or a self-hosted runner
 </Note>
 
-Linux jobs stay as they are. Only the Mac (iOS) step runs on box. GitHub gives each job a short OIDC token that says which repository, workflow and ref it runs for. box checks that token against the repositories you connected to your account, then runs the job on your account.
+Linux jobs stay as they are. Only the Mac (iOS) step runs on box. GitHub gives each job a short OIDC token that says which repository, workflow and ref it runs for. box checks that token against the repositories connected to your GitHub organization, then runs the job and bills the organization.
 
 ## Connect the repository
 
-From a folder where `box login` is done:
+From a folder where `box login` is done, with `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token` giving a GitHub token that can push to the repository (it is used once to check access and never kept):
 
 ```bash
 box ci connect OWNER/NAME
 ```
 
-`OWNER` can be your user or an organization, for example `box ci connect acme/app`. The repository is tied to the box account that connected it, and that account pays for its runs; set the step's `account` input to that account's login.
+`OWNER` must be a GitHub organization, for example `box ci connect acme/app`. Personal repositories are not supported: [create an organization](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch) and [transfer the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository) into it. The repository is connected to the organization, and the organization's balance pays for its runs, whoever connected it. The organization is found by its GitHub id, so renaming it keeps the connection.
 
 By default every ref of the repository may build, from the workflow file `.github/workflows/box.yml`. Narrow it with `--ref` and `--workflow`, each repeatable:
 
@@ -38,7 +38,7 @@ To cap what one repository's runs may spend, add `--monthly-usd`. When the repos
 box ci connect OWNER/NAME --monthly-usd 40
 ```
 
-`box ci repos` lists the connected repositories with their 30-day cap and last use. `box ci disconnect OWNER/NAME` stops them.
+`box ci repos` lists the connected repositories with their 30-day cap and last use. `box ci disconnect OWNER/NAME` stops them; an admin of the organization runs it.
 
 ## Add the step
 
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
-          account: YOUR_BOX_LOGIN
+          account: YOUR_ORG
           command: test
 ```
 
@@ -104,7 +104,7 @@ To ship to TestFlight from a tag, add a job with `command: ship` that runs only 
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
-          account: YOUR_BOX_LOGIN
+          account: YOUR_ORG
           command: ship
 ```
 
@@ -114,7 +114,7 @@ To ship to TestFlight from a tag, add a job with `command: ship` that runs only 
 
 | Input | Default | |
 |---|---|---|
-| `account` | | The box account that pays. The repository must be connected to it. |
+| `account` | | Your GitHub organization's login. The organization that owns the repository pays. |
 | `command` | `test` | `test` or `build` on a simulator, or `ship` to TestFlight. |
 | `path` | `.` | The app folder. |
 | `workspace` | | The `.xcworkspace` or `.xcodeproj`. |
