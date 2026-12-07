@@ -45,6 +45,10 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
 
 <span id="billed" />
 
+## Organization storage
+
+One 25 GB pool per GitHub organization holds build caches, drives, uploaded source and job results, shared by everyone building the same repository. There is nothing to manage or pay for: items unused for 7 days are removed, and over 25 GB the least recently used go first. Builds are never blocked by storage. `box storage` shows it.
+
 ## What is billed and what is not
 
 <CardGroup cols={2}>
