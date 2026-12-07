@@ -1,0 +1,24 @@
+ko/reference/commands.mdx
+  h_e90f0321dd544b 98-101
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 48-51
+ko/reference/what-gets-sent.mdx
+  h_e90f0321dd544b 74
+reference/commands.mdx
+  h_e90f0321dd544b 98-101
+reference/pricing.mdx
+  h_e90f0321dd544b 48-51
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5b235c1e70a2284fbb3bd700ca91bbe9e427e212",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
