@@ -1,0 +1,14 @@
+.github/workflows/docs-ask-index.yml
+  h_e90f0321dd544b 27,31-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e147c0a21b75fdcd01634586f31f3ec09a458d9",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
