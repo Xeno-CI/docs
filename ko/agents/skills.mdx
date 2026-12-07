@@ -1,0 +1,49 @@
+---
+title: "스킬"
+description: "에이전트가 box 사용 시점을 알 수 있도록 box setup이 기록하는 내용"
+icon: "wrench"
+sidebarTitle: "스킬"
+---
+
+스킬은 작업이 관련 있을 때 에이전트가 읽는 짧은 안내 파일이에요. XenoCI Box는 스킬 파일 하나를 기록하고, 에이전트가 모든 프로젝트에서 읽는 파일에도 간단한 안내를 추가해요
+
+<span id="where" />
+
+## box가 파일을 기록하는 위치
+
+| 명령 | 파일 |
+|---|---|
+| `box setup` | `~/.claude/skills/box/SKILL.md`, `~/.agents/skills/box/SKILL.md`, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`의 box 섹션 |
+| `box setup --project` | `./CLAUDE.md`, `./AGENTS.md`, `./.claude/skills/box/SKILL.md`, `./.agents/skills/box/SKILL.md`, `./.cursor/rules/box.mdc` |
+
+```text
+$ box setup
+box: wrote ~/.claude/skills/box/SKILL.md
+box: wrote ~/.agents/skills/box/SKILL.md
+box: wrote ~/.claude/CLAUDE.md
+box: wrote ~/.codex/AGENTS.md
+box: wrote ~/.codex/config.toml
+box: mcp claude added: Claude Code, user scope
+box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+```
+
+<span id="other" />
+
+## 다른 설치 방법
+
+```bash
+npx skills add Xeno-CI/box-cli
+claude plugin marketplace add Xeno-CI/box-cli
+```
+
+<span id="says" />
+
+## 스킬에 담긴 내용
+
+`box status`로 로그인 상태를 확인하고, 먼저 `--dry-run`으로 빌드한 다음 테스트와 스크린샷을 실행해요. `box run`으로 앱을 열고 `box ui`로 조작하며 종료 코드도 확인해요(1: 앱을 수정해요, 3: box 측 문제이므로 반복해서 재시도하지 마세요). 클라우드 에이전트에서는 `BOX_API_KEY`를 사용해요. `box setup`을 다시 실행하면 이전 스킬을 최신 상태로 업데이트해요
+
+<Frame>
+  <img src="/images/docs-shelf-agent.png" alt="box가 반환한 이미지: iPhone 시뮬레이터에서 실행 중인 Shelf 예제 앱 화면" style={{ maxWidth: "320px" }} />
+</Frame>

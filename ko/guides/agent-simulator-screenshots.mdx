@@ -1,0 +1,36 @@
+---
+title: "Claude Code, Codex 또는 Cursor에서 iOS 시뮬레이터 스크린샷 찍기"
+description: "Claude Code, Codex와 Cursor는 iOS 시뮬레이터가 없어 스크린샷을 찍을 수 없는 Linux에서 실행되는 경우가 많아요. box는 실제 Mac의 시뮬레이터에서 앱을 실행하고 프로젝트 옆에 스크린샷을 저장해요."
+icon: "book-open"
+---
+
+## 실행하기
+
+```text
+box screenshot
+```
+
+실제 실행 예시, 잡 bj_FPl9JQhoF98_IT2E:
+
+```text
+[box] 03:07:16 screenshot box-out/screen.png
+box: saved ./.box/out/bj_FPl9JQhoF98_IT2E/screen.png
+box: bj_FPl9JQhoF98_IT2E succeeded, 120s billed, $0.10
+```
+
+PNG에는 앱을 실행한 모습이 담겨요. 어두운 화면을 원하면 `--dark`를, 다른 언어를 원하면 `--locale ko_KR`을 추가하세요.
+
+## 비용
+
+iOS 빌드와 테스트 시간은 시작한 분마다 분당 $0.05예요. 위 실행은 2분이 걸렸어요.
+
+## 다른 방법
+
+Xcode에서 스크린샷을 찍으려면 Mac이 필요해요. GitHub Actions의 macOS 머신은 Linux 분당 요금의 10배이고([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)), 워크플로 파일을 실행하도록 만들어졌어요. 스크린샷 한 장이 필요한 에이전트용은 아니에요.
+
+사용하려면 Claude Code, Codex 또는 Cursor에 `Set up XenoCI Box with https://docs.xenoci.com/setup`을 붙여 넣거나 [빠른 시작](/ko/quickstart)을 따라 하세요. [1년 동안 유효한 $10 크레딧으로 시작하기](https://xenoci.com/?ref=docs-agent-simulator-screenshots).
+
+
+Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
+
+

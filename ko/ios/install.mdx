@@ -1,0 +1,91 @@
+---
+title: "설치하고 로그인하기"
+description: "CLI를 설치하고 GitHub 계정으로 로그인한 다음, 머신마다 한 번 에이전트를 연결해요"
+icon: "download"
+sidebarTitle: "설치하고 로그인하기"
+---
+
+<Steps>
+<Step title="설치">
+<span id="install" />
+
+XenoCI Box는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI예요. 다음 방법 중 하나를 선택하세요.
+
+<Tabs>
+  <Tab title="에이전트" icon="robot">
+    에이전트에 한 줄을 붙여 넣는 방법이 가장 간단해요. box를 설치하고 나머지 설정을 안내해요.
+
+    ```bash
+    Set up XenoCI Box with https://docs.xenoci.com/setup
+    ```
+  </Tab>
+  <Tab title="설치 스크립트" icon="square-terminal">
+    Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. 서버 체크섬으로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요.
+
+    ```bash
+    curl -fsSL https://xenoci.com/install.sh | sh
+    ```
+
+    최소 구성 컨테이너(`ubuntu`, `debian` 이미지)에는 curl이 없어요. 먼저 `apt-get update && apt-get install -y curl ca-certificates`를 실행하세요.
+
+    Windows에서는 PowerShell에서 실행하세요(cmd에서는 `powershell -ExecutionPolicy Bypass -c "irm https://xenoci.com/install.ps1 | iex"`). 같은 방식으로 파일을 확인하고 `%USERPROFILE%\.local\bin\box.exe`에 설치한 뒤 해당 폴더를 PATH에 추가해요.
+
+    ```powershell
+    irm https://xenoci.com/install.ps1 | iex
+    ```
+  </Tab>
+  <Tab title="Node" icon="box">
+    npm으로 설치하거나 설치 없이 실행할 수 있어요.
+
+    <CodeGroup>
+
+    ```bash npm
+    npm i -g --prefix ~/.local @xenoci/box
+    ```
+
+    ```bash npx (no install)
+    npx -y @xenoci/box@latest <command>
+    ```
+
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Frame caption="깨끗한 홈 디렉터리에서 curl 한 줄로 box를 설치하고 버전을 확인하는 모습">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-install-poster.webp" src="/media/docs/shelf-install.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+</Step>
+<Step title="로그인">
+<span id="login" />
+
+box는 개인 GitHub 계정으로 로그인해요. 사용자 정보만 확인하며 저장소나 조직에는 접근하지 않아요.
+
+```bash
+box login
+```
+
+로그인 페이지가 열리면 Continue with GitHub를 누르세요. 터미널은 자동으로 계속 진행돼요. `box status`는 계정, 잔액, 해당 잔액으로 사용할 수 있는 대략적인 iOS 빌드 시간, 오늘 사용한 시간을 보여줘요.
+
+<Note>
+  처음 로그인하면 1년 동안 사용할 수 있는 $10 크레딧이 추가돼요(GitHub 계정당 1회). iOS 작업 약 200분에 해당해요.
+</Note>
+
+</Step>
+<Step title="에이전트 연결">
+<span id="connect" />
+
+머신마다 한 번 실행하세요. 그러면 에이전트가 모든 프로젝트에서 box를 사용할 수 있어요.
+
+```bash
+box setup
+```
+
+`box setup`은 Claude Code와 Codex용 box 스킬을 설치하고, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`에 box 설명을 짧게 추가하며, 두 도구에 MCP 서버를 등록해요. 프로젝트에는 아무것도 쓰지 않아요. Cursor에서 사용하거나 팀과 함께 안내문을 관리하려면 저장소에서 `box setup --project`를 실행하세요. 에이전트는 자체 안내를 [docs.xenoci.com/setup](/ko/setup)에서 확인해요.
+
+<Accordion title="서버에서 제공하는 MCP 도구는 무엇인가요?">
+  `build``test``screenshot``run``debug``web``devices``exec``describe``find``tap``type``swipe``press_button``look``stop``report_problem``report_job``claims``status``why``ai``logs``usage``login``topup`
+</Accordion>
+
+</Step>
+</Steps>

@@ -1,0 +1,62 @@
+---
+title: "Exec"
+description: "box exec는 Mac의 프로젝트 폴더에서 셸 명령을 실행해요. 명령이 $BOX_OUT에 쓴 파일은 .box/out/<job>/으로 돌아와요"
+icon: "terminal"
+sidebarTitle: "Mac에서 셸 실행"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.**
+
+  - 프로젝트에 자체 빌드 또는 릴리스 스크립트가 있을 때(아카이브, fastlane, 코드 생성기 등)
+  - IPA나 `.xcarchive`처럼 Mac에서만 만들 수 있는 파일이 필요할 때
+  - Mac에 무엇이 있는지 확인하고 싶을 때: `xcodebuild -version`, `xcrun simctl list`
+</Note>
+
+<span id="run" />
+
+## 명령을 실행하고 파일 돌려받기
+
+BoxDemo에는 서명되지 않은 `build/BoxDemo.ipa`를 만드는 아카이브 스크립트가 `scripts/archive.sh`에 있어요. 이 파일을 `$BOX_OUT`에 복사하면 결과를 돌려받을 수 있어요.
+
+```bash
+box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
+```
+
+<Frame caption="box exec가 Mac에서 명령을 실행하는 모습">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-exec-poster.webp" src="/media/docs/shelf-exec.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+box: queue: job bj_STF4GX2ZsG8dmBWM (exec, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+** ARCHIVE SUCCEEDED **
+IPA: build/BoxDemo.ipa
+box: status: succeeded
+box: results: saved to ./.box/out/bj_STF4GX2ZsG8dmBWM/ (BoxDemo.ipa, exec.log)
+box: bj_STF4GX2ZsG8dmBWM succeeded, 60s billed, $0.05
+```
+
+<Note>
+  프로덕션 Mac의 잡 `bj_STF4GX2ZsG8dmBWM`: 60초 청구, $0.05
+</Note>
+
+```bash
+        0  Payload/
+        0  Payload/BoxDemo.app/
+    79800  Payload/BoxDemo.app/BoxDemo
+      761  Payload/BoxDemo.app/Info.plist
+        8  Payload/BoxDemo.app/PkgInfo
+```
+
+<span id="rules" />
+
+## 알아둘 점
+
+- 명령은 Mac에 있는 프로젝트 복사본에서 실행돼요. 다른 위치에 쓴 파일은 돌아오지 않으니 `$BOX_OUT`에 쓰세요. 프로젝트 안의 `box-out/` 폴더도 돌아와요.
+- 명령의 전체 출력은 `exec.log`에 저장돼요.
+- 명령의 종료 코드가 잡 결과를 결정해요. 0이 아니면 잡이 실패하고 box는 종료 코드 1을 반환해요.
+- box는 서명 파일을 보관하지 않고 비밀 정보 옵션도 없어요. 명령은 프로젝트 폴더만 볼 수 있어요. `.env`는 업로드되지 않아요.

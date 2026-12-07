@@ -1,0 +1,119 @@
+---
+title: "빌드"
+description: "box build는 실제 Mac에서 iOS 앱을 빌드해 결과를 돌려줘요. 컴파일 오류에는 프로젝트 파일의 위치가 표시돼요"
+icon: "hammer"
+sidebarTitle: "실제 Mac에서 빌드"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.**
+
+  - Swift 코드를 변경했고, 내 컴퓨터에 Mac이나 Xcode가 없어도 컴파일되는지 확인하고 싶을 때
+  - 실제 iPhone용 앱이 필요하고, Release로 서명 없이 빌드한 다음 내 컴퓨터에서 서명하고 싶을 때
+  - 릴리스 스크립트로 IPA를 만들고 그 파일을 돌려받고 싶을 때
+</Note>
+
+<span id="try" />
+
+## 시뮬레이터용 빌드
+
+프로젝트 루트, 즉 `.xcodeproj`, `.xcworkspace`, `Package.swift` 또는 XcodeGen `project.yml` 파일이 있는 폴더에서 실행하세요.
+
+```bash
+box build
+```
+
+<Frame caption="실제 Mac에서 로컬 Xcode 없이 Shelf 예제 앱을 컴파일하는 box build">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-build-poster.webp" src="/media/docs/shelf-build.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+XenoCI Box는 변경된 파일만 업로드하고 Mac에서 빌드해요. 각 단계는 한 줄씩 출력돼요.
+
+```text
+box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, .env never sent (snapshot snap_qRcPvBjI2nTNdITg)
+box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+** BUILD SUCCEEDED **
+box: build: done in 6s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_IT3ANGI6EQ0D6NpQ/ (build.log)
+box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
+```
+
+<Note>
+  프로덕션 Mac의 잡 `bj_IT3ANGI6EQ0D6NpQ`: 60초 청구, $0.05
+</Note>
+
+시뮬레이터 빌드가 끝나면 box가 앱을 열고, 탭할 수 있는 항목마다 번호를 표시한 첫 화면을 돌려줘요. `box ui tap N`으로 탭할 수 있어요([번호로 탭하기](/ko/ios/ui#numbers)). `box build --no-show`를 지정하면 이 동작을 건너뛰어요. 전체 로그는 `.box/out/<job>/build.log`에 있어요. 빌드가 실패하면 컴파일 오류마다 로컬 경로와 주변 줄이 `file:line:col` 형식으로 표시되고, box는 종료 코드 1을 반환해요. 프로젝트에 구성 요소가 여러 개라면 `--scheme`, `--configuration` 또는 `--workspace`를 추가하세요.
+
+프로젝트 루트의 `.box/setup` 스크립트는 `box build`, `box test`, `box run`을 실행하기 전에 빌드 머신에서 실행돼요. 내용이 바뀌기 전까지 한 번만 실행해요. 스크립트가 실패하면 빌드는 시작하지 않아요. 프레임워크 다운로드와 `.xcconfig` 복사 작업을 여기에 넣으세요. 비밀 정보를 넣으면 안 되며 `.env`는 업로드되지 않아요. `box build --dry-run`은 전송할 항목과 실행 여부를 보여줘요.
+
+각 잡은 소스부터 결과까지 단계별로 한 줄씩 출력해요.
+
+<Steps>
+  <Step title="업로드">
+    box는 모든 파일을 확인하고 새 파일이나 변경된 파일만 전송해요. `.gitignore`를 따르며 `.env`는 전송하지 않아요.
+
+    `box: upload: 70 files checked, 3 new (12 KB), .gitignore respected, .env never sent`
+  </Step>
+  <Step title="Mac">
+    잡은 요금이 청구되지 않는 동안 빈 Mac을 기다려요. Mac은 소스를 프로젝트의 이전 빌드 옆에 풀어요.
+
+    `box: machine: source unpacked`
+  </Step>
+  <Step title="빌드">
+    xcodebuild는 이전 빌드 이후 변경된 부분만 컴파일해요.
+
+    `box: build: done in 41s`
+  </Step>
+  <Step title="테스트">
+    테스트는 시뮬레이터에서 실행되고 결과가 집계돼요.
+
+    `box: tests 3 passed, 0 failed`
+  </Step>
+  <Step title="결과">
+    로그, 결과 번들, 스크린샷은 `.box/out/<job>/`에 돌아오며 마지막 줄에서 비용을 확인할 수 있어요.
+
+    `box: bj_… succeeded, 120s billed, $0.10`
+  </Step>
+</Steps>
+
+<span id="device" />
+
+## 기기용 빌드
+
+```bash
+box build --device-build
+```
+
+실제 iPhone용 Release 빌드를 서명 없이 만들어요. 앱이 들어 있는 `device-build.zip`으로 저장돼요. 내 컴퓨터에서 서명하세요. box는 인증서나 프로파일을 보관하지 않아요.
+
+```text
+box: build: xcodebuild build for a device (Release, unsigned)
+** BUILD SUCCEEDED **
+[box] 18:51:46 device build: box-out/device-build.zip (Payload/BoxDemo.app, unsigned)
+box: build: done in 4s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_uhnY5KdXm3RW3HOv/ (build.log, device-build.zip)
+box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.05
+```
+
+<Note>
+  프로덕션 Mac의 잡 `bj_uhnY5KdXm3RW3HOv`: 60초 청구, $0.05
+</Note>
+
+<span id="ipa" />
+
+## IPA 돌려받기
+
+box에는 자체 IPA 명령이 없어요. [`box exec`](/ko/ios/exec)로 자체 아카이브 스크립트를 실행하고 IPA를 `$BOX_OUT`에 복사하세요. 결과는 `.box/out/<job>/`에 돌아와요. [Exec](/ko/ios/exec) 페이지의 예제가 이 작업을 보여줘요.
+
+## 다음 단계
+
+- [테스트](/ko/ios/test): 새 시뮬레이터에서 테스트를 빌드하고 실행해요
+- [실패 원인](/ko/ios/why): 실패 원인을 처음 확인할 위치를 알아봐요

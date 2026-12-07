@@ -1,0 +1,77 @@
+---
+title: "에이전트"
+description: "Claude Code, Codex 또는 Cursor를 box에 연결해요"
+icon: "robot"
+sidebarTitle: "개요"
+---
+
+XenoCI Box는 코딩 에이전트가 사용하도록 만들어졌어요. 한 번 연결하면 Claude Code, Codex 또는 Cursor가 box를 통해 앱을 빌드하고 테스트하고 스크린샷을 찍어요
+
+<span id="easy" />
+
+## 간편한 방법
+
+이 한 줄을 에이전트에 붙여 넣으세요. box를 설치하고 로그인한 뒤 자동으로 연결해요
+
+```bash
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+<span id="pick" />
+
+## 에이전트 선택
+
+<CardGroup cols={2}>
+  <Card title="Claude Code" icon="sparkles" href="/ko/agents/claude-code">
+    box setup, MCP 서버 또는 플러그인
+  </Card>
+  <Card title="Codex" icon="code" href="/ko/agents/codex">
+    box setup 또는 codex mcp add
+  </Card>
+  <Card title="Cursor" icon="hand-pointer" href="/ko/agents/cursor">
+    저장소별 규칙과 MCP 서버
+  </Card>
+  <Card title="클라우드 에이전트" icon="cloud" href="/ko/agents/cloud">
+    브라우저 없이 API 키를 BOX_API_KEY로 설정
+  </Card>
+</CardGroup>
+
+<span id="uses" />
+
+## 에이전트가 사용하는 기능
+
+<CardGroup cols={2}>
+  <Card title="MCP 도구" icon="plug" href="/ko/agents/mcp">
+    빌드부터 topup까지 26개 도구
+  </Card>
+  <Card title="스킬" icon="wrench" href="/ko/agents/skills">
+    box 스킬과 box setup이 기록하는 안내
+  </Card>
+  <Card title="에이전트 런북" icon="file-lines" href="/ko/agents/runbook">
+    에이전트가 따르는 간단한 설정 단계
+  </Card>
+</CardGroup>
+
+<span id="result" />
+
+## 에이전트가 받는 결과
+
+`screenshot` 도구는 이 명령과 같은 잡을 실행하고 이미지를 에이전트에 전달해요. 실제 실행 결과의 마지막 줄이에요
+
+<Frame caption="Claude Code가 자연어로 요청하고 box 도움말을 읽은 뒤 box 잡을 실행해요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-agents-poster.webp" src="/media/docs/shelf-agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+$ box screenshot screen.png
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
+…
+[box] 04:30:27 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-shelf-agent.png" alt="box가 반환한 이미지: iPhone 시뮬레이터에서 실행 중인 Shelf 예제 앱 화면" style={{ maxWidth: "320px" }} />
+</Frame>

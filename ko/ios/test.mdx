@@ -1,0 +1,107 @@
+---
+title: "테스트"
+description: "box test는 앱을 빌드하고 실제 Mac의 새 시뮬레이터에서 테스트를 실행해요. 통과한 테스트 수와 실패한 테스트, 오류 메시지를 출력해요"
+icon: "flask-vial"
+sidebarTitle: "새 시뮬레이터에서 테스트"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.**
+
+  - 푸시하기 전에 iOS 테스트 통과 여부를 확인할 때
+  - 에이전트가 코드를 변경한 뒤 실패한 테스트를 확인하고 직접 수정하도록 할 때
+</Note>
+
+<span id="run" />
+
+## 테스트 실행하기
+
+```bash
+box test
+```
+
+<Frame caption="실제 Mac에서 스크린샷과 함께 Shelf 테스트를 실행하는 box test">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-test-poster.webp" src="/media/docs/shelf-test.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+box: queue: job bj_NWidfRUrt0Hz0o0a (test, ios, $0.05/min) submitted
+box: status: running
+box: build: xcodebuild build-for-testing
+** TEST BUILD SUCCEEDED **
+box: build: done in 12s
+box: test: running the tests on the simulator
+** TEST EXECUTE SUCCEEDED **
+box: status: succeeded
+box: results: saved to ./.box/out/bj_NWidfRUrt0Hz0o0a/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip)
+box: tests 1 passed, 0 failed
+box: bj_NWidfRUrt0Hz0o0a succeeded, 180s billed, $0.15
+```
+
+<Note>
+  프로덕션 Mac의 잡 `bj_NWidfRUrt0Hz0o0a`: 180초 청구, $0.15
+</Note>
+
+<span id="fail" />
+
+## 테스트 실패 시
+
+이 예제에서 테스트는 카운터가 1로 시작해야 한다고 예상하지만 앱의 시작값은 0이에요. box는 개수를 출력한 다음 각 실패 테스트와 단언 메시지를 보여주고 종료 코드 1을 반환해요.
+
+```text
+box: test: running the tests on the simulator
+** TEST EXECUTE FAILED **
+box: status: failed
+box: results: saved to ./.box/out/bj_aDxtZUJUe0bpuoFx/ (destinations.txt, test.log, test-summary.json, test.xcresult.zip, why.txt)
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+<Note>
+  프로덕션 Mac의 잡 `bj_aDxtZUJUe0bpuoFx`: 180초 청구, $0.15
+</Note>
+
+실패한 파일과 줄은 `why.txt`에 있어요. [실패 원인](/ko/ios/why)을 참고하세요. 스크립트에서는 `test-summary.json`의 같은 집계를 사용할 수 있고, `test.xcresult.zip`은 Xcode에서 열 수 있어요.
+
+<span id="screenshot" />
+
+## 한 잡에서 테스트와 사진 촬영하기
+
+`--screenshot`은 테스트가 끝난 뒤 같은 잡에서 앱을 실행하고 시뮬레이터 화면을 저장해요.
+
+```bash
+box test --screenshot out.png
+```
+
+```text
+box: test: running the tests on the simulator
+box: status: succeeded
+box: results: saved to ./.box/out/bj_HrUdpDTTNUz5Sfy0/ (destinations.txt, screen.png, test-summary.json, test.log, test.xcresult.zip)
+box: tests 3 passed, 0 failed
+box: bj_HrUdpDTTNUz5Sfy0 succeeded, 60s billed, $0.05
+```
+
+<Frame>
+  <img src="/images/docs-shelf-test.png" alt="테스트 3개를 통과한 뒤 iPhone 시뮬레이터에 표시된 Shelf. 책 다섯 권이 있는 Library 화면" style={{ maxWidth: "320px" }} />
+</Frame>
+
+해당 잡의 `out.png`를 이 페이지에 맞게 축소했어요.
+
+<Note>
+  프로덕션 Mac의 잡 `bj_19x_hL2PNV9uyDUY`: 60초 청구, $0.05
+</Note>
+
+<span id="options" />
+
+## 테스트 하나만 실행하기
+
+```bash
+box test --only-testing BoxDemoTests/BoxDemoTests/testAddition
+```
+
+Mac에서 테스트가 시작되지 않았을 때(우리 쪽 시뮬레이터 문제)는 box가 종료 코드 1이 아닌 3을 반환해요. 사용자 코드가 실패한 것이 아니에요.

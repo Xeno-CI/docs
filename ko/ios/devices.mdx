@@ -1,0 +1,36 @@
+---
+title: "여러 iPhone과 iPad에서 한 잡으로 테스트하기"
+description: "box test --devices는 테스트를 한 번 빌드하고 이름을 지정한 시뮬레이터에서 차례로 실행한 뒤 표 하나를 출력해요"
+icon: "table"
+sidebarTitle: "여러 기기에서 테스트"
+---
+
+## 실행하기
+
+```text
+box test --devices "iPhone SE (3rd generation),iPhone 17 Pro Max,iPad (A16)"
+```
+
+box는 테스트를 한 번 빌드한 다음 각 기기에서 차례로 실행해요. 기기마다 결과 번들을 만들고 마지막에 표 하나를 출력해요.
+
+```text
+box: tests on 3 devices
+DEVICE                      RUNTIME   RESULT         PASSED  FAILED  SKIPPED   TIME
+iPhone SE (3rd generation)  iOS 27.2  failed              2       1        0    41s
+iPhone 17 Pro Max           iOS 27.2  passed              3       0        0    38s
+iPad (A16)                  iOS 27.2  passed              3       0        0    44s
+  FAIL [iPhone SE (3rd generation)] AppTests/testLayout(): clipped
+```
+
+- 쉼표로 구분해 기기를 1개에서 6개까지 지정하세요. `box devices`를 실행하면 Mac에 있는 시뮬레이터를 볼 수 있어요. Mac에서 알고 있지만 시뮬레이터가 없는 기기 유형(예: iPhone SE (3rd generation))은 이 잡에서 최신 iOS 런타임으로 생성한 뒤 삭제해요.
+- Mac에서 제공할 수 없는 기기는 `not_available` 행으로 표시돼요. 나머지 기기는 계속 실행돼요.
+- 잡 결과는 가장 나쁜 행을 따라요. 테스트 실패는 잡을 실패시키고(종료 코드 1), 그다음은 기기를 사용할 수 없는 경우예요(종료 코드 2). 기기를 시작할 수 없으면 box 머신 문제이며(종료 코드 75), 요금은 청구되지 않아요.
+- `--devices`는 `--only-testing`, `--locale`, `--dark`, `--text-size`, `--location`, `--network`와 함께 사용할 수 있어요. 이 옵션은 모든 기기에 적용돼요. `--device` 또는 `--screenshot`과는 함께 사용할 수 없어요.
+- `--json`을 사용하면 표가 `{"t": "matrix", "devices": [...]}` 한 줄로 출력돼요. 각 행에는 `device`, `runtime`, `result`, `passed`, `failed`, `skipped`, `seconds`, `failures`가 있어요.
+- 각 기기의 결과 번들은 `test-<n>.xcresult.zip`으로 저장되고, 행은 `matrix.json`에 저장돼요.
+
+MCP에서 `test` 도구의 `devices`에는 이름 목록을 전달해요.
+
+## 비용
+
+잡의 일반 사용 시간으로 청구돼요. 빌드 한 번과 각 기기의 테스트 시간이 포함돼요.

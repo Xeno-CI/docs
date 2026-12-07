@@ -1,0 +1,41 @@
+---
+title: 접근성 검사
+description: "box a11y는 iOS 앱 화면에서 누락된 레이블, 작은 터치 영역, 낮은 대비를 검사하고 각 문제의 수정 방법을 알려줘요"
+icon: "universal-access"
+sidebarTitle: "접근성 검사"
+---
+
+`box a11y`는 앱을 실행하고 접근성 트리와 화면 이미지를 검사해요. 레이블이 없는 컨트롤, 작은 터치 영역, 대비가 낮은 텍스트, 중복된 컨트롤 레이블을 보고해요.
+
+```sh
+box a11y
+box a11y
+box a11y --screen "Settings"
+box a11y --min-contrast 7 --min-target 48 --json
+```
+
+항상 먼저 시작 화면을 검사해요. `--screen LABEL`은 일치하는 컨트롤을 탭한 다음 열린 화면을 검사해요. 옵션을 반복하면 한 번에 한 화면씩 흐름을 따라갈 수 있어요. 이 명령은 현재 폴더에서 열린 `box run` 세션을 재사용하거나, 검사 세션을 시작한 뒤 종료해요. 재사용한 세션은 열린 상태로 유지돼요. 작업을 마치면 `box stop`으로 종료하세요.
+
+`--min-target`을 지정하지 않으면 최소 크기는 44 x 44포인트예요. 텍스트 대비는 각 텍스트 요소의 프레임 안에서 가장 자주 나타나는 두 픽셀 색을 기준으로 측정해요. 기본 WCAG 기준은 4.5:1이고, 높이가 24포인트 이상인 요소에는 3:1을 적용해요. 중복 레이블은 경고이고, 누락된 레이블, 크기가 부족한 컨트롤, 낮은 대비는 오류예요.
+
+텍스트 출력에는 문제 표가 표시돼요. `--json`은 화면별 보고서와 개수를 JSON으로 출력해요. 보고서와 스크린샷은 `.box/out/<run-job-id>/a11y.json`과 `a11y-<screen>.png`에 저장돼요. 오류가 있으면 검사는 종료 코드 1로 끝나요. 빌드 실패나 탭할 수 없는 `--screen` 레이블도 마찬가지예요. 잘못된 옵션은 종료 코드 2를 반환해요.
+
+각 문제에는 플랫폼별 수정 안내가 포함돼요. 예를 들어 SwiftUI 컨트롤에는 `.accessibilityLabel("Save")`를, Compose 컨트롤에는 `Modifier.minimumInteractiveComponentSize()`를 추가하세요.
+
+작은 "Open" 버튼 두 개와 작은 아이콘 버튼 하나, 회색 텍스트가 있는 화면의 보고서는 다음과 같아요.
+
+```text
+screen       rule             severity  element
+launch       small_target     error     Open
+launch       small_target     error     Open
+launch       small_target     error     Add
+launch       duplicate_label  warning   Open
+launch       duplicate_label  warning   Open
+launch       low_contrast     error     Open
+launch       low_contrast     error     Open
+launch       low_contrast     error     Add
+launch       low_contrast     error     Low contrast
+1 screen(s): 7 error(s), 2 warning(s)
+```
+
+기본 파란색 "Open" 버튼과 흰색 배경의 대비는 3.52:1이에요. 24포인트 미만 텍스트의 최소 기준인 4.5:1보다 낮아요.

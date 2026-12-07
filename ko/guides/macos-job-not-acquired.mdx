@@ -1,0 +1,57 @@
+---
+title: "호스팅 유형 Runner가 macOS 잡을 할당받지 못함"
+description: "GitHub Actions macOS 대기열 취소가 의미하는 내용, arm64 macOS 잡에서 발생하는 이유, iOS 검사로 인해 병합이 지연되지 않도록 하는 방법을 알아봐요."
+icon: "book-open"
+---
+
+<Note>
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+처음 로그인하면 $10 크레딧이 추가돼요. 약 200분의 Mac 사용 시간이에요(GitHub 계정마다 한 번).
+</Note>
+
+`macos-latest`, `macos-15` 또는 `macos-26`을 사용하는 GitHub Actions 잡이 대기열에 머물고, 단계가 하나도 실행되지 않은 채 다음과 같은 주석과 함께 실행이 취소돼요:
+
+```text
+The job was not acquired by Runner of type hosted even after multiple attempts
+Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.
+```
+
+## 의미
+
+GitHub가 해당 잡을 위한 호스팅 macOS 머신을 찾지 못했다는 뜻이에요. 코드가 실패한 게 아니라 아무것도 실행되지 않았어요. 잡에 `timeout-minutes`도 설정되어 있으면 대기 시간이 제한 시간을 소진해 단계 기록이 하나도 없는 상태로 취소될 수 있어요.
+
+어느 경우든 결과는 같아요. 필수 검사가 실패 또는 누락 상태로 남고, 브랜치 보호가 병합을 막으며, 누군가 워크플로를 다시 실행해야 해요.
+
+## 대처 방법
+
+**실패한 잡만 다시 실행하세요.** 실행 페이지에서 *실패한 잡 다시 실행*을 선택하거나 터미널에서 다음을 실행하세요:
+
+```bash
+gh run rerun <run id> --failed
+```
+
+가끔 생기는 문제라면 괜찮아요. 대기열이 몇 시간씩 밀리는 경우에는 도움이 되지 않아요.
+
+**Mac이 필요 없는 잡은 옮기세요.** 린트, 포맷, Swift 패키지 확인과 순수 로직의 여러 단위 테스트는 `ubuntu-latest`에서 실행할 수 있어요. 풀 리퀘스트마다 실행하는 macOS 잡이 줄면 대기할 가능성도 낮아져요.
+
+**Mac이 필요한 잡만 macOS에서 실행하세요.** Xcode 빌드, iOS 시뮬레이터 실행, TestFlight 서명 및 업로드에는 Mac이 필요해요. 모든 풀 리퀘스트 대신 메인 브랜치 푸시에서만 실행하면 대기 중인 macOS 잡이 줄어들지만 피드백은 늦어져요.
+
+**macOS 잡을 다른 곳에서 실행하세요.** 자체 Mac을 자체 호스팅 러너로 쓰면 호스팅 대기열을 피할 수 있지만, 공개 저장소에서는 포크의 풀 리퀘스트 코드가 그 머신에서 실행될 수 있으므로 주의해야 해요. 머신이 오프라인일 때를 위한 계획도 필요해요.
+
+**푸시 전에 Mac에서 빌드하고 테스트하세요.** 코딩 에이전트가 프로젝트 폴더에서 box를 사용해 iOS 빌드와 테스트를 실행할 수 있어요. 실패할 변경 사항이 macOS 대기열에 들어가기 전에 확인할 수 있어요:
+
+```bash
+box build
+box test
+```
+
+로그와 테스트 결과는 `.box/out/<job>/`에 돌아와요. `box setup --pre-push`를 설정하면 푸시 전에 `box test`를 실행해요. [macOS 사용 시간 줄이기](/ko/guides/cut-macos-minutes)를 참고하세요.
+
+관련 문서: [macOS 사용 시간 줄이기](/ko/guides/cut-macos-minutes), [테스트](/ko/ios/test), [Linux에서 iOS 빌드하기](/ko/guides/build-ios-from-linux).
+
+[약 200분의 Mac 사용 시간에 해당하는 $10 크레딧으로 시작하기](https://docs.xenoci.com/setup?ref=docs-macos-job-not-acquired).

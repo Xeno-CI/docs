@@ -1,0 +1,59 @@
+---
+title: "큰 텍스트, 다른 위치, 느린 네트워크로 앱 테스트하기"
+description: "box는 앱을 시작하기 전에 시뮬레이터의 텍스트 크기, 위치, 네트워크를 설정하고, --vary는 빌드 한 번으로 설정을 바꾼 사진을 여러 장 찍어요"
+icon: "sliders"
+sidebarTitle: "텍스트 크기, 위치, 네트워크"
+---
+
+## 실행하기
+
+```text
+box screenshot --text-size a11y-xxxl --location 37.5665,126.9780 --network 3g
+```
+
+같은 옵션을 `box test`와 `box run`에서도 사용할 수 있어요.
+
+```text
+box test --network offline
+box run --text-size xl
+```
+
+| 옵션 | 값 | iOS 시뮬레이터 |
+| --- | --- | --- | --- |
+| `--text-size` | `xs`, `s`, `m`, `l` (기본값), `xl`, `xxl`, `xxxl`, `a11y-m`, `a11y-l`, `a11y-xl`, `a11y-xxl`, `a11y-xxxl` | Dynamic Type 크기 (`a11y-*`는 접근성 크기예요) |
+| `--location LAT,LNG` | 도 단위 좌표, 예: `37.5665,126.9780` | 시뮬레이션 위치 |
+| `--network` | `3g`, `lte`, `offline`, `loss` | 앱이 실행되는 동안 Mac의 연결 속도를 늦추거나 끊어요. 상태 표시줄에는 3G 또는 LTE가 표시돼요. |
+| `--dark`, `--locale` | 이전과 같아요 | | |
+
+- `3g`는 다운로드 약 780 kbit/s, 업로드 330 kbit/s, 지연 시간 100 ms예요. `lte`는 약 12 Mbit/s에 50 ms예요. `loss`는 패킷의 10%를 버려요.
+- `offline`은 앱 실행 중 새 웹 연결과 이름 조회를 차단해요. 빌드와 결과 업로드에는 영향을 주지 않아요.
+- `box run --network offline`은 사용할 수 없어요. 실행 세션에서 `box ui`가 연결되려면 네트워크가 필요해요.
+- 잡이 끝나면 모든 설정을 원래대로 돌려놔요.
+
+## 빌드 한 번으로 사진 여러 장 찍기
+
+`--vary`를 사용하면 첫 사진 이후 다른 설정으로 사진을 추가해요. 앱은 한 번 빌드하고 설치한 뒤 각 변형마다 완전히 종료된 상태에서 시작해요.
+
+```text
+box screenshot --vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"
+```
+
+각 `--vary`에는 쉼표로 구분한 `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss`, `location=LAT,LNG`를 최대 8개 변형까지 지정할 수 있어요. 변형은 잡 자체 설정에서 시작해 지정한 설정만 변경해요.
+
+결과는 잡 자체 설정으로 찍은 사진인 `screen.png` 옆에 저장돼요.
+
+```text
+screen.png
+variant-01-dark.png
+variant-02-ar.png
+variant-03-a11y-xxxl-offline.png
+variants.json
+```
+
+`variants.json`에는 각 사진을 찍을 때 사용한 설정이 기록돼요. 캡처에 실패한 변형에는 `ok: false`와 `error`가 기록돼요. 나머지 변형은 계속 실행돼요.
+
+MCP에서 `screenshot` 도구에는 `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network`, `variants`를 같은 설정으로 전달해요. `variants`는 `appearance`, `locale`과 해당 키를 담은 객체 목록이에요. `test`와 `run` 도구에는 `text_size`, `location`, `network`를 전달해요.
+
+## 비용
+
+잡의 일반 사용 시간으로 청구돼요. 변형마다 실행과 사진 저장 시간이 추가되며, 보통 각각 몇 초예요. 빌드를 다시 하지는 않아요.

@@ -1,0 +1,56 @@
+---
+title: "스크린샷"
+description: "box screenshot은 앱을 빌드하고 iPhone 시뮬레이터에서 연 뒤 첫 화면을 저장해요"
+icon: "camera"
+sidebarTitle: "화면 보기"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.** 에이전트가 화면을 변경해 결과를 확인해야 하거나, 푸시 전에 첫 화면을 다크 모드나 다른 언어로 보고 싶을 때예요. 잡 하나가 앱을 빌드해 iPhone 시뮬레이터에서 실행하고 화면이 안정될 때까지 기다린 다음 PNG로 저장해요.
+</Note>
+
+<span id="run" />
+
+## 실행하기
+
+```bash
+box screenshot shot.png
+```
+
+<Frame>
+  <img src="/media/docs/ios-screenshot.webp" alt="box screenshot으로 저장한 Tally 예제 앱" />
+</Frame>
+
+아래는 작은 SwiftUI 독서 앱 Shelf에서 출력한 내용이에요.
+
+```text
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
+box: build: done in 3s
+box: status: succeeded
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-shelf-library.png" alt="iPhone 시뮬레이터에서 실행한 Shelf의 Library 화면. Good evening, Alex라는 문구와 읽기 진행률이 표시된 책 다섯 권을 box가 저장한 모습" style={{ maxWidth: "320px" }} />
+</Frame>
+
+box가 저장한 사진을 이 페이지에 맞게 축소했어요.
+
+<Frame caption="box screenshot으로 Shelf 화면을 다크 모드와 다른 언어로 저장하는 모습">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-screenshot-poster.webp" src="/media/docs/shelf-screenshot.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+## 옵션
+
+- 다크 모드에는 `--dark`, 다른 언어와 지역에는 `--locale ja`(또는 `ko_KR`, `ar`)를 사용하세요.
+- `box devices`에 나온 다른 시뮬레이터를 사용하려면 `--device "iPhone 17 Pro"`를 지정하세요.
+- `--record`는 앱 실행부터 사진 촬영까지 화면 영상도 `screen.mp4`로 저장해요.
+- `--compare last`는 마지막으로 성공한 스크린샷과 비교하고, 변경된 화면마다 차이 이미지를 저장해요.
+
+한국어 설정으로 저장한 Shelf 화면이에요. 명령은 `box screenshot screenshots/iphone-17-pro-max-ko.png --device "iPhone 17 Pro Max" --locale ko_KR`였어요(잡 `bj_yITUKcMh15Owix6B`, 120초 청구, $0.10).
+
+<Frame>
+  <img src="/images/docs-shelf-library-ko.png" alt="iPhone 17 Pro Max에서 한국어로 표시된 Shelf의 Library 화면을 box가 저장한 모습" style={{ maxWidth: "320px" }} />
+</Frame>

@@ -1,0 +1,83 @@
+---
+title: "iOS 시뮬레이터에서 Claude Code 사용하기"
+description: "명령 하나로 모든 프로젝트에서 Claude Code를 연결해 실제 Mac의 iOS 시뮬레이터에서 앱을 빌드하고 테스트하고 스크린샷을 찍어요"
+icon: "sparkles"
+sidebarTitle: "Claude Code"
+---
+
+<Steps>
+<Step title="한 번 연결하기">
+<span id="setup" />
+<span id="by-hand" />
+<span id="plugin" />
+
+<Tabs>
+  <Tab title="box setup" icon="square-terminal">
+    머신마다 한 번 실행하세요. Claude Code와 Codex에 함께 적용돼요
+
+    ```bash
+    box setup
+    ```
+
+    XenoCI Box 스킬을 설치하고 `~/.claude/CLAUDE.md`에 짧은 box 섹션을 추가해요(파일의 나머지 내용은 유지돼요). 사용자 범위에서 Claude Code용 box MCP 서버도 등록해요. 프로젝트에는 아무것도 쓰지 않으며 다시 실행해도 변경되지 않아요. 출력 예시예요
+
+    ```text
+    $ box setup
+    box: wrote ~/.claude/skills/box/SKILL.md
+    box: wrote ~/.agents/skills/box/SKILL.md
+    box: wrote ~/.claude/CLAUDE.md
+    box: wrote ~/.codex/AGENTS.md
+    box: wrote ~/.codex/config.toml
+    box: mcp claude added: Claude Code, user scope
+    box: mcp codex added: [mcp_servers.box] in ~/.codex/config.toml
+    box: Cursor keeps user rules only in its settings screen, not in a file; for Cursor run box setup --project in the repository
+    box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
+    ```
+
+    Claude Code를 다시 시작하면 MCP 도구가 로드돼요. 서버를 확인하세요
+
+    ```bash
+    claude mcp get box
+    ```
+  </Tab>
+  <Tab title="MCP 서버 직접 설정" icon="plug">
+    ```bash
+    claude mcp add --scope user box -- box mcp
+    ```
+  </Tab>
+  <Tab title="플러그인" icon="puzzle-piece">
+    플러그인으로 스킬과 MCP 서버를 함께 추가할 수 있어요
+
+    ```bash
+    claude plugin marketplace add Xeno-CI/box-cli
+    claude plugin install box@xenoci
+    ```
+  </Tab>
+</Tabs>
+
+</Step>
+<Step title="요청하기">
+<span id="use" />
+
+앱 프로젝트에서 원하는 작업을 요청하세요. *빌드하고 첫 화면을 보여줘*. Claude Code가 box 도구를 호출하고 이미지를 보여줘요
+
+<Frame caption="Claude Code가 자연어로 요청하고 box 도움말을 읽은 뒤 box 잡을 실행해요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-agents-poster.webp" src="/media/docs/shelf-agents.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+$ box screenshot screen.png
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
+…
+[box] 04:30:27 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-shelf-agent.png" alt="box가 반환한 이미지: iPhone 시뮬레이터에서 실행 중인 Shelf 예제 앱 화면" style={{ maxWidth: "320px" }} />
+</Frame>
+
+</Step>
+</Steps>

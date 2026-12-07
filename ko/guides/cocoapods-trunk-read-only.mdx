@@ -1,0 +1,69 @@
+---
+title: "CocoaPods trunk가 읽기 전용으로 바뀌면 iOS 빌드에 생기는 변화"
+description: "CocoaPods trunk는 2026년 12월 2일부터 새 pod와 버전을 받지 않아요. 기존 빌드는 계속 작동해요. 업데이트가 중단될 pod를 찾고 Flutter와 React Native 앱을 Swift Package Manager로 옮기는 방법을 알아보세요."
+icon: "book-open"
+---
+
+<Note>
+**지금 사용해 보기:** 이 문장을 Claude Code, Codex 또는 Cursor에 붙여 넣으세요. box를 설치하고 GitHub 로그인을 진행한 뒤 첫 빌드를 실행해요.
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+처음 로그인하면 $10 크레딧이 추가돼요. 약 200 Mac 분에 해당하며 GitHub 계정마다 한 번 제공돼요.
+</Note>
+
+2026년 12월 2일 CocoaPods trunk가 읽기 전용으로 바뀌었어요. 이제 새 podspec을 받지 않으므로 새 pod와 기존 pod의 새 버전을 게시할 수 없어요. CocoaPods 팀은 [CocoaPods 블로그](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)에서 계획을 발표했고 11월 초에 시험 운영을 했어요.
+
+{/* read from https://blog.cocoapods.org/CocoaPods-Specs-Repo/ on 2026-12-02 */}
+
+## 계속 작동하는 항목
+
+- 기존 `Podfile.lock`을 사용하는 `pod install`은 계속 의존성을 확인해요. Specs 저장소와 CDN은 계속 운영되므로 전환 전에 게시된 버전을 계속 내려받을 수 있어요.
+- 자체 specs 저장소의 pod나 저장소에 포함된 pod(예: React Native의 `:path`를 사용하는 `node_modules` pod)는 영향을 받지 않아요.
+
+## 중단되는 항목
+
+- trunk에만 게시된 pod의 새 버전은 나오지 않아요. 보안 수정도 포함돼요.
+- `pod repo update`로 trunk에서 새 항목을 가져올 수 없어요. 따라서 `pod update`는 12월 2일에 이미 존재하던 버전 사이에서만 변경돼요.
+- Swift Package Manager로 이전한 SDK는 그곳에만 게시돼요. 일부는 전환 전부터 CocoaPods 게시를 중단했어요.
+
+## 업데이트가 중단될 pod 찾기
+
+`Podfile.lock`의 `SPEC REPOS` > `trunk:` 아래에 있는 pod만 trunk에서 제공돼요. `:path`로 설치한 pod(React Native 자체 pod와 대부분의 `node_modules` pod)는 이 목록에 없고 영향을 받지 않아요.
+
+```bash
+sed -n '/^SPEC REPOS:/,/^$/p' ios/Podfile.lock
+cd ios && pod outdated
+```
+
+그런 다음 각 trunk pod의 프로젝트에 `Package.swift`가 있는지 확인하세요. 이 파일이 있는 pod는 Swift Package Manager로 옮길 수 있어요. 파일이 없는 pod는 관리자가 SwiftPM 지원을 추가하거나 직접 프로젝트에 포함할 때까지 현재 버전을 유지해야 해요.
+
+## Flutter
+
+Flutter 3.44 이상은 iOS와 macOS 플러그인에 기본적으로 Swift Package Manager를 사용하고, 아직 SwiftPM을 지원하지 않는 플러그인에는 CocoaPods를 유지 관리 모드로 사용해요. 플러그인에 `ios/<plugin_name>/Package.swift`가 있어야 SwiftPM을 사용할 수 있어요. Flutter의 [앱 개발자를 위한 Swift Package Manager 안내](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)를 참고하세요.
+
+```bash
+flutter --version
+flutter config --enable-swift-package-manager   # only if you turned it off earlier
+flutter build ios --no-codesign
+```
+
+빌드 후에도 `Podfile`이 생성된다면 SwiftPM을 지원하지 않는 플러그인이 하나 이상 있다는 뜻이에요. 빌드 출력에 해당 플러그인 이름이 표시돼요.
+
+{/* read from https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-plugin-authors on 2026-12-02 */}
+
+## React Native와 Expo
+
+React Native는 iOS에서 계속 CocoaPods를 사용해요. 자체 pod와 대부분의 라이브러리 pod는 `:path`를 사용해 `node_modules`에서 설치하므로 trunk 전환의 영향을 받지 않아요. React Native의 Swift Package Manager 지원은 실험 단계예요. 계획은 커뮤니티의 [Swift Package Manager RFC](https://github.com/react-native-community/discussions-and-proposals/pull/994)에 있어요. 확인할 pod는 보통 분석, 광고 또는 애니메이션 라이브러리 같은 네이티브 SDK로, `Podfile.lock`의 `trunk:` 아래에 있는 일부 항목이에요. 해당 SDK의 iOS 릴리스 노트에서 Swift Package Manager로 옮겼다고 안내하면 마지막 pod 버전에 고정하는 대신 SDK의 React Native 안내에 따라 새 버전으로 바꾸세요.
+
+{/* RFC state read from https://github.com/react-native-community/discussions-and-proposals/pull/994 on 2026-12-02 (open) */}
+
+## Mac에서 확인하기
+
+위의 모든 확인 작업은 macOS가 필요한 iOS 빌드로 이어져요. box를 사용하면 어느 시스템에서든 실제 Mac에서 `box build`로 프로젝트를 빌드하고 `box exec`로 `pod outdated` 또는 `flutter build ios --no-codesign` 같은 명령을 실행할 수 있어요. [빌드](/ko/ios/build)와 [Exec](/ko/ios/exec)를 참고하세요.
+
+관련 문서: [macOS 러너 없이 React Native iOS 빌드하기](/ko/guides/react-native-ios-github-actions), [Linux에서 iOS 앱 배포하기](/ko/guides/ship-ios-from-linux), [Windows에서 iOS 앱 빌드하기](/ko/guides/build-ios-app-on-windows).
+
+

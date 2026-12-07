@@ -1,0 +1,51 @@
+---
+title: "종료 코드"
+description: "각 box 종료 코드의 의미와 다음에 할 일"
+icon: "list-ol"
+sidebarTitle: "종료 코드"
+---
+
+모든 `box` 명령어는 아래 코드 중 하나로 끝나요. 에이전트나 스크립트는 메시지를 읽지 않고도 다음에 할 일을 알 수 있어요
+
+| code | 의미 | 다음에 할 일 |
+|---|---|---|
+| 0 | 완료 | 계속 진행해요 |
+| 1 | 빌드 또는 테스트 실패 | 오류(`file:line:col` 형식의 로컬 경로와 `.box/out/<job>/why.txt`)를 확인하고 코드를 수정한 뒤 다시 실행해요 |
+| 2 | 잘못된 사용법 또는 컴퓨터 문제 | 명령어 또는 로컬 설정을 수정해요. 아무것도 전송되거나 청구되지 않았어요 |
+| 3 | 계정 또는 box 문제: 잔액 부족, 초대받지 않음, 서비스 장애, Mac 문제 | 메시지를 읽고 담당자에게 보여줘요. 반복해서 재시도하지 마세요 |
+| 4 | 아직 로그인하지 않았거나, 로그인 완료 전에 `box login --wait`의 대기 시간이 끝남 | `box login --no-browser`를 실행해 링크를 전달한 뒤 `signed in as`가 표시될 때까지 `box login --no-browser --wait`를 실행해요 |
+| 130 | `box cancel`로 잡을 취소함 | 수정할 내용이 없어요 |
+
+<span id="examples" />
+
+## 각 코드의 출력 예시
+
+종료 코드 2: 옵션에 사용할 수 없는 값이에요. 업로드하기 전에 멈춰요
+
+```text
+$ box build --platform windows
+error: invalid value 'windows' for '--platform <PLATFORM>'
+  [possible values: ios]
+
+For more information, try '--help'.
+```
+
+종료 코드 4: 로그인하지 않았어요
+
+```text
+$ box status
+box: You are not signed in. Run `box login --no-browser` and give the user the link it prints.
+```
+
+종료 코드 1: 테스트 실패. 실제 `box test` 실행 결과의 마지막 줄이에요
+
+```text
+$ box test
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+`--json`을 사용하면 마지막 줄에 같은 결과와 `billed_seconds`가 포함된 `result` 이벤트가 표시돼요

@@ -1,0 +1,89 @@
+---
+title: "실패 원인"
+description: "잡이 실패하면 box는 Mac에만 있는 증거와 실패한 테스트 또는 충돌의 파일, 줄 정보를 why.txt에 저장하고 마지막 줄에 파일 위치를 알려줘요"
+icon: "circle-question"
+sidebarTitle: "파일과 줄로 보는 실패 원인"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.**
+
+  - 빌드, 테스트, exec 잡이 실패해 전체 로그를 읽기 전에 원인을 알고 싶을 때
+  - 에이전트가 잘린 로그를 보고 추측하지 않고 정확한 줄을 수정하게 하고 싶을 때
+</Note>
+
+<span id="read" />
+
+## why.txt 확인하기
+
+[테스트](/ko/ios/test) 페이지의 실패한 테스트는 다음과 같이 끝났어요.
+
+```text
+box: tests 1 passed, 1 failed
+  FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: bj_aDxtZUJUe0bpuoFx failed, 180s billed, $0.15
+box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+<Frame caption="box에서 Shelf 테스트가 실패하면 저장된 why.txt에 파일, 줄, 원인이 표시되고 수정 후 테스트가 통과하는 모습">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-why-poster.webp" src="/media/docs/shelf-why.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```bash
+cat .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
+```
+
+```bash
+FAIL BoxDemoTests/testCountStartsAtOne() at /Users/admin/xenoci-box/src/BoxDemoTests/BoxDemoTests.swift:7: XCTAssertEqual failed: ("0") is not equal to ("1") - the counter should start at 1
+```
+
+`/Users/admin/xenoci-box/src/`는 Mac에 있는 프로젝트 폴더예요. 따라서 수정할 줄은 내 프로젝트 복사본의 `BoxDemoTests/BoxDemoTests.swift:7`이에요.
+
+<span id="ui" />
+
+## UI 테스트 실패
+
+UI 테스트가 Add를 한 번 탭하고 카운터에 2가 표시되길 기대하는 상황이에요. 검사를 하기 전에 `XCTAttachment(screenshot:)`으로 화면을 저장해요.
+
+```bash
+box test
+```
+
+```text
+box: tests 1 passed, 1 failed
+box: bj_KISeZPAtJ5ZsWr3C failed, 60s billed, $0.05
+box: why: FAIL BoxDemoUITests/testAddTwiceShowsTwo(): XCTAssertEqual failed: ("Count: 1") is not equal to ("Count: 2") - two taps on Add should show 2
+box: details: .box/out/bj_KISeZPAtJ5ZsWr3C/why.txt
+```
+
+```bash
+FAIL BoxDemoUITests/testAddTwiceShowsTwo() at /Users/admin/xenoci-box/src/BoxDemoUITests/BoxDemoUITests.swift:11: XCTAssertEqual failed: ("Count: 1") is not equal to ("Count: 2") - two taps on Add should show 2
+```
+
+<Frame>
+  <img src="/images/docs-why-screen.png" alt="UI 테스트가 실패한 순간의 예제 앱 화면. Add를 한 번 탭한 뒤 Count: 1이 표시돼요" style={{ maxWidth: "320px" }} />
+</Frame>
+
+잡의 `test.xcresult.zip`에서 테스트가 저장한 화면이에요(Xcode에서 열기). 페이지에 맞게 축소했어요. Count: 1이 표시되므로 앱이 아니라 테스트가 잘못됐어요.
+
+<Note>
+  프로덕션 Mac의 잡 `bj_KISeZPAtJ5ZsWr3C`: 60초 청구, $0.05
+</Note>
+
+<span id="lines" />
+
+## 확인할 줄
+
+- `box: why:` 한 줄로 표시한 원인이에요.
+- `box: details:` `why.txt`를 저장한 위치예요.
+- `box: looks like our side`는 Mac, 시간 제한, 연결 끊김 때문에 잡이 끝난 경우에만 표시돼요. 이때 `box report <job> --reason "..."`을 실행해 환불을 요청하세요. 직접 발생한 컴파일 또는 테스트 오류에는 이 문구가 표시되지 않아요.
+
+<span id="exit" />
+
+## 종료 코드
+
+- `1`: 빌드 또는 테스트가 실패했어요. 코드를 수정하고 다시 실행하세요.
+- `3`: 우리 쪽 문제 또는 계정 문제(로그아웃, 장애)예요. 반복해서 다시 시도하지 마세요.

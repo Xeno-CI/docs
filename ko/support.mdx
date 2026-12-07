@@ -1,0 +1,65 @@
+---
+title: "지원"
+description: "터미널, 환불 요청 또는 이메일로 문의할 수 있어요"
+icon: "life-ring"
+sidebarTitle: "환불과 지원"
+---
+
+XenoCI Box 팀에 연락하는 네 가지 방법이에요. 위에 있는 방법이 더 빨라요
+
+<CardGroup cols={2}>
+  <Card title="터미널에서 문의" icon="square-terminal" href="#feedback">
+    box feedback으로 마지막 잡을 첨부해 메시지를 보내요
+  </Card>
+  <Card title="잡이 box 측에서 실패" icon="rotate-left" href="#refund">
+    box report로 환불을 요청해요
+  </Card>
+  <Card title="이메일" icon="envelope" href="#mail">
+    잡 ID가 있다면 함께 play@xenoci.com으로 보내세요
+  </Card>
+  <Card title="box 서비스 상태" icon="wave-pulse" href="#status">
+    빌드 머신과 최근 장애를 확인해요
+  </Card>
+</CardGroup>
+
+<span id="feedback" />
+
+## 터미널에서 문의하기
+
+가장 빠른 방법이에요. 마지막 잡을 첨부해 box 팀에 메시지를 보내므로 당시 상황을 확인할 수 있어요
+
+```bash
+box feedback "the screenshot is black after the splash screen"
+box feedback --job bj_... "this build took 9 minutes"
+```
+
+에이전트에서도 MCP 도구 `report_problem`으로 같은 작업을 할 수 있어요
+
+<span id="refund" />
+
+## 잡이 box 측에서 실패한 경우
+
+잡이 `box: looks like our side`로 끝났거나(머신 실패, 시간 제한, 연결 끊김) 잘못 청구됐다면 환불을 요청하세요
+
+```bash
+box report bj_... --reason "the simulator never booted"
+box claims
+```
+
+`box claims`는 각 신고를 보여줘요. 환불된 금액 또는 거절 사유가 표시돼요. 앱 자체의 컴파일 오류나 실패한 테스트는 해당하지 않아요. 오류 확인 방법은 [실패 원인](/ko/ios/why)을 참고하세요
+
+<span id="mail" />
+
+## 이메일
+
+[play@xenoci.com](mailto:play@xenoci.com)으로 문의하세요. 잡 ID(`bj_...`)가 있다면 메일에 함께 적어주세요
+
+<span id="status" />
+
+## box 서비스 상태
+
+[상태 페이지](https://xenoci.com/status)에서 빌드 머신과 최근 장애를 확인할 수 있어요
+
+<Frame>
+  <img src="/images/docs-login.png" alt="계정과 잡이 시작되는 box 로그인 페이지" style={{ maxWidth: "480px" }} />
+</Frame>
