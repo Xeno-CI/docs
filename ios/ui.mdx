@@ -57,12 +57,18 @@ box ui tap --id saveButton
 
 While `box run` keeps the app open, `box ui` jobs use that session: 78 of the 79 `box ui` jobs behind this page's examples were 0 s billed
 
+<span id="numbers" />
+
+## Tap by number
+
+`box build` now opens the app on a simulator when the build is done and sends back its first screen with a number on every button, field, switch, cell and link it finds, plus the same numbers as a list (controls inside a web page, in Safari or a WKWebView, are listed too). Tap one with `box ui tap 3` or fill a field with `box ui type "ada@example.com" --into 2`: no coordinates and no reading pixels, so a small model can drive the app. Just before acting, box reads the screen again and finds that element where it is now, so a keyboard that pushed the form up or a scroll does not send the tap to the wrong place. Every numbered tap and `box ui screen` returns the next numbered screen. `box build --no-show` builds without opening the app; the MCP `build`, `tap`, `type` and `look` tools do the same with `show` and `n`
+
 ## Commands
 
 - `box ui describe` lists the elements, `--tree` nests them under their parent, `--json` prints all fields
 - `box ui find TEXT` prints the one element whose label, value or ref contains TEXT
-- `box ui tap --label TEXT`, `--id REF` or a point `X Y`
-- `box ui type "text"` types into the focused field
+- `box ui tap N` taps element N of the last numbered screen; `--label TEXT`, `--id REF` or a point `X Y` also work
+- `box ui type "text"` types into the focused field, `--into N` into field N
 - `box ui swipe X1 Y1 X2 Y2`, `box ui button home` (or lock, side, siri)
 - `box ui screen out.png` saves a picture of the screen
 
