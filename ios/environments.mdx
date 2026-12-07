@@ -23,6 +23,8 @@ box run --text-size xl
 | `--text-size` | `xs`, `s`, `m`, `l` (default), `xl`, `xxl`, `xxxl`, `a11y-m`, `a11y-l`, `a11y-xl`, `a11y-xxl`, `a11y-xxxl` | Dynamic Type size (`a11y-*` are the Accessibility sizes) |
 | `--location LAT,LNG` | degrees, e.g. `37.5665,126.9780` | simulated location |
 | `--network` | `3g`, `lte`, `offline`, `loss` | the Mac's link is slowed or cut while the app runs; the status bar shows 3G or LTE |
+| `--orientation` | `portrait` (default), `landscape` | the simulator is turned before the app opens (Xcode 27.1 or later; otherwise the job says landscape was not applied) |
+| `--timezone` | an IANA name such as `Asia/Seoul`, `America/New_York`, `UTC` | the time zone the app reads |
 | `--dark`, `--locale` | as before | | |
 
 - `3g` is about 780 kbit/s down, 330 kbit/s up and 100 ms of delay. `lte` is about 12 Mbit/s with 50 ms. `loss` drops 10% of packets.
@@ -38,7 +40,7 @@ box run --text-size xl
 box screenshot --vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"
 ```
 
-Each `--vary` is a comma-separated list of `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss` and `location=LAT,LNG`, up to 8 variants. A variant starts from the job's own settings and changes only what it names.
+A variant keeps the job's `--orientation` and `--timezone`. Each `--vary` is a comma-separated list of `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss` and `location=LAT,LNG`, up to 8 variants. A variant starts from the job's own settings and changes only what it names.
 
 The results are saved next to `screen.png`, which is the picture with the job's own settings:
 
@@ -52,7 +54,7 @@ variants.json
 
 `variants.json` lists each picture with the settings it was taken with, and `ok: false` with an `error` for a variant that could not be captured. The other variants still run.
 
-In MCP, the `screenshot` tool takes the same settings as `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network` and `variants` (a list of objects with those keys plus `appearance` and `locale`). The `test` and `run` tools take `text_size`, `location` and `network`.
+In MCP, the `screenshot` tool takes the same settings as `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network` and `variants` (a list of objects with those keys plus `appearance` and `locale`). The `test` and `run` tools take `text_size`, `location` and `network`. All three take `orientation` and `timezone`. `box web` has the same settings for Safari: [Web in Safari](/ios/web#environment).
 
 ## What it costs
 

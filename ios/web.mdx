@@ -78,6 +78,35 @@ For a local development server running on your computer, use `box tunnel` to mak
 box tunnel 3000 --open /
 ```
 
+<span id="environment" />
+
+## Language, place, network and devices
+
+The same settings as the app commands, on the iPhone simulator's Safari:
+
+```bash
+box web https://example.com --locale ko_KR --timezone Asia/Seoul --location 37.5665,126.9780 --network 3g
+box web https://example.com --devices "iPhone SE (3rd generation),iPad Air 11-inch (M3)" --orientation landscape
+box web https://example.com --full-page --record
+```
+
+| Option | Values | What changes |
+| --- | --- | --- |
+| `--locale` | `ko_KR`, `ja`, `ar`, `zh-Hans` | the simulator's language and region: Safari sends it as `Accept-Language` |
+| `--timezone` | an IANA name such as `Asia/Seoul`, `America/New_York`, `UTC` | the time zone the page's `Date` and `Intl` read |
+| `--location LAT,LNG` | degrees, e.g. `37.5665,126.9780` | what the page's geolocation returns |
+| `--network` | `3g`, `lte`, `offline`, `loss` | the link while the page loads on the simulator |
+| `--orientation` | `portrait` (default), `landscape` | the simulator is turned before the page opens (Xcode 27.1 or later) |
+| `--devices` | up to 4 iPhone or iPad simulator names, comma separated | one job, one picture per device: `safari-ios-<device>.png` |
+| `--record` | | a video of Safari on each simulator: `safari-ios.mp4` |
+| `--full-page` | | the whole page in Safari on the Mac: `safari-mac-full.png` |
+
+- A wrong value stops before anything is sent, and the message lists the values it takes
+- `web.json` has one entry per device under `devices`. A setting the Mac could not apply is named in `not_applied`, for example landscape on an Xcode older than 27.1, instead of a portrait picture passed off as landscape
+- The simulator has no whole-page capture, so `--full-page` takes the whole page on the Mac only
+- Every setting is put back when the job ends. `--orientation` and `--timezone` also work with `box screenshot`, `box run` and `box test` ([Text size, location, network](/ios/environments))
+- In MCP the `web` tool takes `locale`, `timezone`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network`, `orientation`, `devices`, `record` and `full_page`
+
 <span id="tunnel" />
 
 ## Your own dev server, live in the simulator

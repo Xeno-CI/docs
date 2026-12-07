@@ -53,6 +53,33 @@ After a simulator build box opens the app and sends back its first screen with a
 
 A `.box/setup` script at the project root runs on the build machine before `box build`, `box test` and `box run`, once until its contents change. If it fails, the build does not start. Put framework downloads and `.xcconfig` copies there; it is not a place for secrets, and `.env` is never uploaded. `box build --dry-run` lists what would be sent and says whether it would run
 
+<span id="dry-run" />
+
+## See the plan before you pay
+
+`box build --dry-run` reads only your files, sends nothing and bills nothing. Next to the file list it prints what the Mac would build and why:
+
+```text
+plan (nothing is sent or billed by --dry-run):
+  platform   ios
+  project    NetNewsWire.xcodeproj (the only .xcodeproj (no .xcworkspace))
+  scheme     NetNewsWire iOS Share Extension (the first of 3 shared schemes of NetNewsWire, by name)
+  config     Debug (the default; --configuration Release picks another)
+  xcode      the Mac's default Xcode; box xcodes lists them, --xcode or xcode = "26.6" in .box.toml pins one
+  runtime    the newest iOS simulator runtime this Xcode runs; --runtime or runtime in .box.toml pins one
+  simulator  iPhone 17 (the default; --device NAME picks another (box devices lists them))
+  before     none (nothing to generate: the Mac builds the project as uploaded)
+  upload     1431 files, 82.3 MB (only files changed since the last job are uploaded)
+  billing    per started minute of the machine, when the job starts on the machine, preparation steps included; box status shows your price per minute and balance
+  warning    3 shared schemes: box builds NetNewsWire iOS Share Extension unless you pass --scheme NAME (NetNewsWire-iOS, NetNewsWire)
+```
+
+- **project and scheme**: the workspace or project and the scheme the Mac picks, with the reason. With several shared schemes the others are listed with `--scheme NAME`
+- **xcode and runtime**: from `--xcode` and `--runtime`, else `.box.toml`, else the Mac's defaults
+- **before**: what runs before the build, in order: `.box/setup`, `xcodegen generate` (project.yml), `flutter pub get`, `npx cap sync ios`, `npx expo prebuild`, `pod install` (Podfile)
+- **warning**: Tuist (`Project.swift`) and Carthage (`Cartfile`) are not run by box. Put `tuist install && tuist generate --no-open` or `carthage bootstrap --use-xcframeworks --platform iOS` in `.box/setup`, or commit what they generate
+- `box test`, `box screenshot` and `box run` take `--dry-run` too. `--json` adds the same plan under `plan`, and the MCP `build`, `test`, `screenshot` and `run` tools return it with `dry_run: true`
+
 Each job prints one line per step, from your source to the results
 
 <Steps>
