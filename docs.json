@@ -28,172 +28,354 @@
     "href": "https://xenoci.com"
   },
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "iOS",
-        "icon": "apple",
-        "groups": [
+        "language": "en",
+        "default": true,
+        "global": {
+          "anchors": [
+            {
+              "anchor": "Status",
+              "icon": "signal-bars",
+              "href": "https://status.xenoci.com"
+            },
+            {
+              "anchor": "Pricing",
+              "icon": "dollar-sign",
+              "href": "/reference/pricing"
+            },
+            {
+              "anchor": "Agent setup",
+              "icon": "square-terminal",
+              "href": "/setup"
+            },
+            {
+              "anchor": "Support",
+              "icon": "bell-concierge",
+              "href": "/support"
+            }
+          ]
+        },
+        "tabs": [
           {
-            "group": "Get started",
-            "pages": [
-              "index",
-              "quickstart",
-              "ios/install"
+            "tab": "iOS",
+            "icon": "apple",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "index",
+                  "quickstart",
+                  "ios/install"
+                ]
+              },
+              {
+                "group": "Build and test",
+                "pages": [
+                  "ios/build",
+                  "ios/test",
+                  "ios/devices",
+                  "ios/pre-push",
+                  "ios/github-actions",
+                  "ios/why",
+                  "ios/exec",
+                  "ios/metrics"
+                ]
+              },
+              {
+                "group": "Drive the app",
+                "pages": [
+                  "ios/screenshot",
+                  "ios/environments",
+                  "ios/run",
+                  "ios/ui",
+                  "ios/debug",
+                  "ios/web",
+                  "ios/a11y"
+                ]
+              }
             ]
           },
           {
-            "group": "Build and test",
-            "pages": [
-              "ios/build",
-              "ios/test",
-              "ios/devices",
-              "ios/pre-push",
-              "ios/github-actions",
-              "ios/why",
-              "ios/exec",
-              "ios/metrics"
+            "tab": "Agents",
+            "icon": "robot",
+            "groups": [
+              {
+                "group": "Connect your agent",
+                "pages": [
+                  "agents",
+                  "agents/claude-code",
+                  "agents/codex",
+                  "agents/cursor",
+                  "agents/cloud"
+                ]
+              },
+              {
+                "group": "What your agent uses",
+                "pages": [
+                  "agents/mcp",
+                  "agents/skills",
+                  "agents/runbook"
+                ]
+              }
             ]
           },
           {
-            "group": "Drive the app",
-            "pages": [
-              "ios/screenshot",
-              "ios/environments",
-              "ios/run",
-              "ios/ui",
-              "ios/debug",
-              "ios/web",
-              "ios/a11y"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Agents",
-        "icon": "robot",
-        "groups": [
-          {
-            "group": "Connect your agent",
-            "pages": [
-              "agents",
-              "agents/claude-code",
-              "agents/codex",
-              "agents/cursor",
-              "agents/cloud"
+            "tab": "Reference",
+            "icon": "book",
+            "groups": [
+              {
+                "group": "Reference",
+                "pages": [
+                  "reference/commands",
+                  "reference/exit-codes",
+                  "reference/what-gets-sent",
+                  "reference/pricing",
+                  "reference/hardware",
+                  "reference/not-available-yet",
+                  "support"
+                ]
+              }
             ]
           },
           {
-            "group": "What your agent uses",
-            "pages": [
-              "agents/mcp",
-              "agents/skills",
-              "agents/runbook"
+            "tab": "Guides",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Guides",
+                "pages": [
+                  "guides/index",
+                  "guides/compare",
+                  "guides/agent-simulator-screenshots",
+                  "guides/build-ios-from-linux",
+                  "guides/build-ios-app-on-windows",
+                  "guides/capacitor-ios-without-mac",
+                  "guides/cut-macos-minutes",
+                  "guides/expo-ios-without-eas",
+                  "guides/flutter-ios-from-windows",
+                  "guides/frameworks",
+                  "guides/app-store-screenshots-automation",
+                  "guides/codemagic-bitrise-alternative",
+                  "guides/eas-build-queue",
+                  "guides/macos-job-not-acquired",
+                  "guides/github-actions-ios-simulator",
+                  "guides/flutter-build-ios-github-actions",
+                  "guides/react-native-ios-github-actions",
+                  "guides/lldb-from-a-sandbox",
+                  "guides/react-native-ios-without-mac",
+                  "guides/ship-ios-from-linux",
+                  "guides/upload-ipa-without-xcode",
+                  "guides/cocoapods-trunk-read-only",
+                  "guides/cocoapods-to-spm",
+                  "guides/xcode-cloud-without-mac",
+                  "guides/maximum-number-of-certificates",
+                  "guides/provisioning-profile-missing-certificate",
+                  "guides/rotate-mobile-ci-secrets",
+                  "guides/xcode-cloud-alternative",
+                  "guides/xcodebuild-not-found",
+                  "guides/xcode-on-windows",
+                  "guides/xctest-without-a-mac"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "About",
+            "icon": "scale-balanced",
+            "groups": [
+              {
+                "group": "Legal",
+                "pages": [
+                  "about/terms-of-service",
+                  "about/box-terms",
+                  "about/privacy-policy",
+                  "about/refund-policy",
+                  "about/cookie-policy",
+                  "about/sub-processors"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "Reference",
-        "icon": "book",
-        "groups": [
-          {
-            "group": "Reference",
-            "pages": [
-              "reference/commands",
-              "reference/exit-codes",
-              "reference/what-gets-sent",
-              "reference/pricing",
-              "reference/hardware",
-              "reference/not-available-yet",
-              "support"
-            ]
+        "language": "ko",
+        "navbar": {
+          "primary": {
+            "type": "button",
+            "label": "에이전트 설정",
+            "href": "/ko/setup"
           }
-        ]
-      },
-      {
-        "tab": "Guides",
-        "icon": "book-open",
-        "groups": [
+        },
+        "global": {
+          "anchors": [
+            {
+              "anchor": "상태",
+              "icon": "signal-bars",
+              "href": "https://status.xenoci.com"
+            },
+            {
+              "anchor": "요금",
+              "icon": "dollar-sign",
+              "href": "/ko/reference/pricing"
+            },
+            {
+              "anchor": "에이전트 설정",
+              "icon": "square-terminal",
+              "href": "/ko/setup"
+            },
+            {
+              "anchor": "지원",
+              "icon": "bell-concierge",
+              "href": "/ko/support"
+            }
+          ]
+        },
+        "tabs": [
           {
-            "group": "Guides",
-            "pages": [
-              "guides/index",
-              "guides/compare",
-              "guides/agent-simulator-screenshots",
-              "guides/build-ios-from-linux",
-              "guides/build-ios-app-on-windows",
-              "guides/capacitor-ios-without-mac",
-              "guides/cut-macos-minutes",
-              "guides/expo-ios-without-eas",
-              "guides/flutter-ios-from-windows",
-              "guides/frameworks",
-              "guides/app-store-screenshots-automation",
-              "guides/codemagic-bitrise-alternative",
-              "guides/eas-build-queue",
-              "guides/macos-job-not-acquired",
-              "guides/github-actions-ios-simulator",
-              "guides/flutter-build-ios-github-actions",
-              "guides/react-native-ios-github-actions",
-              "guides/lldb-from-a-sandbox",
-              "guides/react-native-ios-without-mac",
-              "guides/ship-ios-from-linux",
-              "guides/upload-ipa-without-xcode",
-              "guides/cocoapods-trunk-read-only",
-              "guides/cocoapods-to-spm",
-              "guides/xcode-cloud-without-mac",
-              "guides/maximum-number-of-certificates",
-              "guides/provisioning-profile-missing-certificate",
-              "guides/rotate-mobile-ci-secrets",
-              "guides/xcode-cloud-alternative",
-              "guides/xcodebuild-not-found",
-              "guides/xcode-on-windows",
-              "guides/xctest-without-a-mac"
+            "tab": "iOS",
+            "icon": "apple",
+            "groups": [
+              {
+                "group": "시작하기",
+                "pages": [
+                  "ko/index",
+                  "ko/quickstart",
+                  "ko/ios/install"
+                ]
+              },
+              {
+                "group": "빌드와 테스트",
+                "pages": [
+                  "ko/ios/build",
+                  "ko/ios/test",
+                  "ko/ios/devices",
+                  "ko/ios/pre-push",
+                  "ko/ios/github-actions",
+                  "ko/ios/why",
+                  "ko/ios/exec",
+                  "ko/ios/metrics"
+                ]
+              },
+              {
+                "group": "앱 조작",
+                "pages": [
+                  "ko/ios/screenshot",
+                  "ko/ios/environments",
+                  "ko/ios/run",
+                  "ko/ios/ui",
+                  "ko/ios/debug",
+                  "ko/ios/web",
+                  "ko/ios/a11y"
+                ]
+              }
             ]
-          }
-        ]
-      },
-      {
-        "tab": "About",
-        "icon": "scale-balanced",
-        "groups": [
+          },
           {
-            "group": "Legal",
-            "pages": [
-              "about/terms-of-service",
-              "about/box-terms",
-              "about/privacy-policy",
-              "about/refund-policy",
-              "about/cookie-policy",
-              "about/sub-processors"
+            "tab": "에이전트",
+            "icon": "robot",
+            "groups": [
+              {
+                "group": "에이전트 연결",
+                "pages": [
+                  "ko/agents",
+                  "ko/agents/claude-code",
+                  "ko/agents/codex",
+                  "ko/agents/cursor",
+                  "ko/agents/cloud"
+                ]
+              },
+              {
+                "group": "에이전트가 쓰는 것",
+                "pages": [
+                  "ko/agents/mcp",
+                  "ko/agents/skills",
+                  "ko/agents/runbook"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "레퍼런스",
+            "icon": "book",
+            "groups": [
+              {
+                "group": "레퍼런스",
+                "pages": [
+                  "ko/reference/commands",
+                  "ko/reference/exit-codes",
+                  "ko/reference/what-gets-sent",
+                  "ko/reference/pricing",
+                  "ko/reference/hardware",
+                  "ko/reference/not-available-yet",
+                  "ko/support"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "가이드",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "가이드",
+                "pages": [
+                  "ko/guides/index",
+                  "ko/guides/compare",
+                  "ko/guides/agent-simulator-screenshots",
+                  "ko/guides/build-ios-from-linux",
+                  "ko/guides/build-ios-app-on-windows",
+                  "ko/guides/capacitor-ios-without-mac",
+                  "ko/guides/cut-macos-minutes",
+                  "ko/guides/expo-ios-without-eas",
+                  "ko/guides/flutter-ios-from-windows",
+                  "ko/guides/frameworks",
+                  "ko/guides/app-store-screenshots-automation",
+                  "ko/guides/codemagic-bitrise-alternative",
+                  "ko/guides/eas-build-queue",
+                  "ko/guides/macos-job-not-acquired",
+                  "ko/guides/github-actions-ios-simulator",
+                  "ko/guides/flutter-build-ios-github-actions",
+                  "ko/guides/react-native-ios-github-actions",
+                  "ko/guides/lldb-from-a-sandbox",
+                  "ko/guides/react-native-ios-without-mac",
+                  "ko/guides/ship-ios-from-linux",
+                  "ko/guides/upload-ipa-without-xcode",
+                  "ko/guides/cocoapods-trunk-read-only",
+                  "ko/guides/cocoapods-to-spm",
+                  "ko/guides/xcode-cloud-without-mac",
+                  "ko/guides/maximum-number-of-certificates",
+                  "ko/guides/provisioning-profile-missing-certificate",
+                  "ko/guides/rotate-mobile-ci-secrets",
+                  "ko/guides/xcode-cloud-alternative",
+                  "ko/guides/xcodebuild-not-found",
+                  "ko/guides/xcode-on-windows",
+                  "ko/guides/xctest-without-a-mac"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "정보",
+            "icon": "scale-balanced",
+            "groups": [
+              {
+                "group": "약관과 정책",
+                "pages": [
+                  "ko/about/terms-of-service",
+                  "ko/about/box-terms",
+                  "ko/about/privacy-policy",
+                  "ko/about/refund-policy",
+                  "ko/about/cookie-policy",
+                  "ko/about/sub-processors"
+                ]
+              }
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Status",
-          "icon": "signal-bars",
-          "href": "https://status.xenoci.com"
-        },
-        {
-          "anchor": "Pricing",
-          "icon": "dollar-sign",
-          "href": "/reference/pricing"
-        },
-        {
-          "anchor": "Agent setup",
-          "icon": "square-terminal",
-          "href": "/setup"
-        },
-        {
-          "anchor": "Support",
-          "icon": "bell-concierge",
-          "href": "/support"
-        }
-      ]
-    }
+    ]
   },
   "navbar": {
     "primary": {
@@ -506,6 +688,16 @@
     {
       "source": "/about/sub-processors/:slug*",
       "destination": "/about/sub-processors",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:slug*",
+      "destination": "/:slug*",
       "permanent": true
     }
   ],

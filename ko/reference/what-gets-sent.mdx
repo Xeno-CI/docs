@@ -1,0 +1,97 @@
+---
+title: "전송되는 항목"
+description: "box가 잡을 실행할 때 컴퓨터에서 전송하는 항목과 전송하지 않는 항목"
+icon: "paper-plane"
+sidebarTitle: "컴퓨터에 남는 항목"
+---
+
+XenoCI Box는 프로젝트를 빌드할 수 있도록 프로젝트 폴더를 Mac으로 전송해요. 이 페이지에서는 무엇이 전송되고, 무엇은 전송되지 않으며, 전송 전에 어떻게 확인하는지 설명해요
+
+<span id="sent" />
+
+## 전송되는 항목
+
+- 프로젝트 폴더(`--path`, 기본값은 현재 폴더)만 전송하며 그 밖의 항목은 전송하지 않아요
+- 마지막 잡 이후 내용이 바뀐 파일만 전송해요. 각 파일은 SHA-256으로 확인하며 나머지 파일은 Mac에 이미 있어요
+- `.gitignore`가 `.box/`를 제외하더라도 `.box/setup` 스크립트는 전송해요. 빌드 전에 Mac에서 실행할 수 있어요
+
+<span id="not-sent" />
+
+## 전송되지 않는 항목
+
+- `.gitignore` 또는 `.boxignore` 파일에서 제외한 항목
+- `.env`와 `.env.*` 파일. `.env.example`, `.env.sample`, `.env.template`은 유지돼요. `.gitignore`에 있어도 전송하지 않아요
+- `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `.swiftpm`, `xcuserdata`, `.DS_Store`, `.box`(잡 결과), `box-out`
+- 환경 변수, 키체인, 폴더 밖의 서명 파일과 컴퓨터의 그 밖의 항목
+
+<span id="include" />
+
+## `.gitignore`에서 제외된 파일 전송하기
+
+빌드에 필요한 생성 파일(생성된 API 클라이언트, 로컬 `.xcconfig` 등)은 `.boxignore`에 `!`로 시작하는 줄을 넣어 전송할 수 있어요. 이 줄은 box에서만 `.gitignore`보다 우선하며, git은 계속 해당 파일을 무시해요. `.env` 파일은 이렇게 지정해도 전송되지 않아요
+
+```text
+# .boxignore
+!Generated/
+!Config/Local.xcconfig
+```
+
+그러면 `box build --dry-run`에 해당 파일이 표시돼요
+
+파일 하나가 512 MiB를 초과하거나 파일 수가 200,000개보다 많으면 업로드 전에 잡이 중지되고 `.gitignore` 또는 `.boxignore`에 항목을 추가하라는 메시지가 표시돼요
+
+<span id="check" />
+
+## 전송 전에 확인하기
+
+```bash
+box build --dry-run
+```
+
+전송할 모든 파일과 파일 크기를 표시해요. 실제 전송은 하지 않아요. 아래 폴더에는 `.env` 파일과 `.gitignore`에 지정된 `build/` 폴더가 있지만 목록에는 둘 다 없어요
+
+```text
+$ box build --dry-run
+         7  .gitignore
+       986  BoxDemo/BoxDemoApp.swift
+       108  BoxDemoTests/BoxDemoTests.swift
+       790  project.yml
+       427  scripts/archive.sh
+box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
+```
+
+실제 잡에서는 업로드 줄에 같은 내용이 표시돼요
+
+```text
+box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, .env never sent (snapshot snap_VTGWj0R2Esc7IrfQ)
+```
+
+<span id="kept" />
+
+## 보관 기간
+
+- 같은 프로젝트의 잡 사이에 Mac의 작업 공간을 보관하므로 다음 빌드는 증분 빌드로 실행돼요
+- 작업 공간은 사용하지 않고 최대 7일까지 보관돼요. 저장 공간이 부족하면 가장 오래 사용하지 않은 작업 공간부터 삭제하므로 언제든 삭제될 수 있어요. 자주 빌드하는 프로젝트의 작업 공간은 유지돼요. 지금 비우려면 `box purge --yes`를 실행하세요
+- 결과는 컴퓨터의 `.box/out/<job>/`으로 돌아와요
+
+<span id="reports" />
+
+## 오류 보고서
+
+명령어가 실패하면 box가 오류 보고서를 팀에 보내요. 보고서에는 명령어 이름, 종료 코드, 단계별 시간, box 버전, OS, CPU, 오류 코드와 메시지(경로, 주소, 토큰, 이메일은 삭제됨), 잡 ID가 포함돼요. 코드, 파일 내용, 환경 값, 경로는 보내지 않아요. `box telemetry off`, `BOX_TELEMETRY=0` 또는 `DO_NOT_TRACK=1`로 끌 수 있어요
+
+```text
+$ box telemetry status
+error reports on: a failed command sends its name, exit code, step times, box version, OS, error code and job id (no code, paths, tokens or file contents)
+```
+
+<span id="ai" />
+
+## AI 기능
+
+빌드 또는 테스트가 실패하면 `ai:` 줄, `box why`, `--compare` 판정을 위해 box가 근거를 AI 모델로 보내요. 근거에는 로그 끝부분, 테스트 결과, 크래시 스택, `--compare`에서 변경된 화면이 포함돼요. Microsoft Azure의 AI 모델을 사용하며 Azure가 응답하지 않으면 Anthropic을 사용해요. 먼저 토큰, 키, 비밀번호, 사용자 폴더 경로를 가려요. 소스 파일과 환경 값은 전송하지 않으며 두 서비스 모두 전송한 내용을 학습에 사용하지 않아요. 계정에서 끄려면 `box ai off`를 실행하세요. 자세한 내용은 [약관](/ko/about/box-terms#6-1-ai-features-and-your-data)과 [개인정보처리방침](/ko/about/privacy-policy)을 참고하세요
+
+```text
+$ box ai status
+box AI on: a failed job's log tail, test results and crash stacks, and changed screens, go to Microsoft Azure or Anthropic for the ai: line, box why and --compare (not used for training). `box ai off` stops it (this server has the AI features switched off right now, so nothing is sent)
+```

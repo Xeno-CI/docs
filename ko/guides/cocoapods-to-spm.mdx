@@ -1,0 +1,73 @@
+---
+title: "iOS 앱을 CocoaPods에서 Swift Package Manager로 옮기기"
+description: "단계별 안내예요. pod 목록을 만들고, 각 pod의 Swift 패키지를 찾고, Xcode 프로젝트에서 CocoaPods를 제거한 뒤 패키지를 추가하고 빌드를 확인하세요. 네이티브 iOS 앱을 위한 안내이며 Flutter와 React Native 관련 내용은 별도 문서로 연결해요."
+icon: "book-open"
+---
+
+2026년 12월 2일부터 CocoaPods trunk는 새 pod 버전을 받지 않아요([CocoaPods trunk 읽기 전용 안내](/ko/guides/cocoapods-trunk-read-only) 참고). 기존 빌드는 계속 작동하지만 trunk에만 게시된 pod는 더 이상 업데이트되지 않아요. 이 페이지에서는 네이티브 iOS 앱을 Swift Package Manager(SwiftPM)로 옮기는 방법을 다뤄요. Flutter는 Flutter의 [Swift Package Manager 안내](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)를 따르세요. React Native는 자체 pod에 CocoaPods를 계속 사용해요.
+
+브랜치에서 이전 작업을 진행하세요. 아래 각 단계가 끝날 때마다 빌드 결과를 확인할 수 있어요.
+
+## 1. 현재 의존성 목록 만들기
+
+```bash
+sed -n '/^PODS:/,/^$/p' Podfile.lock
+```
+
+버전과 함께 목록을 적어 두세요. `Podfile`에서 일반적인 `pod 'Name', 'version'` 형식이 아닌 항목도 확인하세요. `post_install` 훅, `use_frameworks!`, 특정 pod에 변경한 빌드 설정, `:path` 또는 `:git` pod가 여기에 해당해요. 각각 대체 방법이 필요해요.
+
+## 2. 각 pod의 Swift 패키지 찾기
+
+각 pod의 저장소를 열어 루트에 `Package.swift`가 있는지 또는 README에 Swift Package Manager 섹션이 있는지 확인하세요. 다음 세 가지 경우가 있어요.
+
+- **패키지가 있어요.** 저장소 URL과 제품 이름을 적어 두세요. 제품 이름은 pod 이름과 다를 수 있고, 하나의 pod가 여러 제품에 대응할 수도 있어요.
+- **패키지는 없지만 규모가 작아요.** 라이선스 파일을 유지하면서 소스를 프로젝트에 복사하세요.
+- **패키지도 없고 바이너리 SDK예요.** 공급업체에 XCFramework를 요청하세요. XCFramework를 타깃에 직접 추가하거나 `binaryTarget`을 사용하는 로컬 패키지로 감쌀 수 있어요.
+
+모든 pod의 대체 방법을 찾기 전에는 CocoaPods를 제거하지 마세요.
+
+## 3. 프로젝트에서 CocoaPods 제거하기
+
+`Podfile`이 있는 폴더에서 실행하세요.
+
+```bash
+pod deintegrate
+rm -rf Pods Podfile.lock YourApp.xcworkspace
+```
+
+`pod deintegrate`는 `.xcodeproj`에서 CocoaPods 빌드 단계, `Pods` 프레임워크 참조와 `.xcconfig` 포함 항목을 제거해요. 이전 설정을 확인할 수 있도록 이전 작업이 끝날 때까지 `Podfile`은 유지하세요. 이제 워크스페이스가 아닌 `.xcodeproj`를 여세요. 다른 이유로 프로젝트 자체 워크스페이스를 사용했다면 해당 워크스페이스에서 CocoaPods 항목만 제거하세요.
+
+## 4. 패키지 추가하기
+
+Xcode에서 **File > Add Package Dependencies**를 선택하고 저장소 URL을 붙여 넣은 다음 버전 규칙을 선택해 앱 타깃에 제품을 추가하세요. 해당 pod를 사용한 확장 타깃에도 추가하세요. 우선 `Podfile.lock`에 있던 버전을 사용하고 업그레이드는 나중에 하세요. 그러면 빌드 실패 원인이 이전 작업인지 업그레이드인지 구분할 수 있어요.
+
+패키지 정보는 프로젝트 파일에 기록되고 `.xcodeproj` 또는 워크스페이스 안의 `Package.resolved`에 고정돼요. `Podfile.lock`을 커밋한 것처럼 `Package.resolved`도 커밋하세요.
+
+## 5. 빌드 오류 수정하기
+
+전환 후 자주 발생하는 오류예요.
+
+- **`No such module 'X'`**: 제품 이름이 pod의 모듈 이름과 다르거나 제품을 잘못된 타깃에 추가했어요.
+- **중복 심볼**: 같은 라이브러리가 패키지와 **Link Binary With Libraries**에 남은 프레임워크를 통해 중복으로 연결된 경우가 많아요. 남은 항목을 제거하세요.
+- **리소스 누락(이미지, nib, 번들)**: `Bundle(for:)` 또는 번들 이름으로 리소스를 찾는 코드는 패키지의 `Bundle.module`을 사용하거나 라이브러리의 새 릴리스가 필요할 수 있어요.
+- **`post_install`에 있던 설정**: 직접 관리하는 타깃 빌드 설정이나 `.xcconfig` 파일로 옮기세요.
+
+## 6. CI에서 빌드 확인하기
+
+깨끗하게 체크아웃한 상태에서 CI와 같은 명령을 실행하세요.
+
+```bash
+xcodebuild -resolvePackageDependencies -project YourApp.xcodeproj
+xcodebuild -project YourApp.xcodeproj -scheme YourApp \
+  -destination 'generic/platform=iOS Simulator' build
+```
+
+예를 들어 `pod install`을 실행할지 판단하려고 `Podfile.lock`을 읽던 CI 단계는 이제 `Package.resolved`를 읽어야 해요.
+
+## Mac에서 확인하기
+
+위 단계마다 macOS가 필요한 Xcode 빌드가 있어요. box를 사용하면 어느 시스템에서든 `box build`로 실제 Mac에서 브랜치를 빌드할 수 있고, `box exec`로 `pod deintegrate` 또는 `xcodebuild -resolvePackageDependencies` 같은 명령을 실행할 수 있어요. [빌드](/ko/ios/build)와 [Exec](/ko/ios/exec)를 참고하세요.
+
+관련 문서: [CocoaPods trunk 읽기 전용 안내](/ko/guides/cocoapods-trunk-read-only), [Linux CI에서 "xcodebuild: command not found" 수정하기](/ko/guides/xcodebuild-not-found), [GitHub Actions macOS 분 줄이기](/ko/guides/cut-macos-minutes).
+
+

@@ -1,0 +1,42 @@
+---
+title: "Xcode 없이 App Store Connect에 IPA 업로드하기"
+description: "Xcode를 열지 않고 Windows, Linux 또는 Mac에서 서명된 IPA를 App Store Connect에 업로드하는 방법을 알아봐요. Apple Transporter 명령줄 도구와 App Store Connect API를 사용할 수 있어요."
+icon: "book-open"
+---
+
+서명된 IPA를 업로드하는 데 Xcode는 필요하지 않아요. Apple은 Windows, Linux, macOS용 명령줄 업로더와 모든 시스템에서 호출할 수 있는 API를 제공해요. IPA를 빌드하고 서명하는 데는 여전히 Mac이 필요하지만 업로드에는 필요하지 않아요.
+
+## 업로드 전에
+
+- **서명된** IPA. App Store 빌드는 Apple Distribution 인증서와 App Store 프로비저닝 프로파일로 서명해야 해요. 서명되지 않은 빌드는 거부돼요.
+- 같은 번들 ID를 사용하는 App Store Connect 앱 레코드.
+- 해당 버전에 이미 업로드한 빌드보다 높은 빌드 번호.
+- App Store Connect API 키(발급자 ID, 키 ID, `.p8` 파일) 또는 도구에 따른 계정 자격 증명.
+
+## 옵션 1: 명령줄 Transporter
+
+Apple의 iTMSTransporter는 macOS, Windows, Linux에서 실행돼요. Apple의 App Store Connect 도움말에 지원 운영체제가 나와 있고, [Transporter 사용 설명서](https://help.apple.com/itc/transporteruserguide/en.lproj/static.html)에서 다운로드와 옵션을 확인할 수 있어요. 버전에 따라 플래그가 달라지므로 옵션은 설명서를 기준으로 확인하세요.
+
+{/* platforms read from https://developer.apple.com/help/app-store-connect/manage-asset-packs/upload-apple-hosted-asset-packs on 2026-12-02 */}
+
+## 옵션 2: App Store Connect API
+
+App Store Connect API는 [빌드 업로드](https://developer.apple.com/documentation/appstoreconnectapi/build-uploads) 리소스를 제공해요. 빌드 업로드를 생성하고 API가 반환한 주소에 파일 조각을 업로드한 뒤 업로드를 확정하세요. `.p8` 키로 서명한 JWT를 사용해 인증하므로 어떤 CI 시스템에서도 쓸 수 있어요. Transporter보다 코드가 더 필요하지만 단계를 완전히 직접 제어할 수 있어요.
+
+{/* read from https://developer.apple.com/documentation/appstoreconnectapi/build-uploads on 2026-12-02 */}
+
+## 옵션 3: 이미 사용하는 도구
+
+fastlane의 [`upload_to_app_store`](https://docs.fastlane.tools/actions/upload_to_app_store/)와 `upload_to_testflight` 액션은 API 키로 빌드를 업로드해요. Expo 프로젝트라면 Expo의 EAS Submit도 같은 작업을 해요. 기존 출시 절차에서 쓰는 도구를 선택하세요.
+
+## 업로드 후
+
+빌드가 **TestFlight**에 표시되기까지 몇 분간 처리가 진행돼요. 표시되지 않으면 계정 소유자에게 온 Apple 이메일을 확인하세요. 이 단계에서 주로 거부되는 이유는 빌드 번호 재사용, `Info.plist`의 사용 목적 설명 누락, 서명 불일치예요. 서명 문제는 [프로비저닝 프로파일에 서명 인증서가 포함되지 않은 경우](/ko/guides/provisioning-profile-missing-certificate)를 참고하세요.
+
+## box를 사용하는 경우
+
+box는 업로드 전 Mac이 필요한 부분을 처리해요. `box build`와 `box test`는 실제 Mac에서 빌드와 테스트를 실행해요. `box build --device-build`는 서명되지 않은 Release 빌드를 돌려줘요. `box exec`는 직접 작성한 아카이브 스크립트를 실행하고 `$BOX_OUT`에 작성한 IPA를 돌려줘요. box에는 업로드 명령이 없고 서명 파일도 보관하지 않으므로 위 옵션 중 하나를 사용해 자체 자격 증명으로 서명하고 업로드하세요. [빌드](/ko/ios/build)와 [실행](/ko/ios/exec)을 참고하세요.
+
+관련 문서: [Linux에서 iOS 앱 출시하기](/ko/guides/ship-ios-from-linux), [Windows에서 iOS 앱 빌드하기](/ko/guides/build-ios-app-on-windows), [인증서 최대 생성 수에 도달함](/ko/guides/maximum-number-of-certificates).
+
+[1년 동안 사용할 수 있는 $10 크레딧으로 시작하기](https://xenoci.com/?ref=docs-upload-ipa-without-xcode).

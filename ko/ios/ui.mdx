@@ -1,0 +1,75 @@
+---
+title: "탭하고 입력하기"
+description: "box ui는 시뮬레이터 화면의 요소를 읽고 앱에서 탭, 입력, 스와이프를 실행해요"
+icon: "hand-pointer"
+sidebarTitle: "앱에서 탭하고 입력하기"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.** 에이전트가 버튼 뒤에 있는 화면으로 이동하거나, 입력란을 채우거나, 픽셀을 읽지 않고 화면 내용을 확인해야 할 때예요. `box ui`는 시뮬레이터 화면의 항목을 나열하고 앱에서 탭, 입력, 스와이프를 실행해요.
+</Note>
+
+<span id="run" />
+
+## 실행하기
+
+```bash
+box ui describe
+```
+
+<Frame caption="box ui가 Shelf에서 요소를 찾아 탭한 뒤 새 화면을 저장하는 모습">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-ui-poster.webp" src="/media/docs/shelf-ui.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+각 줄은 요소 하나를 나타내며 역할, 레이블, 값, `tap --id`에서 사용하는 ref가 포함돼요. 다음은 `box run`으로 앱을 열어 둔 상태에서 작은 SwiftUI 독서 앱 Shelf의 Settings 화면에서 출력한 내용이에요. 레이블이 없는 줄은 생략했어요.
+
+```text
+[box] 04:14:16 ui describe rc=0
+AXApplication "Shelf"
+AXGroup ref=Settings
+AXHeading "Settings"
+AXHeading "Profile"
+AXTextField value="Alex" ref=nameField
+AXIncrementor "Daily goal: 20 min" value="20"
+AXButton "Daily goal: 20 min, Decrement" value="20" ref=Decrement
+AXButton "Daily goal: 20 min, Increment" value="20" ref=Increment
+AXCheckBox "Reading reminders" value="1"
+AXButton "Save" ref=saveButton
+AXRadioButton "Library" ref=books.vertical
+AXRadioButton "Settings" ref=gearshape
+```
+
+<Frame>
+  <img src="/images/docs-shelf-settings.png" alt="box가 설명한 Shelf 설정 화면. 이름 입력란, 하루 목표 스테퍼, Reading reminders, Save 버튼이 보여요" style={{ maxWidth: "320px" }} />
+</Frame>
+
+직전에 `box ui screen`으로 저장한 화면이에요(잡 `bj_ldfsv-0mqXzKonvX`). 페이지에 맞게 축소했어요. 그런 다음 ref로 요소를 탭하세요.
+
+```bash
+box ui tap --id saveButton
+```
+
+```text
+[box] 04:15:21 ui tap rc=0
+```
+
+`box run`으로 앱을 열어 둔 상태에서 `box ui` 잡은 해당 세션을 사용해요. 이 페이지 예제에 나온 `box ui` 잡 79개 중 78개는 청구 시간이 0초였어요.
+
+<span id="numbers" />
+
+## 번호로 탭하기
+
+이제 `box build`가 완료되면 시뮬레이터에서 앱을 열고, 찾은 모든 버튼, 입력란, 스위치, 셀, 링크에 번호를 표시한 첫 화면과 같은 번호 목록을 돌려줘요. 웹 페이지 안의 컨트롤도 목록에 포함돼요. Safari나 WKWebView에서도 마찬가지예요. `box ui tap 3`으로 항목을 탭하거나 `box ui type "ada@example.com" --into 2`로 입력란을 채우세요. 좌표나 픽셀 판독이 필요 없어 작은 모델도 앱을 조작할 수 있어요. 동작 직전에 box가 화면을 다시 읽어 현재 위치에서 요소를 찾아요. 키보드 때문에 폼이 위로 밀렸거나 화면을 스크롤해도 잘못된 위치를 탭하지 않아요. 번호가 있는 탭 동작과 `box ui screen`은 다음 번호 화면을 반환해요. `box build --no-show`는 앱을 열지 않고 빌드해요. MCP의 `build`, `tap`,…
+
+## 명령
+
+- `box ui describe`는 요소를 나열해요. `--tree`는 부모 요소 아래에 계층으로 표시하고, `--json`은 모든 필드를 출력해요.
+- `box ui find TEXT`는 레이블, 값 또는 ref에 TEXT가 포함된 요소를 출력해요.
+- `box ui tap N`은 마지막 번호 화면에서 N번 요소를 탭해요. `--label TEXT`, `--id REF` 또는 좌표 `X Y`도 사용할 수 있어요.
+- `box ui type "text"`는 포커스된 입력란에 입력해요. `--into N`은 N번 입력란에 입력해요.
+- `box ui swipe X1 Y1 X2 Y2`, `box ui button home`(또는 lock, side, siri)
+- `box ui screen out.png`는 화면 이미지를 저장해요.
+
+명령을 실행하는 동안 앱을 열어 두려면 [`box run`](/ko/ios/run)부터 시작하세요.

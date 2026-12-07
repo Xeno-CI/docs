@@ -1,0 +1,42 @@
+---
+title: "푸시 전에 테스트해 GitHub Actions macOS 분 줄이기"
+description: "GitHub는 macOS 분 요금을 Linux 요금의 10배로 청구해요(https://docs.github.com/billing/managing-billing-for-github-actions). 변경할 때마다 푸시하는 에이전트는 실패하는 빌드에도 이 시간을 써요. 푸시 전에 테스트하면 실패한 변경 사항이 CI에 도달하지 않아요."
+icon: "book-open"
+---
+
+## 실행하기
+
+```text
+box setup --pre-push
+```
+
+저장소에 `.git/hooks/pre-push`를 작성해요. 이 훅은 `box test`를 실행하고 테스트가 실패하면 푸시를 중단해요. CLI 출력은 다음과 같아요.
+
+```text
+box: pre-push: running box test before the push (skip once: git push --no-verify)
+box: pre-push: the tests failed, so the push was stopped. Fix them and push again, or push anyway with: git push --no-verify
+```
+
+잡 bj_FsKyhQhqbroz8BoM의 테스트 출력 예시예요.
+
+```text
+Test Suite 'All tests' passed at 2026-11-28 03:05:14.925.
+** TEST EXECUTE SUCCEEDED **
+box: tests 1 passed, 0 failed
+box: bj_FsKyhQhqbroz8BoM succeeded, 120s billed, $0.10
+```
+
+## 비용
+
+iOS 빌드와 테스트 시간은 푸시할 때 테스트가 실행되는 경우에만 시작한 분마다 분당 $0.05예요.
+
+## 다른 방법
+
+GitHub Actions의 macOS 머신은 Linux 분당 요금의 10배예요([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)). 푸시 전 테스트는 CI를 대체하지 않아요. 실패한 푸시가 CI 시간을 쓰지 않도록 막아 줘요.
+
+사용하려면 Claude Code, Codex 또는 Cursor에 `Set up XenoCI Box with https://docs.xenoci.com/setup`을 붙여 넣거나 [빠른 시작](/ko/quickstart)을 따라 하세요. [1년 동안 유효한 $10 크레딧으로 시작하기](https://xenoci.com/?ref=docs-cut-macos-minutes).
+
+
+Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
+
+

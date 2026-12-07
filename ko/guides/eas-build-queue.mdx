@@ -1,0 +1,39 @@
+---
+title: "EAS Build 대기열이 느린가요? 기다리지 않고 Expo iOS 빌드하기"
+description: "EAS Build 잡을 기다리는 동안 다른 방법이 필요하면 box를 통해 Mac에서 Expo iOS 빌드를 실행하세요."
+icon: "book-open"
+---
+
+Expo의 EAS Build는 Expo 및 React Native 프로젝트용 호스팅 빌드를 제공해요. iOS 빌드가 대기열에서 기다리는 동안 box를 사용하면 프로젝트에서 Mac으로 Expo iOS 빌드 단계를 실행할 수 있어요.
+
+Expo 프로젝트 전체 설정과 box가 실행하는 단계는 [빌드 대기열을 기다리지 않고 Expo iOS 앱 빌드하기](/ko/guides/expo-ios-without-eas)를 참고하세요. 이 페이지에서는 직접 빌드하는 방법과 에이전트가 결과를 가져오는 방법을 다뤄요.
+
+## 프로젝트에서 빌드하기
+
+[설치](/ko/ios/install)에 나온 방법으로 box를 설치하고 로그인하세요. Expo 프로젝트 폴더에서 실행하세요.
+
+```bash
+box build --platform ios
+```
+
+Box는 Mac에 프로젝트 패키지를 설치해요. `ios/` 폴더가 없으면 `npx expo prebuild --platform ios`를 실행하고, `pod install`을 실행한 뒤 앱을 빌드해요. 실행 중인 앱을 캡처하려면 문서에 나온 다음 명령을 사용하세요.
+
+```bash
+box screenshot --platform ios out.png
+```
+
+로그와 출력은 `.box/out/<job>/` 아래에 반환돼요.
+
+## 에이전트가 실행하게 하기
+
+Claude Code, Codex 또는 Cursor는 프로젝트 폴더에서 `box build --platform ios`와 `box test --platform ios`를 실행할 수 있어요. 잡이 실패하면 `build.log`를 읽고 코드를 수정한 뒤 다시 실행해요. 직접 만든 아카이브 스크립트에서 생성한 IPA처럼 Mac에서만 만들 수 있는 파일은 `box exec --platform ios`로 명령을 실행하고 파일을 `$BOX_OUT`에 복사하세요. 파일은 `.box/out/<job>/`에 반환돼요. [Exec](/ko/ios/exec)을 참고하세요.
+
+## 실행 전에 요금 확인하기
+
+Box는 선불 잔액에서 iOS 잡을 시작한 분마다 $0.05 청구하며 구독은 없어요. 처음 GitHub에 로그인하면 1년 동안 유효한 $10 크레딧이 추가돼요. [요금](/ko/reference/pricing)을 참고하세요.
+
+관련 문서: [EAS 없이 Expo iOS 빌드하기](/ko/guides/expo-ios-without-eas), [Exec](/ko/ios/exec), [빌드](/ko/ios/build), [요금](/ko/reference/pricing).
+
+[1년 동안 유효한 $10 크레딧으로 시작하기](https://xenoci.com/?ref=docs-eas-build-queue).
+
+

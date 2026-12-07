@@ -246,8 +246,13 @@ def page_records(page, title, description, tab, group, secs):
 
 
 def navigation(docs):
-    """Every page in docs.json navigation as (page, tab, group), in order, under the first tab and group that lists it."""
-    tabs = docs['navigation'].get('tabs') or []
+    """Every page of the default language in docs.json navigation as (page, tab, group), in order, under the first tab
+    and group that lists it. The ko pages translate these, so the assistant reads the English ones only."""
+    nav = docs['navigation']
+    languages = nav.get('languages') or []
+    if languages:
+        nav = next((lang for lang in languages if lang.get('default')), languages[0])
+    tabs = nav.get('tabs') or []
     out, seen = [], set()
     for tab in tabs:
         name = '' if len(tabs) == 1 else tab.get('tab', '')

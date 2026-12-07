@@ -1,0 +1,42 @@
+---
+title: "클라우드 샌드박스에서 LLDB로 iOS 앱 디버깅하기"
+description: "클라우드 샌드박스에는 iOS 시뮬레이터가 없어 LLDB로 앱 충돌을 멈출 수 없어요. box는 실제 Mac에서 LLDB로 앱을 실행하고, 지정한 중단점을 설정한 뒤 멈출 때마다 스택을 출력해요."
+icon: "book-open"
+---
+
+## 실행하기
+
+```text
+box debug -b ContentView.addOne --tap-id add
+```
+
+중단점은 앱이 실제로 실행하는 코드에 설정해야 해요. SwiftUI의 `View.body`는 안정적인 중단 지점이 아니며, 시작할 때 실행되지 않는 줄은 도달하지 않아요. 확인하려는 코드를 메서드에 넣고 그 메서드에 중단점을 설정한 다음 `--tap-id` 또는 `--tap-label`로 해당 코드에 접근하세요.
+
+실제 실행에서 잡 bj_jsMui92dcp91HZzY가 연결되어 중단점을 설정하고 멈췄어요:
+
+```text
+debug: attached to com.xenoci.box.BoxDemo pid 3484
+breakpoint 1: ContentView.addOne (pending until the code loads)
+tap {"id": "add"} try 1 rc=0
+
+== stop 1: thread 1, breakpoint 1.1
+stack:
+  #0 ContentView.addOne() at BoxDemoApp.swift:36
+  #1 closure #2 in closure #1 in closure #1 in ContentView.body.getter at BoxDemoApp.swift:27
+box: bj_jsMui92dcp91HZzY succeeded, 180s billed, $0.15
+```
+
+탭이 동작했고 중단점이 `ContentView.addOne` 안에서 멈췄어요. box가 작성한 보고서는 `.box/out/<job>/debug.txt`에 있어요.
+
+## 비용
+
+iOS 빌드 및 테스트 시간은 시작한 분마다 분당 $0.05예요. 위 실행은 3분이었어요. Mac을 준비하지 못해 끝난 실행은 비용이 들지 않아요.
+
+## 다른 방법
+
+Xcode에서 디버깅하려면 Mac이 필요해요. GitHub Actions macOS 머신은 Linux의 분당 요금보다 10배 비싸고 LLDB 세션도 제공하지 않아요 ([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)).
+
+Claude Code, Codex 또는 Cursor에 `Set up XenoCI Box with https://docs.xenoci.com/setup`을 붙여넣거나 [빠른 시작](/ko/quickstart)을 따라 해 보세요. [1년 동안 사용할 수 있는 $10 크레딧으로 시작하기](https://xenoci.com/?ref=docs-lldb-from-a-sandbox).
+
+
+Apple, Mac, macOS, iPhone, Xcode, Swift 및 SwiftUI는 미국과 기타 국가 및 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.

@@ -1,0 +1,65 @@
+---
+title: "iOS 시뮬레이터에서 Cursor 사용하기"
+description: "저장소별 규칙과 MCP 서버를 설정하면 Cursor가 실제 Mac의 iOS 시뮬레이터에서 앱을 빌드하고 테스트하고 스크린샷을 찍어요"
+icon: "hand-pointer"
+sidebarTitle: "Cursor"
+---
+
+<Steps>
+<Step title="저장소 연결하기">
+<span id="setup" />
+
+Cursor는 사용자 규칙을 파일이 아닌 설정 화면에만 저장하므로 XenoCI Box는 저장소별로 연결해요. 저장소 루트에서 실행하세요
+
+```bash
+box setup --project
+```
+
+```text
+$ box setup --project
+box: wrote ./CLAUDE.md
+box: wrote ./AGENTS.md
+box: wrote ./.claude/skills/box/SKILL.md
+box: wrote ./.agents/skills/box/SKILL.md
+box: wrote ./.cursor/rules/box.mdc
+box: next: claude mcp add box -- box mcp   /   codex mcp add box -- box mcp
+```
+
+`.cursor/rules/box.mdc`는 Cursor가 box를 언제 사용할지 알려줘요. 이 파일을 커밋하면 팀의 모든 사람과 에이전트가 해당 저장소에서 box를 찾을 수 있어요
+
+</Step>
+<Step title="MCP 서버 설정하기">
+<span id="mcp" />
+
+저장소의 `.cursor/mcp.json`에 box를 추가하세요(모든 프로젝트에 적용하려면 `~/.cursor/mcp.json`에 추가하세요)
+
+```bash
+{
+  "mcpServers": {
+    "box": { "command": "box", "args": ["mcp"] }
+  }
+}
+```
+
+box가 설치되어 있지 않으면 `npx -y @xenoci/box mcp`가 최신 CLI를 다운로드하고 서버의 체크섬과 먼저 대조해요
+
+</Step>
+<Step title="요청하기">
+<span id="use" />
+
+```text
+$ box screenshot screen.png
+box: queue: job bj_PIZNBlT6EAHfjB83 (screenshot, ios, $0.05/min) submitted
+…
+[box] 04:30:27 screenshot box-out/screen.png
+box: status: succeeded
+box: results: saved to ./.box/out/bj_PIZNBlT6EAHfjB83/ (build.log, screen.mp4, screen.png)
+box: bj_PIZNBlT6EAHfjB83 succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-shelf-agent.png" alt="box가 반환한 이미지: iPhone 시뮬레이터에서 실행 중인 Shelf 예제 앱 화면" style={{ maxWidth: "320px" }} />
+</Frame>
+
+</Step>
+</Steps>

@@ -1,0 +1,147 @@
+---
+title: "빠른 시작"
+description: "네 단계로 앱 스크린샷을 찍어보세요. 아래 출력은 모두 실제 box 실행 결과예요"
+icon: "play"
+sidebarTitle: "빠른 시작"
+---
+
+<Steps>
+<Step title="에이전트에 한 줄 붙여 넣기">
+<span id="paste" />
+
+프로젝트에서 Claude Code, Codex 또는 Cursor를 열고 다음을 붙여 넣으세요. 에이전트가 XenoCI Box를 설치하고 로그인한 다음 첫 빌드를 실행해요. 아래는 에이전트가 수행하는 단계이며 직접 실행해도 돼요
+
+```bash
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+<Note>
+  XenoCI Box는 Windows, Linux, macOS(x64와 arm64)에서 실행돼요. 직접 설치하려면 방법 하나를 선택하세요
+</Note>
+
+<CodeGroup>
+
+```bash npm
+npm i -g --prefix ~/.local @xenoci/box
+```
+
+```bash npx (no install)
+npx -y @xenoci/box@latest <command>
+```
+
+```bash No Node
+curl -fsSL https://xenoci.com/install.sh | sh
+```
+
+```powershell Windows (PowerShell)
+irm https://xenoci.com/install.ps1 | iex
+```
+
+</CodeGroup>
+
+```bash
+box 0.1.46 installed at ~/.local/bin/box (API https://xenoci.com/api)
+```
+
+</Step>
+<Step title="GitHub로 로그인하기">
+<span id="sign-in" />
+
+```bash
+box login
+```
+
+터미널에 표시된 코드가 있는 로그인 페이지가 열려요. Continue with GitHub를 누르고 GitHub 페이지에서 승인을 완료하세요(box는 이메일 주소만 읽어요). 터미널에서 자동으로 이어서 진행해요
+
+<Frame>
+  <img src="/images/docs-login.png" alt="box 로그인 페이지: 터미널에 표시된 코드와 Continue with GitHub 버튼" style={{ maxWidth: "480px" }} />
+</Frame>
+
+```text
+box: signed in as your-github-login
+  box: balance $10.00 (about 200 iOS build minutes)
+```
+
+<Note>
+  첫 로그인 시 1년간 사용할 수 있는 $10 크레딧이 추가돼요(GitHub 계정당 한 번). iOS 빌드 약 200분에 해당해요
+</Note>
+
+</Step>
+<Step title="첫 빌드 실행하기">
+<span id="build" />
+
+iOS 프로젝트 루트에서 실행하세요. 여기서는 공개 예제 앱 [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM)(MIT)을 사용해요
+
+```bash
+git clone https://github.com/barreiro-max/TODOListMVVM
+cd TODOListMVVM
+box build
+```
+
+<Frame caption="Claude Code가 box 잡 하나로 실제 Mac에서 예제 앱을 빌드하고 첫 화면을 확인해요. 직접 실행하면 위 명령으로 TODOListMVVM을 빌드해요">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
+…
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.05/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.05
+```
+
+<Accordion title="빌드가 실패하면 어떻게 하나요?">
+  빌드에 실패하면 각 컴파일 오류가 로컬 경로와 주변 코드 줄을 포함한 `file:line:col` 형식으로 출력되고 종료 코드 1로 끝나요. 먼저 실패 원인을 확인하는 방법은 [실패 원인](/ko/ios/why)을 참고하세요
+</Accordion>
+
+</Step>
+<Step title="앱 화면 확인하기">
+<span id="screenshot" />
+
+```bash
+box screenshot app.png
+```
+
+```text
+box: upload: 40 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fI2_p31QeIHfWFb0)
+box: queue: job bj_qMjtE9vhlbXZOd20 (screenshot, ios, $0.05/min) submitted
+box: build: done in 16s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, screen.png)
+box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
+```
+
+<Frame caption="box가 저장한 파일을 이 페이지에 맞게 축소했어요">
+  <img src="/images/docs-screenshot.png" alt="box가 iPhone 시뮬레이터에서 저장한 TODOListMVVM의 첫 화면, My TODOList" style={{ maxWidth: "320px" }} />
+</Frame>
+
+<Note>
+  다크 모드나 다른 언어를 사용하려면 `--dark` 또는 `--locale ja`를 추가하세요
+</Note>
+
+</Step>
+</Steps>
+
+<span id="next" />
+
+<CardGroup cols={2}>
+  <Card title="테스트" icon="flask-vial" href="/ko/ios/test">
+    시뮬레이터에서 테스트를 실행하고 실패 원인을 확인해요
+  </Card>
+  <Card title="앱 실행" icon="play" href="/ko/ios/run">
+    box ui로 앱을 계속 열어 두고 조작해요
+  </Card>
+  <Card title="매번 푸시 전에 테스트" icon="code-branch" href="/ko/ios/pre-push">
+    먼저 box test를 실행하는 git 훅
+  </Card>
+  <Card title="명령어" icon="square-terminal" href="/ko/reference/commands">
+    디버그, 웹 페이지, 셸, 잡과 사용량
+  </Card>
+</CardGroup>

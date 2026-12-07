@@ -1,0 +1,74 @@
+---
+title: "Safari에서 웹 페이지 보기"
+description: "box web은 Mac의 Safari와 iPhone 시뮬레이터에서 페이지를 열고 두 화면을 모두 저장해요"
+icon: "globe"
+sidebarTitle: "Mac과 iPhone의 Safari"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 사용하세요.** 웹 앱을 만들고 Mac이나 iPhone을 직접 소유하지 않고도 양쪽 Safari에서 확인하고 싶을 때예요. 잡 하나가 두 환경에서 페이지를 열고, 오류와 실패한 요청이 포함된 사진 두 장을 가져와요.
+</Note>
+
+<span id="run" />
+
+## 실행하기
+
+```bash
+box web https://example.com
+```
+
+<Frame caption="box web이 Safari에서 페이지를 열고 스크린샷을 저장하는 모습">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/ios-web-poster.webp" src="/media/docs/ios-web.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+box: queue: job bj_GPIQBJRaG9yUE0PL (web, ios, $0.05/min) submitted
+box: status: succeeded
+box: results: saved to ./.box/out/bj_GPIQBJRaG9yUE0PL/ (safari-ios.png, safari-mac.png, web.json)
+Safari (Mac): "Example Domain" safari-mac.png, 0 error(s), 0 failed request(s)
+Safari (iPhone simulator): "" safari-ios.png, 0 error(s), 0 failed request(s)
+box: bj_GPIQBJRaG9yUE0PL succeeded, 120s billed, $0.10
+```
+
+<Frame>
+  <img src="/images/docs-feature-web-mac.png" alt="box가 저장한 Mac Safari의 example.com 화면" />
+</Frame>
+
+<Frame>
+  <img src="/images/docs-feature-web-ios.png" alt="box가 저장한 iPhone 시뮬레이터 Safari의 example.com 화면" style={{ maxWidth: "320px" }} />
+</Frame>
+
+Mac Safari 화면과 iPhone 시뮬레이터 Safari 화면을 이 페이지에 맞게 축소했어요. `web.json`에는 오류, 실패한 요청, 로드 시간이 기록돼요.
+
+## 옵션
+
+- `--serve "npm run dev" --port 3000`은 이 폴더를 업로드하고 Mac에서 먼저 개발 서버를 시작한 뒤 지정한 경로를 열어요(기본값 `/`).
+- `--width`는 Mac 창 너비를 설정해요(기본값 1280). `--dark`는 iPhone 화면 모드를, `--device`는 시뮬레이터를 지정해요.
+- `--wait-for "#app"`은 사진을 찍기 전에 CSS 선택자가 나타날 때까지 기다려요.
+
+<span id="tunnel" />
+
+## 내 개발 서버를 시뮬레이터에서 실시간으로 보기
+
+개발 서버는 내 컴퓨터에서 실행한 채 세션의 iPhone 시뮬레이터에서 페이지를 여세요. 파일은 업로드하지 않고 공개 주소도 만들지 않아요. 사용자와 해당 세션만 접속할 수 있으며, 직접 중지하거나 세션이 끝나면 연결이 닫혀요.
+
+```bash
+box start
+box tunnel 3000 --open /
+```
+
+```text
+box: tunnel open: localhost:3000 here is http://localhost:3000 on the Mac of bj_nQvOc0zIDCVCyUzP (only that session sees it); Ctrl-C closes it
+box: Safari on iPhone 17 opened http://localhost:3000/; box ui screen shows it
+```
+
+<Frame>
+  <img src="/images/docs-feature-tunnel-ios.png" alt="개발자 컴퓨터에서 제공한 페이지를 세션의 iPhone 시뮬레이터 Safari에서 연 모습" style={{ maxWidth: "320px" }} />
+</Frame>
+
+파일을 저장한 뒤 새로고침하면 시뮬레이터 화면에 변경 내용이 바로 보여요. `box ui screen`은 사진을 찍고, `box desktop`은 브라우저에서 Mac 전체 화면을 보여줘요.
+
+- `--open PATH`는 시뮬레이터의 Safari에서 해당 경로를 열어요(`--device`로 시뮬레이터를 지정할 수 있으며 기본값은 iPhone 17이에요).
+- `--remote-port PORT`는 Mac의 다른 포트를 사용해요. 1024 미만 포트에는 이 옵션이 필요해요.
