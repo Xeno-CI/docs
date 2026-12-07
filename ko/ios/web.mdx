@@ -78,6 +78,35 @@ box stop
 box tunnel 3000 --open /
 ```
 
+<span id="environment" />
+
+## 언어, 위치, 네트워크, 기기
+
+앱 명령과 같은 설정을 iPhone 시뮬레이터의 Safari 에 적용해요.
+
+```bash
+box web https://example.com --locale ko_KR --timezone Asia/Seoul --location 37.5665,126.9780 --network 3g
+box web https://example.com --devices "iPhone SE (3rd generation),iPad Air 11-inch (M3)" --orientation landscape
+box web https://example.com --full-page --record
+```
+
+| 옵션 | 값 | 바뀌는 것 |
+| --- | --- | --- |
+| `--locale` | `ko_KR`, `ja`, `ar`, `zh-Hans` | 시뮬레이터의 언어와 지역이에요. Safari 가 `Accept-Language` 로 보내요 |
+| `--timezone` | `Asia/Seoul`, `America/New_York`, `UTC` 같은 IANA 이름 | 페이지의 `Date` 와 `Intl` 이 읽는 시간대예요 |
+| `--location LAT,LNG` | 도 단위, 예: `37.5665,126.9780` | 페이지의 위치 정보가 돌려주는 값이에요 |
+| `--network` | `3g`, `lte`, `offline`, `loss` | 시뮬레이터에서 페이지를 여는 동안의 연결이에요 |
+| `--orientation` | `portrait` (기본), `landscape` | 페이지를 열기 전에 시뮬레이터를 돌려요 (Xcode 27.1 이상) |
+| `--devices` | 쉼표로 구분한 iPhone 또는 iPad 시뮬레이터 이름, 최대 4개 | 잡 하나에서 기기마다 사진 한 장씩: `safari-ios-<기기>.png` |
+| `--record` | | 시뮬레이터마다 Safari 영상: `safari-ios.mp4` |
+| `--full-page` | | Mac Safari 에서 페이지 전체: `safari-mac-full.png` |
+
+- 틀린 값은 아무것도 보내기 전에 멈추고, 받을 수 있는 값을 알려줘요
+- `web.json` 의 `devices` 에 기기마다 결과가 하나씩 있어요. Mac 이 적용하지 못한 설정은 `not_applied` 에 적어요. 예를 들어 Xcode 27.1 보다 낮으면 세로 사진을 가로라고 하지 않고 가로를 적용하지 못했다고 알려요
+- 시뮬레이터에는 페이지 전체 캡처가 없어서 `--full-page` 는 Mac 에서만 페이지 전체를 찍어요
+- 잡이 끝나면 모든 설정을 되돌려요. `--orientation` 과 `--timezone` 은 `box screenshot`, `box run`, `box test` 에서도 돼요 ([글자 크기, 위치, 네트워크](/ko/ios/environments))
+- MCP 의 `web` 도구는 `locale`, `timezone`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network`, `orientation`, `devices`, `record`, `full_page` 를 받아요
+
 <span id="tunnel" />
 
 ## 내 개발 서버를 시뮬레이터에서 실시간으로 보기

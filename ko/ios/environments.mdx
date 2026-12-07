@@ -23,6 +23,8 @@ box run --text-size xl
 | `--text-size` | `xs`, `s`, `m`, `l` (기본값), `xl`, `xxl`, `xxxl`, `a11y-m`, `a11y-l`, `a11y-xl`, `a11y-xxl`, `a11y-xxxl` | Dynamic Type 크기 (`a11y-*`는 접근성 크기예요) |
 | `--location LAT,LNG` | 도 단위 좌표, 예: `37.5665,126.9780` | 시뮬레이션 위치 |
 | `--network` | `3g`, `lte`, `offline`, `loss` | 앱이 실행되는 동안 Mac의 연결 속도를 늦추거나 끊어요. 상태 표시줄에는 3G 또는 LTE가 표시돼요. |
+| `--orientation` | `portrait` (기본), `landscape` | 앱을 열기 전에 시뮬레이터를 돌려요 (Xcode 27.1 이상, 아니면 가로를 적용하지 못했다고 알려요) |
+| `--timezone` | `Asia/Seoul`, `America/New_York`, `UTC` 같은 IANA 이름 | 앱이 읽는 시간대예요 |
 | `--dark`, `--locale` | 이전과 같아요 | | |
 
 - `3g`는 다운로드 약 780 kbit/s, 업로드 330 kbit/s, 지연 시간 100 ms예요. `lte`는 약 12 Mbit/s에 50 ms예요. `loss`는 패킷의 10%를 버려요.
@@ -38,7 +40,7 @@ box run --text-size xl
 box screenshot --vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"
 ```
 
-각 `--vary`에는 쉼표로 구분한 `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss`, `location=LAT,LNG`를 최대 8개 변형까지 지정할 수 있어요. 변형은 잡 자체 설정에서 시작해 지정한 설정만 변경해요.
+변형도 잡의 `--orientation` 과 `--timezone` 을 그대로 써요. 각 `--vary`에는 쉼표로 구분한 `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss`, `location=LAT,LNG`를 최대 8개 변형까지 지정할 수 있어요. 변형은 잡 자체 설정에서 시작해 지정한 설정만 변경해요.
 
 결과는 잡 자체 설정으로 찍은 사진인 `screen.png` 옆에 저장돼요.
 
@@ -52,7 +54,7 @@ variants.json
 
 `variants.json`에는 각 사진을 찍을 때 사용한 설정이 기록돼요. 캡처에 실패한 변형에는 `ok: false`와 `error`가 기록돼요. 나머지 변형은 계속 실행돼요.
 
-MCP에서 `screenshot` 도구에는 `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network`, `variants`를 같은 설정으로 전달해요. `variants`는 `appearance`, `locale`과 해당 키를 담은 객체 목록이에요. `test`와 `run` 도구에는 `text_size`, `location`, `network`를 전달해요.
+MCP에서 `screenshot` 도구에는 `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network`, `variants`를 같은 설정으로 전달해요. `variants`는 `appearance`, `locale`과 해당 키를 담은 객체 목록이에요. `test`와 `run` 도구에는 `text_size`, `location`, `network`를 전달해요. 세 도구 모두 `orientation` 과 `timezone` 을 받아요. `box web` 도 Safari 에 같은 설정을 써요: [Safari에서 웹 보기](/ko/ios/web#environment).
 
 ## 비용
 
