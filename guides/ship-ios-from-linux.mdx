@@ -1,6 +1,6 @@
 ---
 title: "Ship an iOS app from Linux"
-description: "Build and test an iOS app from Linux on a real Mac, then sign and upload it through your own release process. XenoCI Box does not provide a TestFlight upload command."
+description: "Build and test an iOS app from Linux on a real Mac, then ship it to TestFlight with box ship."
 icon: "book-open"
 ---
 
@@ -52,7 +52,7 @@ If you use a custom archive script, `box exec` can run that command on the Mac a
 box exec 'xcodegen generate && bash scripts/archive.sh && cp build/BoxDemo.ipa "$BOX_OUT"/'
 ```
 
-Use your own script and project paths. Box has no TestFlight upload command and does not keep signing files. Run your established signing and upload process with credentials managed in your own environment.
+Use your own script and project paths. To archive a Release build, sign it and upload it to App Store Connect for TestFlight with your App Store Connect API key, run `box ship`. You can set the TestFlight group with `--group NAME` and the "What to Test" text with `--notes TEXT`. Use `--dry-run` to check the key and list what would be sent without uploading or billing.
 
 ## Troubleshooting
 

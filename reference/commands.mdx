@@ -18,7 +18,8 @@ Every command of the XenoCI Box CLI, `box`, and its options, as `box --help` and
 | `--path PATH` | The project folder (default: the current folder) |
 | `--project NAME` | The project name on box (default: the folder name). Jobs of the same project share a workspace and build cache |
 | `--platform ios` | Which platform to run on (default: `.box.toml`, else iOS) |
-| `--xcode VERSION` | Picking a version is not available yet, see [Not available yet](/reference/not-available-yet) |
+| `--xcode VERSION` | Xcode version (default: `.box.toml` xcode, else the Mac's default; `box xcodes` lists available versions) |
+| `--runtime IOS_VERSION` | iOS simulator runtime, for example `26.5` (default: `.box.toml` runtime, else the newest runtime this Xcode runs) |
 | `--timeout MINUTES` | End the job after this many minutes, from 1 to 360 |
 | `--detach` | Put the job in and print its id without following the log; `box logs` follows it later |
 | `--json` | One JSON event per line instead of text, ending with a `result` that has `billed_seconds` |
@@ -116,6 +117,14 @@ Run box as a local MCP server over stdio. `box setup` registers it; you rarely r
 |---|---|
 | `--path PATH` | The project folder the tools act on (default: the current folder) |
 
+### `box new KIND NAME`
+
+Start an iOS (SwiftUI + XcodeGen), Android (Kotlin) or Expo app in a new folder, then open it on a simulator and print its link. The remote machine makes the project files that only it can create.
+
+### `box xcodes`
+
+List the Xcode versions available on the Macs. Choose one with `--xcode VERSION` or `xcode = "VERSION"` in `.box.toml`.
+
 ## Jobs
 
 ### `box build`
@@ -151,6 +160,54 @@ Launch the app and save a picture (default `.box/out/<job>/`). Takes the options
 ### `box run`
 
 Build the app and keep it open on a simulator for `box ui`, until the next build, test, run or stop. Two folders run at once; a third waits. Takes the options above and the app options
+
+### `box start`
+
+Open or reuse a Mac session for this folder. `box exec` runs inside the session until `box stop` or a limit.
+
+### `box sync`
+
+Send this folder's changed files to its open Mac session. Secrets, `.gitignore` and `.boxignore` are never sent. `--watch` syncs after each change, `--delete` removes files previously sent by `box sync` that are now gone here, and `--force` overwrites files changed on the Mac.
+
+### `box ssh [SESSION] [-- COMMAND...]`
+
+Open a shell on a session's Mac or run a command there using your system's `ssh`.
+
+### `box share [JOB]`
+
+Create a link to the open app session's live screen for someone without a box sign-in. They can watch and tap in a browser. `--view-only` refuses taps and typing.
+
+### `box desktop [SESSION]`
+
+Open or print a signed link to a session Mac's desktop in a browser. The link works until `--minutes` pass or the session ends; `--view-only` refuses clicks and typing.
+
+### `box share-build`
+
+Give testers a link to install an `.ipa` or `.apk` without a box account. Use its list, send and revoke commands to manage links.
+
+### `box ota`
+
+Publish over-the-air JavaScript updates for Expo and Capacitor apps to a channel, or roll back an update without store review.
+
+### `box eas build`
+
+Run an `eas.json` build profile on a box Mac for iOS or Linux for Android, without an Expo sign-in. Signed profiles read `credentials.json` when `eas.json` uses `credentialsSource: local`; the `.app`, `.ipa`, `.apk` or `.aab` returns to `.box/out/<job>/`.
+
+### `box sign`
+
+Sign the project in the specified folder (default current folder), using the Apple team ID given by `--team` when the project does not set one.
+
+### `box ship`
+
+Archive a Release build, sign it and upload it to App Store Connect for TestFlight with your App Store Connect API key. `--group NAME` selects a TestFlight group, `--notes TEXT` sets “What to Test”, and `--dry-run` checks the key and lists what would be sent without uploading or billing.
+
+### `box testflight`
+
+Upload an `.ipa` to TestFlight or follow an upload already sent. `--notes TEXT` sets “What to Test”; `--encryption yes|no` supplies the answer to Apple's export compliance question.
+
+### `box publish`
+
+Update the App Store listing metadata for a build. `--confirm` submits it for App Review after the listing is approved and blockers are gone.
 
 ### `box debug --break FILE:LINE`
 
