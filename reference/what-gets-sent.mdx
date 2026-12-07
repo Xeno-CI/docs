@@ -71,7 +71,7 @@ box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, .env never 
 ## How long it is kept
 
 - The workspace on the Mac is kept between jobs of the same project, so the next build is incremental
-- A workspace is kept for up to 7 days without use. When storage runs low, the least recently used workspaces are deleted first, so one can go at any time; a project you build often keeps its workspace. `box purge --yes` empties it now
+- An organization storage pool holds up to 25 GB across its members' build caches, drives, uploaded source and job results. Items unused for 7 days are removed; when the pool is over 25 GB, the least recently used items go first. Builds are never blocked by storage. `box storage` shows the pool; `box purge --yes` empties this project's workspace now
 - Results come back to `.box/out/<job>/` on your machine
 
 <span id="reports" />
