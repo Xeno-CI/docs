@@ -375,6 +375,44 @@ Report a job that failed on our side (the Mac, a time limit, a lost connection) 
 
 Your job reports and their results: refunded, or declined with the reason
 
+## Organization App Store Connect key
+
+See [One App Store Connect key for your GitHub organization](/ios/org-apple-key). Each command takes `--org NAME`; the default is the organization of the repository's `origin`.
+
+### `box apple key set`
+
+Owner only: add or replace the organization's key, checked with App Store Connect first
+
+| option | what it does |
+|---|---|
+| `--key-id ID` | The 10-character key id (default `BOX_ASC_KEY_ID`) |
+| `--issuer-id UUID` | The issuer id (default `BOX_ASC_ISSUER_ID`) |
+| `--p8 FILE` | The `AuthKey_<key id>.p8` file (default `BOX_ASC_KEY_PATH`) |
+
+### `box apple key show`
+
+The key id masked, who set it and when. `box apple key rm` removes it (owner only)
+
+### `box apple builds`
+
+Recent builds, their processing state and who shipped each. `--app BUNDLE_ID` narrows to one app
+
+### `box apple submit --app BUNDLE_ID --version V`
+
+Submit that App Store version for review. Asks first; `--yes` skips the question
+
+### `box apple audit`
+
+Owner only: who added, replaced or removed the key, shipped, changed testers and submitted. `--limit N` (default 100, at most 500)
+
+### `box testflight add EMAIL --group G --app BUNDLE_ID`
+
+Add a tester to a TestFlight group, creating the group when needed. `--first-name`, `--last-name` are optional. `box testflight rm EMAIL --group G --app BUNDLE_ID` removes them from the group
+
+### `box testflight ls --app BUNDLE_ID`
+
+The app's testers; `--group G` lists one group. `box testflight groups --app BUNDLE_ID` lists the groups and their public links
+
 ## Settings and feedback
 
 ### `box ai [on|off|status]`

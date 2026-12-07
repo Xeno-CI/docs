@@ -375,6 +375,44 @@ Mac, 시간 제한, 연결 끊김 등 XenoCI 측 문제로 실패했거나 요�
 
 잡 관련 신고와 처리 결과를 보여줘요. 환불됐거나 사유와 함께 거절된 내역이 표시돼요
 
+## 조직 App Store Connect 키
+
+[GitHub 조직에 App Store Connect 키 하나](/ko/ios/org-apple-key)를 봐요. 명령마다 `--org NAME` 을 받아요. 기본은 저장소 `origin` 의 조직이에요.
+
+### `box apple key set`
+
+소유자만: 조직 키를 넣거나 바꿔요. 먼저 App Store Connect 에 확인해요
+
+| option | 기능 |
+|---|---|
+| `--key-id ID` | 10자리 키 id (기본 `BOX_ASC_KEY_ID`) |
+| `--issuer-id UUID` | issuer id (기본 `BOX_ASC_ISSUER_ID`) |
+| `--p8 FILE` | `AuthKey_<key id>.p8` 파일 (기본 `BOX_ASC_KEY_PATH`) |
+
+### `box apple key show`
+
+가린 키 id, 넣은 사람과 시각을 보여 줘요. `box apple key rm` 은 키를 지워요(소유자만)
+
+### `box apple builds`
+
+최근 빌드, 처리 상태, 올린 사람을 보여 줘요. `--app BUNDLE_ID` 로 앱 하나만 봐요
+
+### `box apple submit --app BUNDLE_ID --version V`
+
+그 App Store 버전을 심사에 제출해요. 먼저 물어보고, `--yes` 면 묻지 않아요
+
+### `box apple audit`
+
+소유자만: 키 넣기, 바꾸기, 지우기, 올리기, 테스터 변경, 제출을 누가 했는지 보여 줘요. `--limit N` (기본 100, 최대 500)
+
+### `box testflight add EMAIL --group G --app BUNDLE_ID`
+
+TestFlight 그룹에 테스터를 넣어요. 그룹이 없으면 만들어요. `--first-name`, `--last-name` 은 선택이에요. `box testflight rm EMAIL --group G --app BUNDLE_ID` 는 그룹에서 빼요
+
+### `box testflight ls --app BUNDLE_ID`
+
+앱 테스터 목록이에요. `--group G` 면 그 그룹만 봐요. `box testflight groups --app BUNDLE_ID` 는 그룹과 공개 링크를 보여 줘요
+
 ## 설정 및 의견
 
 ### `box ai [on|off|status]`
