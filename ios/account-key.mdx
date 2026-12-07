@@ -1,6 +1,6 @@
 ---
 title: "Your account key on a new computer"
-description: "Get your box account key onto a second computer with a passkey, an approval or the 12-word phrase, what runs without it, and how to start over with a new key when every computer and the phrase are lost."
+description: "Get your box account key onto a second computer with a passkey, an approval or the 12-word phrase, what runs without it."
 icon: "key"
 ---
 
@@ -39,18 +39,3 @@ A page opens on that computer. Continue only if it shows the same 6-digit code a
 From then on, `box login` on a new computer opens the passkey page in a browser on that same computer. The key reaches the box command on that computer directly (through `127.0.0.1`); the box servers never receive it. Never use a passkey link someone sent you: box only uses the link your own terminal printed.
 
 To turn the passkey way off, run `box login --passkey-off`. It removes every passkey of your account from box; new computers then need an approval or the phrase.
-
-## Lost every computer and the phrase
-
-If no computer holds the key and the 12 words are gone, nobody can open the secrets sealed with it, box included. You can start over with a new key:
-
-```bash
-box login
-box login --reset-key
-```
-
-`box login --reset-key` asks you to type `start over <your GitHub login>`, then opens GitHub in your browser to confirm it is you again. Only that same GitHub account, confirmed within 5 minutes, and only the terminal that asked can finish it; an API key cannot. box then makes a new key and a new 12-word phrase on this computer.
-
-Your old secrets are kept, still sealed with the old key, and nothing can open them without it. Set them again with `box secrets set`, and run `box apple connect` again before the next `box ship`. Your other computers lose the key; approve them from this one with `box login --approve`. Jobs, files and billing stay. box mails the account's address when this happens.
-
-Write the new phrase down, and save a passkey with `box login --passkey` so the next new computer does not need it.
