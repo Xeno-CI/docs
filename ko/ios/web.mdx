@@ -48,6 +48,36 @@ Mac Safari 화면과 iPhone 시뮬레이터 Safari 화면을 이 페이지에 �
 - `--width`는 Mac 창 너비를 설정해요(기본값 1280). `--dark`는 iPhone 화면 모드를, `--device`는 시뮬레이터를 지정해요.
 - `--wait-for "#app"`은 사진을 찍기 전에 CSS 선택자가 나타날 때까지 기다려요.
 
+## 앱 없이 Safari 조작하기
+
+이 폴더의 Mac 세션에 있는 iPhone 시뮬레이터 Safari에서 URL을 열어요. 명령어가 세션을 조작할 수 있는 링크를 출력해요. 앱은 필요하지 않아요.
+
+```bash
+box web --interactive https://example.com
+```
+
+`box ui`로 페이지를 살펴보고 조작해요. `describe`는 화면의 요소를 나열하고, `tap`은 요소를 누르고, `type`은 포커스된 입력란이나 번호가 지정된 화면의 입력란에 글자를 입력해요.
+
+```bash
+box ui describe
+box ui tap 3
+box ui type "Search text"
+```
+
+Safari가 다운로드한 파일을 Mac 세션에서 내 컴퓨터로 가져오려면 `box pull --from sim-downloads`를 사용해요. 다른 사람이 화면만 보고 조작하지 못하게 하려면 `box share --view-only`로 보기 전용 링크를 만들어요. 다 사용한 뒤에는 `box stop`으로 세션을 끝내요.
+
+```bash
+box pull --from sim-downloads
+box share --view-only
+box stop
+```
+
+내 컴퓨터에서 실행 중인 개발 서버는 `box tunnel`로 세션의 Mac에서 접속할 수 있어요. `--open /`을 추가하면 시뮬레이터 Safari에서 열어요.
+
+```bash
+box tunnel 3000 --open /
+```
+
 <span id="tunnel" />
 
 ## 내 개발 서버를 시뮬레이터에서 실시간으로 보기
