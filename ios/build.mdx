@@ -49,7 +49,7 @@ box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
   Job `bj_IT3ANGI6EQ0D6NpQ` on the production Mac: 60 s billed, $0.05
 </Note>
 
-The whole log is in `.box/out/<job>/build.log`. When the build fails, each compile error comes as `file:line:col` with your local path and the lines around it, and box exits with 1. Add `--scheme`, `--configuration` or `--workspace` when the project has more than one
+After a simulator build box opens the app and sends back its first screen with a number on everything you can tap, ready for `box ui tap N` ([Tap by number](/ios/ui#numbers)); `box build --no-show` skips that. The whole log is in `.box/out/<job>/build.log`. When the build fails, each compile error comes as `file:line:col` with your local path and the lines around it, and box exits with 1. Add `--scheme`, `--configuration` or `--workspace` when the project has more than one
 
 A `.box/setup` script at the project root runs on the build machine before `box build`, `box test` and `box run`, once until its contents change. If it fails, the build does not start. Put framework downloads and `.xcconfig` copies there; it is not a place for secrets, and `.env` is never uploaded. `box build --dry-run` lists what would be sent and says whether it would run
 

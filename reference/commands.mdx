@@ -120,10 +120,11 @@ Run box as a local MCP server over stdio. `box setup` registers it; you rarely r
 
 ### `box build`
 
-Build for the simulator. Takes the options above and
+Build for the simulator, then open the app and return its first screen with a number on every element you can tap (see [Tap by number](/ios/ui#numbers)). Takes the options above and
 
 | option | what it does |
 |---|---|
+| `--no-show` | Build only: do not open the app afterwards |
 | `--device-build` | An unsigned Release build for a device, saved as `device-build.zip` |
 
 ### `box test`
@@ -205,11 +206,11 @@ The one element whose label, value or ref contains TEXT
 
 ### `box ui tap`
 
-Tap an element by `--id ID` or `--label LABEL`, or a point `X Y`
+Tap element `N` of the last numbered screen (`box ui tap 3`), an element by `--id ID` or `--label LABEL`, or a point `X Y`
 
 ### `box ui type TEXT`
 
-Type into the focused field
+Type into the focused field, or with `--into N` into field `N` of the last numbered screen (a web page's field too)
 
 ### `box ui swipe X1 Y1 X2 Y2`
 
