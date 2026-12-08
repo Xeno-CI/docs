@@ -38,7 +38,7 @@ box ci connect OWNER/NAME --ref refs/heads/main --ref 'refs/tags/v*' --workflow 
 box ci connect OWNER/NAME --monthly-usd 40
 ```
 
-`box ci repos`는 연결된 저장소와 각 저장소의 30일 한도, 마지막 사용 시점을 보여줘요. `box ci disconnect OWNER/NAME`은 연결을 해제해요. 조직 관리자가 실행해요.
+`box ci repos`는 내 조직에 연결된 저장소와 비용을 내는 조직, 30일 한도, 마지막 사용 시점을 보여줘요. `box ci disconnect OWNER/NAME`은 연결을 해제해요. 조직 관리자가 실행해요.
 
 ## 단계 추가하기
 
@@ -69,6 +69,7 @@ concurrency:
 
 jobs:
   ios:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,12 +86,12 @@ jobs:
 - 저장소의 이전 실행 이후 변경된 파일만 업로드해요. SwiftPM, CocoaPods, DerivedData, node_modules 의존성 캐시는 저장소별로 Mac에 유지돼요.
 - Mac 잡이 끝날 때까지 기다린 다음 결과와 함께 단계를 끝내요. 따라서 pull request 검사에 iOS 결과가 표시돼요. `wait: false`를 사용하면 잡만 제출하고 일부러 실패 처리해요. 제출됐다는 사실을 통과로 오해하지 않게 해요.
 - 잡 요약에 Mac 사용 시간과 비용을 표시해요. 새 푸시가 들어오면 `concurrency` 설정으로 이전 실행을 취소해요.
-- 빌드가 실패하면 첫 오류 줄을 실행에 주석으로 남기고 로그와 출력 파일을 워크플로 아티팩트로 업로드해요.
+- 빌드가 실패하면 첫 오류 줄을 실행에 주석으로 남겨요. 로그와 출력 파일은 GitHub 아티팩트가 아니라 box 잡에 남아요. 잡 요약에 잡 이름이 나오고 `box results <job>`으로 받을 수 있어요.
 - box 측 문제로 실패한 잡은 한 번 더 실행해요. box 측 문제로 실패한 잡에는 요금이 청구되지 않아요.
 
 ## Pull request와 TestFlight
 
-pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. box는 서명, TestFlight, 비밀 정보 사용을 허용하지 않아요. 포크에서 온 pull request에는 OIDC 토큰이 제공되지 않으므로 계정에서 빌드할 수 없고, `pull_request_target` 실행도 거부돼요.
+pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. box는 서명, TestFlight, 비밀 정보 사용을 허용하지 않아요. 포크에서 온 pull request에는 OIDC 토큰이 제공되지 않으므로 조직 잔액으로 빌드할 수 없어요. `box ci init`이 `ios` 잡에 넣는 `if:` 줄이 이런 실행을 실패 대신 건너뛰게 해요. `pull_request_target` 실행은 거부돼요.
 
 태그에서 TestFlight로 배포하려면 태그에서만 실행되고 GitHub 환경을 통해 승인을 기다리는 `command: ship` 잡을 추가하세요.
 

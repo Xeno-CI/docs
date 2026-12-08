@@ -38,7 +38,7 @@ To cap what one repository's runs may spend, add `--monthly-usd`. When the repos
 box ci connect OWNER/NAME --monthly-usd 40
 ```
 
-`box ci repos` lists the connected repositories with their 30-day cap and last use. `box ci disconnect OWNER/NAME` stops them; an admin of the organization runs it.
+`box ci repos` lists the connected repositories of your organizations with the organization that pays, their 30-day cap and last use. `box ci disconnect OWNER/NAME` stops them; an admin of the organization runs it.
 
 ## Add the step
 
@@ -69,6 +69,7 @@ concurrency:
 
 jobs:
   ios:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,12 +86,12 @@ jobs:
 - Uploads only the files that changed since the repository's last run. Dependency caches (SwiftPM, CocoaPods, DerivedData, node_modules) stay on the Mac for the repository.
 - Waits for the Mac job and ends the step with its result, so the pull request check shows the iOS result. With `wait: false` the step only submits the job and fails on purpose, so a submission is never read as a pass.
 - Shows the job's Mac seconds and cost in the job summary. A new push cancels the previous run through `concurrency`.
-- On a failed build, puts the first error line on the run as an annotation and uploads the logs and outputs as a workflow artifact.
+- On a failed build, puts the first error line on the run as an annotation. Logs and outputs stay with the box job, not in GitHub's artifact storage: the job summary names the job, and `box results <job>` fetches them.
 - Runs a job once more when it fails on box's side. A job that fails on box's side is not charged.
 
 ## Pull requests and TestFlight
 
-A pull request run builds and tests on a simulator only. box refuses signing, TestFlight and secrets for it. Pull requests from forks get no OIDC token, so they cannot build on your account, and `pull_request_target` runs are refused.
+A pull request run builds and tests on a simulator only. box refuses signing, TestFlight and secrets for it. Pull requests from forks get no OIDC token, so they cannot build on your organization's balance; the `if:` line `box ci init` writes on the `ios` job skips them instead of failing their check. `pull_request_target` runs are refused.
 
 To ship to TestFlight from a tag, add a job with `command: ship` that runs only for tags and waits for approval through a GitHub environment:
 
