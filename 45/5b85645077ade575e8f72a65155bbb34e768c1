@@ -1,0 +1,19 @@
+ko/reference/what-gets-sent.mdx
+  s_bd29ed2c86f6d2::t_57b7636dd4b3c7 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "455b85645077ade575e8f72a65155bbb34e768c1",
+  "prompts": {},
+  "sessions": {
+    "s_bd29ed2c86f6d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5200ae0-aa09-46b5-838f-62c2fd1f1129",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
