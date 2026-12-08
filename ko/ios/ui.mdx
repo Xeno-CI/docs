@@ -71,7 +71,5 @@ box ui tap --id saveButton
 - `box ui type "text"`는 포커스된 입력란에 입력해요. `--into N`은 N번 입력란에 입력해요.
 - `box ui swipe X1 Y1 X2 Y2`, `box ui button home`(또는 lock, side, siri)
 - `box ui screen out.png`는 화면 이미지를 저장해요.
-- `box ui openurl URL` 은 `http`, `https`, 앱 스킴 주소를 시뮬레이터에서 열어요. iOS 는 `data:` 주소를 이렇게 열지 않아요(`LSApplicationWorkspaceErrorDomain` 115). 페이지를 서버에 올리고 그 주소를 여세요
-- 시뮬레이터의 네트워크는 box 프록시를 지나요. 공개 주소는 열려 있고 trycloudflare.com 같은 터널도 열려요. 이름이 풀리지 않는 주소, 사설망과 로컬 주소, IP 확인 서비스, 채굴 풀, box 자체 호스트는 막고, 그러면 사파리에 `egress destination blocked` 가 떠요. 만료된 무료 터널 주소는 이름이 풀리지 않아 같은 이유로 막혀요. 터널을 새로 열고 새 주소를 여세요
 
 명령을 실행하는 동안 앱을 열어 두려면 [`box run`](/ko/ios/run)부터 시작하세요.
