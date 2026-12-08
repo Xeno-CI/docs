@@ -71,5 +71,7 @@ While `box run` keeps the app open, `box ui` jobs use that session: 78 of the 79
 - `box ui type "text"` types into the focused field, `--into N` into field N
 - `box ui swipe X1 Y1 X2 Y2`, `box ui button home` (or lock, side, siri)
 - `box ui screen out.png` saves a picture of the screen
+- `box ui openurl URL` opens an `http`, `https` or app-scheme address on the simulator. iOS does not open `data:` addresses this way (it answers `LSApplicationWorkspaceErrorDomain` 115), so put the page on a server and open its address
+- The simulator's network goes out through box's proxy. Public addresses are open, including tunnels such as trycloudflare.com. It refuses addresses that do not resolve, private and local network addresses, IP lookup services, mining pools and box's own hosts, and Safari then shows `egress destination blocked`. A free tunnel address that has expired no longer resolves, so it is refused the same way: start a new tunnel and open the new address
 
 Start with [`box run`](/ios/run) to keep the app open between commands
