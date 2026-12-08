@@ -77,6 +77,7 @@
                   "ios/devices",
                   "ios/pre-push",
                   "ios/github-actions",
+                  "ios/org-apple-key",
                   "ios/why",
                   "ios/exec",
                   "ios/metrics"
@@ -254,6 +255,7 @@
                   "ko/ios/devices",
                   "ko/ios/pre-push",
                   "ko/ios/github-actions",
+                  "ko/ios/org-apple-key",
                   "ko/ios/why",
                   "ko/ios/exec",
                   "ko/ios/metrics"

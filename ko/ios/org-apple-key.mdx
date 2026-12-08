@@ -1,0 +1,100 @@
+---
+title: "GitHub 조직에 App Store Connect 키 하나"
+description: "조직 소유자가 App Store Connect API 키를 한 번 넣으면, 활성 멤버 모두가 자기 컴퓨터에 키 없이 TestFlight 에 올리고 테스터를 관리하고 심사를 제출해요"
+icon: "users"
+sidebarTitle: "조직 Apple 키"
+---
+
+<span id="when" />
+
+<Note>
+  **이럴 때 써요.**
+
+  - 여러 사람이 같은 앱을 올리는데 `.p8` 키를 한 명씩 나눠 주고 싶지 않을 때
+  - 테스터, 빌드 상태, 앱 심사를 키를 가진 사람만이 아니라 조직 모두가 다뤄야 할 때
+</Note>
+
+조직은 GitHub 조직이에요. 누가 멤버이고 누가 소유자인지는 요청마다 GitHub 에서 읽어요. box 는 따로 멤버 목록을 두지 않아요. GitHub 에서 조직에서 빠진 사람은 다음 요청부터 거절돼요.
+
+| GitHub 역할 | 할 수 있는 일 |
+|---|---|
+| 소유자(Owner) | 키 넣기, 바꾸기, 지우기, 감사 기록 보기, 멤버가 하는 일 전부 |
+| 멤버(Member) | 올리기, TestFlight 테스터 넣고 빼기, 그룹과 빌드 보기, 심사 제출 |
+
+## 키 넣기 (소유자)
+
+App Store Connect 에서 **Admin** 역할 API 키를 만들어요(Users and Access, Integrations, Team Keys). 그다음 조직 저장소에서 실행해요.
+
+```bash
+box apple key set
+```
+
+일회용 쪽(30분, 한 번만)이 열려요. 거기서 키 id 와 issuer id 를 넣고 `.p8` 파일을 골라요. 키는 브라우저에서 box 로 바로 가고, 터미널, 셸 기록, 에이전트 대화를 지나지 않아요. 조직은 청구처럼 저장소 `origin` 에서 골라요. 다른 조직은 `--org NAME` 으로 정해요. box 는 저장하기 전에 App Store Connect 에 키를 확인하고, 거절된 키는 저장하지 않아요.
+
+자동화에서는 `box apple key set --key-id ID --issuer-id UUID --p8 FILE` 로 키를 바로 보내요. `box apple key show` 는 가린 키 id, 넣은 사람과 시각을 보여 주고, `box apple key rm` 은 키를 지워요. 다음 잡부터 그 키를 못 써요.
+
+`box apple key set` 을 다시 실행하면 키가 바뀌어요. 그 뒤에 시작한 잡은 새 키를 써요.
+
+## 멤버가 할 수 있는 일 (소유자)
+
+기본으로 모든 멤버가 올리기와 심사 제출을 할 수 있어요. 소유자는 둘 중 하나를 소유자만 하게 바꿀 수 있어요.
+
+```bash
+box apple settings --members-ship off
+box apple settings --members-submit off
+```
+
+에이전트는 그 사람의 box 로그인으로 일하니, 이 설정이 멤버의 에이전트가 할 수 있는 일도 정해요. 옵션 없이 `box apple settings` 를 실행하면 지금 설정을 보여 줘요. 테스터 관리는 어느 쪽이든 모든 멤버가 해요.
+
+## 올리기 (멤버 누구나)
+
+멤버 컴퓨터에는 키가 없어도 돼요.
+
+```bash
+box ship
+```
+
+컴퓨터에 `BOX_ASC_KEY_ID` 와 키 파일이 있으면 `box ship` 은 예전처럼 그 키를 써요. 없으면 조직 키를 써요. 조직에 아직 키가 없으면 소유자에게 보낼 명령 한 줄을 알려 줘요.
+
+`--build-number` 를 안 주면 box 가 빌드 번호를 정하고, 두 멤버가 동시에 올려도 번호가 겹치지 않아요. 조직에서 이미 올린 번호를 주면 그 번호를 쓴 잡과 함께 거절해요.
+
+## 테스터, 빌드, 앱 심사
+
+```bash
+box testflight add tester@example.com --group QA --app com.example.app
+box testflight ls --app com.example.app --group QA
+box testflight rm tester@example.com --group QA --app com.example.app
+box testflight groups --app com.example.app
+box apple builds --app com.example.app
+box apple submit --app com.example.app --version 1.2
+```
+
+`box testflight add` 는 그룹이 없으면 만들어요. 외부 그룹 테스터는 TestFlight 초대를 메일로 받으니, 앱을 빌드하지 않는 사람(디자인, QA, 고객)도 설치할 수 있어요. `box testflight groups` 는 그룹 공개 링크가 있으면 같이 보여 줘요. `box apple builds` 는 최근 빌드의 처리 상태와 조직에서 누가 올렸는지 보여 줘요. `box apple submit` 은 확인을 물어요. 스크립트에서는 `--yes` 를 줘요.
+
+같은 일을 MCP 도구로도 해요: `org_apple_status`, `org_build_status`, `org_testflight_testers`, `org_testflight_add_tester`.
+
+## 감사 기록 (소유자)
+
+```bash
+box apple audit --limit 50
+```
+
+줄마다 시각, GitHub 로그인, 한 일이 있어요: 키 넣기, 바꾸기, 지우기, 올리기, 올리기 거절, 테스터 넣기와 빼기, 심사 제출, 거절된 소유자 작업.
+
+## 키를 지키는 방법
+
+- 조직마다 키를 자기 데이터 키로 암호화하고, 그 데이터 키는 AWS KMS 키로 다시 암호화해요. 한 조직 키를 다른 조직 키로 열 수 없어요.
+- 키는 잡을 보낼 때, 업로드 단계에서만 열어요. 프로젝트를 빌드하는 단계에는 키가 없어요. 업로드 단계는 새 Mac 에서 빌드된 아카이브와 키(잡 환경)만 받고, 로그에서 가리고, 잡이 끝나면 지워요.
+- 키는 잡 인자, 잡 기록, 로그, 응답에 남지 않아요. 응답에는 가린 키 id 만 보여요.
+- GitHub Actions 의 풀 리퀘스트 실행은 키를 받지 않아요.
+
+## 오류
+
+| 코드 | 할 일 |
+|---|---|
+| `org_no_asc_key` | 소유자에게 `box apple key set --org NAME` 실행을 부탁해요 |
+| `org_owner_required` | GitHub 조직 소유자만 할 수 있어요 |
+| `org_owner_only` | 소유자가 올리기나 제출을 소유자만 하게 해 두었어요. 소유자에게 부탁하거나, 소유자가 `box apple settings` 로 켜요 |
+| `not_org_member` | GitHub 에서 조직에 들어가거나, 속한 조직 저장소에서 실행해요 |
+| `build_number_taken` | 다른 `--build-number` 로 올리거나 빼고 올려요 |
+| `teams_removed` | `box team` 명령은 이 쪽의 명령으로 바뀌었어요 |
