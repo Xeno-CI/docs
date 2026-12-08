@@ -56,7 +56,15 @@ box: bj_STF4GX2ZsG8dmBWM succeeded, 60s billed, $0.05
 
 ## 알아둘 점
 
+<Note>
+  **box CLI 0.1.55 이후 변경:** 이제 잡은 계정의 모든 비밀 값을 자동으로 받지 않아요. `--secret NAME`으로 필요한 비밀 값을 지정하거나 `.box.toml`에 `secrets = ["API_TOKEN", "SIGNING_KEY"]`을 설정하세요. 프로젝트의 모든 잡에 이전 동작을 적용하려면 `secrets = "all"`로 설정하세요.
+</Note>
+
 - 명령은 Mac에 있는 프로젝트 복사본에서 실행돼요. 다른 위치에 쓴 파일은 돌아오지 않으니 `$BOX_OUT`에 쓰세요. 프로젝트 안의 `box-out/` 폴더도 돌아와요.
 - 명령의 전체 출력은 `exec.log`에 저장돼요.
 - 명령의 종료 코드가 잡 결과를 결정해요. 0이 아니면 잡이 실패하고 box는 종료 코드 1을 반환해요.
-- 명령은 프로젝트 폴더와 `box secrets set`으로 저장한 비밀 값을 환경 변수로 볼 수 있어요. `.env`는 업로드되지 않아요.
+- 잡은 지정한 비밀 값만 받아요. `--secret NAME`을 한 번 이상 지정하거나 `.box.toml`에 `secrets = ["API_TOKEN", "SIGNING_KEY"]`을 설정하세요. 프로젝트에 `secrets = "all"`을 설정하면 해당 프로젝트의 모든 잡이 계정의 모든 비밀 값을 받아요.
+- 비밀 값을 지정하지 않은 잡은 계정 키가 없어도 로그인된 모든 컴퓨터에서 실행돼요. 계정에 비밀 값이 있으면 box가 아무 값도 전달하지 않았다는 안내와 지정 방법을 출력해요. 계정에 없는 비밀 값을 지정하거나 이 컴퓨터에서 계정 키를 사용할 수 없으면 업로드 전에 잡이 중지돼요. 업로드나 요금 청구는 없어요. 키를 가져오려면 키가 있는 컴퓨터에서 `box login --approve`를 실행하거나 12단어 문구로 `box login --recover`를 실행하세요.
+- 계정에 `APPLE_DISTRIBUTION_P12`와 `APPLE_DISTRIBUTION_P12_PASSWORD`가 있으면 `box ship`이 자동으로 추가해요. 직접 지정하지 않아도 돼요.
+- 공개 주소에 `box web <URL>`을 실행하면 비밀 값을 전달하지 않아요. `BOX_TOKEN`을 사용하는 GitHub Actions OIDC 세션도 계정 비밀 값을 읽지 않아요.
+- 파일 비밀 값은 경로가 `$NAME`인 비공개 파일로 유지돼요. 로그에서 비밀 값은 가려져요. `.env`는 업로드되지 않아요.

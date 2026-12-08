@@ -87,6 +87,7 @@ jobs:
 - Shows the job's Mac seconds and cost in the job summary. A new push cancels the previous run through `concurrency`.
 - On a failed build, puts the first error line on the run as an annotation and uploads the logs and outputs as a workflow artifact.
 - Runs a job once more when it fails on box's side. A job that fails on box's side is not charged.
+- GitHub Actions sessions authenticated with `BOX_TOKEN` from OIDC don't read account secrets.
 
 ## Pull requests and TestFlight
 
