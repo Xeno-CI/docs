@@ -1,0 +1,120 @@
+---
+title: "Team activity"
+description: "What your teammates and their agents did, waiting for you when you open your agent"
+icon: "users"
+sidebarTitle: "Team activity"
+---
+
+<span id="what" />
+
+A box team is a GitHub organization. Everyone who is an active member of the organization sees the same team activity, and nobody else does. When someone leaves the organization on GitHub, they lose it within five minutes.
+
+Nobody has to write status notes. When a coding agent session that used box ends, box saves a short record of it for the team. The next time a teammate opens their agent, it already knows what happened.
+
+<Steps>
+<Step title="Turn it on">
+<span id="setup" />
+
+```bash
+box setup
+```
+
+`box setup` adds two hooks to Claude Code (`~/.claude/settings.json`) and Codex (`~/.codex/hooks.json`): one when a session starts, one when it stops. Codex asks you to trust new hooks once; open `/hooks` in Codex and trust the two box hooks.
+
+Turn the records off or on at any time:
+
+```bash
+box team auto off
+box team auto on
+box team auto status
+```
+
+`BOX_TEAM_AUTO=0` in the environment also turns them off for one machine.
+
+</Step>
+<Step title="Open your agent">
+<span id="welcome" />
+
+When a session starts in a repository that belongs to an organization, the agent receives a short welcome:
+
+```text
+Welcome back after 3 days. Since 12-05 09:12Z:
+Today for you:
+- handoff from ada (app feature/payments): payments half done -> box team take ho_8Kq2
+- your next step (app feature/checkout): add the receipt view
+- your build still failing (app feature/checkout, 12-05 17:40Z): Compile error in Checkout.swift
+Team:
+- lin shipped app from main (12-07 16:02Z)
+- ada app feature/login: Moved login to async (4 files, 2 commits, test ok)
+```
+
+Ask your agent "what did my teammates do today?" at any time, or run it yourself:
+
+```bash
+box team today
+box team today --detail
+```
+
+</Step>
+<Step title="Pick up where a teammate stopped">
+<span id="take" />
+
+```bash
+box team take ada
+box team take ada --yes
+```
+
+`take` works on handoffs and on automatic records. Without `--yes` it shows what it would do and writes nothing. With `--yes` it writes the handoff's files (for a handoff with files), saves the note in `.box/handoff/<id>/note.md`, suggests the `git switch` that puts you on the same branch, and marks the item as picked up so it leaves everyone's to-do list.
+
+Leave a handoff for someone on purpose:
+
+```bash
+box team handoff "payments half done" --next "wire the receipt view" --to lin
+```
+
+</Step>
+</Steps>
+
+<span id="order" />
+
+## What comes first
+
+The welcome is about 2 KB, so your agent spends few tokens reading it. When there is more, the most important items stay and the rest is counted at the end (`+12 more`). The order is:
+
+1. Handoffs addressed to you
+2. Your own next steps that are still open
+3. Failed box jobs on your branches that nothing has fixed since
+4. Teammates' open failures and handoffs
+5. Releases (`box ship` and TestFlight uploads)
+6. Agent sessions, then the remaining box jobs, grouped per person, branch and day
+
+Items close by themselves. A failed job counts as fixed once a later box job on the same project and branch succeeds. A next step counts as done once a later box job on the same branch succeeds, or a newer record on that branch exists. A handoff closes when someone runs `box team take --yes` on it.
+
+On top of the list there can be a summary of a few lines that box writes once a day. If it is not ready, you get the list alone.
+
+<span id="privacy" />
+
+## What is saved, and what is not
+
+A record holds: who, the repository, project and branch, the commit, the number of new commits, the **names** of the changed files, the box jobs of the session and their results, one goal line (the first line you asked the agent, at most 120 characters) and one next-step line.
+
+A record never holds file contents, diffs, code lines, the conversation, command output or logs.
+
+- File names that look like secrets (`.env`, anything with `secret` or `credential`, `.pem`, `.p12`, `.p8`, `.key`, keystores, provisioning profiles) are dropped before sending.
+- Tokens, keys, email addresses and URL query strings in the goal and next-step lines are replaced with `[masked]`, on your machine and again on the server.
+- A session that changed no file, made no commit and ran no box job is not saved.
+- Work that is not pushed anywhere and ran no box job is saved as **only me**: it appears in your own welcome, never in your teammates'.
+
+The daily summary is written from the same short fields only: logins, repository, project and branch names, box job kinds and results, file paths, and goal and next-step lines that are at most 80 characters and do not look like code or a secret. Failure messages, logs, source code and diffs are never part of it.
+
+Delete your own records (add `&all=1` as a GitHub organization admin to delete the whole team's):
+
+```bash
+curl -X DELETE -H "Authorization: Bearer $BOX_TOKEN" "https://api.xenoci.com/v1/activity?org=acme"
+```
+
+<span id="mcp" />
+
+## MCP tools
+
+Agents connected through `box mcp` get `team_today`, `team_activity`, `team_handoff` and `team_take`. Cloud agents without hooks (for example Claude Code on the web) use `team_today` when you ask what the team did.

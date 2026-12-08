@@ -117,7 +117,8 @@
                   "agents/mcp",
                   "agents/skills",
                   "agents/free-ios-skills",
-                  "agents/runbook"
+                  "agents/runbook",
+                  "agents/team"
                 ]
               }
             ]
@@ -294,7 +295,8 @@
                   "ko/agents/mcp",
                   "ko/agents/skills",
                   "ko/agents/free-ios-skills",
-                  "ko/agents/runbook"
+                  "ko/agents/runbook",
+                  "ko/agents/team"
                 ]
               }
             ]
