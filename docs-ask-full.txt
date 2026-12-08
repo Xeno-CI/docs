@@ -682,6 +682,7 @@ permissions: id-token: write lets the job ask GitHub for the token. Without it t
 - Shows the job's Mac seconds and cost in the job summary. A new push cancels the previous run through concurrency.
 - On a failed build, puts the first error line on the run as an annotation and uploads the logs and outputs as a workflow artifact.
 - Runs a job once more when it fails on box's side. A job that fails on box's side is not charged.
+- GitHub Actions sessions authenticated with BOX_TOKEN from OIDC don't read account secrets.
 
 ## Pull requests and TestFlight (/ios/github-actions#pull-requests-and-testflight)
 
@@ -828,10 +829,16 @@ Job bj_STF4GX2ZsG8dmBWM on the production Mac: 60 s billed, $0.05
 
 ## Good to know (/ios/exec#good-to-know)
 
+Changed in box CLI after 0.1.55: jobs no longer receive every account secret automatically. Name the secrets a job needs with --secret NAME, or set secrets = ["API_TOKEN", "SIGNING_KEY"] in .box.toml. To restore the old behavior for every job in a project, set secrets = "all".
+
 - The command runs in a copy of your project on the Mac. A file written anywhere else does not come back; write it to $BOX_OUT. A box-out/ folder inside the project comes back too
 - The command’s whole output is saved as exec.log
 - The command’s own exit code decides the job: anything but 0 is a failed job and box exits with 1
-- The command sees your project folder and the secrets you stored with box secrets set, as environment variables. .env is never uploaded
+- A job gets only the secrets it names. Pass one or more --secret NAME options, or set secrets = ["API_TOKEN", "SIGNING_KEY"] in .box.toml. A project setting of secrets = "all" passes every account secret to every job in that project.
+- Jobs that name no secrets run on any signed-in computer and don't need the account key. If your account has secrets, box prints a notice that none were passed and how to name them. A requested secret that isn't in your account, or a requested secret whose account key isn't available on this computer, stops the job before upload. Nothing is uploaded or billed. To get the key, run box login --approve on a computer that has it, or run box login --recover with your 12-word phrase.
+- box ship adds APPLE_DISTRIBUTION_P12 and APPLE_DISTRIBUTION_P12_PASSWORD automatically when your account has them. You don't need to name these secrets.
+- box web <URL> for a public address never receives secrets. GitHub Actions sessions authenticated with BOX_TOKEN from OIDC also don't read account secrets.
+- File secrets remain private files whose paths are $NAME. Secret values are masked in logs. .env is never uploaded.
 
 # App size and cold launch time (/ios/metrics)
 box records your app size and cold launch time on every build and shows the change since the last one
@@ -3447,7 +3454,7 @@ security find-identity -v -p codesigning
 
 ## Where box fits (/guides/maximum-number-of-certificates#where-box-fits)
 
-box runs the Xcode build or your own archive script on a Mac and returns the files. It doesn't create certificates or profiles for you. If you want box jobs to sign with your one identity, store the .p12 and its password with box secrets set (sealed on your computer before upload and stored sealed; a job gets the opened values only while it runs). box build --device-build makes an unsigned Release build that you sign with your own identity. See Build and Exec.
+box runs the Xcode build or your own archive script on a Mac and returns the files. It doesn't create certificates or profiles for you. If you want box jobs to sign with your one identity, store the .p12 and its password with box secrets set (sealed on your computer before upload and stored sealed; a job gets the opened values only while it runs), then name them on the jobs that need them with --secret NAME or in .box.toml under secrets. box build --device-build makes an unsigned Release build that you sign with your own identity. See Build and Exec.
 
 Related: Ship an iOS app from Linux, Provisioning profile doesn't include signing certificate, Upload an IPA without Xcode.
 
@@ -3558,7 +3565,7 @@ Providers often revoke their own tokens during an incident, which breaks the con
 
 ## Where box fits (/guides/rotate-mobile-ci-secrets#where-box-fits)
 
-box doesn't rotate anything for you, and it doesn't create Apple certificates or profiles. If you run your jobs on box, box secrets set seals each value with your account key on your own computer before it's uploaded. The server stores only the sealed bytes. When a job starts, your CLI opens the values it needs and sends them with that job to the Mac that runs it, and box keeps no copy once the job ends. After you rotate a value, run box secrets set NAME again with the new one, or box secrets rm NAME to stop sending it to jobs. See Build and Exec.
+box doesn't rotate anything for you, and it doesn't create Apple certificates or profiles. If you run your jobs on box, box secrets set seals each value with your account key on your own computer before it's uploaded. Jobs receive only the secrets they name with --secret NAME or in .box.toml; secrets = "all" passes every account secret to every job in that project. After you rotate a value, run box secrets set NAME again with the new one, or remove it from the job's secret list to stop passing it. See Build and Exec.
 
 Try it now: paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
 
