@@ -1067,6 +1067,8 @@ box build now opens the app on a simulator when the build is done and sends back
 - box ui type "text" types into the focused field, --into N into field N
 - box ui swipe X1 Y1 X2 Y2, box ui button home (or lock, side, siri)
 - box ui screen out.png saves a picture of the screen
+- box ui openurl URL opens an http, https or app-scheme address on the simulator. iOS does not open data: addresses this way (it answers LSApplicationWorkspaceErrorDomain 115), so put the page on a server and open its address
+- The simulator's network goes out through box's proxy, which looks the name up when the page loads. A public address is open, tunnels such as trycloudflare.com and pinggy included, while the tunnel is running. It refuses a name that does not resolve, a private or local network address, IP lookup services, mining pools and box's own hosts, and Safari then shows egress destination blocked. A tunnel's name resolves only while it runs (a free pinggy tunnel ends after 60 minutes), so open the address while the tunnel is up
 
 Start with [box run](/ios/run) to keep the app open between commands
 
