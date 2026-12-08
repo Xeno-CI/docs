@@ -289,6 +289,24 @@ From then on, box login on a new computer opens the passkey page in a browser on
 
 To turn the passkey way off, run box login --passkey-off. It removes every passkey of your account from box; new computers then need an approval or the phrase.
 
+## Lost every computer and the phrase: start over (/ios/account-key#lost-every-computer-and-the-phrase-start-over)
+
+If no computer has the key and you do not have the 12-word phrase, start over with a new key. Run this yourself in a terminal; an agent or a script cannot start over:
+
+```
+box login --reset-key
+```
+
+box asks you to type start over <your login>, then to confirm with GitHub in the browser it opens. This computer then holds a new account key and a new 12-word phrase (shown once). It works right away: you can store secrets with box secrets set and run jobs.
+
+What happens to what you had:
+
+- Secrets stored with the old key stay sealed with the old key. This computer cannot open them and neither can box's servers, so set them again here.
+- Any computer that still has the old key keeps opening the old secrets and keeps working as before. box removes nothing old by itself.
+- box sends a mail to your account's address, and box login and box status on computers with the old key show a warning.
+
+If you did not start this, run box login --cancel-reset on any computer that has the current key. That removes the new key and whatever was stored with it; nothing of yours changes. Then change your GitHub password.
+
 # iOS Build (/ios/build)
 box build builds your iOS app on a real Mac and sends the result back, with compile errors pointing at your own files
 
@@ -1761,6 +1779,8 @@ Sign in with your personal GitHub account. Prints a link, opens it in the browse
 | --recover | Open the account key with your 12-word recovery phrase (read from stdin) |
 | --passkey | On a computer that has the key: save a passkey, so a new computer gets the key with it |
 | --passkey-off | Remove every passkey of your account from box |
+| --reset-key | No computer has the key and you lost the phrase: confirm with GitHub and start over with a new key |
+| --cancel-reset | On a computer that has the current key: cancel a start-over someone asked for |
 
 ## box key create (/reference/commands#box-key-create)
 
