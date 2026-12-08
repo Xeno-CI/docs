@@ -1,0 +1,41 @@
+---
+title: "Your account key on a new computer"
+description: "Get your box account key onto a second computer with a passkey, an approval or the 12-word phrase, what runs without it."
+icon: "key"
+---
+
+box seals your secrets (`box secrets`, the Apple distribution certificate box makes for `box ship`) with an account key that only your computers hold. The box servers keep the sealed bytes and cannot open them.
+
+## What runs without the key
+
+A computer that is signed in but does not hold the key still runs `box build`, `box test`, `box exec`, `box web`, `box devices` and `box start`. A job that could use your secrets runs without them and prints one line naming the secrets it did not pass:
+
+```
+box: secrets: API_TOKEN not passed, this computer has no account key (get it: `box login --approve` on a computer that has it, or `box login --recover` here)
+```
+
+`box ship` signs with your secrets, so on such a computer it stops before uploading or billing anything and tells you how to get the key. A machine that signs in with `BOX_API_KEY` (a CI job, a cloud agent) never holds the key.
+
+## Get the key on a new computer
+
+Run `box login` in a terminal on the new computer. After you sign in with GitHub, box offers the ways below.
+
+| Way | What you need | Command |
+|---|---|---|
+| Passkey | A passkey you saved for box earlier | `box login` opens the passkey page on this computer |
+| Approval | Another computer that has the key | `box login --approve` on that computer, then compare the 6-digit code |
+| Recovery phrase | The 12 words shown on your first computer | `box login --recover` here |
+
+### Save a passkey
+
+On a computer that has the key, run:
+
+```bash
+box login --passkey
+```
+
+A page opens on that computer. Continue only if it shows the same 6-digit code as your terminal, then use your passkey. The page then shows an enrollment number; your terminal asks you to compare it. Type y only if the terminal shows exactly the number on the page, and n if it shows another one or the page shows none. Nothing is saved before you type y. Run this yourself in a terminal: an agent or a script cannot add a passkey. The passkey has to support the WebAuthn `prf` extension: iCloud Keychain (Safari 18 and later), Google Password Manager, Windows Hello and FIDO2 security keys do. If yours does not, box keeps nothing and tells you so.
+
+From then on, `box login` on a new computer opens the passkey page in a browser on that same computer. The key reaches the box command on that computer directly (through `127.0.0.1`); box's servers do not receive it, as long as the page is box's own code (if box's servers were broken into, a changed page could read it while you use your passkey). Never use a passkey link someone sent you: box only uses the link your own terminal printed.
+
+To turn the passkey way off, run `box login --passkey-off`. It removes every passkey of your account from box; new computers then need an approval or the phrase.

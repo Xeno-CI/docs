@@ -71,6 +71,10 @@ Sign in with your personal GitHub account. Prints a link, opens it in the browse
 | `--wait` | With `--no-browser`: stay until the sign-in finishes |
 | `--timeout SECONDS` | Stop waiting after this many seconds (default 110, under the 2-minute limit many agent shells have). The same link stays good; run it again |
 | `--token box_…` | Sign in with a token instead. `BOX_API_KEY` in the environment does the same |
+| `--approve` | On a computer that has your account key: approve a new computer after comparing its 6-digit code. See [account key](/ios/account-key) |
+| `--recover` | Open the account key with your 12-word recovery phrase (read from stdin) |
+| `--passkey` | On a computer that has the key: save a passkey, so a new computer gets the key with it |
+| `--passkey-off` | Remove every passkey of your account from box |
 
 ### `box key create`
 
