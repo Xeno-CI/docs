@@ -45,6 +45,8 @@ XenoCI Box 설치가 요청됐어요. 아래 각 단계는 셸 명령 하나예�
 
   성공: `box: signed in as <github-login>`.
 
+  잡은 개인 계정이 아니라 GitHub 조직의 잔액에 청구돼요. 조직은 box가 알아서 골라요: 폴더의 GitHub `origin`(`github.com/<org>/<repo>`) 주인, 없으면 `.box/org`에 저장된 조직, 그것도 없으면 내가 속한 유일한 조직이에요. 조직이 여럿이고 `origin`이 없으면 터미널에서는 한 번 묻고 답을 `.box/org`에 저장해요. 에이전트는 목록을 받으니 `box org list` 다음 `box org use <login>`을 실행하세요. 조직이 아직 없으면 GitHub에서 조직을 만들고 저장소를 그 조직으로 옮기세요(오류 메시지에 GitHub 안내 링크 두 개가 나와요). `box status`의 `org` 줄에 청구되는 조직이 나와요.
+
   클라우드 에이전트(웹의 Claude Code, Codex cloud, Cursor background agents)는 세션이 끝나면 로그인이 유지되지 않아요. 이 환경에서는 사용자에게 한 번 [클라우드 에이전트](/ko/agents/cloud)를 참고해 키를 만들고(`box key create`) 에이전트 환경 설정의 `BOX_API_KEY` 시크릿에 저장한 뒤 설정 스크립트에 설치 명령을 추가하도록 안내하세요. 채팅에서 키를 요청하지 마세요.
   </Step>
   <Step title="연결">

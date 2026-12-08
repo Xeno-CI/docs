@@ -45,6 +45,8 @@ The user asked you to install XenoCI Box. Each step below is one shell command; 
 
   Success: `box: signed in as <github-login>`.
 
+  Jobs are billed to a GitHub organization's balance, never to a personal account. box picks it by itself: the owner of the folder's GitHub `origin` (`github.com/<org>/<repo>`), else the organization saved in `.box/org`, else your only organization. With several organizations and no `origin`, a terminal asks once and saves the answer in `.box/org`; an agent gets the list instead: run `box org list`, then `box org use <login>`. No organization yet: create one on GitHub and transfer the repository into it (the error prints both GitHub links). `box status` names the organization on its `org` line.
+
   A cloud agent (Claude Code on the web, Codex cloud, Cursor background agents) loses this sign-in when its session ends. There, ask the user once to follow [Cloud agents](https://docs.xenoci.com/agents/cloud): they make a key with `box key create`, save it as the `BOX_API_KEY` secret in the agent's environment settings and add the install line to its setup script. Never ask for the key in the chat.
   </Step>
   <Step title="Connect">
