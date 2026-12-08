@@ -39,3 +39,21 @@ A page opens on that computer. Continue only if it shows the same 6-digit code a
 From then on, `box login` on a new computer opens the passkey page in a browser on that same computer. The key reaches the box command on that computer directly (through `127.0.0.1`); box's servers do not receive it, as long as the page is box's own code (if box's servers were broken into, a changed page could read it while you use your passkey). Never use a passkey link someone sent you: box only uses the link your own terminal printed.
 
 To turn the passkey way off, run `box login --passkey-off`. It removes every passkey of your account from box; new computers then need an approval or the phrase.
+
+## Lost every computer and the phrase: start over
+
+If no computer has the key and you do not have the 12-word phrase, start over with a new key. Run this yourself in a terminal; an agent or a script cannot start over:
+
+```bash
+box login --reset-key
+```
+
+box asks you to type `start over <your login>`, then to confirm with GitHub in the browser it opens. This computer then holds a new account key and a new 12-word phrase (shown once). It works right away: you can store secrets with `box secrets set` and run jobs.
+
+What happens to what you had:
+
+- Secrets stored with the old key stay sealed with the old key. This computer cannot open them and neither can box's servers, so set them again here.
+- Any computer that still has the old key keeps opening the old secrets and keeps working as before. box removes nothing old by itself.
+- box sends a mail to your account's address, and `box login` and `box status` on computers with the old key show a warning.
+
+If you did not start this, run `box login --cancel-reset` on any computer that has the current key. That removes the new key and whatever was stored with it; nothing of yours changes. Then change your GitHub password.
