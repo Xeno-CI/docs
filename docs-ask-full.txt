@@ -609,17 +609,17 @@ When to use it.
 - Your workflow already runs on GitHub's Linux runners and only the iOS build or test needs a Mac
 - You do not want an API key in your repository secrets, a GitHub App on your organization, or a self-hosted runner
 
-Linux jobs stay as they are. Only the Mac (iOS) step runs on box. GitHub gives each job a short OIDC token that says which repository, workflow and ref it runs for. box checks that token against the repositories you connected to your account, then runs the job on your account.
+Linux jobs stay as they are. Only the Mac (iOS) step runs on box. GitHub gives each job a short OIDC token that says which repository, workflow and ref it runs for. box checks that token against the repositories connected to your GitHub organization, then runs the job and bills the organization.
 
 ## Connect the repository (/ios/github-actions#connect-the-repository)
 
-From a folder where box login is done:
+From a folder where box login is done, with GH_TOKEN, GITHUB_TOKEN or gh auth token giving a GitHub token that can push to the repository (it is used once to check access and never kept):
 
 ```
 box ci connect OWNER/NAME
 ```
 
-OWNER can be your user or an organization, for example box ci connect acme/app. The repository is tied to the box account that connected it, and that account pays for its runs; set the step's account input to that account's login.
+OWNER must be a GitHub organization, for example box ci connect acme/app. Personal repositories are not supported: create an organization and transfer the repository into it. The repository is connected to the organization, and the organization's balance pays for its runs, whoever connected it. The organization is found by its GitHub id, so renaming it keeps the connection.
 
 By default every ref of the repository may build, from the workflow file .github/workflows/box.yml. Narrow it with --ref and --workflow, each repeatable:
 
@@ -633,7 +633,7 @@ To cap what one repository's runs may spend, add --monthly-usd. When the reposit
 box ci connect OWNER/NAME --monthly-usd 40
 ```
 
-box ci repos lists the connected repositories with their 30-day cap and last use. box ci disconnect OWNER/NAME stops them.
+box ci repos lists the connected repositories of your organizations with the organization that pays, their 30-day cap and last use. box ci disconnect OWNER/NAME stops them; an admin of the organization runs it.
 
 ## Add the step (/ios/github-actions#add-the-step)
 
@@ -664,12 +664,13 @@ concurrency:
 
 jobs:
   ios:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
-          account: YOUR_BOX_LOGIN
+          account: YOUR_ORG
           command: test
 ```
 
@@ -680,13 +681,13 @@ permissions: id-token: write lets the job ask GitHub for the token. Without it t
 - Uploads only the files that changed since the repository's last run. Dependency caches (SwiftPM, CocoaPods, DerivedData, node_modules) stay on the Mac for the repository.
 - Waits for the Mac job and ends the step with its result, so the pull request check shows the iOS result. With wait: false the step only submits the job and fails on purpose, so a submission is never read as a pass.
 - Shows the job's Mac seconds and cost in the job summary. A new push cancels the previous run through concurrency.
-- On a failed build, puts the first error line on the run as an annotation and uploads the logs and outputs as a workflow artifact.
+- On a failed build, puts the first error line on the run as an annotation. Logs and outputs stay with the box job, not in GitHub's artifact storage: the job summary names the job, and box results <job> fetches them.
 - Runs a job once more when it fails on box's side. A job that fails on box's side is not charged.
 - GitHub Actions sessions authenticated with BOX_TOKEN from OIDC don't read account secrets.
 
 ## Pull requests and TestFlight (/ios/github-actions#pull-requests-and-testflight)
 
-A pull request run builds and tests on a simulator only. box refuses signing, TestFlight and secrets for it. Pull requests from forks get no OIDC token, so they cannot build on your account, and pull_request_target runs are refused.
+A pull request run builds and tests on a simulator only. box refuses signing, TestFlight and secrets for it. Pull requests from forks get no OIDC token, so they cannot build on your organization's balance; the if: line box ci init writes on the ios job skips them instead of failing their check. pull_request_target runs are refused.
 
 To ship to TestFlight from a tag, add a job with command: ship that runs only for tags and waits for approval through a GitHub environment:
 
@@ -700,7 +701,7 @@ testflight:
     - uses: actions/checkout@v4
     - uses: Xeno-CI/box-build@v1
       with:
-        account: YOUR_BOX_LOGIN
+        account: YOUR_ORG
         command: ship
 ```
 
@@ -709,7 +710,7 @@ box ci check-signing tells you whether your account has what TestFlight needs (a
 ## Inputs (/ios/github-actions#inputs)
 
 | Input | Default | |
-| account | | The box account that pays. The repository must be connected to it. |
+| account | | Your GitHub organization's login. The organization that owns the repository pays. |
 | command | test | test or build on a simulator, or ship to TestFlight. |
 | path | . | The app folder. |
 | workspace | | The .xcworkspace or .xcodeproj. |
