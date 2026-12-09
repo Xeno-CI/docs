@@ -108,7 +108,8 @@
                   "agents/claude-code",
                   "agents/codex",
                   "agents/cursor",
-                  "agents/cloud"
+                  "agents/cloud",
+                  "agents/team"
                 ]
               },
               {
@@ -285,7 +286,8 @@
                   "ko/agents/claude-code",
                   "ko/agents/codex",
                   "ko/agents/cursor",
-                  "ko/agents/cloud"
+                  "ko/agents/cloud",
+                  "ko/agents/team"
                 ]
               },
               {
