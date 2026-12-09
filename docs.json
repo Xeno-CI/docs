@@ -78,6 +78,7 @@
                   "ios/devices",
                   "ios/pre-push",
                   "ios/github-actions",
+                  "ios/mac-runner",
                   "ios/why",
                   "ios/exec",
                   "ios/metrics"
@@ -257,6 +258,7 @@
                   "ko/ios/devices",
                   "ko/ios/pre-push",
                   "ko/ios/github-actions",
+                  "ko/ios/mac-runner",
                   "ko/ios/why",
                   "ko/ios/exec",
                   "ko/ios/metrics"
