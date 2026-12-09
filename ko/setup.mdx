@@ -55,7 +55,7 @@ XenoCI Box 설치가 요청됐어요. 아래 각 단계는 셸 명령 하나예�
   <Step title="첫 빌드">
   빈 폴더가 아닌 iOS 앱 프로젝트 루트에서 실행하세요. 먼저 `box build --dry-run`을 실행해요(전송할 파일 목록이 표시되므로 비밀 파일이 있는지 확인하세요). 그런 다음 `box build`를 실행하세요. 아직 앱이 없다면 [빠른 시작](https://docs.xenoci.com/quickstart)의 공개 예제를 사용하세요(`git clone https://github.com/barreiro-max/TODOListMVVM`). 또는 `--workspace path/App.xcodeproj`로 프로젝트 경로를 지정하세요.
 
-  성공: `box: <id> succeeded, <n>s billed` 줄과 종료 코드 0이 표시돼요. 종료 코드 1이면 표시된 컴파일 오류를 수정하고 다시 빌드하세요. 빈 폴더에서 종료 코드 2가 나오면 빌드할 앱 프로젝트가 없다는 뜻이에요. 업로드나 청구는 발생하지 않았어요. 실패한 경우 `.box/out/<job>/why.txt`를 읽으세요.
+  성공: `box: <id> succeeded, <n>s billed` 줄과 종료 코드 0이 표시돼요. 종료 코드 1이면 표시된 컴파일 오류를 수정하고 다시 빌드하세요. 빈 폴더에서 종료 코드 2가 나오면 빌드할 앱 프로젝트가 없다는 뜻이에요. 업로드나 청구는 발생하지 않았어요. 실패한 경우 `.box/out/<job>/why.txt`를 읽으세요. 생성되는 파일(예: `buildscripts/*.sh`가 만드는 소스)이 없다는 컴파일 오류는 Xcode 전에 돌릴 단계가 필요하다는 뜻이에요. 그 명령을 `.box/setup`(bash 스크립트, 맥이 build, test, run, ship 전에 돌리고 바뀔 때만 다시 돌려요)에 넣고 다시 빌드하세요. `.box.toml`에는 before 키가 없어요.
   </Step>
   <Step title="결과 알리기">
   한 메시지로 사용자에게 로그인한 GitHub 로그인 이름, `box status`의 `balance` 줄, 잡 ID와 결과를 알려주세요.
