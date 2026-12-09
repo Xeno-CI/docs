@@ -7,16 +7,12 @@ sidebarTitle: "사용한 시간만 결제"
 
 <span id="price" />
 
-XenoCI Box는 선불 방식이에요. 미국 달러 잔액을 충전하면 각 잡의 실행 시간만큼 초 단위로 요금이 청구돼요. iOS는 분당 $0.05, Android는 분당 $0.02이며 모두 초 단위로 과금해요. 구독료가 없고 카드 정보를 저장하지 않으며 자동 청구도 없어요
+XenoCI Box는 선불 방식이에요. 미국 달러 잔액을 충전하면 각 잡의 실행 시간만큼 초 단위로 요금이 청구돼요. 분당 $0.05이며 초 단위로 과금해요. 구독료가 없고 카드 정보를 저장하지 않으며 자동 청구도 없어요
 
 <CardGroup cols={3}>
   <Card title="iOS" icon="apple">
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.05 / min"}</div>
     실제 Mac에서 빌드, 테스트, 스크린샷을 실행하며 초 단위로 과금해요
-  </Card>
-  <Card title="Android" icon="android">
-    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.02 / min"}</div>
-    Android 머신에서 빌드, 테스트, exec를 실행하며 초 단위로 과금해요
   </Card>
   <Card title="첫 GitHub 로그인" icon="gift">
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$10 credit"}</div>
@@ -56,7 +52,7 @@ XenoCI Box는 선불 방식이에요. 미국 달러 잔액을 충전하면 각 �
     - 머신에서 잡을 실행한 시간. 초 단위로 과금하고 1초 미만은 올림해요
   </Card>
   <Card title="청구되지 않는 항목" icon="xmark">
-    - 업로드, 대기열 대기, Mac, VM 또는 Android 에뮬레이터 시작 시간
+    - 업로드, 대기열 대기, Mac 또는 VM 시작 시간
     - XenoCI 측 문제(Mac, 네트워크, 유지 관리 또는 box 자체)로 실패한 잡. 이미 요금이 청구됐다면 해당 금액을 잔액으로 돌려줘요. [지원](/ko/support#refund)을 참고하세요
     - 잡 사이에 보관되는 작업 공간과 빌드 캐시
   </Card>
