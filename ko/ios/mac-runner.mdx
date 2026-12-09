@@ -5,11 +5,42 @@ icon: "github"
 sidebarTitle: "Mac 러너"
 ---
 
+<span id="install" />
+
+## GitHub 앱 설치
+
+1. [xenoci.com](https://xenoci.com/login)에 GitHub로 한 번 로그인해 조직의 box 잔액을 만드세요
+2. [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new)를 열어 조직을 고르고 XenoCI Mac에서 돌릴 저장소를 고르세요
+3. OIDC, 시크릿, 토큰 설정은 없어요. 앱 설치가 설정의 전부예요
+
+<span id="runs-on" />
+
+## runs-on 바꾸기
+
+macOS 잡의 `runs-on` 한 줄만 바꾸세요. 워크플로의 나머지는 그대로예요.
+
+```yaml
+jobs:
+  build:
+    runs-on: xenoci-macos
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
+```
+
+`xenoci-macos`, `xenoci-macos-latest`, `xenoci`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
+
 <span id="pricing" />
 
 ## 요금
 
 Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.05이고 초 단위로 청구돼요. [요금](/ko/reference/pricing)을 참고하세요.
+
+<span id="balance" />
+
+## 잔액이 0일 때
+
+조직 잔액이 $0일 때 들어온 잡은 시작하지 않고 GitHub에서 대기 상태로 남아요. [xenoci.com/account](https://xenoci.com/account)에서 충전하면 다음 확인 때 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
 
 <span id="faq" />
 
