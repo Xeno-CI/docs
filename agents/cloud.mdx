@@ -21,7 +21,34 @@ On a machine where you are signed in
 box key create --name cloud-agent
 ```
 
-The key is shown only once. Save it as a secret named `BOX_API_KEY` (or `BOX_TOKEN`) in the cloud agent’s environment settings; box reads either one and then needs no `box login`. Never paste a key into the chat or commit it
+The key is shown only once. Add it to the cloud agent’s environment as an **environment variable** named `BOX_API_KEY` (or `BOX_TOKEN`); box reads either one and then needs no `box login`. Never paste a key into the chat or commit it
+
+| Where | Field |
+| --- | --- |
+| Codex Cloud | Environment, **Environment variables**: `BOX_API_KEY` = the key |
+| Claude Code on the web | Cloud environment, **Environment variables**: `BOX_API_KEY=the key` |
+
+box reads the key from the variable itself, so a network or HTTP secret that only the proxy fills in is not enough on its own: box stops with exit 4 (`You are not signed in`) when the variable is missing.
+
+</Step>
+<Step title="Allow box’s hosts">
+<span id="network" />
+
+On restricted internet (the default for Codex Cloud agents and Claude Code on the web), allow these hosts:
+
+```text
+xenoci.com
+api.xenoci.com
+2f9d16fda687e6864b44230226ba80cd.r2.cloudflarestorage.com
+```
+
+| Host | What box does there |
+| --- | --- |
+| `xenoci.com` | `install.sh`, the box binary (`/download/...`), sign-in and top-up pages |
+| `api.xenoci.com` | every box command: jobs, file upload, logs, balance |
+| `2f9d16fda687e6864b44230226ba80cd.r2.cloudflarestorage.com` | downloads of job results (`.box/out/<job>/`) and large uploads, through signed links |
+
+Installing with `npm i -g @xenoci/box` also needs `registry.npmjs.org` (the package managers preset of Codex Cloud and the default list of Claude Code on the web include it). `docs.xenoci.com` is only for reading these pages.
 
 </Step>
 <Step title="Install in the cloud machine">
