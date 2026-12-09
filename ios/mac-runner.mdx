@@ -9,9 +9,9 @@ sidebarTitle: "Mac runners"
 
 ## Install the GitHub App
 
-1. Sign in once at [xenoci.com](https://xenoci.com/login) with GitHub, so your organization has a box balance
-2. Open [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new), pick your organization and choose the repositories that should run on XenoCI Macs
-3. No OIDC, secrets or tokens to set up. Installing the App is the whole setup
+1. Sign in at [xenoci.com/account](https://xenoci.com/account) with GitHub and pick your organization. Its balance is the one Mac runner jobs use
+2. Open [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new), pick the same organization and choose the repositories that should run on XenoCI Macs. Installing an app on an organization needs an organization owner
+3. No OIDC, secrets or tokens to set up. The account page shows the installation and the latest runner jobs with what each one cost
 
 <span id="runs-on" />
 
@@ -40,7 +40,7 @@ Mac runner jobs use the same balance and the same price as box: $0.05 per minute
 
 ## When the balance is empty
 
-A job that is queued while your organization's balance is $0 is not started and stays queued on GitHub. Top up at [xenoci.com/account](https://xenoci.com/account) and it starts on the next check. GitHub cancels a job that stays queued for 24 hours.
+A job that is queued while your organization's balance is $0 is not started and stays queued on GitHub, and the account page lists it as waiting for balance. Top up at [xenoci.com/account](https://xenoci.com/account) and the job starts on the next check, within seconds. GitHub cancels a job that stays queued for 24 hours.
 
 <span id="faq" />
 
