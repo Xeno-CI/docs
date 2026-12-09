@@ -37,18 +37,18 @@ box는 변수에서 키를 직접 읽어요. 프록시만 채워 주는 네트�
 인터넷이 제한된 환경(Codex Cloud 에이전트와 Claude Code on the web의 기본값)에서는 다음 호스트를 허용하세요:
 
 ```text
-xenoci.com
-api.xenoci.com
+xenobox.dev
+api.xenobox.dev
 2f9d16fda687e6864b44230226ba80cd.r2.cloudflarestorage.com
 ```
 
 | 호스트 | box가 거기서 하는 일 |
 | --- | --- |
-| `xenoci.com` | `install.sh`, box 프로그램(`/download/...`), 로그인과 충전 페이지 |
-| `api.xenoci.com` | 모든 box 명령: 작업, 파일 올리기, 로그, 잔액 |
+| `xenobox.dev` | `install.sh`, box 프로그램(`/download/...`), 로그인과 충전 페이지 |
+| `api.xenobox.dev` | 모든 box 명령: 작업, 파일 올리기, 로그, 잔액 |
 | `2f9d16fda687e6864b44230226ba80cd.r2.cloudflarestorage.com` | 작업 결과(`.box/out/<job>/`) 내려받기와 큰 올리기, 서명된 링크로 |
 
-`npm i -g @xenoci/box`로 설치하려면 `registry.npmjs.org`도 필요해요(Codex Cloud의 패키지 관리자 프리셋과 Claude Code on the web의 기본 목록에 들어 있어요). `docs.xenoci.com`은 이 문서를 읽을 때만 써요.
+`npm i -g @xenoci/box`로 설치하려면 `registry.npmjs.org`도 필요해요(Codex Cloud의 패키지 관리자 프리셋과 Claude Code on the web의 기본 목록에 들어 있어요). `docs.xenobox.dev`은 이 문서를 읽을 때만 써요.
 
 </Step>
 <Step title="클라우드 머신에 설치하기">
@@ -57,7 +57,7 @@ api.xenoci.com
 에이전트의 설정 스크립트에 다음을 추가하거나 에이전트가 실행하게 하세요
 
 ```bash
-curl -fsSL https://xenoci.com/install.sh | sh
+curl -fsSL https://xenobox.dev/install.sh | sh
 box status
 ```
 

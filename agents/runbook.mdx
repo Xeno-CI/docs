@@ -8,27 +8,27 @@ sidebarTitle: "Agent runbook"
 The agent runbook is the plain markdown file an agent follows from step 1 to set XenoCI Box up: install, sign in with GitHub, connect, then the first build, test and screenshot. The setup line points the agent to it
 
 ```bash
-Set up XenoCI Box with https://docs.xenoci.com/setup
+Set up XenoCI Box with https://docs.xenobox.dev/setup
 ```
 
 <span id="read" />
 
 ## Read it
 
-- [Agent setup](/setup) in your browser, or `curl https://docs.xenoci.com/setup.md` for the markdown
-- [llms.txt](https://docs.xenoci.com/llms.txt), the short index of these docs for agents
+- [Agent setup](/setup) in your browser, or `curl https://docs.xenobox.dev/setup.md` for the markdown
+- [llms.txt](https://docs.xenobox.dev/llms.txt), the short index of these docs for agents
 
 <span id="llms" />
 
 ## One file for agents
 
-[xenoci.com/llms.txt](https://xenoci.com/llms.txt) is the whole flow in one plain text file, for an agent that is given only that address
+[xenobox.dev/llms.txt](https://xenobox.dev/llms.txt) is the whole flow in one plain text file, for an agent that is given only that address
 
 ```bash
-curl -fsSL https://xenoci.com/llms.txt
+curl -fsSL https://xenobox.dev/llms.txt
 ```
 
-1. Install: `curl -fsSL https://xenoci.com/install.sh | sh`, or `irm https://xenoci.com/install.ps1 | iex` on Windows
+1. Install: `curl -fsSL https://xenobox.dev/install.sh | sh`, or `irm https://xenobox.dev/install.ps1 | iex` on Windows
 2. Sign in: `box login --no-browser` prints a link for you, then `box login --no-browser --wait` returns once you press Continue with GitHub
 3. Connect: `box setup`
 4. Build, test and screenshot: `box build`, `box test`, `box screenshot`, with results in `.box/out/<job>/`
