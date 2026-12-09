@@ -245,7 +245,8 @@
                 "pages": [
                   "ko/index",
                   "ko/quickstart",
-                  "ko/ios/install"
+                  "ko/ios/install",
+                  "ko/ios/account-key"
                 ]
               },
               {
