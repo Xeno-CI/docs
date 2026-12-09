@@ -1,6 +1,6 @@
 ---
 title: "Machines in service"
-description: "The chips XenoCI Box runs your jobs on, the vCPUs and memory each job gets, and the price per minute"
+description: "The chips XenoCI Box runs your jobs on, the vCPUs and memory each job gets, and the price billed per second"
 icon: "microchip"
 sidebarTitle: "Machines in service"
 ---
@@ -19,7 +19,7 @@ Every box job runs in its own virtual machine on hardware we own. These are the 
 
 A session is one job's virtual machine. The vCPU and memory are what the job sees inside it, not the whole machine
 
-A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two. See [Pricing](/reference/pricing)
+A job is billed per second, rounded up to the whole second, with no one-minute minimum. The rate is $0.05 per minute, billed per second. See [Pricing](/reference/pricing)
 
 <span id="new" />
 

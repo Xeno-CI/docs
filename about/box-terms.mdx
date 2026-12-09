@@ -6,7 +6,7 @@ These terms apply together with the [XenoCI Terms of Service](/about/terms-of-se
 
 Changed 2026-12-01: section 4 now says credit is not refundable after payment, and the 5-year payback of expired credit and the 7-day withdrawal are gone. The earlier version box-terms-2026-11-30a had them
 
-Changed 2026-11-30: section 3 now says how a running job holds money: one minute of its price when it starts, a few minutes ahead within the balance while it runs, and only the minutes it ran are charged. The earlier version box-terms-2026-11-29a did not describe the hold
+Changed 2026-12-07: section 3 now says jobs are billed per second, rounded up to a whole second, with no one-minute minimum. Fractions of a cent carry over to the next job. The earlier version billed by the minute
 
 Changed 2026-11-29: the signup credit in sections 2 and 4 now lasts 1 year from the day it was given instead of 14 days, also signup credit given before this change. The earlier version box-terms-2026-11-28a said 14 days
 
@@ -26,9 +26,10 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 
 ## 3. Price
 
-- box costs $0.05 (US dollars) per Mac minute
-- A job pays for every started minute it ran on the Mac, rounded up: 1 to 60 seconds is one minute ($0.05), 61 to 120 seconds is two ($0.10). Upload, queue time and Mac start are not counted
-- When a job starts, one minute of its price is held from your balance, and while it runs a few minutes ahead, never more than the balance. When it ends only the minutes it ran are charged and the rest of the hold goes back. A job the balance cannot hold the next minute of stops there and pays only the minutes it ran
+- box costs $0.05 per minute, billed per second
+- Jobs are billed per second, rounded up to the whole second, with no one-minute minimum. A 7-second failed build is billed for 7 seconds. Time is measured from when the job starts on the machine until it ends. Upload, queue time and machine start-up are not counted
+- Amounts are kept in whole cents. Fractions of a cent carry over to the account's next job, so splitting work into many short jobs costs the same as one long job. The total never differs by more than 1 cent from seconds multiplied by the rate
+- The job's estimated cost is held from your balance as it runs, never more than the balance. When it ends only the time it ran is charged and the rest of the hold goes back
 - The workspace, build cache and network traffic are included. There is no other charge
 - Changes to the price follow section 9
 
@@ -44,8 +45,8 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 
 ## 5. Jobs that fail because of us
 
-- A job that fails because of a problem on our side (the Mac, the network, maintenance or box itself) costs $0. If it was already charged, the amount goes back to your balance
-- A job that fails because of your code, project or settings is charged for the minutes it ran
+- A job that fails because of a problem on our side (the machine, network, maintenance or box itself) costs $0. If it was already charged, the amount goes back to your balance
+- A job that fails because of your code, project or settings is charged for the time it ran
 
 ## 6. Where your jobs run
 
