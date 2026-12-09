@@ -1,0 +1,53 @@
+---
+title: "Mac runners for GitHub Actions"
+description: "Run your macOS GitHub Actions jobs on XenoCI Macs by changing one runs-on line, billed per second from your box balance"
+icon: "github"
+sidebarTitle: "Mac runners"
+---
+
+<span id="install" />
+
+## Install the GitHub App
+
+1. Sign in at [xenoci.com/account](https://xenoci.com/account) with GitHub and pick your organization. Its balance is the one Mac runner jobs use
+2. Open [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new), pick the same organization and choose the repositories that should run on XenoCI Macs. Installing an app on an organization needs an organization owner
+3. No OIDC, secrets or tokens to set up. The account page shows the installation and the latest runner jobs with what each one cost
+
+<span id="runs-on" />
+
+## Change runs-on
+
+Change only the `runs-on` line of a macOS job. Everything else in the workflow stays the same.
+
+```yaml
+jobs:
+  build:
+    runs-on: xenoci-macos
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
+```
+
+`xenoci-macos`, `xenoci-macos-latest` and `xenoci` all run on the same Mac. You can add `self-hosted`, `macos` or `arm64`. A list that also names a GitHub-hosted label such as `ubuntu-latest` is not picked up. Every job starts in a fresh macOS VM that is deleted when the job ends.
+
+<span id="pricing" />
+
+## Pricing
+
+Mac runner jobs use the same balance and the same price as box: $0.05 per minute, billed per second. See [Pricing](/reference/pricing).
+
+<span id="balance" />
+
+## When the balance is empty
+
+A job that is queued while your organization's balance is $0 is not started and stays queued on GitHub, and the account page lists it as waiting for balance. Top up at [xenoci.com/account](https://xenoci.com/account) and the job starts on the next check, within seconds. GitHub cancels a job that stays queued for 24 hours.
+
+<span id="faq" />
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do I need to set up a cache?">
+    No. The cache is automatic.
+  </Accordion>
+</AccordionGroup>
