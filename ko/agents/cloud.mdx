@@ -21,7 +21,34 @@ sidebarTitle: "브라우저 없는 클라우드 에이전트"
 box key create --name cloud-agent
 ```
 
-키는 한 번만 표시돼요. 클라우드 에이전트의 환경 설정에서 `BOX_API_KEY`(또는 `BOX_TOKEN`)라는 시크릿으로 저장하세요. box는 둘 중 하나를 읽으므로 `box login`은 필요하지 않아요. 키를 채팅에 붙여 넣거나 커밋하지 마세요
+키는 한 번만 표시돼요. 클라우드 에이전트 환경에 `BOX_API_KEY`(또는 `BOX_TOKEN`)라는 **환경 변수**로 넣으세요. box는 둘 중 하나를 읽으므로 `box login`은 필요하지 않아요. 키를 채팅에 붙여 넣거나 커밋하지 마세요
+
+| 어디 | 넣는 곳 |
+| --- | --- |
+| Codex Cloud | 환경의 **Environment variables**: `BOX_API_KEY` = 키 |
+| Claude Code on the web | 클라우드 환경의 **Environment variables**: `BOX_API_KEY=키` |
+
+box는 변수에서 키를 직접 읽어요. 프록시만 채워 주는 네트워크 시크릿이나 HTTP 시크릿만으로는 부족해요. 변수가 없으면 box는 종료 코드 4(`You are not signed in`)로 멈춰요.
+
+</Step>
+<Step title="box 호스트 허용하기">
+<span id="network" />
+
+인터넷이 제한된 환경(Codex Cloud 에이전트와 Claude Code on the web의 기본값)에서는 다음 호스트를 허용하세요:
+
+```text
+xenoci.com
+api.xenoci.com
+2f9d16fda687e6864b44230226ba80cd.r2.cloudflarestorage.com
+```
+
+| 호스트 | box가 거기서 하는 일 |
+| --- | --- |
+| `xenoci.com` | `install.sh`, box 프로그램(`/download/...`), 로그인과 충전 페이지 |
+| `api.xenoci.com` | 모든 box 명령: 작업, 파일 올리기, 로그, 잔액 |
+| `2f9d16fda687e6864b44230226ba80cd.r2.cloudflarestorage.com` | 작업 결과(`.box/out/<job>/`) 내려받기와 큰 올리기, 서명된 링크로 |
+
+`npm i -g @xenoci/box`로 설치하려면 `registry.npmjs.org`도 필요해요(Codex Cloud의 패키지 관리자 프리셋과 Claude Code on the web의 기본 목록에 들어 있어요). `docs.xenoci.com`은 이 문서를 읽을 때만 써요.
 
 </Step>
 <Step title="클라우드 머신에 설치하기">
