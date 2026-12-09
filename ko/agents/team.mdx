@@ -1,0 +1,93 @@
+---
+title: "팀으로 쓰기"
+description: "GitHub 조직 하나에 선불 잔액 하나: 팀장이 한 번 충전하면 팀원은 각자 에이전트에 한 줄로 연결하고 조직 잔액으로 써요"
+icon: "users"
+sidebarTitle: "팀"
+---
+
+box 에서 팀은 GitHub 조직이에요. box 에서 따로 초대할 것은 없어요. GitHub 에서 그 조직에 속한 사람은 누구나 조직 잔액으로 빌드할 수 있고, 관리자가 아니면 자기 작업만 보여요.
+
+<Steps>
+<Step title="팀장: 로그인하고 조직 고르기">
+설치 한 줄을 Claude Code, Codex, Cursor 에 붙여 넣거나 직접 실행해요:
+
+```bash
+npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
+```
+
+결제할 수 있는 조직을 보고 이 컴퓨터에서 쓸 조직을 골라요:
+
+```text
+$ box org list
+xenoci-qa-test
+Xeno-CI
+xenoci-free-pine
+$ box org use xenoci-qa-test
+This folder will be billed to xenoci-qa-test organization.
+```
+
+git `origin` 이 조직 저장소인 프로젝트는 알아서 그 조직으로 결제돼요. `box org use` 는 그런 저장소가 없는 폴더용이에요.
+</Step>
+
+<Step title="팀장: 조직 잔액 충전하기">
+```bash
+box topup --org xenoci-qa-test --print
+```
+
+그 조직의 결제 페이지 주소가 나와요. 결제한 뒤 `box topup --org xenoci-qa-test --wait` 는 잔액이 오르면 끝나요. 잔액은 팀원 모두가 같이 써요. 금액과 한도는 [가격](/ko/reference/pricing#top-up-and-check-your-balance)을 보세요.
+
+지출을 묶으려면 관리자가 하루 예산을 정해요. 80% 와 100% 에서 하루 한 번 메일이 가고 작업은 멈추지 않아요:
+
+```bash
+box org budget 50 --org xenoci-qa-test
+```
+</Step>
+
+<Step title="팀원: GitHub 에서 조직에 넣기">
+팀원을 GitHub 조직에 넣어요(Organization settings, People, Invite member). 팀원이 수락하면 바로 조직 잔액을 쓸 수 있어요. box 에서 할 일은 없어요.
+</Step>
+
+<Step title="팀원 각자: 에이전트 연결하기">
+팀원은 각자 자기 에이전트에 같은 한 줄을 붙여 넣어요:
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+에이전트가 box 를 설치하고, 팀원에게 GitHub 로그인 링크를 보여 주고, `box setup`(Claude Code 와 Codex 용 스킬, 메모, MCP)을 실행한 뒤 `box doctor` 로 확인해요. 준비가 끝난 컴퓨터는 `OK` 와 `SKIP` 줄만 나와요:
+
+```text
+$ box doctor
+install: OK: box 0.1.68 at ~/.local/bin/box
+login: OK: signed in as octo-member
+organization: OK: billing organization xenoci-qa-test selected
+harness: OK: Codex has box MCP registered
+server: OK: API reachable in 83 ms
+mac capacity: OK: 6 Mac jobs running; no queued jobs ahead
+```
+
+`FIX:` 줄은 실행할 것과 괄호 안에 이유를 보여 줘요. 모든 줄이 `OK` 나 `SKIP` 이면 종료 코드는 0 이에요.
+</Step>
+
+<Step title="팀장: 누가 얼마 썼는지 보기">
+```text
+$ box usage --by member --org xenoci-qa-test
+xenoci-qa-test 2026-11-10 to 2026-12-09: $10.10
+member                     jobs   minutes       cost  share  failed cost
+001005HS                 88       196      $9.71    96%        $2.89
+xenoci-qa-test           7         7      $0.39     3%        $0.00
+```
+
+관리자는 모든 팀원과 하루 예산, 잔액을 보고, 팀원은 자기 작업만 봐요. `--csv` 는 같은 표를 엑셀용 파일로 저장해요.
+</Step>
+</Steps>
+
+## 팀원이 조직 여러 곳에 속해 있을 때
+
+어느 지갑으로 결제할지 정하지 못한 명령은 종료 코드 3 으로 멈추고 고를 것을 보여 줘요:
+
+```text
+box: org_choice_required (409): Choose an organization with --org: xenoci-qa-test, Xeno-CI, xenoci-free-pine
+```
+
+그 폴더에서 `box org use <login>` 을 한 번 실행하거나 명령에 `--org <login>` 을 붙여요.

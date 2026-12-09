@@ -1,0 +1,93 @@
+---
+title: "Set up a team"
+description: "One GitHub organization, one prepaid balance: the lead tops it up once, every member's agent connects with one line and bills the organization"
+icon: "users"
+sidebarTitle: "Team"
+---
+
+A team in box is a GitHub organization. There is nothing to invite in box: everyone in the organization on GitHub can build with its balance, and each member sees only their own jobs unless they are an admin.
+
+<Steps>
+<Step title="Lead: sign in and pick the organization">
+Paste the setup line into Claude Code, Codex or Cursor, or run it by hand:
+
+```bash
+npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
+```
+
+Then list the organizations you can bill and pick one for this computer:
+
+```text
+$ box org list
+xenoci-qa-test
+Xeno-CI
+xenoci-free-pine
+$ box org use xenoci-qa-test
+This folder will be billed to xenoci-qa-test organization.
+```
+
+A project whose git `origin` is a repository of the organization bills that organization by itself; `box org use` is for folders without one.
+</Step>
+
+<Step title="Lead: top up the organization">
+```bash
+box topup --org xenoci-qa-test --print
+```
+
+It prints a payment page for that organization. After paying, `box topup --org xenoci-qa-test --wait` returns when the balance goes up. The balance is shared by every member; see [Pricing](/reference/pricing#top-up-and-check-your-balance) for amounts and limits.
+
+To cap spending, an admin sets a daily budget. A notice is mailed at 80% and 100% once a day and jobs keep running:
+
+```bash
+box org budget 50 --org xenoci-qa-test
+```
+</Step>
+
+<Step title="Members: add them on GitHub">
+Add each teammate to the organization on GitHub (Organization settings, People, Invite member). When they accept, they can use its balance. Nothing else is needed in box.
+</Step>
+
+<Step title="Each member: connect their agent">
+Each member pastes the same line into their own agent:
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+The agent installs box, prints a GitHub sign-in link for the member, runs `box setup` (skill, notes and MCP for Claude Code and Codex) and checks everything with `box doctor`. A ready machine prints only `OK` and `SKIP` lines:
+
+```text
+$ box doctor
+install: OK: box 0.1.68 at ~/.local/bin/box
+login: OK: signed in as octo-member
+organization: OK: billing organization xenoci-qa-test selected
+harness: OK: Codex has box MCP registered
+server: OK: API reachable in 83 ms
+mac capacity: OK: 6 Mac jobs running; no queued jobs ahead
+```
+
+A `FIX:` line names what to run and, in brackets, why. Exit code 0 means every line is `OK` or `SKIP`.
+</Step>
+
+<Step title="Lead: see who spent what">
+```text
+$ box usage --by member --org xenoci-qa-test
+xenoci-qa-test 2026-11-10 to 2026-12-09: $10.10
+member                     jobs   minutes       cost  share  failed cost
+001005HS                 88       196      $9.71    96%        $2.89
+xenoci-qa-test           7         7      $0.39     3%        $0.00
+```
+
+An admin sees every member, the daily budget and the balance; a member sees their own jobs. `--csv` saves the same table for a spreadsheet.
+</Step>
+</Steps>
+
+## When a member belongs to several organizations
+
+A command that has to pick a wallet and cannot tell which one stops with exit code 3 and lists the choices:
+
+```text
+box: org_choice_required (409): Choose an organization with --org: xenoci-qa-test, Xeno-CI, xenoci-free-pine
+```
+
+Run `box org use <login>` once in that folder, or add `--org <login>` to the command.
