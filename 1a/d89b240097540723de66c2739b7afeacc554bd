@@ -1,0 +1,16 @@
+agents/cloud.mdx
+  h_e90f0321dd544b 24-51
+ko/agents/cloud.mdx
+  h_e90f0321dd544b 24-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1ad89b240097540723de66c2739b7afeacc554bd",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
