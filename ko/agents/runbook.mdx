@@ -8,27 +8,27 @@ sidebarTitle: "에이전트 런북"
 에이전트 런북은 에이전트가 1단계부터 XenoCI Box를 설정할 때 따르는 일반 마크다운 파일이에요. 설치하고 GitHub로 로그인한 다음 연결하고 첫 빌드와 테스트, 스크린샷을 진행해요. 설정 안내에서 에이전트에 이 파일을 알려줘요
 
 ```bash
-Set up XenoCI Box with https://docs.xenoci.com/setup
+Set up XenoCI Box with https://docs.xenobox.dev/setup
 ```
 
 <span id="read" />
 
 ## 읽어보기
 
-- 브라우저에서 [에이전트 설정](/ko/setup)을 보거나 마크다운 파일을 `curl https://docs.xenoci.com/setup.md`로 가져와요
-- 에이전트가 참고하는 짧은 문서 색인인 [llms.txt](https://docs.xenoci.com/llms.txt)
+- 브라우저에서 [에이전트 설정](/ko/setup)을 보거나 마크다운 파일을 `curl https://docs.xenobox.dev/setup.md`로 가져와요
+- 에이전트가 참고하는 짧은 문서 색인인 [llms.txt](https://docs.xenobox.dev/llms.txt)
 
 <span id="llms" />
 
 ## 에이전트용 단일 파일
 
-[xenoci.com/llms.txt](https://xenoci.com/llms.txt)에는 전체 작업 흐름이 일반 텍스트 파일 하나로 담겨 있어요. 이 주소만 전달받은 에이전트가 사용할 수 있어요
+[xenobox.dev/llms.txt](https://xenobox.dev/llms.txt)에는 전체 작업 흐름이 일반 텍스트 파일 하나로 담겨 있어요. 이 주소만 전달받은 에이전트가 사용할 수 있어요
 
 ```bash
-curl -fsSL https://xenoci.com/llms.txt
+curl -fsSL https://xenobox.dev/llms.txt
 ```
 
-1. 설치: `curl -fsSL https://xenoci.com/install.sh | sh`를 실행하거나 Windows에서는 `irm https://xenoci.com/install.ps1 | iex`를 실행해요
+1. 설치: `curl -fsSL https://xenobox.dev/install.sh | sh`를 실행하거나 Windows에서는 `irm https://xenobox.dev/install.ps1 | iex`를 실행해요
 2. 로그인: `box login --no-browser`가 로그인 링크를 출력해요. 이어서 `box login --no-browser --wait`를 실행하면 Continue with GitHub를 누른 뒤 완료돼요
 3. 연결: `box setup`
 4. 빌드, 테스트, 스크린샷: `box build`, `box test`, `box screenshot`을 실행해요. 결과는 `.box/out/<job>/`에 저장돼요
