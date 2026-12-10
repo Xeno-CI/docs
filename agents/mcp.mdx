@@ -24,6 +24,8 @@ box is listed in the [official MCP Registry](https://registry.modelcontextprotoc
 
 What `box mcp` (box 0.2.8) answers to `tools/list`, in that order, with the first sentence of each description. `box mcp --code` lists only `build`, `test`, `ship`, `box_search` and `box_execute`: the agent finds the other tools with `box_search` and calls them from `box_execute`.
 
+The [remote connector](/agents/connector) for chat apps (Claude, ChatGPT, Grok) has 20 of its own tools instead: it builds from a public GitHub repository, so it has no tools for a folder on your computer, a simulator session, signing or secrets.
+
 | Tool | What it does |
 |---|---|
 | `doctor` | Check the box installation, sign-in, organization billing choice, MCP registration and API reachability without starting a job. |

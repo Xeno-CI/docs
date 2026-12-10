@@ -35,17 +35,23 @@ The connector then works in Claude chats, in Claude Duet and in Claude Code clou
 
 ## Ask in plain words
 
-"Build github.com/me/my-app on branch main and show me a screenshot." The app calls box's tools:
+"Build github.com/me/my-app on branch main and show me a screenshot." The app calls box's tools. The connector has **20 tools**:
 
 | Tool | What it does |
 | --- | --- |
-| `build`, `test`, `screenshot`, `exec` | Run on a Mac from a **public GitHub repository**: `repo` (`owner/app` or the full address) and `ref` (branch, tag or commit). |
-| `web`, `devices` | A page in Safari on a Mac and an iPhone simulator; the simulators a Mac has. |
-| `job` | A job's status. When it has ended: screenshots inline, every file as a download link (24 hours), a link to the whole log (7 days). |
-| `logs`, `why`, `stop` | The end of the log, why a failed job failed, stop a job. |
-| `status`, `usage`, `claims`, `report_issue` | Balance and history. |
+| `build`, `test`, `screenshot`, `exec` | Run on a Mac from a **public GitHub repository**: `repo` (`owner/app` or the full address), `ref` (branch, tag or commit) and `dir` for an app in a folder of the repository. |
+| `web` | A page in Safari on a Mac and on an iPhone simulator, both pictures and the page's errors. |
+| `devices` | The simulators a Mac has (a short job). |
+| `job` | A job's status. When it has ended: screenshots inline, every file as a download link good for 15 minutes (call `job` again for fresh links), and a link to the whole log. |
+| `logs`, `why` | The end of a job's log; why a failed job failed. |
+| `stop` | Stop a job by its id. |
+| `status`, `usage`, `team_usage`, `storage` | Balance and history: yours, your GitHub organization's spend, the organization's storage. |
+| `claims`, `issues`, `report_issue` | Your refund claims, your support issues and their replies, a new support issue. |
+| `runner_setup`, `runner_workflow`, `runner_status` | Connect GitHub Actions to Mac runners, move a workflow's macOS jobs to them, and see their latest jobs. |
 
-Jobs take minutes, so the app calls `job` again until the job has ended. They are billed per minute like the same CLI command.
+Jobs take minutes, so the app calls `job` again until the job has ended. Every tool that starts a job is billed per second from when the job starts, from the paying organization's prepaid balance; nothing is billed while it waits for a Mac.
+
+The local server, [`box mcp`](/agents/mcp), has more tools (simulator control, sessions, App Store Connect and TestFlight, secrets, user tests): it works on the folder on your computer, so use it from a coding agent such as Claude Code or Codex.
 
 Left out on purpose: anything that spends or moves money (top-up, refunds), App Store uploads, and secrets. Those stay with you in the [console](https://xenobox.dev) or the [CLI](/quickstart).
 
