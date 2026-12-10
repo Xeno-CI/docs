@@ -89,9 +89,4 @@ error reports on: a failed command sends its name, exit code, step times, box ve
 
 ## AI features
 
-When a build or test fails, box sends its evidence (the end of the log, test results, crash stacks, and for `--compare` the changed screens) to an AI model on Microsoft Azure, or Anthropic when Azure does not answer, for the `ai:` line, `box why` and the `--compare` verdict. Tokens, keys, passwords and user folder paths are masked first. Source files and environment values are not sent, and neither uses it for training. `box ai off` stops it for your account. The [Terms](/about/box-terms#6-1-ai-features-and-your-data) and the [Privacy Policy](/about/privacy-policy) have the details
-
-```text
-$ box ai status
-box AI on: a failed job's log tail, test results and crash stacks, and changed screens, go to Microsoft Azure or Anthropic for the ai: line, box why and --compare (not used for training). `box ai off` stops it (this server has the AI features switched off right now, so nothing is sent)
-```
+box sends nothing to an AI model. `box why` returns the failed step, the job's `box-out/why.txt` and the last 200 lines of its log as they are. Your own agent (Claude Code, Codex and others) reads them on your computer.

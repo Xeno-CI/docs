@@ -123,10 +123,6 @@ Run box as a local MCP server over stdio. `box setup` registers it; you rarely r
 |---|---|
 | `--path PATH` | The project folder the tools act on (default: the current folder) |
 
-### `box new KIND NAME`
-
-Start an iOS (SwiftUI + XcodeGen), Android (Kotlin) or Expo app in a new folder, then open it on a simulator and print its link. The remote machine makes the project files that only it can create.
-
 ### `box xcodes`
 
 List the Xcode versions available on the Macs. Choose one with `--xcode VERSION` or `xcode = "VERSION"` in `.box.toml`.
@@ -160,7 +156,6 @@ Launch the app and save a picture (default `.box/out/<job>/`). Takes the options
 |---|---|
 | `--wait SECONDS` | Extra time after the screen settles before the picture |
 | `--record` | Also save a video of the screen from launch to the picture (`screen.mp4`) |
-| `--compare last` | Compare with this project’s last succeeded screenshot: a diff picture per changed screen and one line, intended or broken |
 | `--vary SETTINGS` | One more picture with other settings after one build, for example `--vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"` (up to 8) |
 
 ### `box run`
@@ -175,30 +170,6 @@ Open or reuse a Mac session for this folder. `box exec` runs inside the session 
 
 Send this folder's changed files to its open Mac session. Secrets, `.gitignore` and `.boxignore` are never sent. `--watch` syncs after each change, `--delete` removes files previously sent by `box sync` that are now gone here, and `--force` overwrites files changed on the Mac.
 
-### `box ssh [SESSION] [-- COMMAND...]`
-
-Open a shell on a session's Mac or run a command there using your system's `ssh`.
-
-### `box share [JOB]`
-
-Create a link to the open app session's live screen for someone without a box sign-in. They can watch and tap in a browser. `--view-only` refuses taps and typing.
-
-### `box desktop [SESSION]`
-
-Open or print a signed link to a session Mac's desktop in a browser. The link works until `--minutes` pass or the session ends; `--view-only` refuses clicks and typing.
-
-### `box share-build`
-
-Give testers a link to install an `.ipa` or `.apk` without a box account. Use its list, send and revoke commands to manage links.
-
-### `box ota`
-
-Publish over-the-air JavaScript updates for Expo and Capacitor apps to a channel, or roll back an update without store review.
-
-### `box eas build`
-
-Run an `eas.json` build profile on a box Mac for iOS or Linux for Android, without an Expo sign-in. Signed profiles read `credentials.json` when `eas.json` uses `credentialsSource: local`; the `.app`, `.ipa`, `.apk` or `.aab` returns to `.box/out/<job>/`.
-
 ### `box sign`
 
 Sign the project in the specified folder (default current folder), using the Apple team ID given by `--team` when the project does not set one.
@@ -210,46 +181,6 @@ Archive a Release build, sign it and upload it to App Store Connect for TestFlig
 ### `box testflight`
 
 Upload an `.ipa` to TestFlight or follow an upload already sent. `--notes TEXT` sets “What to Test”; `--encryption yes|no` supplies the answer to Apple's export compliance question.
-
-### `box publish`
-
-Update the App Store listing metadata for a build. `--confirm` submits it for App Review after the listing is approved and blockers are gone.
-
-### `box debug --break FILE:LINE`
-
-Launch the app under LLDB, stop at breakpoints and print the stack and variables (iOS only; ends the open run session). Takes the options above, the app options and
-
-| option | what it does |
-|---|---|
-| `-b, --break FILE:LINE\|FUNCTION` | A breakpoint, for example `ContentView.swift:42` or `increment`. Up to 10 |
-| `-p, --print VAR` | A variable to show at each stop, for example `count` (default: all locals) |
-| `--stops N` | How many breakpoint stops to record (default 1) |
-| `--tap-id ID` | Tap this element after launch to reach the code |
-| `--tap-label LABEL` | Tap the element with this label after launch |
-| `--wait SECONDS` | How long to wait for a breakpoint (default 60) |
-
-### `box web [URL]`
-
-Open a page in Safari on a Mac and in Safari on an iPhone simulator: `safari-mac.png`, `safari-ios.png` and `web.json` with page errors and failed requests. Takes the common options and
-
-| option | what it does |
-|---|---|
-| `--serve COMMAND` | Start your dev server on the Mac first (uploads this folder), for example `"npm run dev"`; URL is then a path on it (default `/`) |
-| `--port PORT` | The port the `--serve` server listens on |
-| `--width PIXELS` | Mac window width (default 1280) |
-| `--dark` | Dark appearance on the iPhone simulator (Safari on the Mac stays light) |
-| `--wait-for SELECTOR` | Wait until this CSS selector is on the page before the pictures |
-| `--device NAME\|UDID` | The iPhone simulator (default iPhone 17) |
-
-### `box tunnel PORT [SESSION]`
-
-Open your computer's dev server inside a session's Mac: `localhost:PORT` here is `http://localhost:PORT` there, so Safari on its iPhone simulator loads your page without uploading it. Only you and that session reach it; it closes on Ctrl-C or when the session ends
-
-| option | what it does |
-|---|---|
-| `--open PATH` | Open `http://localhost:PORT` plus this path in Safari on an iPhone simulator of the session |
-| `--device NAME` | The simulator `--open` uses (default iPhone 17) |
-| `--remote-port PORT` | The port on the Mac (default: the same as PORT; 1024 or above) |
 
 ### `box devices`
 
@@ -302,11 +233,6 @@ Save a picture of the screen now
 Check the app's screens for missing labels, small touch targets, low-contrast text and duplicate labels, with a fix line per issue. `--screen LABEL` taps a control and checks the next screen; `--json` prints the report. Exits 1 when it finds errors. See [Accessibility audit](/ios/a11y)
 
 ## Follow and stop jobs
-
-### `box metrics`
-
-Your app size and cold launch time per build, newest first, with the change since the build before. `--project`, `--platform`, `--limit`, `--json`. See [App size and launch time](/ios/metrics)
-
 
 ### `box jobs`
 
@@ -382,10 +308,6 @@ Report a job that failed on our side (the Mac, a time limit, a lost connection) 
 Your job reports and their results: refunded, or declined with the reason
 
 ## Settings and feedback
-
-### `box ai [on|off|status]`
-
-box AI for your account (on by default). Off: no failed job’s log, test results or screens go to the AI models from then on, and `box why` and the `ai:` line stop
 
 ### `box telemetry [on|off|status]`
 
