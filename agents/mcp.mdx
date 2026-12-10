@@ -1,6 +1,6 @@
 ---
 title: "MCP tools"
-description: "The 26 tools of box mcp"
+description: "The 81 tools of box mcp, and the 5 of box mcp --code"
 icon: "plug"
 sidebarTitle: "MCP tools"
 ---
@@ -22,36 +22,91 @@ box is listed in the [official MCP Registry](https://registry.modelcontextprotoc
 
 ## The tools
 
-What `box mcp` answers to `tools/list`, in that order, with the first line of each description
+What `box mcp` (box 0.2.8) answers to `tools/list`, in that order, with the first sentence of each description. `box mcp --code` lists only `build`, `test`, `ship`, `box_search` and `box_execute`: the agent finds the other tools with `box_search` and calls them from `box_execute`.
 
 | Tool | What it does |
 |---|---|
+| `doctor` | Check the box installation, sign-in, organization billing choice, MCP registration and API reachability without starting a job. |
 | `build` | Build an iOS project on a Mac. |
 | `test` | Build and run tests on an iOS simulator. |
 | `screenshot` | Build, launch on a simulator and return a screenshot (PNG). |
+| `audit` | Known vulnerabilities in the app's dependencies, read from its lockfiles on this machine (package-lock.json, pubspec.lock, Package.resolved, Podfile.lock, gradle.lockfile, gradle/libs.versions.toml) and checked against OSV, with the fixed version and whether CISA lists it as exploited in the wild. |
+| `a11y_audit` | Audit accessibility labels, interactive target sizes and text contrast on the launch screen and optional screens reached by tapping labels. |
 | `run` | Build the app and keep it open on a simulator for this folder (no separate build before it). |
-| `debug` | Build and launch the app on a simulator under LLDB, stop at the breakpoints and return the stack and variables at each stop. |
-| `web` | Open a web page in Safari on a Mac and in Safari on an iPhone simulator and return both pictures (safari-mac.png, safari-ios.png) with the page's JavaScript errors, console.error lines and failed requests (web.json). |
-| `devices` | The iOS simulators (name, runtime, udid) for the device argument of test, run, screenshot and web. |
-| `exec` | Run a shell command in the project folder on the Mac (bash). |
+| `org_apple_status` | Read masked App Store Connect key status for this GitHub organization. |
+| `org_build_status` | Read App Store Connect build processing status for this GitHub organization: each build's meaning (processing is not a failure), what to do next and when to check again. |
+| `org_signing` | List the GitHub organization's distribution certificates and provisioning profiles by expiry, what to do for each, and who renews them. |
+| `org_testflight_testers` | List TestFlight testers for an app and optional group with the GitHub organization's App Store Connect key. |
+| `org_testflight_add_tester` | Add a TestFlight tester to a group with the GitHub organization's App Store Connect key. |
+| `org_ship_settings` | Read or set who may upload to TestFlight and the App Store with the GitHub organization's key: owner (default), admin (owners and admins of the repository shipped from) or member. |
+| `org_ship_requests` | List teammates' waiting requests to upload to TestFlight or the App Store (organization owners). |
+| `org_ship_decide` | Approve or deny a teammate's upload request by its id (sr_...); an approval lets that person ship that repository and build number once within a day. |
+| `ship` | Archive a Release build of the iOS app, sign it and upload it to App Store Connect for TestFlight. |
+| `devices` | The simulators (name, runtime, udid) a build machine has, for the device argument of test, run, screenshot and web. |
+| `exec` | Run a shell command in the project folder on the selected platform (bash). |
+| `start_session` | Open a Mac session for the project folder (or return its open one): a fresh Mac VM with the folder copied in, where exec commands run side by side until stop_session, max_duration_seconds (default 3600, at most 21600), max_cost_usd, or idle_seconds without a command (default 300). |
+| `stop_session` | End a Mac session (default: the folder's open session). |
+| `session_status` | The open Mac sessions: id, folder, state, started, ends at, idle time left, spent so far and running commands. |
 | `describe` | List the elements on the simulator screen, one short line each: role, label, value and the ref that tap's id takes. |
 | `find` | Print the one element whose label, value or ref contains text, in the same line describe prints. |
 | `tap` | Tap element n of the last numbered screen (build, run, look and every numbered tap return one), or an element by id or label, or a point x,y. |
-| `type` | Type text into the focused field (any language, Korean included). |
+| `type` | Type text into the focused field (any language, Korean included), or with n tap field n of the last numbered screen first and type there (web page fields too). |
 | `swipe` | Swipe from one point to another. |
 | `press_button` | Press a hardware button: home, lock, side or siri. |
 | `look` | A picture of the simulator screen right now (PNG) with a number on every element you can tap, and the same numbers as a list (web page controls are in the list). |
-| `stop` | Stop a job or the open app session (default: the last job). |
-| `report_problem` | Tell the box team about a problem with box itself (not your app), with a job attached (default: the last job). |
+| `record_screen` | Record the open app session's screen as a video: state start begins, state stop ends it and saves screen.mp4 (its path is in the answer). |
+| `open_url` | Open a deep link or web URL in the app on the iOS simulator. |
+| `privacy` | Grant, revoke or reset an iOS simulator permission using simctl privacy. |
+| `launch_app` | Terminate and relaunch the app in the open run session with launch arguments or reset its installation and look. |
+| `crashes` | Collect the app's .ips crash reports written since this run session started. |
+| `stop` | Stop a job or the open app session of this folder's project (default: the last job), or all of its open jobs with all=true. |
+| `report_problem` | Tell the box team about a problem with box itself (not your app), with a job attached only when named (default: none). |
+| `report_issue` | Send a support issue about box itself (not your app's code) and read the team's answers. |
 | `report_job` | Report one job for a refund. |
 | `claims` | Your job reports and their results: open, refunded with the amount, or declined with the reason. |
-| `status` | Balance in US dollars, iOS build minutes left at the configured per-started-minute rate, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
-| `why` | Why a failed job failed (default: the last job): three lines, where (file:line), why and fix, read by AI from what only the Mac has (crash reports symbolicated with the build's dSYM, failing tests with their locations, the log). |
-| `ai` | box AI for this account: state on, off or status (default status). |
-| `logs` | The log of a job (default: the last one) as text. |
+| `status` | Balance in US dollars, iOS build minutes left at the configured per-started-minute rates, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
+| `why` | Why a failed job failed, as box saw it (default: the last job): the stage that failed, the Mac's why.txt (failing tests with file:line, crash stacks symbolicated with the build's dSYM) and the last 200 log lines, for you to read |
+| `logs` | The log of a job (default: the last one) as text, one page of lines: the last max_lines (default 200, at most 1000) unless cursor (a line number from a previous page) says where to start. |
 | `usage` | Usage rows for a date range (YYYY-MM-DD). |
+| `storage` | Read the shared organization storage pool. |
+| `signing` | Read when the Apple signing files sign wrote (.box/signing: profiles and their distribution certificate) expire and save only their names and dates, so status and a mail warn 30 days before. |
 | `login` | Sign in. |
-| `topup` | The top-up link for the account wallet (opens nothing; give it to the user). |
+| `topup` | A top-up link for a GitHub organization wallet (opens nothing; give it to the user). |
+| `secrets_audit` | Which job secrets to replace first and which no job uses, after a leak at a CI provider: each secret's age, the last job it went to, and a status (rotate: not replaced for over 180 days; unused: no job got it; ok). |
+| `secrets_list` | The account's job secrets (name, kind, size, updated) and the share links waiting for a value. |
+| `secrets_rotate` | Replace an existing secret with a new value of the same kind (after a leak, the ones secrets_audit lists first). |
+| `secrets_set` | Store one secret, sealed on this machine with the account key before it is sent and kept sealed by box; it is opened only for a job that uses it, and masked in job logs. |
+| `secrets_rm` | Remove one secret by name; jobs after this no longer get it. |
+| `mac_screenshot` | A picture of a Mac session's whole screen right now (PNG), the Mac's own desktop and not a simulator: what the user would see on that Mac. |
+| `mac_input` | Keyboard and mouse on a Mac session's desktop, in pixels of mac_screenshot's picture: click (x, y; button left or right; count 2 for a double click), move (x, y), drag (from [x, y], to [x, y]), scroll (dy steps, positive down; optional x, y), type (text), key (keys: cmd+s, return, shift+tab, cmd+option+escape). |
+| `usertest_start` | Start a user test with personas: builds the app once, opens up to max_vms simulator VMs (never above the account's limit; if the answer says max_vms_needed, ask the user how many VMs may run at once and the estimated cost it lists, then call config_max_vms or pass max_vms). |
+| `usertest_status` | Whether the user test's VMs are open yet. |
+| `usertest_finish` | Save the findings and close every VM of the user test. |
+| `usertest_result` | Read a user test: its state, VMs, personas, saved findings with screen and video links, and bill line (2 KB unless full). |
+| `config_max_vms` | Read or update the account's maximum concurrent usertest simulator VMs. |
+| `config_fan_max` | Read or set how many Macs one fan may open at once for this account (1 to 20, or null for none). |
+| `fan_open` | Open N Mac sessions of the project folder at once (one upload, each its own fresh Mac): the same app built, tested or opened on several Macs side by side. |
+| `fan_exec` | Send one shell command to every cell of a fan (or only the listed cells), wait for all of them, and return one row per cell: exit code, passed, and its last lines. |
+| `fan_retry` | Send the fan's last command again to the cells whose last command failed only, wait, and return their rows. |
+| `fan_status` | Each cell of a fan: its session, state, last command, exit code and last lines, the spend so far and the live_url grid page. |
+| `fan_close` | Close every cell of a fan; billing ends. |
+| `apple_connect` | Connect the user's App Store Connect team key to their box account once, from any computer (Windows too). |
+| `apple_status` | Whether an App Store Connect team key is connected (key id and issuer only; the key itself never comes back), and the distribution certificate box keeps. |
+| `sign` | App Store signing from any computer, no Mac needed: reads the .xcodeproj (app and extension bundle ids), registers missing bundle ids, makes a distribution certificate only when the team has none box can use (its private key sealed with the account key), makes App Store profiles and writes .box/signing/ (AppStore.xcconfig, exportOptions.plist, profiles); the .p12 and its password become box secrets APPLE_DISTRIBUTION_P12 (a file path in a job) and APPLE_DISTRIBUTION_P12_PASSWORD, never files in the project. |
+| `testflight` | Upload an .ipa to App Store Connect (Apple's build upload API) and, once Apple has processed it, put it on TestFlight for the internal groups with the What to Test notes. |
+| `testflight_testers` | List the TestFlight testers of an app in App Store Connect with the user's App Store Connect key (BOX_ASC_KEY_ID, BOX_ASC_ISSUER_ID, BOX_ASC_KEY_PATH): email, name, state (invited, accepted, installed), invite type and the app's groups each is in. |
+| `testflight_remove` | Take a tester off TestFlight for an app (all its groups), or out of one group when group is given. |
+| `testflight_groups` | List the TestFlight groups of an app: internal or external, how many testers and builds each has (all_builds when every build reaches it), and the public link when one is on. |
+| `testflight_group_create` | Make a TestFlight group for an app. |
+| `testflight_builds` | List the app's builds in App Store Connect, newest first: version, build number, Apple's processing state (PROCESSING, VALID, FAILED, INVALID), upload time, and when TestFlight expires it (90 days after upload): expires_in_days and expiry WARN within warn_days (default 14) or EXPIRED. |
+| `testflight_wait` | Wait up to timeout seconds (default 45, at most 600) until Apple has processed a build (build: its number, default the newest). |
+| `tool_help` | The full description and every argument of one box tool (name), or the --help text of a box CLI command (command, e.g. |
+| `search_tools` | Find box tools and guide lines whose name or text contains a word (case-insensitive, offline, nothing is sent). |
+| `ci_repos` | Your GitHub organizations' repositories whose Actions may build on box, with the organization that pays (no API key: GitHub's OIDC token proves the run), with the refs and workflow files each may use. |
+| `ci_connect` | Let a GitHub organization repository's Actions build on box through OIDC, paid from that organization's wallet (personal repositories are refused). |
+| `ci_disconnect` | Stop a GitHub repository's Actions from building on box (whoever connected it, or an admin of its organization). |
+| `ci_init` | The .github/workflows/box.yml text for a repository folder: iOS test on pushes and pull requests, TestFlight from a tag behind the testflight environment, with the app folder, workspace, scheme and Xcode version found there. |
+| `ci_check_signing` | Whether a GitHub Actions TestFlight run from this folder has its App Store Connect key: ready is the key of the organization the folder bills (the one Actions ships with); items are your own key and certificate, used only by box ship on your computer. |
 
 Job tools take `platform` (`ios`) like `--platform`. `topup` only makes a link: the tool tells the agent to ask you first
 
