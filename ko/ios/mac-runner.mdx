@@ -30,6 +30,19 @@ jobs:
 
 `xenoci-macos`, `xenoci-macos-latest`, `xenoci`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
+<span id="labels" />
+
+### 라벨
+
+| `runs-on` 라벨 | 기계 |
+|---|---|
+| `xenoci-macos-latest` | Apple M4 macOS, 최신 Xcode |
+| `xenoci-macos` | 같은 Mac |
+| `xenoci-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
+| `xenoci` | 같은 Mac |
+
+지금은 XenoCI 라벨이 모두 Mac에서 돌아요. 리눅스 러너는 아직 없어요. 리눅스 잡은 GitHub 호스트 러너(`runs-on: ubuntu-latest`)에 두면 되고, 둘이 섞인 워크플로는 잡마다 라벨이 가리키는 곳에서 돌아요.
+
 <span id="pricing" />
 
 ## 요금
