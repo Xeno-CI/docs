@@ -55,6 +55,34 @@ Mac runner jobs use the same balance and the same price as box: $0.05 per minute
 
 A job that is queued while your organization's balance is $0 is not started and stays queued on GitHub, and the account page lists it as waiting for balance. Top up at [xenobox.dev](https://xenobox.dev) and the job starts on the next check, within seconds. GitHub cancels a job that stays queued for 24 hours.
 
+<span id="cache" />
+
+## Cache
+
+The cache needs no setup. Every job starts in a fresh VM and gets the repository's cache back before its first step.
+
+| Cache | Who reads it | Who writes it |
+|---|---|---|
+| Repository disk (checkout, dependencies, `DerivedData`) | Every job of the repository | Jobs of the repository itself: `push`, `schedule`, `workflow_dispatch`, and pull requests from a branch of the same repository |
+| Xcode compilation cache (`xenoci-macos-latest`) | Every job of the repository | `push`, `schedule` and `workflow_dispatch` runs on the default branch only |
+| `actions/cache` | As on GitHub | As on GitHub; it is stored on XenoCI's cache server |
+
+A pull request from a fork reads the caches and never writes them, so code from outside the repository cannot change what the next job restores.
+
+The job log shows what happened with a `[xenoci]` line, for example `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
+
+<span id="concurrency" />
+
+## One run per branch
+
+When the same branch is pushed several times in a row, each push starts its own run and each takes a Mac. Add `concurrency` so only the latest run of a branch keeps going:
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+```
+
 <span id="faq" />
 
 ## FAQ
