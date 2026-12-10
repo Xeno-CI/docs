@@ -1,0 +1,73 @@
+---
+title: "Use box from bots"
+description: "Claude Duet, Claude Code on the web, ChatGPT, Grok and Cursor agents: one connector, then builds and GitHub Actions on XenoCI Macs"
+icon: "robot"
+sidebarTitle: "Bots"
+---
+
+A bot (Claude Duet, a Claude Code cloud session, ChatGPT, a Grok bot, a Cursor cloud agent) has no Mac and usually no terminal you control. It reaches box in one of two ways:
+
+| Way | What you do once | Network allowlist needed |
+| --- | --- | --- |
+| **Connector** (recommended) | Add `https://xenobox.dev/api/v1/mcp` and sign in with GitHub | No: the chat app calls box from its own servers |
+| **box CLI** inside the bot's cloud computer | Install box and put an API key in the environment | Yes: allow `xenobox.dev` and `*.xenobox.dev` |
+
+## Add the connector
+
+The address is the same everywhere:
+
+```
+https://xenobox.dev/api/v1/mcp
+```
+
+| App | Where |
+| --- | --- |
+| Claude, Claude Duet, Claude Code on the web | **Plugins > Add > Add custom connector**, paste the address, **Continue**, then **Connect** and **Sign in with GitHub**. Connectors you add here are available to Claude Duet and to Claude Code cloud sessions. |
+| ChatGPT | **Plugins > + > Add custom MCP server**, paste the address, authentication **OAuth**, then sign in with GitHub. |
+| Grok and Grok bots | [grok.com/connectors](https://grok.com/connectors), **New Connector > Custom**, paste the address, sign in with GitHub. |
+| Cursor cloud agents | Add a remote MCP server with the address and sign in with GitHub when asked. |
+
+Step by step for each app: [Chat app connector](/agents/connector).
+
+Connector traffic goes from the chat app's servers to box, so a bot whose cloud computer has restricted internet does not need `xenobox.dev` on its allowlist for the connector. For Claude this is stated in [Claude Code cloud environments](https://code.claude.com/docs/en/cloud-environments): MCP connectors you enable work without adding their hosts to **Allowed domains**.
+
+## Then say it in one sentence
+
+| You say | The bot calls |
+| --- | --- |
+| "Build github.com/me/app on main and show me a screenshot" | `screenshot`, then `job` until it has ended |
+| "Run the tests of github.com/me/app" | `test`, then `job` and `why` if it failed |
+| "Run this repository's GitHub Actions on XenoCI Macs" | `runner_setup`, `runner_workflow`, `runner_status` (below) |
+
+## Move GitHub Actions to XenoCI Macs
+
+Three connector tools take a repository's macOS jobs from GitHub-hosted runners to XenoCI Mac runners. No top-up or payment happens in them.
+
+1. **`runner_setup`** returns a GitHub link. You open it once, pick your account or organization and the repositories, and select **Install**. Use `account_type: organization` for an organization.
+2. **`runner_workflow`** takes the text of a workflow file and returns it with each GitHub-hosted macOS job (`runs-on: macos-latest`, `macos-15`, `macos-15-xlarge`, ...) changed to `runs-on: xenoci-macos-latest`. Linux and Windows jobs stay as they are. It reports jobs it left alone, such as `runs-on: ${{ matrix.os }}` or a self-hosted list, so you can decide.
+3. The bot commits the new file with its own GitHub access, for example as a pull request. box never writes to your repository.
+4. **`runner_status`** lists the connected GitHub accounts and the latest jobs on XenoCI runners: status, conclusion, why a job waits (for example `balance_exhausted`), minutes, charge and the GitHub link.
+
+Runs are billed per minute from the prepaid balance of the account the app is installed on. See [Mac runner](/ios/mac-runner).
+
+## The box CLI inside a bot's cloud computer
+
+Use this when the bot works on a private checkout in its own cloud computer, or when your app does not support connectors.
+
+1. Make a key on a machine where you are signed in: `box key create --name bot`. Put it in the bot's environment as `BOX_API_KEY`. Never paste a key into the chat.
+2. Allow box's hosts. Cloud computers block unknown hosts by default, and box then fails with `Proxy failed to connect` or `HTTP 403`.
+
+```text
+xenobox.dev
+*.xenobox.dev
+```
+
+| App | Where to allow hosts |
+| --- | --- |
+| Claude Duet, Claude Code on the web | The cloud environment's settings: **Network access > Limited**, then one domain per line in **Allowed domains** |
+| Codex cloud | The environment's internet access settings: add the two domains to the allowlist |
+| Grok bots, Cursor cloud agents | The bot's network settings, if it restricts outbound hosts |
+
+3. Install and run: `npm i -g @xenoci/box` (needs `registry.npmjs.org`), then `box build` in the project folder.
+
+More on keys and hosts: [Cloud agents](/agents/cloud).

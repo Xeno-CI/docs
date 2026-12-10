@@ -1,0 +1,73 @@
+---
+title: "봇에서 box 쓰기"
+description: "Claude Duet, 웹의 Claude Code, ChatGPT, Grok, Cursor 에이전트: 커넥터 하나로 빌드하고 GitHub Actions 를 XenoCI 맥에서 돌려요"
+icon: "robot"
+sidebarTitle: "봇"
+---
+
+봇(Claude Duet, Claude Code 클라우드 세션, ChatGPT, Grok 봇, Cursor 클라우드 에이전트)에는 맥이 없고, 보통 내가 다룰 터미널도 없어요. 봇이 box 에 닿는 길은 둘이에요.
+
+| 길 | 한 번 할 일 | 네트워크 허용 목록 |
+| --- | --- | --- |
+| **커넥터** (추천) | `https://xenobox.dev/api/v1/mcp` 를 추가하고 GitHub 로 로그인 | 필요 없어요: 채팅 앱 서버가 box 를 불러요 |
+| 봇 클라우드 컴퓨터 안의 **box CLI** | box 를 설치하고 API 키를 환경 변수에 넣기 | 필요해요: `xenobox.dev`, `*.xenobox.dev` 허용 |
+
+## 커넥터 추가
+
+주소는 어디서나 같아요.
+
+```
+https://xenobox.dev/api/v1/mcp
+```
+
+| 앱 | 어디서 |
+| --- | --- |
+| Claude, Claude Duet, 웹의 Claude Code | **플러그인 > 추가 > 커스텀 커넥터 추가**, 주소 붙여 넣기, **계속**, 그다음 **연결** 과 **Sign in with GitHub**. 여기서 추가한 커넥터는 Claude Duet 과 Claude Code 클라우드 세션에서도 쓰여요. |
+| ChatGPT | **Plugins > + > Add custom MCP server**, 주소 붙여 넣기, 인증 **OAuth**, 그다음 GitHub 로 로그인 |
+| Grok, Grok 봇 | [grok.com/connectors](https://grok.com/connectors), **New Connector > Custom**, 주소 붙여 넣기, GitHub 로 로그인 |
+| Cursor 클라우드 에이전트 | 원격 MCP 서버로 주소를 추가하고, 물으면 GitHub 로 로그인 |
+
+앱마다 자세한 단계: [채팅 앱 커넥터](/ko/agents/connector).
+
+커넥터 요청은 채팅 앱 서버에서 box 로 가요. 그래서 봇 클라우드 컴퓨터의 인터넷이 막혀 있어도 커넥터에는 `xenobox.dev` 허용이 필요 없어요. Claude 는 [Claude Code cloud environments](https://code.claude.com/docs/en/cloud-environments) 에 이렇게 적혀 있어요: 켠 MCP 커넥터는 **Allowed domains** 에 호스트를 넣지 않아도 돼요.
+
+## 그다음 한 문장으로
+
+| 말하면 | 봇이 부르는 도구 |
+| --- | --- |
+| "github.com/me/app 을 main 으로 빌드해서 화면 보여 줘" | `screenshot`, 끝날 때까지 `job` |
+| "github.com/me/app 테스트 돌려 줘" | `test`, 그다음 `job`, 실패하면 `why` |
+| "이 저장소 GitHub Actions 를 XenoCI 맥에서 돌려 줘" | `runner_setup`, `runner_workflow`, `runner_status` (아래) |
+
+## GitHub Actions 를 XenoCI 맥으로 옮기기
+
+커넥터 도구 셋이 저장소의 macOS 잡을 GitHub 호스티드 러너에서 XenoCI 맥 러너로 옮겨요. 이 도구들은 충전이나 결제를 하지 않아요.
+
+1. **`runner_setup`** 이 GitHub 링크를 줘요. 한 번 열어서 내 계정이나 조직, 저장소를 고르고 **Install** 을 누르면 돼요. 조직이면 `account_type: organization`.
+2. **`runner_workflow`** 는 워크플로 파일 글을 받아 GitHub 호스티드 macOS 잡(`runs-on: macos-latest`, `macos-15`, `macos-15-xlarge` 등)을 `runs-on: xenoci-macos-latest` 로 바꾼 글을 돌려줘요. 리눅스와 윈도우 잡은 그대로예요. `runs-on: ${{ matrix.os }}` 나 self-hosted 목록처럼 손대지 않은 잡도 알려 줘요.
+3. 봇이 자기 GitHub 권한으로 새 파일을 커밋해요(예: PR). box 는 내 저장소에 쓰지 않아요.
+4. **`runner_status`** 는 연결된 GitHub 계정과 XenoCI 러너에서 돈 최근 잡을 보여 줘요: 상태, 결과, 기다리는 이유(예: `balance_exhausted`), 분, 요금, GitHub 링크.
+
+요금은 앱을 설치한 계정의 선불 잔액에서 분마다 빠져요. [맥 러너](/ko/ios/mac-runner) 를 보세요.
+
+## 봇 클라우드 컴퓨터 안의 box CLI
+
+봇이 자기 클라우드 컴퓨터에서 비공개 체크아웃으로 일하거나, 앱이 커넥터를 못 쓸 때 이 길을 써요.
+
+1. 로그인된 컴퓨터에서 키를 만들어요: `box key create --name bot`. 봇 환경 변수 `BOX_API_KEY` 에 넣어요. 키를 채팅에 붙여 넣지 마세요.
+2. box 호스트를 허용해요. 클라우드 컴퓨터는 모르는 호스트를 기본으로 막아서, 막히면 box 가 `Proxy failed to connect` 나 `HTTP 403` 으로 멈춰요.
+
+```text
+xenobox.dev
+*.xenobox.dev
+```
+
+| 앱 | 허용하는 곳 |
+| --- | --- |
+| Claude Duet, 웹의 Claude Code | 클라우드 환경 설정: **Network access > Limited**, **Allowed domains** 에 한 줄에 하나씩 |
+| Codex cloud | 환경의 인터넷 접근 설정: 두 도메인을 허용 목록에 추가 |
+| Grok 봇, Cursor 클라우드 에이전트 | 봇이 바깥 호스트를 막는다면 그 네트워크 설정 |
+
+3. 설치하고 실행해요: `npm i -g @xenoci/box` (`registry.npmjs.org` 필요), 그다음 프로젝트 폴더에서 `box build`.
+
+키와 호스트 더 보기: [클라우드 에이전트](/ko/agents/cloud).
