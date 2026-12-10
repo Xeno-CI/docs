@@ -66,5 +66,5 @@ box: bj_STF4GX2ZsG8dmBWM succeeded, 60s billed, $0.05
 - A job gets only the secrets it names. Pass one or more `--secret NAME` options, or set `secrets = ["API_TOKEN", "SIGNING_KEY"]` in `.box.toml`. A project setting of `secrets = "all"` passes every account secret to every job in that project.
 - Jobs that name no secrets run on any signed-in computer and don't need the account key. If your account has secrets, box prints a notice that none were passed and how to name them. A requested secret that isn't in your account, or a requested secret whose account key isn't available on this computer, stops the job before upload. Nothing is uploaded or billed. To get the key, run `box login --approve` on a computer that has it, or run `box login --recover` with your 12-word phrase.
 - `box ship` adds `APPLE_DISTRIBUTION_P12` and `APPLE_DISTRIBUTION_P12_PASSWORD` automatically when your account has them. You don't need to name these secrets.
-- GitHub Actions sessions authenticated with `BOX_TOKEN` from OIDC also don't read account secrets.
+- GitHub Actions sessions authenticated with `BOX_TOKEN` from OIDC don't read account secrets.
 - File secrets remain private files whose paths are `$NAME`. Secret values are masked in logs. `.env` is never uploaded.
