@@ -5,470 +5,1191 @@ icon: "square-terminal"
 sidebarTitle: "Commands"
 ---
 
-Commands and options printed by `box --help` and `box <command> --help` in box 0.2.6. Run `box --version` to check your installed version.
+Commands and options as `box --help` and `box <command> --help` print them. Run `box --version` to see your version, and `box <command> --help` for the options it has. Every command also takes `--json` (JSON output instead of text).
 
 <span id="every-job" />
 
-## App checks
+## Options every job command takes
 
-### `box a11y`
+`build`, `test`, `screenshot`, `run`, `debug`, `web`, `devices`, `exec`, `purge` and every `box ui` command
 
-Audit accessibility labels, target sizes and text contrast. `--screen` taps a control and audits the next screen.
+| option | what it does |
+|---|---|
+| `--path PATH` | The project folder (default: the current folder) |
+| `--project NAME` | The project name on box (default: the folder name). Jobs of the same project share a workspace and build cache |
+| `--platform ios` | Which platform to run on (default: `.box.toml`, else iOS) |
+| `--xcode VERSION` | Xcode version (default: `.box.toml` xcode, else the Mac's default; `box xcodes` lists available versions) |
+| `--runtime IOS_VERSION` | iOS simulator runtime, for example `26.5` (default: `.box.toml` runtime, else the newest runtime this Xcode runs) |
+| `--timeout MINUTES` | End the job after this many minutes, from 1 to 360 |
+| `--detach` | Put the job in and print its id without following the log; `box logs` follows it later |
+| `--json` | One JSON event per line instead of text, ending with a `result` that has `billed_seconds` |
 
-### `box audit`
+`build`, `test`, `screenshot`, `run` and `debug` also take
 
-Check dependency lockfiles for known vulnerabilities. `--sbom` prints a CycloneDX SBOM; only package names and versions are sent to OSV.
+| option | what it does |
+|---|---|
+| `--scheme NAME` | The Xcode scheme (default: the one box finds) |
+| `--configuration NAME` | Debug or Release, or your own configuration |
+| `--destination SPEC` | An xcodebuild destination instead of the default simulator |
+| `--workspace PATH` | The `.xcworkspace` or `.xcodeproj` inside the project |
+| `--dry-run` | List the files that would be sent and stop. No job, no charge |
 
-### `box preflight`
+`test`, `screenshot`, `run`, `debug` and every `box ui` command also take (`test` only `--device`)
 
-Check an app for common App Store and Google Play rejections locally. `--rejection` provides rejection text for your agent to analyze; `--store` also reads App Store Connect.
+| option | what it does |
+|---|---|
+| `--device NAME\|UDID` | A simulator from `box devices` (default iPhone 17 on the newest runtime) |
+| `--bundle-id ID` | The app to launch when box can not tell it from the project |
+| `--dark` | Dark appearance (the same as `--appearance dark`) |
+| `--appearance light\|dark` | Light (default) or dark |
+| `--locale LANG` | The app language and region, for example `ko_KR`, `ja`, `ar` (right to left), `zh-Hans` |
+| `--text-size SIZE` | `xs` to `xxxl`, `a11y-m` to `a11y-xxxl` (default `l`). See [Text size, location, network](/ios/environments) |
+| `--location LAT,LNG` | The simulated location, for example `37.5665,126.9780` |
+| `--network 3g\|lte\|offline\|loss` | Slow or cut the network while the app runs (`loss` iOS only) |
 
-## Apple and TestFlight
+What `--dry-run` printed for a small SwiftUI app
 
-### `box apple`
-
-Manage the App Store Connect key, organization signing, settings and certificates. Commands include `key`, `builds`, `signing`, `settings`, `connect`, `status`, `disconnect` and `certificates`.
-
-### `box apple key`
-
-Manage the Apple key with `set`, `show` and `rm`.
-
-### `box apple builds`
-
-List builds for an App Store Connect app, optionally filtered by app and organization.
-
-### `box apple signing`
-
-Review an organization's distribution certificates and provisioning profiles, their expiry, renewal owner and suggested action.
-
-### `box apple settings`
-
-Set who in the organization may upload or submit for App Review, manage testers and receive signing expiry notices.
-
-### `box apple connect`
-
-Connect an App Store Connect API key with its key ID, issuer ID and `.p8` file.
-
-### `box apple status`
-
-Show which App Store Connect key a ship from this folder uses.
-
-### `box apple disconnect`
-
-Disconnect the App Store Connect key. `--revoke` also revokes the Apple Distribution certificate box made for the account.
-
-### `box apple certificates`
-
-Manage the organization's distribution certificates with `revoke` and `import`.
-
-### `box signing`
-
-Check expiry dates for local signing files. `--asc` also reads certificates and profiles from App Store Connect.
-
-### `box signing renew`
-
-Renew signing files for a bundle ID, optionally choosing a certificate from `box signing --asc`.
-
-### `box sign`
-
-Create signing files for this project, optionally specifying its Apple team with `--team`.
-
-### `box ship`
-
-Archive, sign and upload a Release build to TestFlight. Options set its group, notes, build number and App Store Connect key; `--dry-run` checks what would be sent.
-
-### `box testflight`
-
-Upload an IPA and manage TestFlight testers, groups and builds. `wait` follows Apple's processing; related commands include `invite`, `add`, `ls`, `rm`, `testers`, `remove`, `groups`, `group` and `builds`.
-
-### `box testflight invite`
-
-Invite an email address to a TestFlight group, creating an external group if needed.
-
-### `box testflight add`
-
-Add an email address to a TestFlight group, optionally using an organization's key.
-
-### `box testflight ls`
-
-List TestFlight testers for an app, optionally filtered by group or organization.
-
-### `box testflight rm`
-
-Remove an email address from a TestFlight group.
-
-### `box testflight testers`
-
-List an app's TestFlight testers with their status and groups.
-
-### `box testflight remove`
-
-Remove a tester from an app, or from one group while leaving their other groups intact.
-
-### `box testflight groups`
-
-List an app's TestFlight groups, including group type, testers, builds and public link.
-
-### `box testflight group`
-
-Create or delete a TestFlight group with `create` or `delete`.
-
-### `box testflight builds`
-
-List an app's App Store Connect builds, with processing state and upload time. Filter by state or set the result limit and expiry warning period.
-
-### `box testflight wait`
-
-Wait for Apple to process a build. Exit status 75 means it is still processing when the timeout ends.
+```text
+$ box build --dry-run
+         7  .gitignore
+       986  BoxDemo/BoxDemoApp.swift
+       108  BoxDemoTests/BoxDemoTests.swift
+       790  project.yml
+       427  scripts/archive.sh
+box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
+```
 
 ## Account
 
-### `box balance`
+### `box login`
 
-Show balance changes for a date range. `--csv` writes an Excel-ready file.
+Sign in with your personal GitHub account. Prints a link, opens it in the browser and waits until you press Continue with GitHub
 
-### `box claims`
-
-List your job reports and their results, including refunds or declined claims.
-
-### `box key`
-
-Manage API keys for CI and cloud agents with `create`, `list` and `delete`.
+| option | what it does |
+|---|---|
+| `--no-browser` | Only print the link and return; run `box login --no-browser --wait` to wait for it |
+| `--wait` | With `--no-browser`: stay until the sign-in finishes |
+| `--timeout SECONDS` | Stop waiting after this many seconds (default 110, under the 2-minute limit many agent shells have). The same link stays good; run it again |
+| `--token box_…` | Sign in with a token instead. `BOX_API_KEY` in the environment does the same |
+| `--approve` | On a computer that has your account key: approve a new computer after comparing its 6-digit code. See [account key](/ios/account-key) |
+| `--recover` | Open the account key with your 12-word recovery phrase (read from stdin) |
+| `--passkey` | On a computer that has the key: save a passkey, so a new computer gets the key with it |
+| `--passkey-off` | Remove every passkey of your account from box |
+| `--reset-key` | No computer has the key and you lost the phrase: confirm with GitHub and start over with a new key |
+| `--cancel-reset` | On a computer that has the current key: cancel a start-over someone asked for |
+| `--unlock` | Get the account key on this computer to open your secrets: with your passkey first, else the recovery phrase (box login --recover), else an approval from a computer that has it |
 
 ### `box key create`
 
-Create an API key for `BOX_API_KEY`. Its value is shown only once; `--name` labels the key.
+Make an API key for a place without a browser (CI, a cloud agent) and use it as `BOX_API_KEY`. Its value is shown only this once
+
+| option | what it does |
+|---|---|
+| `--name NAME` | A name to tell keys apart, for example the CI it is for |
 
 ### `box key list`
 
-List API key IDs and names, never their values.
+Your API keys: ids and names, never the values
 
-### `box key delete`
+### `box key delete ID`
 
-Delete an API key by ID.
-
-### `box login`
-
-Sign in with GitHub using a browser link, token or API key. Options also manage account-key approval, recovery, passkeys and reset.
+Delete an API key. Anything still using it stops working
 
 ### `box logout`
 
-Forget the saved sign-in. `--others` ends sign-ins on other computers while keeping this one.
+Forget the saved sign-in
 
-### `box org`
-
-Choose a billing organization, list organizations or set a daily budget with `use`, `list` and `budget`.
-
-### `box org use`
-
-Choose the GitHub organization whose wallet pays for this folder's jobs.
-
-### `box org list`
-
-List organizations available for billing, your role and the organization in use.
-
-### `box org budget`
-
-Set or remove an organization's daily budget. Admins receive notices at 80% and 100% of the limit.
+| option | what it does |
+|---|---|
+| `--others` | Ends only the sign-ins of your other computers, not this one (CI runs and API keys keep working; box key delete removes a key) |
 
 ### `box status`
 
-Show your balance, running jobs and last job.
+Account, balance (and about how many build minutes it buys), held amount, minutes used today, running jobs and the last job
 
-### `box storage`
-
-Show an organization's sticky and cache storage.
-
-### `box team`
-
-Approve a teammate's request to upload to TestFlight or the App Store with `approve`.
-
-### `box team approve`
-
-Approve or deny an organization member's request to upload to TestFlight or the App Store.
-
-### `box topup`
-
-Open a GitHub organization's wallet top-up page. `--wait` waits for the balance to increase.
-
-### `box usage`
-
-Show jobs and charges for a date range, or use `--by member` or `--by project` for organization spend. `--csv` saves a file.
-
-## Build and run
-
-### `box build`
-
-Build for the simulator and show the app's first screen. `--no-show` builds only; `--device-build` makes an unsigned device build; `--mac-app` makes an unsigned macOS app.
-
-### `box test`
-
-Build and run tests on a fresh simulator. It takes the screen options `--dark`, `--appearance`, `--locale`, `--text-size`, `--location` and `--network`. Other options include simulator variants, screenshots, Maestro flows, quarantine, parallel testing and failure bundles.
-
-### `box run`
-
-Build the app and keep it open on a simulator for `box ui`. With `--`, run a shell command instead.
-
-### `box screenshot`
-
-Launch the app and save a PNG. `--mac` captures a session Mac's screen; other options include video recording and simulator settings.
-
-### `box devices`
-
-List simulator names, runtimes and UDIDs accepted by `--device`.
-
-### `box xcodes`
-
-List the Xcode versions available on the Macs.
-
-### `box ui`
-
-Drive the app on its simulator with `describe`, `find`, `tap`, `button`, `type`, `swipe`, `screen`, `record`, `openurl`, `privacy`, `launch` and `crashes`.
-
-### `box ui describe`
-
-List the elements on screen. `--tree` indents children under their parent.
-
-### `box ui find`
-
-Find a screen element by text in its label, value or reference.
-
-### `box ui tap`
-
-Tap a numbered element, an element selected by ID or label, or screen coordinates.
-
-### `box ui button`
-
-Press a simulator hardware button: home, lock, side or siri.
-
-### `box ui type`
-
-Type into the focused field or a numbered field on the last screen.
-
-### `box ui swipe`
-
-Swipe between two screen coordinates.
-
-### `box ui screen`
-
-Save a picture of the simulator screen, optionally with dark appearance or a different language.
-
-### `box ui record`
-
-Start or stop recording the open session's screen.
-
-### `box ui openurl`
-
-Open a deep link or web URL in the app.
-
-### `box ui privacy`
-
-Grant, revoke or reset a simulator privacy service.
-
-### `box ui launch`
-
-Relaunch the app with arguments. `--reset` removes and reinstalls it first.
-
-### `box ui crashes`
-
-Collect crash reports for the app from the current session.
-
-## Sessions and files
-
-### `box start`
-
-Open or reuse a Mac session for this folder. `box exec` runs inside it until it is stopped or reaches a limit.
-
-### `box attach`
-
-Make this folder's `box exec` use the session selected from `box status`.
-
-### `box exec`
-
-Run a shell command for the selected platform or inside the folder's open Mac session. Files written to `$BOX_OUT` return to `.box/out/<job>/`.
-
-### `box sync`
-
-Send changed files to the open Mac session. `--watch` syncs each change; `--delete` removes previously synced files that are gone locally; `--force` overwrites files changed on the Mac.
-
-### `box pull`
-
-Copy a file or folder from the Mac session to this computer with `--from` and optional `--to` paths.
-
-### `box input`
-
-Click, type, move, drag, scroll or press keys on a session Mac's desktop.
-
-### `box wait`
-
-Wait for a command in a session and print its remaining output. Exit status 75 means it is still running.
-
-### `box stop`
-
-Stop a job or the open app session. `--all` stops every open job for the project.
-
-### `box logs`
-
-Follow a job's output again. `--no-follow` prints current output and exits.
-
-### `box results`
-
-Download a finished job's results again into `.box/out/<job>/` without rerunning it.
-
-### `box purge`
-
-Empty this project's workspace on the selected platform. Requires `--yes` to confirm.
-
-## Configuration and automation
-
-### `box ci`
-
-Set up GitHub Actions without an API key, connect repositories, check signing or exchange an OIDC token. Commands are `connect`, `repos`, `disconnect`, `init`, `check-signing` and `oidc`.
-
-### `box ci connect`
-
-Allow a repository's GitHub Actions workflows and refs to build on box. An optional monthly spending cap limits its use.
-
-### `box ci repos`
-
-List connected repositories, allowed refs and workflows, spending caps and last use.
-
-### `box ci disconnect`
-
-Stop a repository's GitHub Actions from building on box.
-
-### `box ci init`
-
-Write a GitHub Actions workflow for iOS tests and TestFlight. `--print` prints the file instead of writing it.
-
-### `box ci check-signing`
-
-Check whether the account has the App Store Connect key and signing material needed for TestFlight.
-
-### `box ci oidc`
-
-Exchange a GitHub Actions OIDC token for a short box session for the specified account.
-
-### `box config`
-
-View or set account limits with `max-vms` and `fan-max`.
-
-### `box config max-vms`
-
-View or set the maximum concurrent simulator VMs for an account.
-
-### `box config fan-max`
-
-View or set the maximum number of Mac sessions a `box fan` can open at once.
-
-### `box connector`
-
-Print the remote MCP connector address for a chat app.
-
-### `box mcp`
-
-Run box as a local MCP server over standard input and output.
+## Set up your agents
 
 ### `box setup`
 
-Set up box skills and MCP integrations for agents.
+Once per machine: the box skill for Claude Code and Codex, a short box section in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, and the MCP server for both. Nothing is written into your project. See [Agents](/agents)
 
-## Parallel sessions
+| option | what it does |
+|---|---|
+| `--project` | Write into one repository instead (`CLAUDE.md`, `AGENTS.md`, skill files and `.cursor/rules/box.mdc`), to commit for a team or for Cursor |
+| `--path PATH` | With `--project`: the repository folder (default: the current folder) |
+| `--pre-push` | Add a git pre-push hook to this repository that runs `box test` and stops the push when the tests fail. Only this repository’s `.git/hooks`; no git config is changed |
+| `--off` | With `--pre-push`: remove the hook again |
+| `--xcode-skills` | Install Xcode's own agent skills (SwiftUI, previews, testing, ... from Xcode 27) into ~/.claude/skills and ~/.agents/skills, read from a box Mac by one job billed like any job; run again to take only what changed |
 
-### `box fan`
+### `box mcp`
 
-Open multiple Mac sessions for this folder and manage them with `open`, `exec`, `retry`, `status` and `close`.
+Run box as a local MCP server over stdio. `box setup` registers it; you rarely run it yourself
 
-### `box fan open`
+| option | what it does |
+|---|---|
+| `--path PATH` | The project folder the tools act on (default: the current folder) |
+| `--code` | List box_search and box_execute (plus build, test, ship) instead of every box tool |
 
-Open the requested number of Mac sessions for this folder, subject to the account's `fan-max` setting.
+### `box xcodes`
 
-### `box fan exec`
+List the Xcode versions available on the Macs. Choose one with `--xcode VERSION` or `xcode = "VERSION"` in `.box.toml`.
 
-Send a shell command to every cell and print one result row per cell. `--cell` selects cells.
+## Jobs
 
-### `box fan retry`
+### `box build`
 
-Repeat the fan's last command for cells whose last command failed.
+Build for the simulator, then open the app and return its first screen with a number on every element you can tap (see [Tap by number](/ios/ui#numbers)). Takes the options above and
 
-### `box fan status`
+| option | what it does |
+|---|---|
+| `--no-show` | Build only: do not open the app afterwards |
+| `--device-build` | An unsigned Release build for a device, saved as `device-build.zip` |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--mac-app` | Build the scheme as a macOS app (Release unless --configuration, unsigned) and save it as mac-app.zip; Developer ID signing and notarization are not in box yet |
 
-Show each cell's state, last command, exit code and spend.
+### `box test`
 
-### `box fan close`
+Build and run the tests on a fresh simulator. Takes the options above (the screen options `--dark`, `--appearance`, `--locale`, `--text-size`, `--location`, `--network` included), `--device` and
 
-Close every cell in the fan.
+| option | what it does |
+|---|---|
+| `--only-testing TEST` | Run one target, class or test, for example `AppTests/LoginTests` (iOS) |
+| `--screenshot [OUT]` | After the tests, launch the app in the same job and save a picture (one Mac job instead of two). Default `.box/out/<job>/screen.png` |
+| `--devices "A,B,C"` | Build once and run the tests on each named simulator in turn, with one result table. See [Test on several devices](/ios/devices) |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--orientation <ORIENTATION>` | IOS: turn the simulator before the app opens: portrait (default) or landscape (Xcode 27.1+) [possible values: portrait, landscape] |
+| `--timezone <AREA/CITY>` | IOS: the simulator's time zone, an IANA name such as Asia/Seoul, America/New_York or UTC |
+| `--vary <SETTINGS>` | A variant to capture after one build: dark, locale=ar, text-size=a11y-xl, network=offline, location=LAT,LNG; combine with commas (repeat up to 8 times) |
+| `--maestro <FLOW.yaml>` | Run these Maestro flow files of the project on the iOS simulator instead of the unit tests: a video, screenshots and, when a step fails, why.txt with that step |
+| `--maestro-env <NAME=VALUE>` | A Maestro variable (-e NAME=value), repeatable |
+| `--quarantine [<TEST>...]` | Tests whose failure does not fail the job (reported apart), named like --only-testing (Target/Class/test; a trailing () is optional). Without names: the tests of this project that both passed and failed in the last 30 days |
+| `--parallel` | IOS: split the tests over simulator clones on the same Mac at once, as many as its cores and memory allow |
+| `--failure-bundle` | IOS: on a failure, keep the screens at the failure, a video of the run, the result summary and the simulator and Xcode versions in .box/out/<job>/failure-bundle.zip on this machine (in GitHub Actions also the step output failure_bundle) |
+| `--pr [<N>]` | Comment the result on the pull request (GITHUB_TOKEN with pull-requests: write); N, or the pull_request event's number |
 
-### `box usertest`
+### `box screenshot [OUT]`
 
-Open simulator VMs with personas for an agent to test, then save findings. Commands are `start`, `finish` and `result`.
+Launch the app and save a picture (default `.box/out/<job>/`). Takes the options above, the app options and
 
-### `box usertest start`
+| option | what it does |
+|---|---|
+| `--wait SECONDS` | Extra time after the screen settles before the picture |
+| `--record` | Also save a video of the screen from launch to the picture (`screen.mp4`) |
+| `--vary SETTINGS` | One more picture with other settings after one build, for example `--vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"` (up to 8) |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--no-wait-first-screen` | Take the picture as soon as the app shows a steady screen, even a launch screen; by default box waits past the launch screen for the app's first screen |
+| `--orientation <ORIENTATION>` | IOS: turn the simulator before the app opens: portrait (default) or landscape (Xcode 27.1+) [possible values: portrait, landscape] |
+| `--timezone <AREA/CITY>` | IOS: the simulator's time zone, an IANA name such as Asia/Seoul, America/New_York or UTC |
+| `--mac` | A picture of a session Mac's whole screen instead (no build): box screenshot --mac [FILE] |
+| `--session <SESSION>` | With --mac: the session job id (default: the last session) |
 
-Build once and open simulator VMs with a goal and personas. VMs close when the command stops or the time limit ends.
+### `box run`
 
-### `box usertest finish`
+Build the app and keep it open on a simulator for `box ui`, until the next build, test, run or stop. Two folders run at once; a third waits. Takes the options above and the app options
 
-Save an agent's findings and close every VM for a test.
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--arg <ARG>` | Pass one argument to the app when it first launches (repeat for key/value, e.g. --arg -Feature --arg enabled) |
+| `--orientation <ORIENTATION>` | IOS: turn the simulator before the app opens: portrait (default) or landscape (Xcode 27.1+) [possible values: portrait, landscape] |
+| `--timezone <AREA/CITY>` | IOS: the simulator's time zone, an IANA name such as Asia/Seoul, America/New_York or UTC |
+| `--vary <SETTINGS>` | A variant to capture after one build: dark, locale=ar, text-size=a11y-xl, network=offline, location=LAT,LNG; combine with commas (repeat up to 8 times) |
 
-### `box usertest result`
+### `box start`
 
-Show the saved result, bill line, screen and video links for a test.
+Open or reuse a Mac session for this folder. `box exec` runs inside the session until `box stop` or a limit.
 
-## Job management and support
+| option | what it does |
+|---|---|
+| `--max-duration <DURATION>` | End after this long (default 1h, at most 6h): 90s, 30m, 2h |
+| `--max-cost <USD>` | End before it costs more than this many US dollars |
+| `--idle <DURATION>` | End after this long with no command and no output (default 5m, 1m to 2h) |
+| `--new` | Open another session even when the folder has one open |
+| `--hold` | Stay running and keep the session open while this command runs; when it is stopped (Ctrl-C) the session ends, and if it is killed box ends it 90 s later |
+| `--request-key <KEY>` | Your own Idempotency-Key: the same key again returns the same session |
 
-### `box cancel`
+### `box sync`
 
-Cancel the running job, or specify a job. `--any-project` can target another project in the account.
+Send this folder's changed files to its open Mac session. Secrets, `.gitignore` and `.boxignore` are never sent. `--watch` syncs after each change, `--delete` removes files previously sent by `box sync` that are now gone here, and `--force` overwrites files changed on the Mac.
+
+| option | what it does |
+|---|---|
+| `--session <SESSION>` | The session to sync into (default: the folder's open session) |
+
+### `box sign`
+
+Sign the project in the specified folder (default current folder), using the Apple team ID given by `--team` when the project does not set one.
+
+### `box ship`
+
+Archive a Release build, sign it and upload it to App Store Connect for TestFlight with your App Store Connect API key. `--group NAME` selects a TestFlight group, `--notes TEXT` sets “What to Test”, and `--dry-run` checks the key and lists what would be sent without uploading or billing.
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--team <TEAM_ID>` | Apple team id, when the project does not set one |
+| `--build-number <N>` | Build number (CFBundleVersion) for this upload, e.g. from your CI counter (default: the UTC second, e.g. 20261128134507, so two teammates shipping at once do not collide) |
+| `--key-id <KEY_ID>` | App Store Connect key id (default: BOX_ASC_KEY_ID) |
+| `--issuer-id <ISSUER_ID>` | App Store Connect issuer id (default: BOX_ASC_ISSUER_ID) |
+| `--key-file <PATH>` | The AuthKey_<key id>.p8 file (default: BOX_ASC_KEY_PATH) |
+| `--mac-app` | Ship the scheme's macOS app: archive it for macOS, sign it with an Apple Distribution and a Mac Installer Distribution certificate and upload the installer package to TestFlight. With your own App Store Connect key box keeps both sealed for your account; with the organization key box keeps them sealed for the organization (made the first time either way) |
+
+### `box testflight`
+
+Upload an `.ipa` to TestFlight or follow an upload already sent. `--notes TEXT` sets “What to Test”; `--encryption yes|no` supplies the answer to Apple's export compliance question.
+
+| option | what it does |
+|---|---|
+| `--upload <ID>` | Follow an upload already sent (the id an earlier run printed) |
+| `--group <NAME>` | With --upload and --org: add the build to this TestFlight group once Apple is done processing it |
+| `--org <LOGIN>` | Finish an upload made with the GitHub organization's App Store Connect key on box (box ship without your own key): box sets the notes and group once Apple is done |
+| `--wait <WAIT>` | Seconds to follow Apple's processing before returning with the upload id [default: 1500] |
+
+### `box testflight invite --group <GROUP> --app <APP> <EMAIL>`
+
+Invite a tester by email to a TestFlight group of the app.
+
+| option | what it does |
+|---|---|
+| `--group <GROUP>` | TestFlight group name; made (external) when the app has none by that name |
+| `--app <APP>` | Bundle id (com.example.app) or App Store Connect app id |
+| `--first-name <FIRST_NAME>` | The tester's first name |
+| `--last-name <LAST_NAME>` | The tester's last name |
+
+### `box testflight add --group <GROUP> --app <APP> <EMAIL>`
+
+Add a tester by email to a TestFlight group of the app (same as invite).
+
+| option | what it does |
+|---|---|
+| `--group <GROUP>` | The TestFlight group |
+| `--app <APP>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+| `--first-name <FIRST_NAME>` | The tester's first name |
+| `--last-name <LAST_NAME>` | The tester's last name |
+
+### `box testflight ls --app <APP>`
+
+List the app's TestFlight testers.
+
+| option | what it does |
+|---|---|
+| `--app <APP>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--group <GROUP>` | The TestFlight group |
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box testflight rm --group <GROUP> --app <APP> <EMAIL>`
+
+Remove a tester from a TestFlight group of the app.
+
+| option | what it does |
+|---|---|
+| `--group <GROUP>` | The TestFlight group |
+| `--app <APP>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box testflight testers`
+
+The TestFlight testers of an app in App Store Connect: email, name, state and groups (`box testers` is the share-build mail lists, not TestFlight)
+
+| option | what it does |
+|---|---|
+| `--app <com.x.y>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--group <NAME>` | Only the testers of this TestFlight group |
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box testflight remove <EMAIL>`
+
+Take a tester off TestFlight for an app, or only out of one group with --group; they can be invited again later
+
+| option | what it does |
+|---|---|
+| `--app <com.x.y>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--group <NAME>` | Remove the tester from this group only and keep the app's other groups |
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box testflight groups`
+
+The TestFlight groups of an app: internal or external, testers and builds in each, public link
+
+| option | what it does |
+|---|---|
+| `--app <com.x.y>` | Bundle id or App Store Connect app id (default: read from the project; required with --org) |
+| `--org <LOGIN>` | Read through the GitHub organization's App Store Connect key on box (default when BOX_ASC_KEY_ID, BOX_ASC_ISSUER_ID and BOX_ASC_KEY_PATH are not set) |
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box testflight group <COMMAND>`
+
+Make or delete a TestFlight group of an app
+
+### `box testflight builds`
+
+The app's builds in App Store Connect, newest first: version, build number, Apple's processing state (processing, valid, failed, invalid), upload time
+
+| option | what it does |
+|---|---|
+| `--app <com.x.y>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--limit <LIMIT>` | How many builds, 1 to 200 [default: 10] |
+| `--state <STATE>` | Only builds in this processing state [possible values: processing, valid, failed, invalid] |
+| `--warn-days <DAYS>` | Mark a build WARN when TestFlight expires it (90 days after upload) within this many days [default: 14] |
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box testflight wait`
+
+Wait until Apple has processed a build: exit 0 valid, 1 failed or invalid, 75 still processing when --timeout ends (run it again)
+
+| option | what it does |
+|---|---|
+| `--app <com.x.y>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--build <NUMBER>` | The build number (CFBundleVersion) to wait for, also before it shows up in App Store Connect (default: the newest build) |
+| `--timeout <TIMEOUT>` | Give up after this many seconds (under the 2-minute limit many agent shells have) with exit 75 [default: 110] |
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box devices`
+
+List the simulators (name, runtime, udid) that `--device` takes. A short job, billed like any other
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+
+### `box exec -- COMMAND`
+
+Run one shell command in the project folder on the Mac. Files it puts in `$BOX_OUT` or `box-out/` come back to `.box/out/<job>/`
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--session <SESSION>` | Run inside this session (default: the folder's open session) |
+| `--no-session` | Run as its own job even when the folder has an open session |
+| `--wait <SECONDS>` | In a session: print output this long, then print the job id and exit 75 (box wait <job> goes on) [default: 300] |
+| `--request-key <KEY>` | Your own Idempotency-Key: the same key again returns the same job and never runs it twice |
+| `--no-save` | As its own job: stream the output and exit code only, and keep no result files on box ($BOX_OUT does not come back) |
+
+### `box purge --yes`
+
+Empty this project’s workspace (build cache and source copy). Nothing is removed without `--yes`
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+
+## Drive the running app
+
+### `box ui describe`
+
+The elements on screen, one line each: role, label, value and the ref `tap --id` takes
+
+| option | what it does |
+|---|---|
+| `--tree` | Indent children under their parent instead of the flat list |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui find --text TEXT`
+
+The one element whose label, value or ref contains TEXT
+
+| option | what it does |
+|---|---|
+| `--text <TEXT>` | The text to find on the screen |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui tap`
+
+Tap element `N` of the last numbered screen (`box ui tap 3`), an element by `--id ID` or `--label LABEL`, or a point `X Y`
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui type TEXT`
+
+Type into the focused field, or with `--into N` into field `N` of the last numbered screen (a web page's field too)
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui swipe X1 Y1 X2 Y2`
+
+Swipe from one point to another
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui button NAME`
+
+Press a hardware button: `home`, `lock`, `side` or `siri`
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui screen [OUT]`
+
+Save a picture of the screen now
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+
+### `box ui record <STATE> [OUT]`
+
+Record the open session's screen: start, then stop saves .box/out/<job>/screen.mp4 (or OUT)
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--platform <PLATFORM>` | Platform (default: .box.toml or project detection) [possible values: ios] |
+| `--xcode <XCODE>` | Xcode version (default: .box.toml xcode, else the Mac's default; box xcodes lists them) |
+| `--runtime <IOS_VERSION>` | IOS simulator runtime, e.g. 26.5 (default: .box.toml runtime, else the newest this Xcode runs) |
+| `--timeout <MINUTES>` | End the job after this many minutes |
+| `--detach` | Put the job in and return its id without following the log |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+| `--device <DEVICE>` | A simulator from `box devices` |
+| `--bundle-id <BUNDLE_ID>` | The app's bundle id (default: read from the build) |
+| `--dark` | Dark appearance (same as --appearance dark) |
+| `--appearance <APPEARANCE>` | Light (default) or dark [possible values: light, dark] |
+| `--locale <LANG>` | The app's language and region, e.g. ko_KR, ja, ar (right to left), zh-Hans |
+
+### `box ui openurl <URL>`
+
+Open a deep link or web URL in the app
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--platform <PLATFORM>` | Platform (default: .box.toml or project detection) [possible values: ios] |
+| `--xcode <XCODE>` | Xcode version (default: .box.toml xcode, else the Mac's default; box xcodes lists them) |
+| `--runtime <IOS_VERSION>` | IOS simulator runtime, e.g. 26.5 (default: .box.toml runtime, else the newest this Xcode runs) |
+| `--timeout <MINUTES>` | End the job after this many minutes |
+| `--detach` | Put the job in and return its id without following the log |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+| `--device <DEVICE>` | A simulator from `box devices` |
+| `--bundle-id <BUNDLE_ID>` | The app's bundle id (default: read from the build) |
+| `--dark` | Dark appearance (same as --appearance dark) |
+| `--appearance <APPEARANCE>` | Light (default) or dark [possible values: light, dark] |
+| `--locale <LANG>` | The app's language and region, e.g. ko_KR, ja, ar (right to left), zh-Hans |
+
+### `box ui privacy <MODE> <SERVICE> [BUNDLE]`
+
+Grant, revoke or reset a simulator privacy service (e.g. privacy grant photos com.example.app)
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--platform <PLATFORM>` | Platform (default: .box.toml or project detection) [possible values: ios] |
+| `--xcode <XCODE>` | Xcode version (default: .box.toml xcode, else the Mac's default; box xcodes lists them) |
+| `--runtime <IOS_VERSION>` | IOS simulator runtime, e.g. 26.5 (default: .box.toml runtime, else the newest this Xcode runs) |
+| `--timeout <MINUTES>` | End the job after this many minutes |
+| `--detach` | Put the job in and return its id without following the log |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+| `--device <DEVICE>` | A simulator from `box devices` |
+| `--bundle-id <BUNDLE_ID>` | The app's bundle id (default: read from the build) |
+| `--dark` | Dark appearance (same as --appearance dark) |
+| `--appearance <APPEARANCE>` | Light (default) or dark [possible values: light, dark] |
+| `--locale <LANG>` | The app's language and region, e.g. ko_KR, ja, ar (right to left), zh-Hans |
+
+### `box ui launch [ARG]...`
+
+Relaunch the app with these arguments (e.g. `box ui launch -Feature enabled`)
+
+| option | what it does |
+|---|---|
+| `--reset` | Remove and reinstall the app first (fresh app data, no rebuild); with --dark, --locale and --text-size it takes the next persona's look |
+| `--text-size <TEXT_SIZE>` | [possible values: xs, s, m, l, xl, xxl, xxxl, a11y-m, a11y-l, a11y-xl, a11y-xxl, a11y-xxxl] |
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--platform <PLATFORM>` | Platform (default: .box.toml or project detection) [possible values: ios] |
+| `--xcode <XCODE>` | Xcode version (default: .box.toml xcode, else the Mac's default; box xcodes lists them) |
+| `--runtime <IOS_VERSION>` | IOS simulator runtime, e.g. 26.5 (default: .box.toml runtime, else the newest this Xcode runs) |
+| `--timeout <MINUTES>` | End the job after this many minutes |
+| `--detach` | Put the job in and return its id without following the log |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+| `--device <DEVICE>` | A simulator from `box devices` |
+| `--bundle-id <BUNDLE_ID>` | The app's bundle id (default: read from the build) |
+| `--dark` | Dark appearance (same as --appearance dark) |
+| `--appearance <APPEARANCE>` | Light (default) or dark [possible values: light, dark] |
+| `--locale <LANG>` | The app's language and region, e.g. ko_KR, ja, ar (right to left), zh-Hans |
+
+### `box ui crashes`
+
+Collect this app's crash reports from the current session
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--platform <PLATFORM>` | Platform (default: .box.toml or project detection) [possible values: ios] |
+| `--xcode <XCODE>` | Xcode version (default: .box.toml xcode, else the Mac's default; box xcodes lists them) |
+| `--runtime <IOS_VERSION>` | IOS simulator runtime, e.g. 26.5 (default: .box.toml runtime, else the newest this Xcode runs) |
+| `--timeout <MINUTES>` | End the job after this many minutes |
+| `--detach` | Put the job in and return its id without following the log |
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--vm <VM>` | The VM (run job id) to act on, from box usertest start; default: this folder's open run |
+| `--device <DEVICE>` | A simulator from `box devices` |
+| `--bundle-id <BUNDLE_ID>` | The app's bundle id (default: read from the build) |
+| `--dark` | Dark appearance (same as --appearance dark) |
+| `--appearance <APPEARANCE>` | Light (default) or dark [possible values: light, dark] |
+| `--locale <LANG>` | The app's language and region, e.g. ko_KR, ja, ar (right to left), zh-Hans |
+
+### `box a11y`
+
+Check the app's screens for missing labels, small touch targets, low-contrast text and duplicate labels, with a fix line per issue. `--screen LABEL` taps a control and checks the next screen; `--json` prints the report. Exits 1 when it finds errors. See [Accessibility audit](/ios/a11y)
+
+| option | what it does |
+|---|---|
+| `--drive <NAME>` | The account drive mounted at ~/drive (20 GB, kept between sessions, one session at a time; default: default, none: no drive) |
+| `--drive-from <NAME>` | A new drive starts as a copy of this drive of your account |
+| `--secret <NAME>` | Pass this account secret to the job (repeat for more; also secrets = ["NAME"] or "all" in .box.toml); a job gets only the secrets it names |
+| `--no-secrets` | Run the job without any account secret (no account key needed on this computer) |
+| `--force` | Continue after the repeated-failure brake |
+| `--arg <ARG>` | Pass one argument to the app when it first launches (repeat for key/value, e.g. --arg -Feature --arg enabled) |
+| `--min-contrast <MIN_CONTRAST>` | [default: 4.5] |
+| `--min-target <MIN_TARGET>` | Minimum target size in points (default 44) |
+
+## Follow and stop jobs
 
 ### `box jobs`
 
-List recent jobs, optionally filtered by project, failures or local Git branch.
+Your recent jobs, newest first
 
-### `box report`
+| option | what it does |
+|---|---|
+| `--limit N` | How many (default 10) |
+| `--project NAME` | Only this project |
+| `--failed` | Only failed jobs |
+| `--branch <BRANCH>` | Only jobs sent from this local git branch |
 
-Report a box-side job failure for a refund with a one-line reason.
+### `box logs [JOB]`
 
-### `box report-issue`
+Follow a job’s output again (default: the last one)
 
-Send a problem report to the box team, or list reports and replies. Job or session state can be attached.
+| option | what it does |
+|---|---|
+| `--no-follow` | Print what is there and exit |
 
-### `box why`
+### `box results [JOB]`
 
-Show why a job failed, including the failed stage, available diagnostics and recent log output.
+Download a finished job’s results again into `.box/out/<job>/` (screen.png, logs, test results) without running it again (default: the last job). Also `box get`.
 
-### `box feedback`
+| option | what it does |
+|---|---|
+| `--path PATH` | The project folder; the results land in its `.box/out/<job>/` (default: the current folder) |
+| `--json` | Print JSON instead of text |
 
-Send a note to the box team, list issues or read one by ID. A job or session can be attached.
+### `box stop [JOB]`
 
-### `box doctor`
+Stop a job or the open app session (default: the last job)
 
-Check the box installation, account, organization, harnesses, server and Mac availability. `--job` submits one real `true` job after showing its price.
+| option | what it does |
+|---|---|
+| `--all` | Every open job of this folder's project (with --any-project: of the whole account) |
+| `--any-project` | Also stop a job of another project of this account |
 
-### `box telemetry`
+### `box cancel [JOB]`
 
-Turn error reports on or off, or check their current state.
+Cancel the job running now (default: the last one). The command that was following it exits 130
 
-### `box secrets`
+| option | what it does |
+|---|---|
+| `--any-project` | Also cancel a job of another project of this account |
 
-Manage account secrets with `set`, `list`, `audit`, `rotate` and `rm`.
+### `box why [JOB]`
 
-### `box secrets set`
+Why a failed job failed: the file:line, the cause and the fix direction, read by AI from the crash reports, failing tests and log (default: the last job)
 
-Store a secret value, file or environment file, sealed with the account key before it leaves this computer.
+## Money
+
+### `box usage`
+
+Your jobs and what each cost
+
+| option | what it does |
+|---|---|
+| `--from YYYY-MM-DD` | First day in KST (UTC+9); default 29 days before `--to`, at most 92 days back |
+| `--to YYYY-MM-DD` | Last day in KST, included; default today. One request covers at most 92 days |
+| `--csv` | Save an Excel-ready file |
+| `-o, --output FILE` | The CSV file to write (default `box-usage-<from>-<to>.csv`) |
+| `--output <OUTPUT>` | CSV file to write (default box-usage-<from>-<to>.csv) |
+| `--by <BY>` | The organization's spend by member or by project (an admin sees every member, the daily budget and the wallet ledger check; a member sees their own jobs) [possible values: member, project] |
+| `--org <ORG>` | With --by: the GitHub organization login (default: the only one, or the one box org use saved) |
+
+### `box balance`
+
+Every balance change (top-ups, the signup credit, job charges) with the balance after each. Takes the same `--from`, `--to`, `--csv` and `-o` (default `box-balance-<from>-<to>.csv`)
+
+| option | what it does |
+|---|---|
+| `--output <OUTPUT>` | CSV file to write (default box-balance-<from>-<to>.csv) |
+
+### `box topup`
+
+Open the wallet top-up page
+
+| option | what it does |
+|---|---|
+| `--print` | Print the link only |
+| `--wait` | After the link, stay until the balance goes up |
+| `--timeout SECONDS` | With `--wait`: give up after this many seconds (default 110); run it again to keep waiting |
+| `--org <ORG>` | GitHub organization login to top up |
+
+### `box report [JOB] --reason "..."`
+
+Report a job that failed on our side (the Mac, a time limit, a lost connection) or was charged wrong, for a refund (default: your last failed job). Not for your app’s own compile or test errors. Also `box bug`
+
+| option | what it does |
+|---|---|
+| `--reason <REASON>` | What went wrong, one line |
+
+### `box claims`
+
+Your job reports and their results: refunded, or declined with the reason
+
+<span id="organization-and-signing" />
+
+## Organization and signing
+
+### `box org [COMMAND]`
+
+The GitHub organization that pays for jobs: list them, pick one for this computer, set a daily budget
+
+### `box org use <LOGIN|NUMBER>`
+
+Pay for this folder's jobs from this GitHub organization's wallet: its login, or its number in box org list
+
+### `box org list`
+
+The GitHub organizations you can bill, with your role and the one in use
+
+### `box org budget <DOLLARS>`
+
+Set the organization's daily budget in dollars (admins); a notice is mailed to you at 80% and 100% once a day, jobs keep running; off removes it
+
+| option | what it does |
+|---|---|
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box apple [COMMAND]`
+
+Connect the App Store Connect key of your GitHub organization (connect, status, disconnect) and see its signing, builds and who may ship
+
+### `box apple key <COMMAND>`
+
+The organization's App Store Connect key: `set`, `show` and `rm`.
+### `box apple builds`
+
+The organization's recent builds in App Store Connect.
+
+| option | what it does |
+|---|---|
+| `--app <APP>` | Bundle id or App Store Connect app id (default: read from the project) |
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box apple signing`
+
+The organization's distribution certificates and provisioning profiles by expiry, what to do for each, and who renews them
+
+| option | what it does |
+|---|---|
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box apple settings`
+
+Who may upload to TestFlight and the App Store with the organization key (--ship-by owner|admin|member) and who may submit for App Review
+
+| option | what it does |
+|---|---|
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+| `--ship-by <SHIP_BY>` | Owner: organization owners only (default); admin: owners and admins of the repository shipped from; member: every member [possible values: owner, admin, member] |
+| `--members-submit <MEMBERS_SUBMIT>` | [possible values: on, off] |
+| `--members-testers <MEMBERS_TESTERS>` | Off: only owners add or remove TestFlight testers [possible values: on, off] |
+| `--signing-owner <LOGIN>` | The member who gets the signing expiry mail (none: the owner who set the key) |
+
+### `box apple connect --key-id <KEY_ID> --issuer-id <ISSUER_ID> --key-file <PATH>`
+
+Connect the organization's App Store Connect team key (the `.p8` file path, never its text).
+
+| option | what it does |
+|---|---|
+| `--key-id <KEY_ID>` | The 10-character key id |
+| `--issuer-id <ISSUER_ID>` | The issuer id (UUID above the keys in App Store Connect) |
+| `--key-file <PATH>` | The AuthKey_<key id>.p8 file Apple let you download once |
+
+### `box apple status`
+
+Which App Store Connect key a ship from this folder uses: the billing organization's key (or that it has none) and your own
+
+| option | what it does |
+|---|---|
+| `--org <ORG>` | The GitHub organization to check (default: the one this folder bills) |
+
+### `box apple disconnect`
+
+Remove the organization's App Store Connect key from box.
+
+| option | what it does |
+|---|---|
+| `--revoke` | Also revoke at Apple the Apple Distribution certificate box made for this account and remove APPLE_DISTRIBUTION_P12 (uses the connected key, else BOX_ASC_KEY_ID, BOX_ASC_ISSUER_ID and BOX_ASC_KEY_PATH) |
+
+### `box apple certificates [COMMAND]`
+
+The Apple team's distribution certificates (Apple allows two); which one box holds the private key of
+
+| option | what it does |
+|---|---|
+| `--org <ORG>` | The GitHub organization whose App Store Connect key box holds (its certificates, made and kept by box) |
+
+### `box signing [COMMAND]`
+
+When the Apple signing files that box sign wrote (.box/signing) expire; only their names and dates leave this computer
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | [default: .] |
+| `--asc` | Also read every certificate and profile of the team from App Store Connect with your API key (BOX_ASC_KEY_ID, BOX_ASC_ISSUER_ID, BOX_ASC_KEY_PATH): type, bundle id, expiry, WARN 30 days before; their names and dates are saved with the local ones |
+
+### `box signing renew`
+
+Make this project's signing files again with a distribution certificate (`--certificate ID` picks one from `box signing --asc`; default: the team's distribution certificate that lasts longest).
+
+| option | what it does |
+|---|---|
+| `--bundle-id <com.x.y>` | Default: the bundle id of the project |
+| `--path <PATH>` | [default: .] |
+| `--certificate <ID>` | The certificate id from box signing --asc (default: the team's distribution certificate that lasts longest) |
+
+### `box team <COMMAND>`
+
+Approve a teammate's upload request in your GitHub organization (teams are GitHub organizations; the organization's App Store Connect key and testers are box apple and box testflight)
+
+### `box team approve [REQUEST]`
+
+Approve a teammate's request to upload to TestFlight or the App Store (organization owners); without an id, lists the waiting requests
+
+| option | what it does |
+|---|---|
+| `--deny` | Decline the request instead of approving it |
+| `--org <ORG>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box storage`
+
+Show the organization sticky and cache storage (read only)
+
+| option | what it does |
+|---|---|
+| `--org <LOGIN>` | The GitHub organization login (default: the one this folder bills) |
+
+### `box secrets <COMMAND>`
+
+Account secrets for your jobs: values sealed with your account key on this computer and kept sealed by box, opened only for the job that uses them and masked in its log; `set`, `list`, `rm`, `share` (a 24-hour link where a teammate or client types a value)
+
+### `box secrets set [NAME]`
+
+Store one value, sealed with your account key before it leaves this computer: read from the terminal without echo (or from stdin when it is not a terminal); --file stores a file's bytes; --from-env-file stores every KEY=VALUE line
+
+| option | what it does |
+|---|---|
+| `--file <PATH>` | Store this file's bytes (kind file: the job gets a private file and $NAME is its path) |
+| `--from-env-file <PATH>` | Store every KEY=VALUE line of this .env file as one secret (quotes stripped, # comments and blank lines skipped) |
 
 ### `box secrets list`
 
-List secrets and links waiting for a value, without showing values.
+Your secrets and the share links waiting for a value: name, kind, size and time; never a value
 
 ### `box secrets audit`
 
-Review secret age and recent use to identify secrets to replace.
+Which secrets to replace first (not replaced for 180 days) and which no job uses: age and the last job each went to, for when a CI provider you used leaks and every secret has to be rotated; never a value
 
-### `box secrets rotate`
+### `box secrets rotate <NAME>`
 
-Replace a secret with a new value of the same kind. `--check` tests it before replacing the old value.
+Replace a secret with a new value of the same kind (the old one is overwritten, so jobs from now get the new value); --check first tries the new value on this computer (a GitHub token at GitHub, a .p8 key's shape) and keeps the old one when it fails
 
-### `box secrets rm`
+| option | what it does |
+|---|---|
+| `--file <PATH>` | The new value is this file's bytes (for a file secret) |
+| `--check` | Try the new value before replacing the old one |
 
-Remove a secret so future jobs no longer receive it.
+### `box secrets rm <NAME>`
+
+Remove one secret; jobs after this no longer get it
+
+<span id="github-actions-and-connectors" />
+
+## GitHub Actions and connectors
+
+### `box ci <COMMAND>`
+
+GitHub Actions without an API key: connect a repository to this account, write the workflow, check signing. Linux jobs stay on GitHub's runners; only the Mac (iOS) step runs on box, through GitHub's OIDC token
+
+### `box ci connect <OWNER/NAME>`
+
+Let OWNER/NAME's GitHub Actions build on box, paid from the wallet of the GitHub organization that owns it: only the workflows and refs given. You must be able to push to it: your GitHub token (GH_TOKEN, GITHUB_TOKEN or `gh auth token`) is checked once and not kept
+
+| option | what it does |
+|---|---|
+| `--ref <PATTERN>` | A ref the run may come from, e.g. refs/heads/main or refs/tags/* (repeatable; default: any) |
+| `--workflow <PATH>` | A workflow file that may build, e.g. .github/workflows/box.yml (repeatable; default: .github/workflows/box.yml) |
+| `--monthly-usd <USD>` | The most this repository's Actions runs may spend in 30 days; past it the next run is refused (default: no cap; connecting again replaces it) |
+
+### `box ci repos`
+
+The connected repositories with their refs, workflows, 30-day cap and last use
+
+### `box ci disconnect <OWNER/NAME>`
+
+Stop OWNER/NAME's GitHub Actions from building on box (you connected it, or you are an admin of its organization)
+
+### `box ci init`
+
+Write .github/workflows/box.yml: the iOS test on pushes and pull requests, TestFlight from a tag behind the testflight environment, with the app folder, workspace, scheme and Xcode version found in this folder (or --workspace and --scheme)
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | The repository folder [default: .] |
+| `--account <ACCOUNT>` | Written as the workflow's account input; the repository's organization pays whatever it says (default: the signed-in login) |
+| `--force` | Replace an existing workflow file |
+| `--print` | Print the file instead of writing it |
+| `--workspace <PATH>` | Xcode workspace or project to build |
+| `--scheme <NAME>` | Shared Xcode scheme to build |
+
+### `box ci check-signing`
+
+Whether a TestFlight run from this folder has its App Store Connect key: the organization the folder bills (what a GitHub Actions run uses) and your own key and certificate; names and dates only, never a value
+
+| option | what it does |
+|---|---|
+| `--org <LOGIN>` | The organization to check (default: the one this folder bills) |
+
+### `box ci oidc --account <ACCOUNT>`
+
+Inside a GitHub Actions job: trade the job's OIDC token for a short box session for ACCOUNT, printed on stdout
+
+| option | what it does |
+|---|---|
+| `--account <ACCOUNT>` | The account the workflow names (default: the signed-in login) |
+
+### `box connector [WHAT]`
+
+The address to paste into a chat app's custom connector (Claude, ChatGPT): box's tools over remote MCP, signed in with GitHub
+
+### `box doctor`
+
+Check box installation, account, organization, harnesses, server and Mac availability
+
+| option | what it does |
+|---|---|
+| `--job` | Submit one real `true` job after showing its price |
+
+<span id="sessions-and-many-macs" />
+
+## Sessions and many Macs
+
+### `box attach <SESSION>`
+
+Make this folder's box exec use a session (one from box status)
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box wait [JOB]`
+
+Wait for a command in a session and print the rest of its output; exits with the command's exit code, or 75 if it still runs
+
+| option | what it does |
+|---|---|
+| `--wait <SECONDS>` | [default: 300] |
+
+### `box pull --from <MAC PATH>`
+
+Copy a file or folder from the session's folder on the Mac to this computer
+
+| option | what it does |
+|---|---|
+| `--from <MAC PATH>` | Path inside the session folder, like build/out or Logs/run.txt |
+| `--to <LOCAL>` | Local folder to put it in [default: .] |
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--session <SESSION>` | The session to pull from (default: the folder's open session) |
+
+### `box input [[SESSION] ACTION ARGS]...`
+
+Click, type and press keys on a session Mac's desktop, in pixels of `box screenshot --mac`: click X Y [--right|--double] | move X Y | drag X1 Y1 X2 Y2 | scroll DY [X Y] | type TEXT | key cmd+s
+
+### `box fan <COMMAND>`
+
+Many Macs at once: open N sessions of this folder, send one command to all, see a row per Mac, retry only the failed ones
+
+### `box fan open <CELLS>`
+
+Open N Mac sessions of this folder at once (one upload); prints the fan id and its live grid page
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--project <PROJECT>` | Project name on box (default: folder name) |
+| `--max-duration <DURATION>` | Each cell ends after this long (default 1h, at most 6h) |
+| `--max-cost <USD>` | Each cell ends before it costs more than this many US dollars |
+| `--idle <DURATION>` | Each cell ends after this long with no command (default 5m) |
+
+### `box fan exec <COMMAND>...`
+
+Send one shell command to every cell, wait, and print one row per cell (exit code, last lines); exits 1 if any cell failed
+
+| option | what it does |
+|---|---|
+| `--fan <FAN>` | The fan id (default: the last fan opened here) |
+| `--cell <N>` | Only these cells, e.g. --cell 2,5 |
+| `--wait <SECONDS>` | [default: 1800] |
+
+### `box fan retry`
+
+Send the fan's last command again to the cells whose last command failed, and wait for them
+
+| option | what it does |
+|---|---|
+| `--fan <FAN>` | The fan id from `box fan open` |
+| `--wait <SECONDS>` | [default: 1800] |
+
+### `box fan status`
+
+Each cell's state, its last command and exit code, and the spend so far
+
+| option | what it does |
+|---|---|
+| `--fan <FAN>` | The fan id from `box fan open` |
+
+### `box fan close`
+
+Close every cell of the fan; billing ends
+
+| option | what it does |
+|---|---|
+| `--fan <FAN>` | The fan id from `box fan open` |
+
+### `box usertest <COMMAND>`
+
+Open N simulator VMs with one build of this app and a persona list for your agent to test as; VMs close on finish, when this command stops, or at --minutes
+
+### `box usertest start --goal <GOAL>`
+
+Build once, open the VMs and print each VM with its personas; stays running to keep the VMs open (Ctrl-C closes them)
+
+| option | what it does |
+|---|---|
+| `--goal <GOAL>` | The user journey the personas try, e.g. 'sign up and reach checkout' |
+| `--personas <PERSONAS>` | How many default personas (1 to 5, default 3) |
+| `--persona <SPEC>` | Name;age;device;locale;appearance;text_size;network[;trait], repeat up to 5 times |
+| `--max-vms <MAX_VMS>` | VMs at once for this test (never above box config max-vms) |
+| `--max-cost <MAX_COST>` | Spending cap in USD (default: the estimate) |
+| `--minutes <MINUTES>` | VMs close after this many minutes [default: 30] |
+| `--path <PATH>` | Project folder [default: .] |
+
+### `box usertest finish <ID>`
+
+Save your agent's findings and close every VM of the test: --result FILE is JSON {summary, personas:[{name, state, steps, screen_job, video_job, fix}]}
+
+| option | what it does |
+|---|---|
+| `--result <FILE>` | The JSON file with your findings: `{summary, personas:[{name, state, steps, screen_job, video_job, fix}]}` |
+| `--reason <REASON>` | [default: done] [possible values: done, failed, cancelled] |
+| `--full` | The whole result instead of the first 2 KB |
+
+### `box usertest result <ID>`
+
+The saved result, bill line and screen and video links (2 KB unless --full)
+
+| option | what it does |
+|---|---|
+| `--full` | The whole result instead of the first 2 KB |
+
+### `box config [COMMAND]`
+
+Account settings: VMs per usertest (max-vms) and Macs per fan (fan-max)
+
+### `box config max-vms [VALUE]`
+
+VMs one usertest may run at once for this account (1 to 5, or off); box asks the agent to set it before the first test
+
+### `box config fan-max [VALUE]`
+
+Macs one box fan may open at once for this account (1 to 20, or off); ask the user before setting it
+
+<span id="app-checks" />
+
+## App checks
+
+### `box audit`
+
+Known vulnerabilities in the app's dependencies (lockfiles of npm, Flutter, SwiftPM, CocoaPods, Gradle, and the Gradle version catalog) from OSV, with the fixed version and whether CISA lists them as exploited; --sbom prints a CycloneDX SBOM. Only package names and versions go to api.osv.dev; nothing goes to box
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--sbom` | Print the dependencies as a CycloneDX 1.5 SBOM (JSON) instead; nothing is sent |
+
+### `box preflight`
+
+Check an app for the App Store and Google Play rejections that come back most often, on this computer (nothing is sent); --rejection: paste a reviewer's rejection message and get where, why and the fix (only that text is sent)
+
+| option | what it does |
+|---|---|
+| `--path <PATH>` | Project folder [default: .] |
+| `--platform <PLATFORM>` | Platform (default: .box.toml or project detection) [possible values: ios] |
+| `--rejection <FILE|->` | A rejection message (Resolution Center or Play email); box does not read it, your own AI agent does |
+| `--store` | Also read App Store Connect with your API key (BOX_ASC_KEY_ID, BOX_ASC_ISSUER_ID, BOX_ASC_KEY_PATH) and list in two parts what TestFlight still needs (the app, a processed build, beta test information for external groups) and what only App Store review needs (screenshots, metadata, age rating, price); only GET requests, nothing is changed or sent to box |
+| `--bundle-id <com.x.y>` | The app's bundle id (default: read from the project) |
+
+<span id="reports" />
+
+## Reports
+
+### `box report-issue [TEXT]...`
+
+Report a problem with box to the team: your note plus this account's own job and session state, which the server attaches itself (ids, status, timings, the job's last 200 log lines, your CLI version and OS). Without a note it lists your issues and the team's replies. Same tool as `box feedback`, which keeps working
+
+| option | what it does |
+|---|---|
+| `--job <JOB>` | Job whose log and state are attached; none attached when left out |
+| `--session <SESSION>` | Session whose state is attached (e.g. the open `box run` session) |
+
+## Settings and feedback
+
+### `box telemetry [on|off|status]`
+
+Error reports to the box team. `BOX_TELEMETRY=0` or `DO_NOT_TRACK=1` also turn them off
+
+### `box feedback "TEXT"`
+
+Send a note about box to the team, with your last job attached
+
+| option | what it does |
+|---|---|
+| `--job JOB` | The job to attach instead of the last one |
+| `--list` | List your issues and replies |
+| `--session <SESSION>` | Session to attach (e.g. the open `box run` session) |
+
+<span id="example" />
+
+## Example: the simulators on the Mac
+
+What `box devices` printed, shortened to the first lines and the end
+
+```text
+$ box devices
+box: queue: job bj_ugo_q7pQwtSalUN4 (devices, ios, $0.05/min) submitted
+[box] device iPhone 18 Pro                iOS 27.2   7E1520E8-8B30-4DE7-89CE-008848B269E6
+[box] device iPhone 18 Pro Max            iOS 27.2   8086DD0D-0F7A-4450-96A2-DC69BAB7CA63
+[box] device iPhone 17e                   iOS 27.2   954D8824-CC52-4540-B646-BD646893AF23
+[box] device iPhone Air                   iOS 27.2   A5A4D257-EB39-4F4D-93DF-5ACCE67A2A55
+[box] device iPhone 17                    iOS 27.2   C2224F16-C641-430A-9B04-01C206C62A10
+…
+[box] 45 simulators; pass one with --device "<name or udid>" (default iPhone 17, newest runtime)
+box: bj_ugo_q7pQwtSalUN4 succeeded, 60s billed, $0.05
+```
+
+## Environment
+
+| variable | what it does |
+|---|---|
+| `BOX_API_KEY` | An API key from `box key create`; box then needs no `box login` |
+| `BOX_TOKEN` | A sign-in token for a cloud agent with no saved home folder |
+| `BOX_API` | The box server to use (default: the one box was installed from, else `https://api.xenobox.dev/api`). The setup, terms and top-up pages follow it |
+| `BOX_TELEMETRY=0` | No error reports, like `box telemetry off`. `DO_NOT_TRACK=1` does the same |
+| `BOX_VERSION` | For the installer: install this version instead of the latest |
