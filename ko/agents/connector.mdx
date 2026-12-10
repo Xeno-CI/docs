@@ -1,0 +1,59 @@
+---
+title: "Claude, ChatGPT, Grok 에 box 연결"
+description: "주소 하나 붙여 넣고 GitHub 로 로그인하면 돼요"
+icon: "link"
+sidebarTitle: "채팅 앱 커넥터"
+---
+
+채팅 앱과 클라우드 봇(웹과 폰의 Claude, Claude 에이전트, ChatGPT, Grok 과 Grok 봇)은 box CLI 를 못 돌리지만 원격 MCP 서버를 커넥터로 붙일 수 있어요. box 가 그 서버예요. Gmail 연결하듯 주소를 붙여 넣고 GitHub 로 한 번 로그인하면 끝나요. 내 컴퓨터에 맥도 CLI 도 필요 없어요.
+
+주소:
+
+```
+https://xenobox.dev/api/v1/mcp
+```
+
+## Claude
+
+1. **설정 > 커넥터**([claude.ai/customize/connectors](https://claude.ai/customize/connectors))를 열어요.
+2. **Add custom connector** 를 누르고 이름은 `box`, 주소를 붙여 넣어요.
+3. **Connect** 를 누르면 box 페이지가 열리고 **Sign in with GitHub** 로 이어져요.
+
+Team, Enterprise 요금제는 Owner 가 **Organization settings > Connectors** 에서 한 번 추가하고, 멤버는 **Connect** 만 누르면 돼요.
+
+## ChatGPT
+
+1. 개발자 모드를 켜고 **Plugins**([chatgpt.com/plugins](https://chatgpt.com/plugins))를 열어요.
+2. **+ > Add custom MCP server** 를 누르고 이름은 `box`, 주소를 붙여 넣어요. 인증은 **OAuth** 예요.
+3. 만든 뒤 box 페이지가 열리면 GitHub 로 로그인해요.
+
+## Grok
+
+1. [grok.com/connectors](https://grok.com/connectors) 를 열어요.
+2. **New Connector > Custom** 을 누르고 주소를 붙여 넣어요.
+3. box 페이지가 열리면 GitHub 로 로그인해요. 그 뒤로 Grok 대화와 Grok 봇에서 쓸 수 있어요.
+
+## 평소 말로 시키기
+
+"github.com/me/my-app 의 main 브랜치를 빌드하고 스크린샷 보여 줘." 앱이 box 도구를 불러요.
+
+| 도구 | 하는 일 |
+| --- | --- |
+| `build`, `test`, `screenshot`, `exec` | **공개 GitHub 저장소**에서 맥으로 실행해요. `repo`(`owner/app` 또는 전체 주소)와 `ref`(브랜치, 태그, 커밋). |
+| `web`, `devices` | 맥과 iPhone 시뮬레이터의 Safari 로 페이지 열기, 맥에 있는 시뮬레이터 목록. |
+| `job` | 잡 상태. 끝나면 스크린샷, 파일 내려받기 링크(24시간), 전체 로그 링크(7일). |
+| `logs`, `why`, `stop` | 로그 끝부분, 실패 이유, 잡 멈추기. |
+| `status`, `usage`, `claims`, `report_issue` | 잔액과 기록. |
+
+잡은 몇 분 걸려서 앱이 끝날 때까지 `job` 을 다시 불러요. 요금은 같은 CLI 명령처럼 분 단위예요.
+
+일부러 뺀 것: 돈을 쓰거나 옮기는 일(충전, 환불), App Store 올리기, 비밀값. 이건 [콘솔](https://xenobox.dev)이나 [CLI](/ko/quickstart)에서 직접 해요.
+
+## 제한
+
+- 지금은 공개 저장소만 돼요. 비공개 코드는 프로젝트 폴더에서 [CLI](/ko/quickstart)를 써요.
+- 그만 쓰려면 앱에서 커넥터를 지워요. 로그인은 90일 뒤 끝나는 보통 box 토큰이에요.
+
+## 로그인 방식
+
+MCP 인증 규격을 따라요. PKCE(S256)를 쓰는 OAuth 2.1, 동적 클라이언트 등록, `https://xenobox.dev/.well-known/oauth-protected-resource/api/v1/mcp` 의 보호 리소스 메타데이터. 코드는 Claude, ChatGPT, Grok, Cursor 커넥터 콜백과 루프백 주소로만 가고, 10분 동안 한 번만 써요.

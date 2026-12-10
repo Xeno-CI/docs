@@ -1,0 +1,59 @@
+---
+title: "Connect box to Claude, ChatGPT or Grok"
+description: "Add box as a connector: paste one address, sign in with GitHub"
+icon: "link"
+sidebarTitle: "Chat app connector"
+---
+
+Chat apps and cloud bots (Claude on the web and phone, Claude agents, ChatGPT, Grok and Grok bots) cannot run the box CLI, but they can add a remote MCP server as a connector. box is one. You add it the way you connect Gmail: paste the address, sign in with GitHub once, done. No Mac and no CLI on your side.
+
+The address:
+
+```
+https://xenobox.dev/api/v1/mcp
+```
+
+## Claude
+
+1. Open **Settings > Connectors** (or [claude.ai/customize/connectors](https://claude.ai/customize/connectors)).
+2. Select **Add custom connector**, name it `box` and paste the address.
+3. Select **Connect**. A box page opens and continues with **Sign in with GitHub**.
+
+On Team and Enterprise plans an Owner adds it once under **Organization settings > Connectors**; members then select **Connect**.
+
+## ChatGPT
+
+1. Turn on developer mode, then open **Plugins** (or [chatgpt.com/plugins](https://chatgpt.com/plugins)).
+2. Select **+ > Add custom MCP server**, name it `box` and paste the address. Authentication: **OAuth**.
+3. Create it, then sign in with GitHub when the box page opens.
+
+## Grok
+
+1. Open [grok.com/connectors](https://grok.com/connectors).
+2. Select **New Connector > Custom** and paste the address.
+3. Sign in with GitHub when the box page opens. The connector is then available to your Grok chats and Grok bots.
+
+## Ask in plain words
+
+"Build github.com/me/my-app on branch main and show me a screenshot." The app calls box's tools:
+
+| Tool | What it does |
+| --- | --- |
+| `build`, `test`, `screenshot`, `exec` | Run on a Mac from a **public GitHub repository**: `repo` (`owner/app` or the full address) and `ref` (branch, tag or commit). |
+| `web`, `devices` | A page in Safari on a Mac and an iPhone simulator; the simulators a Mac has. |
+| `job` | A job's status. When it has ended: screenshots inline, every file as a download link (24 hours), a link to the whole log (7 days). |
+| `logs`, `why`, `stop` | The end of the log, why a failed job failed, stop a job. |
+| `status`, `usage`, `claims`, `report_issue` | Balance and history. |
+
+Jobs take minutes, so the app calls `job` again until the job has ended. They are billed per minute like the same CLI command.
+
+Left out on purpose: anything that spends or moves money (top-up, refunds), App Store uploads, and secrets. Those stay with you in the [console](https://xenobox.dev) or the [CLI](/quickstart).
+
+## Limits
+
+- Repositories must be public for now. For private code, use the [CLI](/quickstart) from the project folder.
+- Remove the connector in the app to stop using it. The sign-in is an ordinary box token that expires after 90 days.
+
+## How the sign-in works
+
+The connector follows the MCP authorization spec: OAuth 2.1 with PKCE (S256), dynamic client registration and protected resource metadata at `https://xenobox.dev/.well-known/oauth-protected-resource/api/v1/mcp`. Codes go only to the Claude, ChatGPT, Grok and Cursor connector callbacks and to loopback addresses, are good for 10 minutes and work once.
