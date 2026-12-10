@@ -1,0 +1,164 @@
+agents.mdx
+  h_e90f0321dd544b 17
+agents/cloud.mdx
+  h_e90f0321dd544b 60
+agents/runbook.mdx
+  h_e90f0321dd544b 11,18-19,25,28,31
+agents/team.mdx
+  h_e90f0321dd544b 54
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31
+guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 45
+guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 11,28,59
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 11,41
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 11,30,37,58
+guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 11
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 16,41
+guides/compare.mdx
+  h_e90f0321dd544b 21
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 37
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 11,35
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 11,36
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 11,44
+guides/frameworks.mdx
+  h_e90f0321dd544b 43
+guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 29
+guides/index.mdx
+  h_e90f0321dd544b 34
+guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 39
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 11,57
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 50
+guides/provisioning-profile-missing-certificate.mdx
+  h_e90f0321dd544b 50
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 11,35
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 11,30,37,60
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 71,79
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 11,28,63
+guides/upload-ipa-without-xcode.mdx
+  h_e90f0321dd544b 42
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 40
+guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 11,26,54
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 11,55
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 11,43
+ios/install.mdx
+  h_e90f0321dd544b 19,26,31,34
+ios/mac-runner.mdx
+  h_e90f0321dd544b 12,43
+ko/agents.mdx
+  h_e90f0321dd544b 17
+ko/agents/cloud.mdx
+  h_e90f0321dd544b 60
+ko/agents/runbook.mdx
+  h_e90f0321dd544b 11,18-19,25,28,31
+ko/agents/team.mdx
+  h_e90f0321dd544b 54
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31
+ko/guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 45
+ko/guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 11,28,59
+ko/guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 11,41
+ko/guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 11,30,37,58
+ko/guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 11
+ko/guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 16,41
+ko/guides/compare.mdx
+  h_e90f0321dd544b 21
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37
+ko/guides/eas-build-queue.mdx
+  h_e90f0321dd544b 37
+ko/guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 11,35
+ko/guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 11,36
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 11,44
+ko/guides/frameworks.mdx
+  h_e90f0321dd544b 43
+ko/guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 29
+ko/guides/index.mdx
+  h_e90f0321dd544b 34
+ko/guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 39
+ko/guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 11,57
+ko/guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 50
+ko/guides/provisioning-profile-missing-certificate.mdx
+  h_e90f0321dd544b 50
+ko/guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 11,35
+ko/guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 11,30,37,60
+ko/guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 71,79
+ko/guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 11,28,63
+ko/guides/upload-ipa-without-xcode.mdx
+  h_e90f0321dd544b 42
+ko/guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 40
+ko/guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 11,26,54
+ko/guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 11,55
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 11,43
+ko/ios/install.mdx
+  h_e90f0321dd544b 19,26,31,34
+ko/ios/mac-runner.mdx
+  h_e90f0321dd544b 12,43
+ko/quickstart.mdx
+  h_e90f0321dd544b 15,33,37,43
+ko/reference/commands.mdx
+  h_e90f0321dd544b 324,421
+ko/setup.mdx
+  h_e90f0321dd544b 12,21,37,44,56,67
+quickstart.mdx
+  h_e90f0321dd544b 15,33,37,43
+reference/commands.mdx
+  h_e90f0321dd544b 330,427
+setup.mdx
+  h_e90f0321dd544b 12,21,37,44,48,56,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae43671e5d7307dc6617510b3fae8269cd32697a",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
