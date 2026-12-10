@@ -14,7 +14,11 @@ sidebarTitle: "종료 코드"
 | 2 | 잘못된 사용법 또는 컴퓨터 문제 | 명령어 또는 로컬 설정을 수정해요. 아무것도 전송되거나 청구되지 않았어요 |
 | 3 | 계정 또는 box 문제: 잔액 부족, 초대받지 않음, 서비스 장애, Mac 문제 | 메시지를 읽고 담당자에게 보여줘요. 반복해서 재시도하지 마세요 |
 | 4 | 아직 로그인하지 않았거나, 로그인 완료 전에 `box login --wait`의 대기 시간이 끝남 | `box login --no-browser`를 실행해 링크를 전달한 뒤 `signed in as`가 표시될 때까지 `box login --no-browser --wait`를 실행해요 |
+| 5 | Apple 에서 사람만 할 수 있는 단계(`box apple`, `box ship`) | 메시지를 사람에게 보여 줘요. 열 페이지와 할 일을 알려 줘요 |
+| 75 | 세션의 `box exec --wait SECONDS`: 명령이 아직 돌고 있음 | `box wait <job>` 으로 이어서 읽어요 |
 | 130 | `box cancel`로 잡을 취소함 | 수정할 내용이 없어요 |
+
+몇 명령은 자기 코드로 끝나요. `box doctor` 는 고칠 항목이 있으면(로그인 안 함 `login: FIX` 포함) 1, `box org use` 는 로그인 안 함까지 모든 거절이 2 예요.
 
 <span id="examples" />
 
