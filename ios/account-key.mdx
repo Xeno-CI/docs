@@ -8,7 +8,7 @@ box seals your secrets (`box secrets`, the Apple distribution certificate box ma
 
 ## What runs without the key
 
-A computer that is signed in but does not hold the key still runs `box build`, `box test`, `box exec`, `box web`, `box devices` and `box start`. A job that could use your secrets runs without them and prints one line naming the secrets it did not pass:
+A computer that is signed in but does not hold the key still runs `box build`, `box test`, `box exec`, `box devices` and `box start`. A job that could use your secrets runs without them and prints one line naming the secrets it did not pass:
 
 ```
 box: secrets: API_TOKEN not passed, this computer has no account key (get it: `box login --approve` on a computer that has it, or `box login --recover` here)
