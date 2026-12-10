@@ -19,11 +19,11 @@ npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" &
 
 ```text
 $ box org list
-xenoci-qa-test
-Xeno-CI
-xenoci-free-pine
-$ box org use xenoci-qa-test
-This folder will be billed to xenoci-qa-test organization.
+acme-team
+acme-labs
+sam-side-project
+$ box org use acme-team
+This folder will be billed to acme-team organization.
 ```
 
 git `origin` 이 조직 저장소인 프로젝트는 알아서 그 조직으로 결제돼요. `box org use` 는 그런 저장소가 없는 폴더용이에요.
@@ -31,15 +31,15 @@ git `origin` 이 조직 저장소인 프로젝트는 알아서 그 조직으로 
 
 <Step title="팀장: 조직 잔액 충전하기">
 ```bash
-box topup --org xenoci-qa-test --print
+box topup --org acme-team --print
 ```
 
-그 조직의 결제 페이지 주소가 나와요. 결제한 뒤 `box topup --org xenoci-qa-test --wait` 는 잔액이 오르면 끝나요. 잔액은 팀원 모두가 같이 써요. 금액과 한도는 [가격](/ko/reference/pricing#top-up-and-check-your-balance)을 보세요.
+그 조직의 결제 페이지 주소가 나와요. 결제한 뒤 `box topup --org acme-team --wait` 는 잔액이 오르면 끝나요. 잔액은 팀원 모두가 같이 써요. 금액과 한도는 [가격](/ko/reference/pricing#top-up-and-check-your-balance)을 보세요.
 
 지출을 묶으려면 관리자가 하루 예산을 정해요. 80% 와 100% 에서 하루 한 번 메일이 가고 작업은 멈추지 않아요:
 
 ```bash
-box org budget 50 --org xenoci-qa-test
+box org budget 50 --org acme-team
 ```
 </Step>
 
@@ -60,7 +60,7 @@ Set up XenoCI Box with https://docs.xenobox.dev/setup
 $ box doctor
 install: OK: box 0.1.68 at ~/.local/bin/box
 login: OK: signed in as octo-member
-organization: OK: billing organization xenoci-qa-test selected
+organization: OK: billing organization acme-team selected
 harness: OK: Codex has box MCP registered
 server: OK: API reachable in 83 ms
 mac capacity: OK: 6 Mac jobs running; no queued jobs ahead
@@ -71,11 +71,11 @@ mac capacity: OK: 6 Mac jobs running; no queued jobs ahead
 
 <Step title="팀장: 누가 얼마 썼는지 보기">
 ```text
-$ box usage --by member --org xenoci-qa-test
-xenoci-qa-test 2026-11-10 to 2026-12-09: $10.10
+$ box usage --by member --org acme-team
+acme-team 2026-11-10 to 2026-12-09: $12.40
 member                     jobs   minutes       cost  share  failed cost
-001005HS                 88       196      $9.71    96%        $2.89
-xenoci-qa-test           7         7      $0.39     3%        $0.00
+alex                     30       160      $8.00    65%        $0.50
+sam                      21        88      $4.40    35%        $0.00
 ```
 
 관리자는 모든 팀원과 하루 예산, 잔액을 보고, 팀원은 자기 작업만 봐요. `--csv` 는 같은 표를 엑셀용 파일로 저장해요.
@@ -87,7 +87,7 @@ xenoci-qa-test           7         7      $0.39     3%        $0.00
 어느 지갑으로 결제할지 정하지 못한 명령은 종료 코드 3 으로 멈추고 고를 것을 보여 줘요:
 
 ```text
-box: org_choice_required (409): Choose an organization with --org: xenoci-qa-test, Xeno-CI, xenoci-free-pine
+box: org_choice_required (409): Choose an organization with --org: acme-team, acme-labs, sam-side-project
 ```
 
 그 폴더에서 `box org use <login>` 을 한 번 실행하거나 명령에 `--org <login>` 을 붙여요.
