@@ -30,6 +30,19 @@ jobs:
 
 `xenoci-macos`, `xenoci-macos-latest` and `xenoci` all run on the same Mac. You can add `self-hosted`, `macos` or `arm64`. A list that also names a GitHub-hosted label such as `ubuntu-latest` is not picked up. Every job starts in a fresh macOS VM that is deleted when the job ends.
 
+<span id="labels" />
+
+### Labels
+
+| `runs-on` label | Machine |
+|---|---|
+| `xenoci-macos-latest` | macOS on Apple M4, the newest Xcode |
+| `xenoci-macos` | The same Mac |
+| `xenoci-standard` | The same Mac (an older name kept for existing workflows) |
+| `xenoci` | The same Mac |
+
+Every XenoCI label runs on a Mac today. There are no Linux runners yet: keep Linux jobs on GitHub-hosted runners (`runs-on: ubuntu-latest`), and a workflow that mixes both runs each job where its label points.
+
 <span id="pricing" />
 
 ## Pricing
