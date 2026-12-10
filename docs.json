@@ -117,6 +117,7 @@
                 "group": "What your agent uses",
                 "pages": [
                   "agents/mcp",
+                  "agents/connector",
                   "agents/skills",
                   "agents/free-ios-skills",
                   "agents/runbook"
@@ -297,6 +298,7 @@
                 "group": "에이전트가 쓰는 것",
                 "pages": [
                   "ko/agents/mcp",
+                  "ko/agents/connector",
                   "ko/agents/skills",
                   "ko/agents/free-ios-skills",
                   "ko/agents/runbook"
