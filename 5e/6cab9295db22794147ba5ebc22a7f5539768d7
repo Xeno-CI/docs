@@ -1,0 +1,20 @@
+docs.json
+  h_e90f0321dd544b 84,554,559,564,569-589
+ios/account-key.mdx
+  h_e90f0321dd544b 11
+ios/environments.mdx
+  h_e90f0321dd544b 57
+ios/exec.mdx
+  h_e90f0321dd544b 69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e6cab9295db22794147ba5ebc22a7f5539768d7",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
