@@ -74,6 +74,7 @@
                 "group": "Build and test",
                 "pages": [
                   "ios/build",
+                  "ios/mac-app",
                   "ios/test",
                   "ios/devices",
                   "ios/pre-push",
