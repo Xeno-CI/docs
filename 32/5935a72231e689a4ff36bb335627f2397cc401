@@ -1,0 +1,36 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 29-30
+about/terms-of-service.mdx
+  h_e90f0321dd544b 23
+guides/compare.mdx
+  h_e90f0321dd544b 15
+index.mdx
+  h_e90f0321dd544b 52
+ko/about/box-terms.mdx
+  h_e90f0321dd544b 32-33
+ko/about/terms-of-service.mdx
+  h_e90f0321dd544b 24
+ko/guides/compare.mdx
+  h_e90f0321dd544b 15
+ko/index.mdx
+  h_e90f0321dd544b 52
+ko/reference/hardware.mdx
+  h_e90f0321dd544b 22
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 10,55
+reference/hardware.mdx
+  h_e90f0321dd544b 22
+reference/pricing.mdx
+  h_e90f0321dd544b 10,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "325935a72231e689a4ff36bb335627f2397cc401",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

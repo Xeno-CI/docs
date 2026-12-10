@@ -1,0 +1,20 @@
+about/privacy-policy.mdx
+  h_e90f0321dd544b 23-24,47-51,73-79,101-106,131-134,145-147,151
+about/sub-processors.mdx
+  h_e90f0321dd544b 5,13-16
+ko/about/privacy-policy.mdx
+  h_e90f0321dd544b 24-25,48-52,74-80,102-107,132-135,146-148,152
+ko/about/sub-processors.mdx
+  h_e90f0321dd544b 6,14-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4eed53d09352cee0018b4d8eb88c14ab93988f4c",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "52367a6999d737f6d81827030ea7d2d6c63eabcc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

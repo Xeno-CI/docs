@@ -1,0 +1,44 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 17
+about/cookie-policy.mdx
+  h_e90f0321dd544b 9-11
+about/privacy-policy.mdx
+  h_e90f0321dd544b 5,73,125,133
+about/sub-processors.mdx
+  h_e90f0321dd544b 13
+about/terms-of-service.mdx
+  h_e90f0321dd544b 5,33
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 46
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 65
+ios/exec.mdx
+  h_e90f0321dd544b 62
+ko/about/box-terms.mdx
+  h_e90f0321dd544b 18
+ko/about/cookie-policy.mdx
+  h_e90f0321dd544b 10-12
+ko/about/privacy-policy.mdx
+  h_e90f0321dd544b 6,74,126,134
+ko/about/sub-processors.mdx
+  h_e90f0321dd544b 14
+ko/about/terms-of-service.mdx
+  h_e90f0321dd544b 6,34
+ko/guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 46
+ko/guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 65
+ko/ios/exec.mdx
+  h_e90f0321dd544b 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8511e9591d1b90cdcffb9c88af331c3e4f0798b3",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
