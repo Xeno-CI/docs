@@ -19,11 +19,11 @@ Then list the organizations you can bill and pick one for this computer:
 
 ```text
 $ box org list
-xenoci-qa-test
-Xeno-CI
-xenoci-free-pine
-$ box org use xenoci-qa-test
-This folder will be billed to xenoci-qa-test organization.
+acme-team
+acme-labs
+sam-side-project
+$ box org use acme-team
+This folder will be billed to acme-team organization.
 ```
 
 A project whose git `origin` is a repository of the organization bills that organization by itself; `box org use` is for folders without one.
@@ -31,15 +31,15 @@ A project whose git `origin` is a repository of the organization bills that orga
 
 <Step title="Lead: top up the organization">
 ```bash
-box topup --org xenoci-qa-test --print
+box topup --org acme-team --print
 ```
 
-It prints a payment page for that organization. After paying, `box topup --org xenoci-qa-test --wait` returns when the balance goes up. The balance is shared by every member; see [Pricing](/reference/pricing#top-up-and-check-your-balance) for amounts and limits.
+It prints a payment page for that organization. After paying, `box topup --org acme-team --wait` returns when the balance goes up. The balance is shared by every member; see [Pricing](/reference/pricing#top-up-and-check-your-balance) for amounts and limits.
 
 To cap spending, an admin sets a daily budget. A notice is mailed at 80% and 100% once a day and jobs keep running:
 
 ```bash
-box org budget 50 --org xenoci-qa-test
+box org budget 50 --org acme-team
 ```
 </Step>
 
@@ -60,7 +60,7 @@ The agent installs box, prints a GitHub sign-in link for the member, runs `box s
 $ box doctor
 install: OK: box 0.1.68 at ~/.local/bin/box
 login: OK: signed in as octo-member
-organization: OK: billing organization xenoci-qa-test selected
+organization: OK: billing organization acme-team selected
 harness: OK: Codex has box MCP registered
 server: OK: API reachable in 83 ms
 mac capacity: OK: 6 Mac jobs running; no queued jobs ahead
@@ -71,11 +71,11 @@ A `FIX:` line names what to run and, in brackets, why. Exit code 0 means every l
 
 <Step title="Lead: see who spent what">
 ```text
-$ box usage --by member --org xenoci-qa-test
-xenoci-qa-test 2026-11-10 to 2026-12-09: $10.10
+$ box usage --by member --org acme-team
+acme-team 2026-11-10 to 2026-12-09: $12.40
 member                     jobs   minutes       cost  share  failed cost
-001005HS                 88       196      $9.71    96%        $2.89
-xenoci-qa-test           7         7      $0.39     3%        $0.00
+alex                     30       160      $8.00    65%        $0.50
+sam                      21        88      $4.40    35%        $0.00
 ```
 
 An admin sees every member, the daily budget and the balance; a member sees their own jobs. `--csv` saves the same table for a spreadsheet.
@@ -87,7 +87,7 @@ An admin sees every member, the daily budget and the balance; a member sees thei
 A command that has to pick a wallet and cannot tell which one stops with exit code 3 and lists the choices:
 
 ```text
-box: org_choice_required (409): Choose an organization with --org: xenoci-qa-test, Xeno-CI, xenoci-free-pine
+box: org_choice_required (409): Choose an organization with --org: acme-team, acme-labs, sam-side-project
 ```
 
 Run `box org use <login>` once in that folder, or add `--org <login>` to the command.
