@@ -1,0 +1,16 @@
+agents/team.mdx
+  h_e90f0321dd544b 22-26,34,37,42,63,74-75,77-78,90
+ko/agents/team.mdx
+  h_e90f0321dd544b 22-26,34,37,42,63,74-75,77-78,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b940dbf98a8f17e8be5a3d415835b855ced276ee",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
