@@ -1,0 +1,68 @@
+---
+title: "Build and screenshot an iOS game (SpriteKit, SceneKit, Metal)"
+description: "A SpriteKit, SceneKit or Metal game is an ordinary Xcode project, so box builds it, launches it in the simulator and saves the first screen with the same commands as any iOS app. Older games: pin an older Xcode with --xcode."
+icon: "book-open"
+---
+
+<Note>
+**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+
+```text
+Set up XenoCI Box with https://docs.xenoci.com/setup
+```
+
+Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+</Note>
+
+A game written with SpriteKit, SceneKit or Metal is an ordinary Xcode project. box builds it, starts it in the simulator and saves a picture of the first screen with the same commands as any other iOS app. There is no game-specific setup.
+
+## Run it
+
+From the folder that holds the `.xcodeproj` (or `.xcworkspace`):
+
+```sh
+box screenshot game.png
+```
+
+A real run on Nightmare Seeker, a SpriteKit game, job `bj_vAkhIwRuP7coT3Sr`:
+
+```text
+box: bj_vAkhIwRuP7coT3Sr succeeded, 72s billed (per second, $0.05/min), $0.06
+box: app 29.8 MB (+10 KB since bj_BYFaoZ0fi6lLkDjs), cold launch 1364 ms (+97 ms)
+```
+
+`box test` runs the project's XCTest targets the same way, and `box exec -- <command>` runs any command on the Mac.
+
+## Older games: deployment target and scene life cycle
+
+Many open-source games were last updated for iOS 10 to 12. The Mac's default Xcode accepts a deployment target of iOS 15.0 or later, so such a project stops in the build with exit 65:
+
+```text
+error: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 12.0, but the range of supported deployment target versions is 15.0 to 27.2.x.
+```
+
+An app built with the iOS 27 SDK that has no scene life cycle quits right after launch ("UIScene life cycle is required for apps built with this SDK").
+
+Either way there are two fixes:
+
+1. Build the project as it is with an older Xcode on the same Mac. `box xcodes` lists the installed versions. Pin one with `--xcode`:
+
+   ```sh
+   box screenshot game.png --xcode 26.6
+   ```
+
+   or put `xcode = "26.6"` in `.box.toml` so every command uses it. On spacequest-ios (deployment target 12.0) this built and launched, job `bj_OijjJsGRq1nU7NFE`, cold launch 1181 ms.
+
+2. Raise `IPHONEOS_DEPLOYMENT_TARGET` to 15.0 or later in the project's build settings and build with the default Xcode. On the same game this built and launched, job `bj_G_k898CpJNvcD7cB`.
+
+## Unity and Godot
+
+Unity and Godot do not build the iOS app themselves: they export an Xcode project, and Xcode builds that. Run box in the exported Xcode project folder as you would for any Xcode project. The engines are not installed on the Mac, so the export step stays on your own machine. We have not yet run a Unity or Godot export through box ourselves.
+
+## What it costs
+
+$0.05 per minute of build and test time on iOS, billed per second. The runs above cost $0.06 and $0.10.
+
+To try it, paste `Set up XenoCI Box with https://docs.xenoci.com/setup` into Claude Code, Codex or Cursor, or follow the [Quickstart](/quickstart). [Start with $10 of credit, good for 1 year](https://xenoci.com/?ref=docs-ios-games).
+
+Apple, Mac, macOS, iPhone, Xcode, Swift, SpriteKit, SceneKit and Metal are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Unity is a trademark of Unity Technologies. Godot is a trademark of the Godot Foundation. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc., Unity Technologies or the Godot Foundation.
