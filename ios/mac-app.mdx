@@ -1,0 +1,66 @@
+---
+title: "Mac apps (macOS)"
+description: "Build, test, see and ship a macOS app on a box Mac, from any computer"
+icon: "laptop"
+sidebarTitle: "Mac apps"
+---
+
+box builds macOS apps on the same Macs it uses for iOS. Everything below works from Windows, Linux or a cloud agent: you never need a Mac of your own.
+
+## Build
+
+```bash
+box build --mac-app --scheme MyMacApp
+```
+
+`--mac-app` builds the scheme as a macOS app (Release unless you pass `--configuration`) and saves it unsigned as `.box/out/<job>/mac-app.zip`. For a project that builds for both iOS and macOS, name the macOS scheme with `--scheme`; without it box picks the first shared scheme by name. `box build --mac-app --dry-run` shows the plan, the scheme and the Xcode version without sending anything.
+
+From a chat app or bot connector, call `build` with `mac_app: true`.
+
+## Test
+
+```bash
+box test --destination platform=macOS --scheme MyMacApp
+```
+
+`platform=macOS` runs the unit and XCUITest UI tests on the Mac itself. Screenshots your tests attach with `XCTAttachment` come back as `shot-<name>.png` in `.box/out/<job>/`.
+
+## See the app run
+
+A box session is a Mac you keep for a while. Open one, run your app there, and look at the whole screen:
+
+```bash
+box start
+box exec -- xcodebuild -scheme MyMacApp -destination platform=macOS -derivedDataPath dd build
+box exec -- open dd/Build/Products/Debug/MyMacApp.app
+box screenshot --mac
+```
+
+With a session open, `box exec` runs in your project folder on that same Mac.
+
+`box screenshot --mac` saves `mac-screen.png` of the session Mac's screen. To use the app, `box input` clicks, types and presses keys in the pixels of that picture:
+
+```bash
+box input click 640 400
+box input type "hello"
+box input key cmd+s
+```
+
+`box stop` ends the session.
+
+## Ship to TestFlight for macOS
+
+```bash
+box ship --mac-app --scheme MyMacApp
+```
+
+box archives the macOS app, signs it with an Apple Distribution and a Mac Installer Distribution certificate and uploads the installer package to TestFlight, using your App Store Connect key or your organization's ([Account key](/ios/account-key)). box makes the certificates the first time and keeps them sealed.
+
+## Not in box yet
+
+- Developer ID signing and notarization (apps distributed outside the Mac App Store). `mac-app.zip` is unsigned.
+- Mac Catalyst as a separate destination.
+
+## Which Mac and Xcode
+
+`box xcodes` lists the Xcode versions on the Macs. Pick one with `--xcode 26.6` or `xcode = "26.6"` in `.box.toml`.
