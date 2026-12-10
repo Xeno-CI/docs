@@ -321,7 +321,7 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 
 ### `box results [JOB]`
 
-완료된 잡의 결과를 다시 다운로드해 `.box/out/<job>/`에 저장해요(`screen.png`, 로그, 테스트 결과 포함). 잡을 다시 실행하지 않아요(기본값: 마지막 잡). `box get`도 사용할 수 있어요. 버전 0.1.46 다음 버전에 추가되며 0.1.46에는 아직 없어요
+완료된 잡의 결과를 다시 다운로드해 `.box/out/<job>/`에 저장해요(`screen.png`, 로그, 테스트 결과 포함). 잡을 다시 실행하지 않아요(기본값: 마지막 잡). `box get`도 사용할 수 있어요.
 
 | option | 기능 |
 |---|---|
@@ -418,6 +418,6 @@ box: bj_ugo_q7pQwtSalUN4 succeeded, 60s billed, $0.05
 |---|---|
 | `BOX_API_KEY` | `box key create`로 만든 API 키예요. 설정하면 `box login` 없이 box를 사용할 수 있어요 |
 | `BOX_TOKEN` | 저장된 홈 폴더가 없는 클라우드 에이전트용 로그인 토큰이에요 |
-| `BOX_API` | 사용할 box 서버(기본값: box를 설치한 서버, 없으면 `https://xenoci.com/api`). 설정, 약관, 충전 페이지에서 이 값을 따라요 |
+| `BOX_API` | 사용할 box 서버(기본값: box를 설치한 서버, 없으면 `https://api.xenobox.dev/api`). 설정, 약관, 충전 페이지에서 이 값을 따라요 |
 | `BOX_TELEMETRY=0` | `box telemetry off`와 같이 오류 보고를 끄며, `DO_NOT_TRACK=1`도 같은 기능을 해요 |
 | `BOX_VERSION` | 설치 프로그램에서 최신 버전 대신 설치할 버전을 지정해요 |

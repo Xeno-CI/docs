@@ -16,22 +16,22 @@ XenoCI Box는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CL
     에이전트에 한 줄을 붙여 넣는 방법이 가장 간단해요. box를 설치하고 나머지 설정을 안내해요.
 
     ```bash
-    Set up XenoCI Box with https://docs.xenoci.com/setup
+    Set up XenoCI Box with https://docs.xenobox.dev/setup
     ```
   </Tab>
   <Tab title="설치 스크립트" icon="square-terminal">
     Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. 서버 체크섬으로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요.
 
     ```bash
-    curl -fsSL https://xenoci.com/install.sh | sh
+    curl -fsSL https://xenobox.dev/install.sh | sh
     ```
 
     최소 구성 컨테이너(`ubuntu`, `debian` 이미지)에는 curl이 없어요. 먼저 `apt-get update && apt-get install -y curl ca-certificates`를 실행하세요.
 
-    Windows에서는 PowerShell에서 실행하세요(cmd에서는 `powershell -ExecutionPolicy Bypass -c "irm https://xenoci.com/install.ps1 | iex"`). 같은 방식으로 파일을 확인하고 `%USERPROFILE%\.local\bin\box.exe`에 설치한 뒤 해당 폴더를 PATH에 추가해요.
+    Windows에서는 PowerShell에서 실행하세요(cmd에서는 `powershell -ExecutionPolicy Bypass -c "irm https://xenobox.dev/install.ps1 | iex"`). 같은 방식으로 파일을 확인하고 `%USERPROFILE%\.local\bin\box.exe`에 설치한 뒤 해당 폴더를 PATH에 추가해요.
 
     ```powershell
-    irm https://xenoci.com/install.ps1 | iex
+    irm https://xenobox.dev/install.ps1 | iex
     ```
   </Tab>
   <Tab title="Node" icon="box">
