@@ -327,7 +327,7 @@ Follow a job’s output again (default: the last one)
 
 ### `box results [JOB]`
 
-Download a finished job’s results again into `.box/out/<job>/` (screen.png, logs, test results) without running it again (default: the last job). Also `box get`. Comes in the version after 0.1.46; 0.1.46 does not have it yet
+Download a finished job’s results again into `.box/out/<job>/` (screen.png, logs, test results) without running it again (default: the last job). Also `box get`.
 
 | option | what it does |
 |---|---|
@@ -424,6 +424,6 @@ box: bj_ugo_q7pQwtSalUN4 succeeded, 60s billed, $0.05
 |---|---|
 | `BOX_API_KEY` | An API key from `box key create`; box then needs no `box login` |
 | `BOX_TOKEN` | A sign-in token for a cloud agent with no saved home folder |
-| `BOX_API` | The box server to use (default: the one box was installed from, else `https://xenoci.com/api`). The setup, terms and top-up pages follow it |
+| `BOX_API` | The box server to use (default: the one box was installed from, else `https://api.xenobox.dev/api`). The setup, terms and top-up pages follow it |
 | `BOX_TELEMETRY=0` | No error reports, like `box telemetry off`. `DO_NOT_TRACK=1` does the same |
 | `BOX_VERSION` | For the installer: install this version instead of the latest |

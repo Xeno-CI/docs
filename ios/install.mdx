@@ -16,22 +16,22 @@ XenoCI Box is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     The easiest way is to paste one line into your agent. It installs box and walks you through the rest
 
     ```bash
-    Set up XenoCI Box with https://docs.xenoci.com/setup
+    Set up XenoCI Box with https://docs.xenobox.dev/setup
     ```
   </Tab>
   <Tab title="Install script" icon="square-terminal">
     To install it yourself on Linux or macOS, run this. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
 
     ```bash
-    curl -fsSL https://xenoci.com/install.sh | sh
+    curl -fsSL https://xenobox.dev/install.sh | sh
     ```
 
     A bare container (the `ubuntu` and `debian` images) has no curl: run `apt-get update && apt-get install -y curl ca-certificates` first
 
-    On Windows, run this in PowerShell (from cmd: `powershell -ExecutionPolicy Bypass -c "irm https://xenoci.com/install.ps1 | iex"`). It checks the file the same way, puts it at `%USERPROFILE%\.local\bin\box.exe` and adds that folder to your PATH
+    On Windows, run this in PowerShell (from cmd: `powershell -ExecutionPolicy Bypass -c "irm https://xenobox.dev/install.ps1 | iex"`). It checks the file the same way, puts it at `%USERPROFILE%\.local\bin\box.exe` and adds that folder to your PATH
 
     ```powershell
-    irm https://xenoci.com/install.ps1 | iex
+    irm https://xenobox.dev/install.ps1 | iex
     ```
   </Tab>
   <Tab title="Node" icon="box">
