@@ -14,7 +14,11 @@ Every `box` command ends with one of these codes, so an agent or a script can te
 | 2 | Wrong usage or a problem on your machine | Fix the command or the local setup. Nothing was sent or billed |
 | 3 | The account or box itself: no balance, not invited, our outage, a Mac problem | Read the message and show it to the person. Don’t retry it in a loop |
 | 4 | Not signed in yet, or `box login --wait` ran out before the person finished | Run `box login --no-browser`, give the person the link, then `box login --no-browser --wait` until it says `signed in as` |
+| 5 | A step only a person can take at Apple (`box apple`, `box ship`) | Show the message to the person; it names the page and the step |
+| 75 | `box exec --wait SECONDS` in a session: the command is still running | Run `box wait <job>` to keep reading it |
 | 130 | The job was cancelled with `box cancel` | Nothing to fix |
+
+A few commands answer with their own code instead: `box doctor` ends with 1 when a check needs fixing (including "not signed in", shown as `login: FIX`), and `box org use` ends with 2 for every refusal, sign-in included.
 
 <span id="examples" />
 

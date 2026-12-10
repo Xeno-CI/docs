@@ -84,10 +84,13 @@ An admin sees every member, the daily budget and the balance; a member sees thei
 
 ## When a member belongs to several organizations
 
-A command that has to pick a wallet and cannot tell which one stops with exit code 3 and lists the choices:
+A job command (`build`, `test`, `screenshot`, `exec`, ...) that has to pick a wallet and cannot tell which one stops before anything is uploaded, with exit code 2, and lists the choices:
 
 ```text
-box: org_choice_required (409): Choose an organization with --org: acme-team, acme-labs, sam-side-project
+box: Choose an organization to bill this folder (box bills GitHub organizations only, not a personal account):
+  1. acme-team
+  2. acme-labs
+Run `box org use acme-team` (or `box org use 1` by number), then run the same command again.
 ```
 
-Run `box org use <login>` once in that folder, or add `--org <login>` to the command.
+Run `box org use <login>` once in that folder; job commands have no `--org` option. A folder whose git `origin` is a repository of one of your organizations needs nothing. `box usage --by member`, `box topup` and `box org budget` take `--org <login>` themselves; without it they stop with exit 3 and `Choose an organization with --org: ...`.
