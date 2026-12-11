@@ -1,6 +1,6 @@
 ---
 title: "Mac runners for GitHub Actions"
-description: "Run your macOS GitHub Actions jobs on XenoCI Macs by changing one runs-on line, billed per second from your box balance"
+description: "Run your macOS GitHub Actions jobs on xenobox Macs by changing one runs-on line, billed per second from your box balance"
 icon: "github"
 sidebarTitle: "Mac runners"
 ---
@@ -10,7 +10,7 @@ sidebarTitle: "Mac runners"
 ## Install the GitHub App
 
 1. Sign in at [xenobox.dev](https://xenobox.dev) with GitHub and pick your organization. Its balance is the one Mac runner jobs use
-2. Open [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new), pick the same organization and choose the repositories that should run on XenoCI Macs. Installing an app on an organization needs an organization owner
+2. Open [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new), pick the same organization and choose the repositories that should run on xenobox Macs. Installing an app on an organization needs an organization owner
 3. No OIDC, secrets or tokens to set up. The account page shows the installation and the latest runner jobs with what each one cost
 
 <span id="runs-on" />
@@ -28,7 +28,7 @@ jobs:
       - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-`xenoci-macos`, `xenoci-macos-latest` and `xenoci` all run on the same Mac. You can add `self-hosted`, `macos` or `arm64`. A list that also names a GitHub-hosted label such as `ubuntu-latest` is not picked up. Every job starts in a fresh macOS VM that is deleted when the job ends.
+`xenoci-macos`, `xenoci-macos-latest` and `xenobox` all run on the same Mac. You can add `self-hosted`, `macos` or `arm64`. A list that also names a GitHub-hosted label such as `ubuntu-latest` is not picked up. Every job starts in a fresh macOS VM that is deleted when the job ends.
 
 <span id="labels" />
 
@@ -38,12 +38,12 @@ jobs:
 |---|---|
 | `xenoci-macos-latest` | macOS on Apple silicon, the newest Xcode |
 | `xenoci-macos` | The same Mac |
-| `xenoci-standard` | The same Mac (an older name kept for existing workflows) |
-| `xenoci` | The same Mac |
+| `xenobox-standard` | The same Mac (an older name kept for existing workflows) |
+| `xenobox` | The same Mac |
 
 No label picks the machine size or image: each label can run on any Mac in service, an Apple M4 VM with 10 vCPU and 14 GB or 22 GB of memory, or an Apple M5 Pro VM with 7 vCPU and 11 GB, whose cores are faster. The price is the same on both. The first lines of the job log name the machine the job got. See [Machines in service](/reference/hardware).
 
-Every XenoCI label runs on a Mac today. There are no Linux runners yet: keep Linux jobs on GitHub-hosted runners (`runs-on: ubuntu-latest`), and a workflow that mixes both runs each job where its label points.
+Every xenobox label runs on a Mac today. There are no Linux runners yet: keep Linux jobs on GitHub-hosted runners (`runs-on: ubuntu-latest`), and a workflow that mixes both runs each job where its label points.
 
 <span id="pricing" />
 
@@ -67,17 +67,17 @@ The cache needs no setup. Every job starts in a fresh VM and gets the repository
 |---|---|---|
 | Repository disk (checkout, dependencies, `DerivedData`) | Every job of the repository | Jobs of the repository itself: `push`, `schedule`, `workflow_dispatch`, and pull requests from a branch of the same repository |
 | Xcode compilation cache (`xenoci-macos-latest`) | Every job of the repository | `push`, `schedule` and `workflow_dispatch` runs on the default branch only |
-| `actions/cache` | As on GitHub | As on GitHub; it is stored on XenoCI's cache server |
+| `actions/cache` | As on GitHub | As on GitHub; it is stored on xenobox's cache server |
 
 A pull request from a fork reads the caches and never writes them, so code from outside the repository cannot change what the next job restores.
 
-The job log shows what happened with a `[xenoci]` line, for example `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
+The job log shows what happened with a `[xenobox]` line, for example `[xenobox] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
 
 ### Xcode compilation cache
 
-On Xcode 26 and later, when a step runs `xcodebuild`, XenoCI sets `XCODE_XCCONFIG_FILE` to a generated settings file that turns on Xcode's compilation caching with XenoCI's cache server. It is skipped when the workflow sets `XCODE_XCCONFIG_FILE` itself, on older Xcode versions, and when the step's environment has `XENOCI_XCODE_CACHE_ENABLED=0`.
+On Xcode 26 and later, when a step runs `xcodebuild`, xenobox sets `XCODE_XCCONFIG_FILE` to a generated settings file that turns on Xcode's compilation caching with xenobox's cache server. It is skipped when the workflow sets `XCODE_XCCONFIG_FILE` itself, on older Xcode versions, and when the step's environment has `xenobox_XCODE_CACHE_ENABLED=0`.
 
-The `[xenoci] Xcode compilation cache` line is printed when the job ends:
+The `[xenobox] Xcode compilation cache` line is printed when the job ends:
 
 - `hits` counts the cache lookups Xcode made that found a stored result. Xcode looks up keys for compile tasks without printing each one, so `hits` does not match the number of `Cache hit` lines in the build log.
 - `misses` counts lookups that found nothing; Xcode then compiles the task and stores the result.
@@ -85,9 +85,9 @@ The `[xenoci] Xcode compilation cache` line is printed when the job ends:
 
 ### Repository disk file times
 
-When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenoci]` repository disk line with the number of unchanged files whose time it set.
+When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenobox]` repository disk line with the number of unchanged files whose time it set.
 
-A fresh checkout gives every file the current time, which makes Xcode and SwiftPM rebuild everything. XenoCI sets each tracked file that is unchanged from the commit to a time derived from its content, so the same file has the same time in every job and the build reuses `DerivedData` from the repository disk. File contents are not changed, and files the job has modified keep their time.
+A fresh checkout gives every file the current time, which makes Xcode and SwiftPM rebuild everything. xenobox sets each tracked file that is unchanged from the commit to a time derived from its content, so the same file has the same time in every job and the build reuses `DerivedData` from the repository disk. File contents are not changed, and files the job has modified keep their time.
 
 <span id="concurrency" />
 

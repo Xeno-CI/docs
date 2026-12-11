@@ -1,6 +1,6 @@
 ---
 title: "Machines in service"
-description: "The chips XenoCI Box runs your jobs on, the vCPUs and memory each job gets, and the price per minute"
+description: "The chips XenoBox runs your jobs on, the vCPUs and memory each job gets, and the price per minute"
 icon: "microchip"
 sidebarTitle: "Machines in service"
 ---
@@ -34,7 +34,7 @@ New capacity is M5 Pro class or higher. We add Macs only at that level or above,
 There is no `runs-on` label or flag that picks a machine in box. Each job goes to a free machine of its platform as soon as one opens up, least busy first
 
 - `box build`, `box test`, `box screenshot` and the other iOS commands run on one of the Macs above. Any of them can take the job, so one run can get 10 vCPU and the next 7. An M5 Pro core is faster than an M4 core, so 7 vCPU on M5 Pro is not the slower one for most builds
-- Mac runner jobs (`runs-on: xenoci-macos-latest` and the other XenoCI labels) are assigned the same way: no label picks the size, and every label can get any of these Macs
+- Mac runner jobs (`runs-on: xenoci-macos-latest` and the other xenoci labels) are assigned the same way: no label picks the size, and every label can get any of these Macs
 - The first lines of the job log name the machine the job got: its chip, vCPU and memory
 
 Every iOS machine has the same price, so the price does not depend on which Mac runs the job; see [Pricing](/reference/pricing)

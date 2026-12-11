@@ -1,6 +1,6 @@
 ---
 title: "사용 중인 머신"
-description: "XenoCI Box가 잡을 실행하는 칩, 잡별 vCPU와 메모리, 분당 요금"
+description: "XenoBox가 잡을 실행하는 칩, 잡별 vCPU와 메모리, 분당 요금"
 icon: "microchip"
 sidebarTitle: "사용 중인 머신"
 ---
@@ -35,7 +35,7 @@ box에는 머신을 지정하는 `runs-on` 레이블이나 플래그가 없어�
 
 - `box build`, `box test`, `box screenshot`을 비롯한 iOS 명령어는 위 Mac 중 하나에서 실행돼요. 어느 Mac이든 잡을 맡을 수 있으므로 한 번은 vCPU 10개를, 다음에는 7개를 사용할 수 있어요
 - M5 Pro 코어 하나는 M4 코어보다 빨라서, 대부분의 빌드에서 M5 Pro 의 vCPU 7개가 더 느린 쪽이 아니에요
-- Mac 러너 잡(`runs-on: xenoci-macos-latest` 와 다른 XenoCI 라벨)도 같은 방식으로 배정돼요. 라벨이 크기를 고르지 않고, 라벨마다 이 Mac 중 어느 것이든 받을 수 있어요
+- Mac 러너 잡(`runs-on: xenoci-macos-latest` 와 다른 xenoci 라벨)도 같은 방식으로 배정돼요. 라벨이 크기를 고르지 않고, 라벨마다 이 Mac 중 어느 것이든 받을 수 있어요
 - 잡 로그 첫 줄들에 그 잡이 받은 기계의 칩, vCPU, 메모리가 나와요
 
 모든 iOS 머신의 요금은 같으므로 잡을 실행하는 Mac에 따라 요금이 달라지지 않아요. [요금](/ko/reference/pricing)을 참고하세요
