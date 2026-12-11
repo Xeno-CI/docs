@@ -55,6 +55,34 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.05이
 
 조직 잔액이 $0일 때 들어온 잡은 시작하지 않고 GitHub에서 대기 상태로 남아요. 계정 화면에는 잔액 부족으로 대기라고 나와요. [xenobox.dev](https://xenobox.dev)에서 충전하면 다음 확인 때 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
 
+<span id="cache" />
+
+## 캐시
+
+캐시는 따로 설정하지 않아도 돼요. 잡마다 새 VM 에서 시작하고, 첫 단계 전에 저장소 캐시를 되돌려 받아요.
+
+| 캐시 | 읽는 잡 | 쓰는 잡 |
+|---|---|---|
+| 저장소 디스크(체크아웃, 의존성, `DerivedData`) | 저장소의 모든 잡 | 저장소 자신의 잡: `push`, `schedule`, `workflow_dispatch`, 같은 저장소 가지에서 연 풀 리퀘스트 |
+| Xcode 컴파일 캐시(`xenoci-macos-latest`) | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
+| `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. XenoCI 캐시 서버에 저장돼요 |
+
+포크에서 연 풀 리퀘스트는 캐시를 읽기만 하고 쓰지 않아요. 저장소 밖의 코드가 다음 잡이 되돌려 받을 캐시를 바꿀 수 없어요.
+
+잡 로그의 `[xenoci]` 줄에 결과가 나와요. 예를 들면 `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
+
+<span id="concurrency" />
+
+## 가지마다 실행 하나
+
+같은 가지에 여러 번 연달아 push 하면 push 마다 실행이 따로 시작되고 각각 Mac 을 하나씩 써요. `concurrency` 를 넣으면 가지마다 가장 최근 실행만 계속 돌아요:
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+```
+
 <span id="faq" />
 
 ## 자주 묻는 질문
