@@ -101,6 +101,43 @@ concurrency:
   cancel-in-progress: true
 ```
 
+<span id="matrix" />
+
+## matrix 잡
+
+`matrix` 의 잡 하나하나가 따로 된 GitHub 잡이라 잡마다 자기 Mac(그 잡만 쓰는 새 VM)을 받아요. 그래서 한 matrix 의 잡들은 여러 Mac 에 나뉘어 돌아요. 잡은 Mac 이 비면 시작하고, 대기열에서 기다리는 시간은 과금하지 않아요. 잡마다 자기가 돈 시간만큼 초 단위로 과금돼요.
+
+matrix 잡이 한꺼번에 몇 개까지 돌지 정하려면 `max-parallel` 을 쓰세요. 예를 들어 지출을 고르게 하고 싶을 때:
+
+```yaml
+jobs:
+  test:
+    runs-on: xenoci-macos-latest
+    strategy:
+      max-parallel: 2
+      matrix:
+        destination:
+          - "platform=iOS Simulator,name=iPhone 17"
+          - "platform=iOS Simulator,name=iPad Air 11-inch (M3)"
+          - "platform=macOS"
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild test -scheme App -destination "${{ matrix.destination }}"
+```
+
+`max-parallel` 이 없으면 matrix 잡이 모두 한꺼번에 대기열에 들어가고, 각각 Mac 이 비는 대로 시작해요.
+
+<span id="dropped" />
+
+## 잡이 시작되지 않거나 도중에 끊기면
+
+- **아직 잡을 받은 Mac 이 없을 때.** 잡은 GitHub 에서 대기로 남고 Mac 이 비면 시작해요. 기다리는 시간은 과금하지 않아요. 24시간이 지나도 시작하지 못한 잡은 취소되고 이것도 과금하지 않아요. 다시 실행하세요.
+- **러너가 잡을 받기 전에 끝났을 때.** XenoCI 가 같은 GitHub 대기 잡에 새 러너를 스스로 다시 붙여요(최대 3번). 따로 할 일은 없어요.
+- **실행 중에 잡의 Mac 과 연결이 끊겼을 때.** 잡이 끝나고 로그 마지막 `[xenoci]` 줄에 그렇게 적혀요. 쓴 금액은 잔액으로 돌려드려요. GitHub 에서 **Re-run jobs** 를 누르세요.
+- **잡 도중 우리 쪽 문제일 때**(잡의 네트워크, 소스 받기, Mac 자체). 마찬가지로 잡이 끝나고 과금하지 않으며 로그에 이유가 적혀요.
+
+내 코드 때문에 실패한 잡(빌드 오류, 시험 실패, 잡 자체의 시간 한도)은 다른 러너와 같이 돈 초만큼 과금돼요.
+
 <span id="faq" />
 
 ## 자주 묻는 질문
