@@ -76,6 +76,7 @@ plan (nothing is sent or billed by --dry-run):
 
 - **project and scheme**: the workspace or project and the scheme the Mac picks, with the reason. With several shared schemes the others are listed with `--scheme NAME`
 - **xcode and runtime**: from `--xcode` and `--runtime`, else `.box.toml`, else the Mac's defaults
+- **config**: from `--configuration`, else `configuration = "Release"` in `.box.toml`, else Debug
 - **before**: what runs before the build, in order: `.box/setup`, `xcodegen generate` (project.yml), `flutter pub get`, `npx cap sync ios`, `npx expo prebuild`, `pod install` (Podfile)
 - **warning**: Tuist (`Project.swift`) and Carthage (`Cartfile`) are not run by box. Put `tuist install && tuist generate --no-open` or `carthage bootstrap --use-xcframeworks --platform iOS` in `.box/setup`, or commit what they generate
 - `box test`, `box screenshot` and `box run` take `--dry-run` too. `--json` adds the same plan under `plan`, and the MCP `build`, `test`, `screenshot` and `run` tools return it with `dry_run: true`
