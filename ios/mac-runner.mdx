@@ -30,6 +30,34 @@ jobs:
 
 `xenoci-macos`, `xenoci-macos-latest` and `xenoci` all run on the same Mac. You can add `self-hosted`, `macos` or `arm64`. A list that also names a GitHub-hosted label such as `ubuntu-latest` is not picked up. Every job starts in a fresh macOS VM that is deleted when the job ends.
 
+<span id="example" />
+
+### A complete workflow
+
+Build and test an Xcode project on the iOS simulator on every push and pull request, and by hand from the Actions tab:
+
+```yaml
+name: iOS
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: xenoci-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -list
+      - run: >
+          xcodebuild test -scheme App
+          -destination 'platform=iOS Simulator,name=iPhone 17'
+          CODE_SIGNING_ALLOWED=NO
+```
+
+`xcodebuild -list` prints the project's schemes, so a wrong `-scheme` is easy to fix from the log. Use `-workspace App.xcworkspace` before `-scheme` when the project has one (CocoaPods, or several projects).
+
+The **Run workflow** button for `workflow_dispatch` shows only once this file is on the repository's default branch. On another branch, push it to the default branch first, or start the run with a push or a pull request.
+
 <span id="labels" />
 
 ### Labels

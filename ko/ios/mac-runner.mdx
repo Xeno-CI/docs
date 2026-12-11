@@ -30,6 +30,34 @@ jobs:
 
 `xenoci-macos`, `xenoci-macos-latest`, `xenoci`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
+<span id="example" />
+
+### 워크플로 한 벌
+
+Xcode 프로젝트를 push 와 풀 리퀘스트마다, 그리고 Actions 탭에서 손으로 iOS 시뮬레이터에서 빌드하고 테스트해요:
+
+```yaml
+name: iOS
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: xenoci-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -list
+      - run: >
+          xcodebuild test -scheme App
+          -destination 'platform=iOS Simulator,name=iPhone 17'
+          CODE_SIGNING_ALLOWED=NO
+```
+
+`xcodebuild -list` 가 프로젝트의 스킴을 찍어 줘서 `-scheme` 이 틀렸을 때 로그에서 바로 고칠 수 있어요. 프로젝트에 `.xcworkspace` 가 있으면(CocoaPods, 프로젝트 여러 개) `-scheme` 앞에 `-workspace App.xcworkspace` 를 주세요.
+
+`workflow_dispatch` 의 **Run workflow** 버튼은 이 파일이 저장소의 기본 브랜치에 들어간 뒤에만 보여요. 다른 브랜치에 있으면 먼저 기본 브랜치에 넣거나, push 나 풀 리퀘스트로 실행을 시작하세요.
+
 <span id="labels" />
 
 ### 라벨
