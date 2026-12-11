@@ -101,6 +101,32 @@ concurrency:
   cancel-in-progress: true
 ```
 
+<span id="matrix" />
+
+## matrix 잡
+
+`matrix` 의 잡 하나하나가 따로 된 GitHub 잡이라 잡마다 자기 Mac(그 잡만 쓰는 새 VM)을 받아요. 그래서 한 matrix 의 잡들은 여러 Mac 에 나뉘어 돌아요. 잡은 Mac 이 비면 시작하고, 대기열에서 기다리는 시간은 과금하지 않아요. 잡마다 자기가 돈 시간만큼 초 단위로 과금돼요.
+
+matrix 잡이 한꺼번에 몇 개까지 돌지 정하려면 `max-parallel` 을 쓰세요. 예를 들어 지출을 고르게 하고 싶을 때:
+
+```yaml
+jobs:
+  test:
+    runs-on: xenoci-macos-latest
+    strategy:
+      max-parallel: 2
+      matrix:
+        destination:
+          - "platform=iOS Simulator,name=iPhone 17"
+          - "platform=iOS Simulator,name=iPad Air 11-inch (M3)"
+          - "platform=macOS"
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild test -scheme App -destination "${{ matrix.destination }}"
+```
+
+`max-parallel` 이 없으면 matrix 잡이 모두 한꺼번에 대기열에 들어가고, 각각 Mac 이 비는 대로 시작해요.
+
 <span id="dropped" />
 
 ## 잡이 시작되지 않거나 도중에 끊기면
