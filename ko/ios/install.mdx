@@ -33,6 +33,16 @@ XenoCI Box는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CL
     ```powershell
     irm https://xenobox.dev/install.ps1 | iex
     ```
+
+    두 스크립트는 최신 판을 설치해요. 다른 판을 설치하려면 `BOX_VERSION` 에 그 판이나 `next` 를 넣으세요. 고친 판이 최신이 되기 전에 `next` 로 먼저 나올 때 써요.
+
+    ```bash
+    curl -fsSL https://xenobox.dev/install.sh | BOX_VERSION=next sh
+    ```
+
+    ```powershell
+    $env:BOX_VERSION = 'next'; irm https://xenobox.dev/install.ps1 | iex
+    ```
   </Tab>
   <Tab title="Node" icon="box">
     npm으로 설치하거나 설치 없이 실행할 수 있어요.
@@ -48,6 +58,8 @@ XenoCI Box는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CL
     ```
 
     </CodeGroup>
+
+    다른 판은 `@` 뒤에 그 판이나 `next` 를 붙여요: `npm i -g --prefix ~/.local @xenoci/box@next`
   </Tab>
 </Tabs>
 
