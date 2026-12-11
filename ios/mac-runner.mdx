@@ -101,6 +101,17 @@ concurrency:
   cancel-in-progress: true
 ```
 
+<span id="dropped" />
+
+## When a job does not start or is cut off
+
+- **No Mac took the job yet.** The job stays queued on GitHub and starts when a Mac is free. Waiting is not billed. A job that has not started after 24 hours is cancelled, also not billed; run it again.
+- **The runner ended before it took the job.** XenoCI starts a fresh runner for the same queued GitHub job by itself, up to 3 times. You do not need to do anything.
+- **The connection to the job's Mac was lost while it ran.** The job ends and its log says so in the last `[xenoci]` line. What it used is refunded to your balance. Click **Re-run jobs** on GitHub.
+- **A fault on our side during the job** (the job's network, its source download, the Mac itself). The same: the job ends, it is not billed, and the log names the reason.
+
+A job that fails because of your code (a build error, a failing test, its own time limit) is billed for the seconds it ran, like on any runner.
+
 <span id="faq" />
 
 ## FAQ
