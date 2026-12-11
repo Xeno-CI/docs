@@ -1,0 +1,16 @@
+ios/install.mdx
+  h_e90f0321dd544b 104-133
+ko/ios/install.mdx
+  h_e90f0321dd544b 104-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ebaef31faed01ae9724324f4ddfce6a32a101bc9",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
