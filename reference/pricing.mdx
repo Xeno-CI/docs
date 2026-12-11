@@ -9,14 +9,10 @@ sidebarTitle: "Pay only for the seconds used"
 
 XenoBox is prepaid: you top up a US dollar balance and each job takes what it ran, by the second. No subscription, no card on file, no automatic charges
 
-<CardGroup cols={3}>
+<CardGroup cols={2}>
   <Card title="iOS" icon="apple">
     <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.05 / min"}</div>
     Build, test and screenshot on a real Mac
-  </Card>
-  <Card title="First GitHub sign-in" icon="gift">
-    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$10 credit"}</div>
-    Once per GitHub account, valid for 1 year
   </Card>
 </CardGroup>
 
@@ -39,10 +35,6 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.075"}</div>
     90 s is 1.5 minutes x {"$0.05"}; the half cent carries over, so it shows as $0.07 or $0.08
   </Card>
-  <Card title="What the $10 credit buys" icon="calculator">
-    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"200 min"}</div>
-    About 200 iOS minutes
-  </Card>
 </CardGroup>
 
 <span id="billed" />
@@ -61,7 +53,7 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
 </CardGroup>
 
 <Note>
-  There is no daily usage limit. One account holds at most $300 at a time, the signup credit and every top-up included. The signup credit is used before your top-ups and is never paid out as cash
+  There is no daily usage limit. One account holds at most $300 at a time, including every top-up
 </Note>
 
 <span id="topup" />
@@ -87,7 +79,7 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
     A top-up is at least $5, in steps of $1. You pay the credit plus a service fee of 5.5% of it (at least $0.80, VAT included), the same for every payment method. Korean cards are charged in won, PayPal in dollars. A top-up can be used for 1 year from the day you pay. An account can hold up to $300 of credit, so a top-up is at most $300 minus your balance, rounded down to whole dollars. Paid credit you have not used can be refunded: email help@xenobox.dev with your GitHub username and the payment ([Refund Policy](/about/refund-policy))
   </Step>
   <Step title="Check every balance change">
-    `box balance` lists each top-up, the signup credit and each job charge with the balance after it. `box usage` lists your jobs. Add `--csv` to save a file that opens in Excel
+    `box balance` lists each top-up and each job charge with the balance after it. `box usage` lists your jobs. Add `--csv` to save a file that opens in Excel
 
     ```bash
     box balance --csv

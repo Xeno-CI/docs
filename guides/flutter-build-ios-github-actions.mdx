@@ -11,7 +11,7 @@ icon: "book-open"
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
+XenoBox is prepaid. iOS build and test time costs $0.05 per minute, billed by the second. A top-up is at least $5 in $1 steps.
 </Note>
 
 A Flutter iOS build needs a Mac. Instead of a macOS job in GitHub Actions, your coding agent can build and test the app on a Mac with box from the project folder. Example project: [Xeno-CI/flutter-ios-without-mac](https://github.com/Xeno-CI/flutter-ios-without-mac).
@@ -31,6 +31,6 @@ box detects Flutter from `pubspec.yaml`. The first iOS job installs the Flutter 
 
 Logs and test results come back to `.box/out/<job>/`. A failed build or test exits with 1, with each error as `file:line:col` and `why.txt`, so the agent can fix the code and run again. See [Exit codes](/reference/exit-codes).
 
-iOS jobs cost $0.05 per minute, charged by the second. Your first GitHub sign-in adds $10 of credit, valid for 1 year. See [pricing](/reference/pricing).
+iOS jobs cost $0.05 per minute, charged by the second.  See [pricing](/reference/pricing).
 
-[Start with $10 of credit](https://xenobox.dev/?ref=docs-flutter-build-ios-github-actions).
+[Set up XenoBox](https://xenobox.dev/?ref=docs-flutter-build-ios-github-actions).
