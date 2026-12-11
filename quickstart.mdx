@@ -78,6 +78,10 @@ cd TODOListMVVM
 box build
 ```
 
+<Note>
+  box bills a GitHub organization you belong to, never a personal account and never the owner of a repository you cloned. If you are in an organization, pick it once with `box org use <login>` before this build. If you are in none, `box build` stops with `repo_not_writable` and nothing is billed: create a free GitHub organization (github.com/organizations/plan), run `box login` again, then `box org use <login>`
+</Note>
+
 <Frame caption="Claude Code builds an example app on a real Mac with one box job and checks its first screen. Your own run builds TODOListMVVM from the commands above">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
 </Frame>
