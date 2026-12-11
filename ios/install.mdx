@@ -101,3 +101,33 @@ box setup
 
 </Step>
 </Steps>
+
+<span id="update" />
+
+## Update and remove
+
+`box --version` shows the version you have. When a newer box is out, box says so once when it talks to the server
+
+To update, run the same install line again; it replaces the file in place. With npm, run `npm i -g --prefix ~/.local @xenoci/box@latest`
+
+To remove box:
+
+<CodeGroup>
+
+```bash Linux and macOS
+rm ~/.local/bin/box
+rm -r ~/.config/box
+```
+
+```powershell Windows
+Remove-Item "$env:USERPROFILE\.local\bin\box.exe"
+Remove-Item -Recurse "$env:APPDATA\box"
+```
+
+```bash npm
+npm rm -g --prefix ~/.local @xenoci/box
+```
+
+</CodeGroup>
+
+The second line removes your sign-in. `box setup` also wrote a box section into `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; delete it there if you no longer want it

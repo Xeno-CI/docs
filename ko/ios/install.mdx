@@ -101,3 +101,33 @@ box setup
 
 </Step>
 </Steps>
+
+<span id="update" />
+
+## 업데이트와 제거
+
+`box --version` 으로 설치된 판을 볼 수 있어요. 더 새 판이 나오면 box 가 서버와 통신할 때 한 번 알려 줘요
+
+업데이트하려면 설치 명령을 그대로 다시 실행하세요. 같은 자리의 파일을 새 판으로 바꿔요. npm 으로 설치했다면 `npm i -g --prefix ~/.local @xenoci/box@latest` 를 실행하세요
+
+box 를 지우려면:
+
+<CodeGroup>
+
+```bash Linux and macOS
+rm ~/.local/bin/box
+rm -r ~/.config/box
+```
+
+```powershell Windows
+Remove-Item "$env:USERPROFILE\.local\bin\box.exe"
+Remove-Item -Recurse "$env:APPDATA\box"
+```
+
+```bash npm
+npm rm -g --prefix ~/.local @xenoci/box
+```
+
+</CodeGroup>
+
+두 번째 줄은 로그인 정보를 지워요. `box setup` 이 `~/.claude/CLAUDE.md` 와 `~/.codex/AGENTS.md` 에 box 절을 넣었으니, 필요 없으면 그 절도 지우세요
