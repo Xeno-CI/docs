@@ -73,6 +73,22 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.05이
 
 잡 로그의 `[xenoci]` 줄에 결과가 나와요. 예를 들면 `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
 
+### Xcode 컴파일 캐시
+
+Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 XenoCI 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 XenoCI 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `XENOCI_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
+
+`[xenoci] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
+
+- `hits` 는 Xcode 가 캐시를 조회해 저장된 결과를 찾은 횟수예요. Xcode 는 컴파일 작업마다 키를 조회하지만 조회를 하나하나 로그에 찍지 않아서, 빌드 로그의 `Cache hit` 줄 수와 `hits` 는 같지 않아요.
+- `misses` 는 조회했는데 결과가 없던 횟수예요. 그때 Xcode 가 컴파일하고 결과를 저장해요.
+- 저장소의 첫 실행, Xcode 판이 바뀐 뒤, 기본 가지가 같은 의존성으로 아직 돌지 않은 풀 리퀘스트에서는 `hits=0` 이 정상이에요.
+
+### 저장소 디스크 파일 시각
+
+저장소 디스크가 붙은 잡에서는 처음 실행하는 `xcodebuild`, `xcrun`, `swift` 가 `[xenoci] 저장소 디스크: 바뀌지 않은 파일 52개의 시각을 맞췄어요` 같은 줄을 찍어요.
+
+새로 체크아웃하면 모든 파일의 시각이 지금으로 바뀌어서 Xcode 와 SwiftPM 이 전부 다시 빌드해요. XenoCI 는 커밋과 내용이 같은 추적 파일마다 내용에서 정한 시각을 넣어요. 그래서 같은 파일은 어느 잡에서나 시각이 같고, 빌드가 저장소 디스크의 `DerivedData` 를 다시 써요. 파일 내용은 바꾸지 않고, 잡이 고친 파일은 시각을 그대로 둬요.
+
 <span id="concurrency" />
 
 ## 가지마다 실행 하나

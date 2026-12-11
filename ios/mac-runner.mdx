@@ -73,6 +73,22 @@ A pull request from a fork reads the caches and never writes them, so code from 
 
 The job log shows what happened with a `[xenoci]` line, for example `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
 
+### Xcode compilation cache
+
+On Xcode 26 and later, when a step runs `xcodebuild`, XenoCI sets `XCODE_XCCONFIG_FILE` to a generated settings file that turns on Xcode's compilation caching with XenoCI's cache server. It is skipped when the workflow sets `XCODE_XCCONFIG_FILE` itself, on older Xcode versions, and when the step's environment has `XENOCI_XCODE_CACHE_ENABLED=0`.
+
+The `[xenoci] Xcode compilation cache` line is printed when the job ends:
+
+- `hits` counts the cache lookups Xcode made that found a stored result. Xcode looks up keys for compile tasks without printing each one, so `hits` does not match the number of `Cache hit` lines in the build log.
+- `misses` counts lookups that found nothing; Xcode then compiles the task and stores the result.
+- `hits=0` is normal on the first run of a repository, after the Xcode version changes, and on a pull request before the default branch has run with the same dependencies.
+
+### Repository disk file times
+
+When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenoci]` repository disk line with the number of unchanged files whose time it set.
+
+A fresh checkout gives every file the current time, which makes Xcode and SwiftPM rebuild everything. XenoCI sets each tracked file that is unchanged from the commit to a time derived from its content, so the same file has the same time in every job and the build reuses `DerivedData` from the repository disk. File contents are not changed, and files the job has modified keep their time.
+
 <span id="concurrency" />
 
 ## One run per branch
