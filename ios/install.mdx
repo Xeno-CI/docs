@@ -33,6 +33,16 @@ XenoCI Box is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     ```powershell
     irm https://xenobox.dev/install.ps1 | iex
     ```
+
+    Both scripts install the latest release. To install another version, such as a fix that is published as `next` before it becomes the latest, set `BOX_VERSION` to the version or to `next`
+
+    ```bash
+    curl -fsSL https://xenobox.dev/install.sh | BOX_VERSION=next sh
+    ```
+
+    ```powershell
+    $env:BOX_VERSION = 'next'; irm https://xenobox.dev/install.ps1 | iex
+    ```
   </Tab>
   <Tab title="Node" icon="box">
     Install it with npm, or run it without installing
@@ -48,6 +58,8 @@ XenoCI Box is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     ```
 
     </CodeGroup>
+
+    For another version, put it or `next` after `@`: `npm i -g --prefix ~/.local @xenoci/box@next`
   </Tab>
 </Tabs>
 
