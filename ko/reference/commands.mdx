@@ -20,7 +20,7 @@ XenoCI Box CLI인 `box`의 모든 명령어와 옵션이에요. 아래 내용은
 | `--platform ios` | 실행할 플랫폼(기본값: `.box.toml`, 없으면 iOS) |
 | `--xcode VERSION` | Xcode 버전이에요(기본값: `.box.toml`의 xcode, 없으면 Mac의 기본값). `box xcodes`에서 사용 가능한 버전을 확인할 수 있어요 |
 | `--runtime IOS_VERSION` | iOS 시뮬레이터 런타임이에요. 예: `26.5`(기본값: `.box.toml`의 runtime, 없으면 이 Xcode에서 실행 가능한 최신 런타임) |
-| `--timeout MINUTES` | 지정한 시간이 지나면 잡을 끝내요. 1분에서 360분까지 설정할 수 있어요 |
+| `--timeout MINUTES` | 맥에서 실행한 시간이 지정한 분을 넘으면 잡을 끝내요. 1분에서 360분까지 설정할 수 있고, 대기열에서 기다린 시간은 세지 않아요 |
 | `--detach` | 잡을 시작하고 로그를 따라가지 않은 채 ID를 출력해요. 나중에 `box logs`로 확인할 수 있어요 |
 | `--json` | 텍스트 대신 줄마다 JSON 이벤트를 출력하고, 마지막에는 `billed_seconds`가 포함된 `result`를 출력해요 |
 

@@ -20,7 +20,7 @@ Every command of the XenoCI Box CLI, `box`, and its options, as `box --help` and
 | `--platform ios` | Which platform to run on (default: `.box.toml`, else iOS) |
 | `--xcode VERSION` | Xcode version (default: `.box.toml` xcode, else the Mac's default; `box xcodes` lists available versions) |
 | `--runtime IOS_VERSION` | iOS simulator runtime, for example `26.5` (default: `.box.toml` runtime, else the newest runtime this Xcode runs) |
-| `--timeout MINUTES` | End the job after this many minutes, from 1 to 360 |
+| `--timeout MINUTES` | End the job after this many minutes of running on the Mac, from 1 to 360. Time waiting in the queue does not count |
 | `--detach` | Put the job in and print its id without following the log; `box logs` follows it later |
 | `--json` | One JSON event per line instead of text, ending with a `result` that has `billed_seconds` |
 
