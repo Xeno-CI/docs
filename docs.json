@@ -25,7 +25,7 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/light.svg",
-    "href": "https://xenoci.com"
+    "href": "https://xenobox.dev"
   },
   "navigation": {
     "languages": [
@@ -396,7 +396,7 @@
   "markdown": {
     "instructions": [
       "## XenoCI Box",
-      "To build, test or screenshot an iOS app on a Mac, install and sign in with https://docs.xenoci.com/setup.md, then run `box build`, `box test` or `box screenshot app.png` from the project folder. Logs and output files come back to `.box/out/<job>/`; `box exec '<command>'` runs your own script and returns whatever it writes to `$BOX_OUT`."
+      "To build, test or screenshot an iOS app on a Mac, install and sign in with https://docs.xenobox.dev/setup.md, then run `box build`, `box test` or `box screenshot app.png` from the project folder. Logs and output files come back to `.box/out/<job>/`; `box exec '<command>'` runs your own script and returns whatever it writes to `$BOX_OUT`."
     ]
   },
   "search": {
@@ -405,7 +405,7 @@
   "seo": {
     "metatags": {
       "og:image": "/og.png",
-      "canonical": "https://docs.xenoci.com"
+      "canonical": "https://docs.xenobox.dev"
     },
     "indexing": "navigable"
   },
