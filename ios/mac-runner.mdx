@@ -83,6 +83,15 @@ The `[xenoci] Xcode compilation cache` line is printed when the job ends:
 - `misses` counts lookups that found nothing; Xcode then compiles the task and stores the result.
 - `hits=0` is normal on the first run of a repository, after the Xcode version changes, and on a pull request before the default branch has run with the same dependencies.
 
+When `errors` is above 0, `first_error` names the first one. The build itself is not affected: Xcode compiles what it could not fetch.
+
+| `first_error` | What it means |
+|---|---|
+| `sign 403` | The cache refused this job: it is not a running GitHub Actions job on a XenoCI Mac, or it tried to save from a pull request or a branch other than the default branch. Reading still works on the next lookup |
+| `sign cache timeout` | The cache did not answer in time, twice. After several timeouts the job stops asking and builds without it |
+| `cas GET 500`, `kv PUT 503` and the like | Fetching (`GET`) or saving (`PUT`) one stored result failed with that HTTP status. After a failed save, this job stops saving |
+| `grpc …` | A request from Xcode to the cache was not valid; the rest of the build goes on |
+
 ### Repository disk file times
 
 When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenoci]` repository disk line with the number of unchanged files whose time it set.
