@@ -8,7 +8,7 @@ icon: "book-open"
 **Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
 
 ```text
-Set up XenoCI Box with https://docs.xenobox.dev/setup
+Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
 Your first sign-in adds $10 of credit, about 200 Mac minutes (once per GitHub account).
@@ -21,7 +21,7 @@ A React Native iOS build needs a Mac. Instead of a macOS job in GitHub Actions, 
 Install box and sign in as shown in [Install](/ios/install). React Native is not among box's automatic framework detections, so run your own steps with `box exec`:
 
 ```bash
-box exec 'npm install && cd ios && bundle install && bundle exec pod install && cd .. && xcodebuild -workspace ios/XenociRN.xcworkspace -scheme XenociRN -sdk iphonesimulator -configuration Debug build'
+box exec 'npm install && cd ios && bundle install && bundle exec pod install && cd .. && xcodebuild -workspace ios/xenoboxRN.xcworkspace -scheme xenoboxRN -sdk iphonesimulator -configuration Debug build'
 ```
 
 The whole output is saved as `exec.log`, and the command's exit code decides the job. To get a file back, such as an archive, copy it into `$BOX_OUT`. A `.box/setup` script can hold the install steps so `box build` and `box test` run them first. See [Exec](/ios/exec) and [Build](/ios/build).

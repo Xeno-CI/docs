@@ -1,6 +1,6 @@
-# XenoCI box docs
+# XenoBox docs
 
-The source of docs.xenoci.com, published with Mintlify. Every page is an `.mdx` file at the path it is served from
+The source of docs.xenobox.dev, published with Mintlify. Every page is an `.mdx` file at the path it is served from
 (`ios/build.mdx` is `/ios/build`); tabs, groups, icons and redirects for old addresses are in `docs.json`.
 
 Preview locally:

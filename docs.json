@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "XenoCI Box",
-  "description": "XenoCI Box runs the iOS builds, tests and screenshots of your coding agent on real Macs",
+  "name": "XenoBox",
+  "description": "XenoBox runs the iOS builds, tests and screenshots of your coding agent on real Macs",
   "colors": {
     "primary": "#393C00",
     "light": "#393C00",
@@ -37,7 +37,7 @@
             {
               "anchor": "Status",
               "icon": "signal-bars",
-              "href": "https://status.xenoci.com"
+              "href": "https://status.xenobox.dev"
             },
             {
               "anchor": "Pricing",
@@ -216,7 +216,7 @@
             {
               "anchor": "상태",
               "icon": "signal-bars",
-              "href": "https://status.xenoci.com"
+              "href": "https://status.xenobox.dev"
             },
             {
               "anchor": "요금",
@@ -395,12 +395,12 @@
   },
   "markdown": {
     "instructions": [
-      "## XenoCI Box",
+      "## XenoBox",
       "To build, test or screenshot an iOS app on a Mac, install and sign in with https://docs.xenobox.dev/setup.md, then run `box build`, `box test` or `box screenshot app.png` from the project folder. Logs and output files come back to `.box/out/<job>/`; `box exec '<command>'` runs your own script and returns whatever it writes to `$BOX_OUT`."
     ]
   },
   "search": {
-    "prompt": "Search the XenoCI Box docs"
+    "prompt": "Search the XenoBox docs"
   },
   "seo": {
     "metatags": {
@@ -418,9 +418,9 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/xenoci_dev",
-      "threads": "https://www.threads.com/@xenoci_dev",
-      "instagram": "https://www.instagram.com/xenoci_dev"
+      "x": "https://x.com/xenobox_dev",
+      "threads": "https://www.threads.com/@xenobox_dev",
+      "instagram": "https://www.instagram.com/xenobox_dev"
     }
   },
   "redirects": [

@@ -1,6 +1,6 @@
 ---
 title: "Use box from bots"
-description: "Claude Duet, Claude Code on the web, ChatGPT, Grok and Cursor agents: one connector, then builds and GitHub Actions on XenoCI Macs"
+description: "Claude Duet, Claude Code on the web, ChatGPT, Grok and Cursor agents: one connector, then builds and GitHub Actions on xenobox Macs"
 icon: "robot"
 sidebarTitle: "Bots"
 ---
@@ -37,16 +37,16 @@ Connector traffic goes from the chat app's servers to box, so a bot whose cloud 
 | --- | --- |
 | "Build github.com/me/app on main and show me a screenshot" | `screenshot`, then `job` until it has ended |
 | "Run the tests of github.com/me/app" | `test`, then `job` and `why` if it failed |
-| "Run this repository's GitHub Actions on XenoCI Macs" | `runner_setup`, `runner_workflow`, `runner_status` (below) |
+| "Run this repository's GitHub Actions on xenobox Macs" | `runner_setup`, `runner_workflow`, `runner_status` (below) |
 
-## Move GitHub Actions to XenoCI Macs
+## Move GitHub Actions to xenobox Macs
 
-Three connector tools take a repository's macOS jobs from GitHub-hosted runners to XenoCI Mac runners. No top-up or payment happens in them.
+Three connector tools take a repository's macOS jobs from GitHub-hosted runners to xenobox Mac runners. No top-up or payment happens in them.
 
 1. **`runner_setup`** returns a GitHub link. You open it once, pick your account or organization and the repositories, and select **Install**. Use `account_type: organization` for an organization.
 2. **`runner_workflow`** takes the text of a workflow file and returns it with each GitHub-hosted macOS job (`runs-on: macos-latest`, `macos-15`, `macos-15-xlarge`, ...) changed to `runs-on: xenoci-macos-latest`. Linux and Windows jobs stay as they are. It reports jobs it left alone, such as `runs-on: ${{ matrix.os }}` or a self-hosted list, so you can decide.
 3. The bot commits the new file with its own GitHub access, for example as a pull request. box never writes to your repository.
-4. **`runner_status`** lists the connected GitHub accounts and the latest jobs on XenoCI runners: status, conclusion, why a job waits (for example `balance_exhausted`), minutes, charge and the GitHub link.
+4. **`runner_status`** lists the connected GitHub accounts and the latest jobs on xenobox runners: status, conclusion, why a job waits (for example `balance_exhausted`), minutes, charge and the GitHub link.
 
 Runs are charged by the second from the prepaid balance of the account the app is installed on. See [Mac runner](/ios/mac-runner).
 

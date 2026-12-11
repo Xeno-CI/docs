@@ -1,6 +1,6 @@
 ---
 title: "GitHub Actions용 Mac 러너"
-description: "runs-on 한 줄만 바꾸면 macOS GitHub Actions 잡이 XenoCI Mac에서 돌아요. box 잔액에서 초 단위로 청구돼요"
+description: "runs-on 한 줄만 바꾸면 macOS GitHub Actions 잡이 xenobox Mac에서 돌아요. box 잔액에서 초 단위로 청구돼요"
 icon: "github"
 sidebarTitle: "Mac 러너"
 ---
@@ -10,7 +10,7 @@ sidebarTitle: "Mac 러너"
 ## GitHub 앱 설치
 
 1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 조직을 고르세요. Mac 러너 잡은 그 조직 잔액을 써요
-2. [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new)를 열어 같은 조직을 고르고 XenoCI Mac에서 돌릴 저장소를 고르세요. 조직에 앱을 설치하려면 조직 오너여야 해요
+2. [github.com/apps/xenoci-with-organizations](https://github.com/apps/xenoci-with-organizations/installations/new)를 열어 같은 조직을 고르고 xenobox Mac에서 돌릴 저장소를 고르세요. 조직에 앱을 설치하려면 조직 오너여야 해요
 3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요
 
 <span id="runs-on" />
@@ -28,7 +28,7 @@ jobs:
       - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-`xenoci-macos`, `xenoci-macos-latest`, `xenoci`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
+`xenoci-macos`, `xenoci-macos-latest`, `xenobox`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
 <span id="labels" />
 
@@ -38,12 +38,12 @@ jobs:
 |---|---|
 | `xenoci-macos-latest` | Apple silicon macOS, 최신 Xcode |
 | `xenoci-macos` | 같은 Mac |
-| `xenoci-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
-| `xenoci` | 같은 Mac |
+| `xenobox-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
+| `xenobox` | 같은 Mac |
 
 라벨이 기계 크기나 이미지를 고르지는 않아요. 라벨마다 운영 중인 어느 Mac 에서든 돌 수 있어요. Apple M4 VM 은 vCPU 10개에 메모리 14 GB 나 22 GB, Apple M5 Pro VM 은 vCPU 7개에 메모리 11 GB 이고 코어 하나가 더 빨라요. 요금은 같아요. 잡 로그 첫 줄들에 그 잡이 받은 기계가 나와요. [운영 중인 기계](/ko/reference/hardware)를 참고하세요.
 
-지금은 XenoCI 라벨이 모두 Mac에서 돌아요. 리눅스 러너는 아직 없어요. 리눅스 잡은 GitHub 호스트 러너(`runs-on: ubuntu-latest`)에 두면 되고, 둘이 섞인 워크플로는 잡마다 라벨이 가리키는 곳에서 돌아요.
+지금은 xenobox 라벨이 모두 Mac에서 돌아요. 리눅스 러너는 아직 없어요. 리눅스 잡은 GitHub 호스트 러너(`runs-on: ubuntu-latest`)에 두면 되고, 둘이 섞인 워크플로는 잡마다 라벨이 가리키는 곳에서 돌아요.
 
 <span id="pricing" />
 
@@ -67,17 +67,17 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.05이
 |---|---|---|
 | 저장소 디스크(체크아웃, 의존성, `DerivedData`) | 저장소의 모든 잡 | 저장소 자신의 잡: `push`, `schedule`, `workflow_dispatch`, 같은 저장소 가지에서 연 풀 리퀘스트 |
 | Xcode 컴파일 캐시(`xenoci-macos-latest`) | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
-| `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. XenoCI 캐시 서버에 저장돼요 |
+| `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. xenobox 캐시 서버에 저장돼요 |
 
 포크에서 연 풀 리퀘스트는 캐시를 읽기만 하고 쓰지 않아요. 저장소 밖의 코드가 다음 잡이 되돌려 받을 캐시를 바꿀 수 없어요.
 
-잡 로그의 `[xenoci]` 줄에 결과가 나와요. 예를 들면 `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
+잡 로그의 `[xenobox]` 줄에 결과가 나와요. 예를 들면 `[xenobox] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
 
 ### Xcode 컴파일 캐시
 
-Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 XenoCI 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 XenoCI 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `XENOCI_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
+Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 xenobox 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `xenobox_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
 
-`[xenoci] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
+`[xenobox] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
 
 - `hits` 는 Xcode 가 캐시를 조회해 저장된 결과를 찾은 횟수예요. Xcode 는 컴파일 작업마다 키를 조회하지만 조회를 하나하나 로그에 찍지 않아서, 빌드 로그의 `Cache hit` 줄 수와 `hits` 는 같지 않아요.
 - `misses` 는 조회했는데 결과가 없던 횟수예요. 그때 Xcode 가 컴파일하고 결과를 저장해요.
@@ -85,9 +85,9 @@ Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 XenoCI 가 `XCODE_
 
 ### 저장소 디스크 파일 시각
 
-저장소 디스크가 붙은 잡에서는 처음 실행하는 `xcodebuild`, `xcrun`, `swift` 가 `[xenoci] 저장소 디스크: 바뀌지 않은 파일 52개의 시각을 맞췄어요` 같은 줄을 찍어요.
+저장소 디스크가 붙은 잡에서는 처음 실행하는 `xcodebuild`, `xcrun`, `swift` 가 `[xenobox] 저장소 디스크: 바뀌지 않은 파일 52개의 시각을 맞췄어요` 같은 줄을 찍어요.
 
-새로 체크아웃하면 모든 파일의 시각이 지금으로 바뀌어서 Xcode 와 SwiftPM 이 전부 다시 빌드해요. XenoCI 는 커밋과 내용이 같은 추적 파일마다 내용에서 정한 시각을 넣어요. 그래서 같은 파일은 어느 잡에서나 시각이 같고, 빌드가 저장소 디스크의 `DerivedData` 를 다시 써요. 파일 내용은 바꾸지 않고, 잡이 고친 파일은 시각을 그대로 둬요.
+새로 체크아웃하면 모든 파일의 시각이 지금으로 바뀌어서 Xcode 와 SwiftPM 이 전부 다시 빌드해요. xenobox 는 커밋과 내용이 같은 추적 파일마다 내용에서 정한 시각을 넣어요. 그래서 같은 파일은 어느 잡에서나 시각이 같고, 빌드가 저장소 디스크의 `DerivedData` 를 다시 써요. 파일 내용은 바꾸지 않고, 잡이 고친 파일은 시각을 그대로 둬요.
 
 <span id="concurrency" />
 
