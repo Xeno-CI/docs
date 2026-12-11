@@ -209,19 +209,6 @@ App Store Connect API 키를 사용해 Release 빌드를 아카이브하고 서�
 
 빌드의 App Store 등록 정보를 업데이트해요. 등록 정보 승인과 차단 항목 해결 후 `--confirm`으로 App Review를 제출해요.
 
-### `box debug --break FILE:LINE`
-
-앱을 LLDB로 실행하고 중단점에서 멈춰 스택과 변수를 출력해요(iOS 전용, 열려 있는 실행 세션은 종료돼요). 위 옵션과 앱 옵션, 다음 옵션을 사용할 수 있어요
-
-| option | 기능 |
-|---|---|
-| `-b, --break FILE:LINE\|FUNCTION` | 중단점. 예: `ContentView.swift:42` 또는 `increment`. 최대 10개까지 설정할 수 있어요 |
-| `-p, --print VAR` | 멈출 때마다 표시할 변수(예: `count`, 기본값: 모든 지역 변수) |
-| `--stops N` | 기록할 중단 횟수(기본값 1) |
-| `--tap-id ID` | 실행 후 코드에 도달하도록 이 요소를 탭해요 |
-| `--tap-label LABEL` | 실행 후 이 레이블이 있는 요소를 탭해요 |
-| `--wait SECONDS` | 중단점을 기다릴 시간(기본값 60초) |
-
 ### `box web [URL]`
 
 Mac의 Safari와 iPhone 시뮬레이터의 Safari에서 페이지를 열어요. `safari-mac.png`, `safari-ios.png`, 페이지 오류와 실패한 요청을 담은 `web.json`을 만들어요. 공통 옵션과 다음 옵션을 사용할 수 있어요
@@ -296,11 +283,6 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 앱 화면에서 빠진 레이블, 작은 터치 영역, 낮은 명암비 텍스트와 중복 레이블을 확인하고 문제별 수정 내용을 출력해요. `--screen LABEL`은 컨트롤을 탭하고 다음 화면을 확인해요. `--json`은 보고서를 출력하며, 오류가 있으면 종료 코드 1로 끝나요. [접근성 감사](/ko/ios/a11y)를 참고하세요
 
 ## 잡 확인 및 중지
-
-### `box metrics`
-
-최신 순으로 빌드별 앱 크기와 콜드 시작 시간을 보여주고, 이전 빌드와의 차이를 표시해요. `--project`, `--platform`, `--limit`, `--json`을 사용할 수 있어요. [앱 크기와 시작 시간](/ko/ios/metrics)을 참고하세요
-
 
 ### `box jobs`
 

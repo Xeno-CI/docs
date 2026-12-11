@@ -1,0 +1,21 @@
+---
+title: "Web pages in Safari"
+description: "box web opens a page in Safari on a Mac and on an iPhone simulator and saves both screens"
+icon: "globe"
+sidebarTitle: "Safari on Mac and iPhone"
+---
+
+Use it to see a web app in Safari on a Mac and on an iPhone without owning either. One job opens the page in both and brings back two pictures and the page's errors.
+
+```bash
+box web https://example.com
+box web https://example.com --dark
+```
+
+Results come to `.box/out/<job>/`:
+
+- `safari-mac.png`: the page in Safari on the Mac
+- `safari-ios.png`: the page in Safari on the iPhone simulator
+- `web.json`: the page's JavaScript errors and failed requests
+
+The URL is a public `http` or `https` address including the scheme. `--dark` shows the page in dark mode. The [common options](/reference/commands#every-job) such as `--xcode`, `--timeout` and `--json` work too. A web job is billed by the second like any other job.

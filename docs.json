@@ -91,6 +91,7 @@
                   "ios/environments",
                   "ios/run",
                   "ios/ui",
+                  "ios/web",
                   "ios/a11y"
                 ]
               }
@@ -259,8 +260,7 @@
                   "ko/ios/github-actions",
                   "ko/ios/mac-runner",
                   "ko/ios/why",
-                  "ko/ios/exec",
-                  "ko/ios/metrics"
+                  "ko/ios/exec"
                 ]
               },
               {
@@ -270,7 +270,6 @@
                   "ko/ios/environments",
                   "ko/ios/run",
                   "ko/ios/ui",
-                  "ko/ios/debug",
                   "ko/ios/web",
                   "ko/ios/a11y"
                 ]
@@ -347,7 +346,6 @@
                   "ko/guides/github-actions-ios-simulator",
                   "ko/guides/flutter-build-ios-github-actions",
                   "ko/guides/react-native-ios-github-actions",
-                  "ko/guides/lldb-from-a-sandbox",
                   "ko/guides/react-native-ios-without-mac",
                   "ko/guides/ship-ios-from-linux",
                   "ko/guides/upload-ipa-without-xcode",
@@ -425,11 +423,6 @@
   },
   "redirects": [
     {
-      "source": "/ios/web",
-      "destination": "/reference/commands",
-      "permanent": true
-    },
-    {
       "source": "/ios/debug",
       "destination": "/reference/commands",
       "permanent": true
@@ -442,6 +435,21 @@
     {
       "source": "/guides/lldb-from-a-sandbox",
       "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ko/guides/lldb-from-a-sandbox",
+      "destination": "/ko/guides",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/metrics",
+      "destination": "/ko/reference/commands",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/debug",
+      "destination": "/ko/reference/commands",
       "permanent": true
     },
     {
