@@ -25,7 +25,7 @@ box build
 box test
 ```
 
-box는 `pubspec.yaml`에서 Flutter를 감지해요. 첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치하며, 처음 한 번 2~3분이 걸려요. 이후 잡은 설치된 SDK를 다시 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`, `pod install`을 실행해요. [Flutter, Capacitor, Kotlin Multiplatform](/ko/guides/frameworks)을 참고하세요.
+box는 `pubspec.yaml`에서 Flutter를 감지해요. 첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치하며, 처음 한 번 2~3분이 걸려요. 이후 잡은 설치된 SDK를 다시 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`를 실행해요. 최근 Flutter는 플러그인을 Swift Package Manager로 추가해서 `ios/Podfile`이 없는 앱이 많아요. box는 `ios/Podfile`이 있을 때만 CocoaPods를 쓰는 플러그인을 위해 `pod install`을 실행해요. [CocoaPods trunk가 읽기 전용으로 바뀌면](/ko/guides/cocoapods-trunk-read-only#flutter)을 참고하세요. [Flutter, Capacitor, Kotlin Multiplatform](/ko/guides/frameworks)을 참고하세요.
 
 ## 결과 확인하기
 
