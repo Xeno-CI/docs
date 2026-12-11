@@ -2,9 +2,11 @@
 title: "box Terms of Service"
 ---
 
-These terms apply together with the [XenoCI Terms of Service](/about/terms-of-service). Version box-terms-2026-12-11b, effective 2026-12-11
+These terms apply together with the [XenoCI Terms of Service](/about/terms-of-service). Version box-terms-2026-12-11c, effective 2026-12-11
 
-Changed 2026-12-11: section 4 now says paid credit you have not used is refunded when you email help@xenobox.dev, and section 2 says box is for people aged 14 or older. The earlier version box-terms-2026-12-01a said credit is not refundable after payment. The refund of unused paid credit is a change in users' favor, so it takes effect right away; the age clause and the account deletion notice take effect the same day
+Changed 2026-12-11 (box-terms-2026-12-11c): section 3 now says a job is charged by the second, with no one-minute minimum, and that amounts under one cent carry over within the paying organization. The earlier version box-terms-2026-12-11b said every started minute was charged as a whole minute. box has charged by the second since 2026-12-08; this version makes the terms match it. The price per minute is unchanged, and a job is never charged more than before, so the change takes effect right away
+
+Changed 2026-12-11 (box-terms-2026-12-11b): section 4 now says paid credit you have not used is refunded when you email help@xenobox.dev, and section 2 says box is for people aged 14 or older. The earlier version box-terms-2026-12-01a said credit is not refundable after payment. The refund of unused paid credit is a change in users' favor, so it takes effect right away; the age clause and the account deletion notice take effect the same day
 
 Changed 2026-12-01: section 4 now says credit is not refundable after payment, and the 5-year payback of expired credit and the 7-day withdrawal are gone. The earlier version box-terms-2026-11-30a had them
 
@@ -30,8 +32,9 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 ## 3. Price
 
 - box costs $0.05 (US dollars) per Mac minute
-- A job pays for every started minute it ran on the Mac, rounded up: 1 to 60 seconds is one minute ($0.05), 61 to 120 seconds is two ($0.10). Upload, queue time and Mac start are not counted
-- When a job starts, one minute of its price is held from your balance, and while it runs a few minutes ahead, never more than the balance. When it ends only the minutes it ran are charged and the rest of the hold goes back. A job the balance cannot hold the next minute of stops there and pays only the minutes it ran
+- A job is charged by the second it ran on the Mac, at the price per minute, with no one-minute minimum: 30 seconds costs half a minute's price, 90 seconds a minute and a half's. Upload, queue time and Mac start are not counted
+- Balances are kept in whole cents. A part of a cent is not lost or rounded away: it carries over within the GitHub organization that pays, so a short job can show $0.00 and the next one picks up that part. Over many jobs, the organization pays what its seconds cost, within one cent
+- When a job starts, one minute of its price is held from your balance, and while it runs a few minutes ahead, never more than the balance. When it ends only the seconds it ran are charged and the rest of the hold goes back. A job the balance cannot hold the next minute of stops there and pays only the seconds it ran
 - The workspace, build cache and network traffic are included. There is no other charge
 - Changes to the price follow section 9
 
@@ -48,7 +51,7 @@ Where these terms say something different from the XenoCI Terms of Service, thes
 ## 5. Jobs that fail because of us
 
 - A job that fails because of a problem on our side (the Mac, the network, maintenance or box itself) costs $0. If it was already charged, the amount goes back to your balance
-- A job that fails because of your code, project or settings is charged for the minutes it ran
+- A job that fails because of your code, project or settings is charged for the seconds it ran
 
 ## 6. Where your jobs run
 

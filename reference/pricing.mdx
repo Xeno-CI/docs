@@ -1,13 +1,13 @@
 ---
 title: "Pricing"
-description: "Prepaid in US dollars, per started minute of build and test time"
+description: "Prepaid in US dollars, charged by the second of build and test time"
 icon: "circle-dollar"
-sidebarTitle: "Pay only for minutes used"
+sidebarTitle: "Pay only for the seconds used"
 ---
 
 <span id="price" />
 
-XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran, by the started minute. No subscription, no card on file, no automatic charges
+XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it ran, by the second. No subscription, no card on file, no automatic charges
 
 <CardGroup cols={3}>
   <Card title="iOS" icon="apple">
@@ -24,9 +24,11 @@ XenoCI Box is prepaid: you top up a US dollar balance and each job takes what it
 
 ## How much will it cost
 
-A job pays for every started minute, rounded up: 1 to 60 s is one minute, 61 to 120 s two
+A job is charged by the second it runs on the Mac, at the price per minute, with no one-minute minimum: 30 s is half a minute's price, 90 s a minute and a half's
 
-When a job starts, one minute of its price ($0.05) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the minutes it ran are charged and the rest goes back, so a balance of one minute is enough to start
+Your balance is kept in whole cents. A part of a cent is not rounded away: it carries over within the GitHub organization that pays, so a job of a few seconds can show $0.00 and the next job picks up that part. Over many jobs the organization pays what its seconds cost, within one cent
+
+When a job starts, one minute of its price ($0.05) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the seconds it ran are charged and the rest goes back, so a balance of one minute is enough to start
 
 <CardGroup cols={2}>
   <Card title="A 5 minute iOS build" icon="hammer">
@@ -34,8 +36,8 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
     5 minutes x {"$0.05"}
   </Card>
   <Card title="A 90 second iOS screenshot" icon="camera">
-    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.10"}</div>
-    90 s rounds up to 2 minutes x {"$0.05"}
+    <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.075"}</div>
+    90 s is 1.5 minutes x {"$0.05"}; the half cent carries over, so it shows as $0.07 or $0.08
   </Card>
   <Card title="What the $10 credit buys" icon="calculator">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"200 min"}</div>
@@ -49,7 +51,7 @@ When a job starts, one minute of its price ($0.05) is held from your balance, an
 
 <CardGroup cols={2}>
   <Card title="Billed" icon="check">
-    - The minutes a job runs on the Mac, each started minute rounded up
+    - The seconds a job runs on the Mac
   </Card>
   <Card title="Not billed" icon="xmark">
     - Upload, time in the queue and the Mac or VM starting up
