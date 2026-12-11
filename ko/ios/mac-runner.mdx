@@ -71,6 +71,16 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.05이
 
 포크에서 연 풀 리퀘스트는 캐시를 읽기만 하고 쓰지 않아요. 저장소 밖의 코드가 다음 잡이 되돌려 받을 캐시를 바꿀 수 없어요.
 
+실패한 실행도 저장돼요. 저장소 디스크는 단계가 성공했든 실패했든 잡이 끝날 때 저장돼요. 도중에 강제로 끊긴 잡(단계 중 취소 같은)만 디스크를 그대로 둬요. Xcode 컴파일 캐시를 쓰는 실행(위 표처럼 기본 브랜치)에서는 컴파일 결과를 만들 때마다 남겨서, 나중에 실패한 실행도 그때까지 컴파일한 것을 남겨요. `actions/cache` 는 GitHub 규칙 그대로예요. 끝 단계는 잡이 성공했을 때만 저장하니, 실패한 뒤에도 저장하려면 `if: always()` 와 함께 `actions/cache/save` 를 쓰세요:
+
+```yaml
+- uses: actions/cache/save@v4
+  if: always()
+  with:
+    path: ~/.cache/my-tool
+    key: my-tool-${{ hashFiles('**/lockfile') }}
+```
+
 잡 로그의 `[xenoci]` 줄에 결과가 나와요. 예를 들면 `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
 
 ### Xcode 컴파일 캐시
