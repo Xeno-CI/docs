@@ -7,6 +7,14 @@ sidebarTitle: "Mac apps"
 
 box builds macOS apps on the same Macs it uses for iOS. Everything below works from Windows, Linux or a cloud agent: you never need a Mac of your own.
 
+## Three outcomes
+
+| You want | Command | Result |
+|---|---|---|
+| A build only, unsigned | `box build --mac-app` | An unsigned `mac-app.zip` |
+| TestFlight for the Mac App Store | `box ship --mac-app` | A signed installer package uploaded to TestFlight |
+| Distribution outside the Mac App Store (Developer ID signing and notarization) | Not available | box does not support it yet |
+
 ## Build
 
 ```bash

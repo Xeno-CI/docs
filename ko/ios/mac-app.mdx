@@ -1,0 +1,74 @@
+---
+title: "Mac 앱 (macOS)"
+description: "어떤 컴퓨터에서든 box Mac 에서 macOS 앱을 빌드하고 테스트하고 화면을 보고 배포해요"
+icon: "laptop"
+sidebarTitle: "Mac 앱"
+---
+
+box 는 iOS 에 쓰는 같은 Mac 에서 macOS 앱도 빌드해요. 아래는 모두 Windows, Linux, 클라우드 에이전트에서 돼요. 내 Mac 은 필요 없어요.
+
+## 세 가지 결과물
+
+| 하고 싶은 것 | 명령 | 결과 |
+|---|---|---|
+| 서명 없이 빌드만 | `box build --mac-app` | 서명 안 된 `mac-app.zip` |
+| Mac App Store 의 TestFlight 로 배포 | `box ship --mac-app` | 서명한 설치 패키지를 TestFlight 에 올림 |
+| Mac App Store 밖에서 나눠 주기(Developer ID 서명과 공증) | 아직 없음 | box 에서 지원하지 않아요 |
+
+## 빌드
+
+```bash
+box build --mac-app --scheme MyMacApp
+```
+
+`--mac-app` 은 스킴을 macOS 앱으로 빌드하고(`--configuration` 을 안 주면 Release) 서명 없이 `.box/out/<job>/mac-app.zip` 으로 저장해요. iOS 와 macOS 를 같이 빌드하는 프로젝트면 `--scheme` 으로 macOS 스킴을 고르세요. 안 고르면 box 가 이름순으로 첫 공유 스킴을 골라요. `box build --mac-app --dry-run` 은 아무것도 보내지 않고 계획과 스킴, Xcode 판을 보여 줘요.
+
+채팅 앱이나 봇 커넥터에서는 `build` 를 `mac_app: true` 로 부르세요.
+
+## 테스트
+
+```bash
+box test --destination platform=macOS --scheme MyMacApp
+```
+
+`platform=macOS` 는 단위 테스트와 XCUITest UI 테스트를 그 Mac 에서 바로 돌려요. 테스트가 `XCTAttachment` 로 붙인 스크린샷은 `.box/out/<job>/` 에 `shot-<name>.png` 로 와요.
+
+## 앱이 도는 화면 보기
+
+box 세션은 한동안 내가 쓰는 Mac 이에요. 세션을 열고 거기서 앱을 실행한 뒤 화면 전체를 보세요:
+
+```bash
+box start
+box exec -- xcodebuild -scheme MyMacApp -destination platform=macOS -derivedDataPath dd build
+box exec -- open dd/Build/Products/Debug/MyMacApp.app
+box screenshot --mac
+```
+
+세션이 열려 있으면 `box exec` 는 같은 Mac 의 프로젝트 폴더에서 돌아요.
+
+`box screenshot --mac` 은 세션 Mac 화면을 `mac-screen.png` 로 저장해요. 앱을 쓰려면 `box input` 이 그 그림의 좌표로 클릭하고 입력하고 키를 눌러요:
+
+```bash
+box input click 640 400
+box input type "hello"
+box input key cmd+s
+```
+
+`box stop` 으로 세션을 끝내요.
+
+## macOS 용 TestFlight 로 배포
+
+```bash
+box ship --mac-app --scheme MyMacApp
+```
+
+box 가 macOS 앱을 아카이브하고 Apple Distribution 인증서와 Mac Installer Distribution 인증서로 서명한 뒤 설치 패키지를 TestFlight 에 올려요. 내 App Store Connect 키나 조직의 키를 써요([계정 키](/ko/ios/account-key)). 인증서는 처음에 box 가 만들고 봉인해 보관해요.
+
+## 아직 box 에 없는 것
+
+- Developer ID 서명과 공증(Mac App Store 밖에서 나눠 주는 앱). `mac-app.zip` 은 서명되지 않아요.
+- Mac Catalyst 를 따로 고르는 대상.
+
+## 어떤 Mac 과 Xcode
+
+`box xcodes` 가 Mac 에 있는 Xcode 판을 보여 줘요. `--xcode 26.6` 이나 `.box.toml` 의 `xcode = "26.6"` 으로 골라요.
