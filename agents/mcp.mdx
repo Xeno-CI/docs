@@ -66,7 +66,7 @@ The [remote connector](/agents/connector) for chat apps (Claude, ChatGPT, Grok) 
 | `report_issue` | Send a support issue about box itself (not your app's code) and read the team's answers. |
 | `report_job` | Report one job for a refund. |
 | `claims` | Your job reports and their results: open, refunded with the amount, or declined with the reason. |
-| `status` | Balance in US dollars, iOS build minutes left at the configured per-started-minute rates, minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
+| `status` | Balance in US dollars, iOS build minutes left at the configured per-minute rates (charged by the second), minutes used today, running and queued jobs, the open simulator session of each folder, and the last job. |
 | `why` | Why a failed job failed, as box saw it (default: the last job): the stage that failed, the Mac's why.txt (failing tests with file:line, crash stacks symbolicated with the build's dSYM) and the last 200 log lines, for you to read |
 | `logs` | The log of a job (default: the last one) as text, one page of lines: the last max_lines (default 200, at most 1000) unless cursor (a line number from a previous page) says where to start. |
 | `usage` | Usage rows for a date range (YYYY-MM-DD). |
