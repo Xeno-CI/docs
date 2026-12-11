@@ -1,0 +1,20 @@
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 28
+guides/frameworks.mdx
+  h_e90f0321dd544b 26
+ko/guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 28
+ko/guides/frameworks.mdx
+  h_e90f0321dd544b 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2242afdfeee33b5ed07487c0eac006f0b76fe928",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
