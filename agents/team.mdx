@@ -36,7 +36,7 @@ box topup --org acme-team --print
 
 It prints a payment page for that organization. After paying, `box topup --org acme-team --wait` returns when the balance goes up. The balance is shared by every member; see [Pricing](/reference/pricing#top-up-and-check-your-balance) for amounts and limits.
 
-To cap spending, an admin sets a daily budget. A notice is mailed at 80% and 100% once a day and jobs keep running:
+To be told when spend gets high, an admin sets a daily spending alert. box mails the admin who set it once when the day's spend reaches 80% and once at 100%. It does not stop or block jobs; they keep running and are billed as usual:
 
 ```bash
 box org budget 50 --org acme-team
@@ -78,7 +78,7 @@ alex                     30       160      $8.00    65%        $0.50
 sam                      21        88      $4.40    35%        $0.00
 ```
 
-An admin sees every member, the daily budget and the balance; a member sees their own jobs. `--csv` saves the same table for a spreadsheet.
+An admin sees every member, the daily spending alert and the balance; a member sees their own jobs. `--csv` saves the same table for a spreadsheet.
 </Step>
 </Steps>
 
