@@ -7,6 +7,12 @@ sidebarTitle: "Mac apps"
 
 box builds macOS apps on the same Macs it uses for iOS. Everything below works from Windows, Linux or a cloud agent: you never need a Mac of your own.
 
+## Signing and distribution without a Mac
+
+You can upload an iOS or macOS app to TestFlight from Windows, Linux, or a cloud agent. `box ship` archives and signs the iOS app on a XenoCI Mac, then uploads it using an [App Store Connect key](/ios/account-key). box keeps the signing certificates sealed. No Mac of your own is needed. See [upload an IPA without Xcode](/guides/upload-ipa-without-xcode) for other upload options and key setup.
+
+For macOS, `box ship --mac-app` uploads the installer package to TestFlight. Developer ID signing and notarization for apps distributed outside the Mac App Store aren't in box yet. The `.box/out/<job>/mac-app.zip` from `box build --mac-app` is unsigned.
+
 ## Build
 
 ```bash

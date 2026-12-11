@@ -89,6 +89,20 @@ When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift`
 
 A fresh checkout gives every file the current time, which makes Xcode and SwiftPM rebuild everything. XenoCI sets each tracked file that is unchanged from the commit to a time derived from its content, so the same file has the same time in every job and the build reuses `DerivedData` from the repository disk. File contents are not changed, and files the job has modified keep their time.
 
+## What the runner sets for you
+
+The Mac runner adds a few job hooks and build helpers automatically:
+
+- **Job start and completion hooks.** The runner installs GitHub Actions hooks to collect build and test reports. Existing hooks are called as well. These hooks cannot be turned off.
+- **GitHub problem matchers.** At job start, the runner registers matchers for compiler errors and warnings so they appear as annotations. These matchers cannot be turned off.
+- **JUnit result collection.** The completion hook finds JUnit XML results and sends them to the job report. It also collects Xcode test results when available. This collection cannot be turned off.
+- **Xcode compilation cache.** As described above, it is enabled for supported `xcodebuild` steps by default. Set `XENOCI_XCODE_CACHE_ENABLED=0` in the step environment to disable it, or set `XCODE_XCCONFIG_FILE` yourself.
+- **Repository disk.** Jobs configured with a sticky disk get the repository's saved disk, including the checkout, dependencies, and `DerivedData`. There is no workflow setting to turn it off.
+- **Swift package source cache.** For build jobs, XenoCI supplies a shared Swift package source directory to `xcodebuild`. Set `XENO_SPM_CACHE=0` in the step environment to disable it.
+- **Test failure diagnostics.** Tests run through `xcodebuild` with failure diagnostics collection disabled by default. Set `XENO_TEST_DIAGNOSTICS=1` in the step environment to leave that setting to Xcode, or pass `-collect-test-diagnostics` explicitly.
+- **Build diagnostics.** After a build, XenoCI collects a bounded diagnostic bundle before the VM is removed. It does not include source files or environment variable values, and sensitive values are masked. This collection cannot be turned off.
+- **Runner log tail.** On selected jobs, XenoCI prints the end of the GitHub runner Worker log. This is enabled by XenoCI for selected organizations through `XENOCI_RUNNER_DIAG`; it is not a workflow opt-out.
+
 <span id="concurrency" />
 
 ## One run per branch
