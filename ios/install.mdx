@@ -50,16 +50,16 @@ XenoBox is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     <CodeGroup>
 
     ```bash npm
-    npm i -g --prefix ~/.local @xenoci/box
+    npm i -g --prefix ~/.local xenobox
     ```
 
     ```bash npx (no install)
-    npx -y @xenoci/box@latest <command>
+    npx -y xenobox@latest <command>
     ```
 
     </CodeGroup>
 
-    For another version, put it or `next` after `@`: `npm i -g --prefix ~/.local @xenoci/box@next`
+    For another version, put it or `next` after `@`: `npm i -g --prefix ~/.local xenobox@next`
   </Tab>
 </Tabs>
 
@@ -108,7 +108,7 @@ box setup
 
 `box --version` shows the version you have. When a newer box is out, box says so once when it talks to the server
 
-To update, run the same install line again; it replaces the file in place. With npm, run `npm i -g --prefix ~/.local @xenoci/box@latest`
+To update, run the same install line again; it replaces the file in place. With npm, run `npm i -g --prefix ~/.local xenobox@latest`
 
 To remove box:
 
@@ -125,7 +125,7 @@ Remove-Item -Recurse "$env:APPDATA\box"
 ```
 
 ```bash npm
-npm rm -g --prefix ~/.local @xenoci/box
+npm rm -g --prefix ~/.local xenobox @xenoci/box
 ```
 
 </CodeGroup>

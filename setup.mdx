@@ -15,7 +15,7 @@ Set up XenoBox with https://docs.xenobox.dev/setup
 No agent? Run it by hand:
 
 ```bash
-npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
+npm i -g --prefix ~/.local xenobox && export PATH="$HOME/.local/bin:$PATH" && box login
 ```
 
 Your first sign-in adds $10 of credit (about 200 iOS minutes, once per GitHub account). Step by step with screenshots: [Quickstart](https://docs.xenobox.dev/quickstart).
@@ -34,7 +34,7 @@ The user asked you to install XenoBox. Each step below is one shell command; sho
 
 <Steps>
   <Step title="Install">
-  Run: `npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box --version`. Windows PowerShell: `npm i -g --prefix "$HOME\.local" @xenoci/box; $env:PATH = "$HOME\.local;$env:PATH"; box --version` (on Windows npm puts `box.cmd` in `.local` itself, not in `.local\bin`). No Node: `curl -fsSL https://xenobox.dev/install.sh | sh` instead (Windows PowerShell: `irm https://xenobox.dev/install.ps1 | iex`, which adds box to the user PATH; open a new window if `box` is not found), then run the `export PATH=...` line that script prints (it does not change your shell). Claude Code or Codex can add the plugin instead: `claude plugin marketplace add Xeno-CI/box-cli` then `claude plugin install box@xenoci`
+  Run: `npm i -g --prefix ~/.local xenobox && export PATH="$HOME/.local/bin:$PATH" && box --version`. Windows PowerShell: `npm i -g --prefix "$HOME\.local" xenobox; $env:PATH = "$HOME\.local;$env:PATH"; box --version` (on Windows npm puts `box.cmd` in `.local` itself, not in `.local\bin`). No Node: `curl -fsSL https://xenobox.dev/install.sh | sh` instead (Windows PowerShell: `irm https://xenobox.dev/install.ps1 | iex`, which adds box to the user PATH; open a new window if `box` is not found), then run the `export PATH=...` line that script prints (it does not change your shell). Claude Code or Codex can add the plugin instead: `claude plugin marketplace add Xeno-CI/box-cli` then `claude plugin install box@xenoci`
 
   Success: `box <version>`. Exit 2 means an unsupported OS or CPU (box needs x64 or arm64): tell the user and stop. Exit 3: run it once more. `box: command not found` means the `export PATH` line has not run in this shell yet. `curl: command not found` and `npm: command not found` both: a bare container (the `ubuntu` and `debian` images have neither); install curl first (`apt-get update && apt-get install -y curl ca-certificates`, Alpine `apk add curl`), then run the No Node line.
   </Step>
