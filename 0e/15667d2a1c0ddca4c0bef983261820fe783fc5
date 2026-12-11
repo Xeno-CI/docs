@@ -1,0 +1,28 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 5,19,21,23,43,49,81,83
+about/privacy-policy.mdx
+  h_e90f0321dd544b 5,155,159
+about/refund-policy.mdx
+  h_e90f0321dd544b 5,35,39
+about/terms-of-service.mdx
+  h_e90f0321dd544b 5,111,113,117
+ko/about/box-terms.mdx
+  h_e90f0321dd544b 6,18,20,22,41,47,79,81
+ko/about/privacy-policy.mdx
+  h_e90f0321dd544b 6,156,160
+ko/about/refund-policy.mdx
+  h_e90f0321dd544b 6,36,40
+ko/about/terms-of-service.mdx
+  h_e90f0321dd544b 6,112,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e15667d2a1c0ddca4c0bef983261820fe783fc5",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
