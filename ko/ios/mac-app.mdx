@@ -25,6 +25,16 @@ box build --mac-app --scheme MyMacApp
 
 채팅 앱이나 봇 커넥터에서는 `build` 를 `mac_app: true` 로 부르세요.
 
+서명 안 된 앱을 Mac 에서 열려면 압축을 풀고 다운로드 표시를 지우세요. 안 지우면 macOS 가 열지 않아요:
+
+```bash
+unzip mac-app.zip
+xattr -d com.apple.quarantine MyMacApp.app
+open MyMacApp.app
+```
+
+Windows 나 Linux 에서 먼저 풀어 폴더를 옮겼다면 `chmod +x MyMacApp.app/Contents/MacOS/*` 도 하세요.
+
 ## 테스트
 
 ```bash

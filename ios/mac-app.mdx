@@ -25,6 +25,16 @@ box build --mac-app --scheme MyMacApp
 
 From a chat app or bot connector, call `build` with `mac_app: true`.
 
+To open the unsigned app on a Mac, unzip it and clear the download mark, or macOS refuses to open it:
+
+```bash
+unzip mac-app.zip
+xattr -d com.apple.quarantine MyMacApp.app
+open MyMacApp.app
+```
+
+If you unzipped it on Windows or Linux first and copied the folder, run `chmod +x MyMacApp.app/Contents/MacOS/*` too.
+
 ## Test
 
 ```bash
