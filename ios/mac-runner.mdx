@@ -57,6 +57,26 @@ Mac runner jobs use the same balance and the same price as box: $0.05 per minute
 
 A job that is queued while your organization's balance is $0 is not started and stays queued on GitHub, and the account page lists it as waiting for balance. Top up at [xenobox.dev](https://xenobox.dev) and the job starts on the next check, within seconds. GitHub cancels a job that stays queued for 24 hours.
 
+<span id="test-results" />
+
+## Test results
+
+After each job, XenoCI reads the JUnit XML files the job wrote into the workspace and prints one line at the end of the job log:
+
+```text
+[xenoci] tests: 41 passed, 1 failed, 2 skipped (from 2 result files: results.xml, results-swift-testing.xml)
+```
+
+Each failed test also gets a `[xenoci] FAIL` line and an annotation on the pull request at its file and line.
+
+For a Swift package, ask `swift test` for the files:
+
+```yaml
+- run: swift test --parallel --xunit-output results.xml
+```
+
+`swift test` writes XCTest results to `results.xml` only with `--parallel`, and Swift Testing results to a second file next to it, `results-swift-testing.xml`. XenoCI reads both and adds them up. A script of your own that reads the results should read both files too.
+
 <span id="cache" />
 
 ## Cache
