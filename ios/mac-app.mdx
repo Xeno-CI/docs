@@ -7,6 +7,14 @@ sidebarTitle: "Mac apps"
 
 box builds macOS apps on the same Macs it uses for iOS. Everything below works from Windows, Linux or a cloud agent: you never need a Mac of your own.
 
+## Three outcomes
+
+| You want | Command | Result |
+|---|---|---|
+| A build only, unsigned | `box build --mac-app` | An unsigned `mac-app.zip` |
+| TestFlight for the Mac App Store | `box ship --mac-app` | A signed installer package uploaded to TestFlight |
+| Distribution outside the Mac App Store (Developer ID signing and notarization) | Not available | box does not support it yet |
+
 ## Build
 
 ```bash
@@ -16,6 +24,16 @@ box build --mac-app --scheme MyMacApp
 `--mac-app` builds the scheme as a macOS app (Release unless you pass `--configuration`) and saves it unsigned as `.box/out/<job>/mac-app.zip`. For a project that builds for both iOS and macOS, name the macOS scheme with `--scheme`; without it box picks the first shared scheme by name. `box build --mac-app --dry-run` shows the plan, the scheme and the Xcode version without sending anything.
 
 From a chat app or bot connector, call `build` with `mac_app: true`.
+
+To open the unsigned app on a Mac, unzip it and clear the download mark, or macOS refuses to open it:
+
+```bash
+unzip mac-app.zip
+xattr -d com.apple.quarantine MyMacApp.app
+open MyMacApp.app
+```
+
+If you unzipped it on Windows or Linux first and copied the folder, run `chmod +x MyMacApp.app/Contents/MacOS/*` too.
 
 ## Test
 

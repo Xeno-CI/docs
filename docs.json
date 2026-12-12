@@ -253,6 +253,7 @@
                 "group": "빌드와 테스트",
                 "pages": [
                   "ko/ios/build",
+                  "ko/ios/mac-app",
                   "ko/ios/test",
                   "ko/ios/devices",
                   "ko/ios/pre-push",
