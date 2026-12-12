@@ -50,16 +50,16 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     <CodeGroup>
 
     ```bash npm
-    npm i -g --prefix ~/.local @xenoci/box
+    npm i -g --prefix ~/.local xenobox
     ```
 
     ```bash npx (no install)
-    npx -y @xenoci/box@latest <command>
+    npx -y xenobox@latest <command>
     ```
 
     </CodeGroup>
 
-    다른 판은 `@` 뒤에 그 판이나 `next` 를 붙여요: `npm i -g --prefix ~/.local @xenoci/box@next`
+    다른 판은 `@` 뒤에 그 판이나 `next` 를 붙여요: `npm i -g --prefix ~/.local xenobox@next`
   </Tab>
 </Tabs>
 
@@ -108,7 +108,7 @@ box setup
 
 `box --version` 으로 설치된 판을 볼 수 있어요. 더 새 판이 나오면 box 가 서버와 통신할 때 한 번 알려 줘요
 
-업데이트하려면 설치 명령을 그대로 다시 실행하세요. 같은 자리의 파일을 새 판으로 바꿔요. npm 으로 설치했다면 `npm i -g --prefix ~/.local @xenoci/box@latest` 를 실행하세요
+업데이트하려면 설치 명령을 그대로 다시 실행하세요. 같은 자리의 파일을 새 판으로 바꿔요. npm 으로 설치했다면 `npm i -g --prefix ~/.local xenobox@latest` 를 실행하세요
 
 box 를 지우려면:
 
@@ -125,7 +125,7 @@ Remove-Item -Recurse "$env:APPDATA\box"
 ```
 
 ```bash npm
-npm rm -g --prefix ~/.local @xenoci/box
+npm rm -g --prefix ~/.local xenobox @xenoci/box
 ```
 
 </CodeGroup>
