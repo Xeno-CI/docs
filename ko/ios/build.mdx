@@ -76,6 +76,7 @@ plan (nothing is sent or billed by --dry-run):
 
 - **project, scheme**: Mac 이 고를 워크스페이스나 프로젝트, 스킴과 그 이유예요. 공유 스킴이 여럿이면 나머지를 `--scheme NAME` 과 함께 보여줘요
 - **xcode, runtime**: `--xcode`, `--runtime`, 없으면 `.box.toml`, 그것도 없으면 Mac 의 기본값이에요
+- **config**: `--configuration`, 없으면 `.box.toml` 의 `configuration = "Release"`, 그것도 없으면 Debug 예요
 - **before**: 빌드 전에 도는 단계를 순서대로 보여줘요. `.box/setup`, `xcodegen generate` (project.yml), `flutter pub get`, `npx cap sync ios`, `npx expo prebuild`, `pod install` (Podfile)
 - **warning**: Tuist (`Project.swift`) 와 Carthage (`Cartfile`) 는 box 가 돌리지 않아요. `.box/setup` 에 `tuist install && tuist generate --no-open` 이나 `carthage bootstrap --use-xcframeworks --platform iOS` 를 넣거나, 만들어진 파일을 커밋하세요
 - `box test`, `box screenshot`, `box run` 도 `--dry-run` 을 받아요. `--json` 은 같은 계획을 `plan` 에 넣고, MCP 의 `build`, `test`, `screenshot`, `run` 도구는 `dry_run: true` 로 돌려줘요
