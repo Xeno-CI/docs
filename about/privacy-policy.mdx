@@ -8,6 +8,8 @@ IDEALAB (the Company) processes only the personal information it needs to provid
 
 Sign-in: through GitHub device sign-in we receive the GitHub login name, the account's unique number, the GitHub primary email (verified) and the GitHub profile name (the login when none); if you decline the email permission or have no verified email you sign in without an email; box accepts personal GitHub accounts only
 
+GitHub organizations: at sign-in we also read the list of GitHub organizations you belong to (the read:org permission), used only to let you choose which organization pays for your box use
+
 Jobs: the project files you upload with box commands, the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs (screenshots, recordings, test results, build products)
 
 Error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with `box telemetry off` or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
