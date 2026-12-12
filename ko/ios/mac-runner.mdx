@@ -57,6 +57,26 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.05이
 
 조직 잔액이 $0일 때 들어온 잡은 시작하지 않고 GitHub에서 대기 상태로 남아요. 계정 화면에는 잔액 부족으로 대기라고 나와요. [xenobox.dev](https://xenobox.dev)에서 충전하면 다음 확인 때 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
 
+<span id="test-results" />
+
+## 테스트 결과
+
+잡이 끝날 때마다 XenoCI 가 잡이 작업 폴더에 쓴 JUnit XML 파일을 읽어 잡 로그 끝에 한 줄을 남겨요:
+
+```text
+[xenoci] tests: 41 passed, 1 failed, 2 skipped (from 2 result files: results.xml, results-swift-testing.xml)
+```
+
+실패한 테스트마다 `[xenoci] FAIL` 줄도 나오고, 풀 리퀘스트의 해당 파일과 줄에 표시가 붙어요.
+
+Swift 패키지면 `swift test` 에 파일을 쓰라고 하세요:
+
+```yaml
+- run: swift test --parallel --xunit-output results.xml
+```
+
+`swift test` 는 `--parallel` 일 때만 XCTest 결과를 `results.xml` 에 쓰고, Swift Testing 결과는 옆의 다른 파일 `results-swift-testing.xml` 에 따로 써요. XenoCI 는 두 파일을 다 읽어 더해요. 결과를 직접 읽는 스크립트도 두 파일을 다 읽어야 해요.
+
 <span id="cache" />
 
 ## 캐시
