@@ -25,7 +25,7 @@ box build
 box test
 ```
 
-box detects Flutter from `pubspec.yaml`. The first iOS job installs the Flutter SDK on your project's disk, about 2 GB, which takes 2 to 3 minutes once; later jobs reuse it. Then it runs `flutter pub get`, `flutter precache --ios` and `pod install`. `box test` runs `flutter test`. See [Flutter, Capacitor and Kotlin Multiplatform](/guides/frameworks).
+box detects Flutter from `pubspec.yaml`. The first iOS job installs the Flutter SDK on your project's disk, about 2 GB, which takes 2 to 3 minutes once; later jobs reuse it. Then it runs `flutter pub get` and `flutter precache --ios`. Recent Flutter versions add plugins through Swift Package Manager, so many apps have no `ios/Podfile`; box runs `pod install` only when `ios/Podfile` exists, for plugins that still use CocoaPods. See [CocoaPods trunk is read-only](/guides/cocoapods-trunk-read-only#flutter). `box test` runs `flutter test`. See [Flutter, Capacitor and Kotlin Multiplatform](/guides/frameworks).
 
 ## Read the result
 
