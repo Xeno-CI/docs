@@ -43,6 +43,21 @@ jobs:
 
 No label picks the machine size or image: each label can run on any Mac in service, an Apple M4 VM with 10 vCPU and 14 GB or 22 GB of memory, or an Apple M5 Pro VM with 7 vCPU and 11 GB, whose cores are faster. The price is the same on both. The first lines of the job log name the machine the job got. See [Machines in service](/reference/hardware).
 
+### What is installed
+
+Every label gets the same image. Measured from the version reports of production jobs between December 9 and December 11, 2026:
+
+| | Version |
+|---|---|
+| macOS | 27.2.1 |
+| Xcode | 27.2 (27B52), selected by default |
+| iOS simulator runtimes on every Mac | iOS 26.5, iOS 27.2 |
+| Also on some Macs | iOS 26.4, iOS 27.0, iOS 27.1 |
+
+The image changes when a new Xcode ships, so check in the job itself instead of relying on this table: add a step with `xcodebuild -version`, `sw_vers` and `xcrun simctl list runtimes`. A workflow that pins an Xcode with `setup-xcode` needs that version on the Mac; if it is not there, use the default Xcode.
+
+The cache covers the Actions cache, the Xcode compilation cache and the repository disk; see [Cache](#cache).
+
 Every xenobox label runs on a Mac today. There are no Linux runners yet: keep Linux jobs on GitHub-hosted runners (`runs-on: ubuntu-latest`), and a workflow that mixes both runs each job where its label points.
 
 <span id="pricing" />
