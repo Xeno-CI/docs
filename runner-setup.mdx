@@ -96,8 +96,9 @@ So a pull request changes `runs-on` only. Its body says what the move turns on.
   Tell the user, in one message:
 
   - each pull request link, with the jobs it moves;
-  - the repositories you skipped, and why.
+  - the repositories you skipped, and why;
+  - one line: if the XenoBox app was installed with "Only select repositories", add each repository above under GitHub organization Settings > GitHub Apps > XenoBox > Configure > Repository access. A repository outside that list never reaches XenoBox, and its macOS checks stay queued with no error.
 
-  The pull request's own checks run on XenoBox Macs; `gh pr checks <number> --repo <owner>/<repo>` shows them. A check that stays queued means one of two things: the XenoBox app is not installed on that repository, or the organization's balance is $0.
+  The pull request's own checks run on XenoBox Macs; `gh pr checks <number> --repo <owner>/<repo>` shows them. A check that stays queued means one of two things: the XenoBox app does not have that repository (see the line above), or the organization's balance is $0 (top up at https://xenobox.dev/usage).
   </Step>
 </Steps>
