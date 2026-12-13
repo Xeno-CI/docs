@@ -63,3 +63,7 @@ Left out on purpose: anything that spends or moves money (top-up, refunds), App 
 ## How the sign-in works
 
 The connector follows the MCP authorization spec: OAuth 2.1 with PKCE (S256), dynamic client registration and protected resource metadata at `https://xenobox.dev/.well-known/oauth-protected-resource/api/v1/mcp`. Codes go only to the Claude, ChatGPT, Grok and Cursor connector callbacks and to loopback addresses, are good for 10 minutes and work once.
+
+## Directories
+
+The connector is also listed on [Glama](https://glama.ai/mcp/connectors/dev.xenobox/xeno-box), where you can see its tools and health checks.
