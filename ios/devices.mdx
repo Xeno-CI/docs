@@ -24,7 +24,7 @@ iPad (A16)                  iOS 27.2  passed              3       0        0    
 
 - Name 1 to 6 devices, separated by commas. `box devices` lists the simulators the Mac has. A device type the Mac knows but has no simulator for (such as iPhone SE (3rd generation)) is made on the newest iOS runtime for this job and deleted afterwards.
 - A device the Mac cannot provide gets a `not_available` row. The other devices still run.
-- The job's result is the worst row: a failed test fails the job (exit 1), then a device that was not available (exit 2). A device that could not start is a box machine problem (exit 75, not billed).
+- The job's result is the worst row: a failed test fails the job, then a device that was not available, then a device that could not start, which is a box machine problem and is not billed. The job's `exit_code` is 1, 2 and 75 in that order; the `box` command ends with 1 for the first two and 3 for the last ([Exit codes](/reference/exit-codes)).
 - `--devices` goes with `--only-testing`, `--locale`, `--dark`, `--text-size`, `--location` and `--network`, which apply on every device. It does not go with `--device` or `--screenshot`.
 - With `--json`, the table is one `{"t": "matrix", "devices": [...]}` line. Each row has `device`, `runtime`, `result`, `passed`, `failed`, `skipped`, `seconds` and `failures`.
 - Each device's result bundle is saved as `test-<n>.xcresult.zip`, and the rows as `matrix.json`.

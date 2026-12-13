@@ -18,6 +18,8 @@ Every `box` command ends with one of these codes, so an agent or a script can te
 | 75 | `box exec --wait SECONDS` in a session: the command is still running | Run `box wait <job>` to keep reading it |
 | 130 | The job was cancelled with `box cancel` | Nothing to fix |
 
+These are the `box` command's own codes. A job's `exit_code` (in `box job` and the connector) is the script's: 75 there means a box machine problem, and the command turns it into 3.
+
 A few commands answer with their own code instead: `box doctor` ends with 1 when a check needs fixing (including "not signed in", shown as `login: FIX`), and `box org use` ends with 2 for every refusal, sign-in included.
 
 <span id="examples" />

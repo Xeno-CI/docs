@@ -35,7 +35,7 @@ The connector then works in Claude chats, in Claude Duet and in Claude Code clou
 
 ## Ask in plain words
 
-"Build github.com/me/my-app on branch main and show me a screenshot." The app calls box's tools. The connector has **20 tools**:
+"Build github.com/me/my-app on branch main and show me a screenshot." The app calls box's tools. The connector has **23 tools**:
 
 | Tool | What it does |
 | --- | --- |
@@ -48,6 +48,8 @@ The connector then works in Claude chats, in Claude Duet and in Claude Code clou
 | `status`, `usage`, `team_usage`, `storage` | Balance and history: yours, your GitHub organization's spend, the organization's storage. |
 | `claims`, `issues`, `report_issue` | Your refund claims, your support issues and their replies, a new support issue. |
 | `runner_setup`, `runner_workflow`, `runner_status` | Connect GitHub Actions to Mac runners, move a workflow's macOS jobs to them, and see their latest jobs. |
+| `box_job_wait` | Wait up to 50 seconds for a job and return the log lines printed since the last call, so the app reads a long job as it goes. |
+| `box_search`, `box_execute` | Find any box capability by word (including the local `box mcp` ones), and run several calls in one program. |
 
 Jobs take minutes, so the app calls `job` again until the job has ended. Every tool that starts a job is billed per second from when the job starts, from the paying organization's prepaid balance; nothing is billed while it waits for a Mac.
 
