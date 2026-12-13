@@ -1,0 +1,103 @@
+---
+title: "Agent runner setup"
+sidebarTitle: "Agent runner setup"
+description: "Steps for a coding agent: move the macOS GitHub Actions jobs of an organization or a repository to XenoBox Mac runners, one pull request per repository"
+icon: "github"
+---
+
+<Note>
+**Here to move your workflows?** This page is the runbook your coding agent reads. Paste your GitHub organization's name (or one repository as `owner/repo`), a dash and this page's address into Claude Code, Codex or Cursor:
+
+```text
+my-org - https://docs.xenobox.dev/runner-setup
+```
+
+The agent opens one pull request per repository. Each pull request moves the macOS jobs to XenoBox, and nothing else in your workflows changes. Install the XenoBox app on the organization first: [install it](https://github.com/apps/xenobox-dev/installations/new). Jobs are billed to the organization's XenoBox balance at $0.025 per minute, by the second. More about the runners: [Mac runners](/ios/mac-runner).
+</Note>
+
+The user's message is `<name> - https://docs.xenobox.dev/runner-setup`. The `<name>` before the dash says what to move:
+
+- `owner/repo`: that one repository.
+- A plain name: a GitHub organization, and every repository in it.
+
+Each step below is a `gh` command; show the user what you run. If the output matches nothing here, show it to the user and stop.
+
+## Rules
+
+- In a workflow, change only the `runs-on` value of macOS jobs. Linux and Windows jobs stay on their runners.
+- Do not add, remove or replace cache steps. On XenoBox the cache and the repository disk need no steps; see "Cache and sticky disk" below.
+- Do not add a sticky disk or checkout action from XenoBox. They are not published, and a workflow that uses them fails.
+- Use one branch and one pull request per repository. Never push to the default branch and never merge; the user reviews and merges.
+- Never ask for a token or password in the chat.
+- If you cannot push to a repository, skip it and tell the user at the end.
+
+## Cache and sticky disk
+
+A job on XenoBox gets these with no change to the workflow:
+
+- `actions/cache` saves and restores on the XenoBox cache server, as it does on GitHub.
+- The repository disk (the checkout, dependencies and `DerivedData`) comes back before the first step of every job.
+- The Xcode compilation cache is on for `xcodebuild` on Xcode 26 and later.
+
+So a pull request changes `runs-on` only. Its body says what the move turns on.
+
+<Steps>
+  <Step title="Check GitHub access">
+  Run: `gh auth status`.
+
+  - Success: a `Logged in to github.com` line.
+  - `gh: command not found`: ask the user to install the GitHub CLI (https://cli.github.com) and stop.
+  - Not logged in: ask the user to run `gh auth login` themselves, then run `gh auth status` again.
+  </Step>
+  <Step title="List the repositories">
+  - For `owner/repo`: run `gh repo view <owner/repo> --json nameWithOwner,defaultBranchRef`.
+  - For an organization: run `gh repo list <name> --no-archived --limit 1000 --json nameWithOwner,defaultBranchRef --jq '.[] | "\(.nameWithOwner) \(.defaultBranchRef.name)"'`
+
+  Each line is one repository and its default branch.
+  </Step>
+  <Step title="Find the macOS jobs">
+  For each repository:
+
+  1. List its workflows: `gh api repos/<owner>/<repo>/contents/.github/workflows --jq '.[].path'`. A 404 means it has none; skip the repository.
+  2. Read each `.yml` or `.yaml` file: `gh api repos/<owner>/<repo>/contents/<path> --jq .content | base64 -d`.
+
+  A job is a macOS job when its `runs-on` names macOS: `macos-latest`, `macos-15`, `macos-14`, `macos-13`, any other `macos-…` label such as `macos-15-xlarge`, or another provider's macOS label. With `runs-on: ${{ matrix.os }}` (or any other matrix key), only the macOS values of that matrix count.
+
+  A job already on `xenobox`, `xenoci-macos`, `xenoci-macos-latest` or `xenobox-standard` is done. Skip a repository with no macOS job.
+  </Step>
+  <Step title="Change runs-on">
+  1. Clone the repository: `gh repo clone <owner>/<repo> -- --depth 1`.
+  2. Make a branch `xenobox-runners` from the default branch.
+  3. Set each macOS `runs-on` value to `xenobox`. In a matrix, change only the macOS entries.
+
+  Nothing else changes: not the Xcode selection, not the steps, not the caches.
+  </Step>
+  <Step title="Open the pull request">
+  1. Commit as `Run macOS jobs on XenoBox runners` and push the branch.
+  2. Run `gh pr create --base <default branch> --head xenobox-runners --title "Run macOS jobs on XenoBox runners" --body-file <file>`, with this body. Keep the lines that apply and fill in the values:
+
+  ```markdown
+  Moves the macOS jobs of this repository to XenoBox Mac runners.
+
+  **Changed**
+  - `.github/workflows/ci.yml`: `build`, `test`: `macos-15` → `xenobox`
+
+  **On XenoBox with no other change**
+  - `actions/cache` saves to the XenoBox cache server (only if the workflow uses `actions/cache`)
+  - Repository disk: the checkout, dependencies and DerivedData come back before the first step
+  - Xcode compilation cache for `xcodebuild` on Xcode 26 and later
+
+  Billed to the organization's XenoBox balance, $0.025 per minute by the second. https://docs.xenobox.dev/ios/mac-runner
+  ```
+
+  If `xenobox-runners` already has an open pull request, use it and say so.
+  </Step>
+  <Step title="Report">
+  Tell the user, in one message:
+
+  - each pull request link, with the jobs it moves;
+  - the repositories you skipped, and why.
+
+  The pull request's own checks run on XenoBox Macs; `gh pr checks <number> --repo <owner>/<repo>` shows them. A check that stays queued means one of two things: the XenoBox app is not installed on that repository, or the organization's balance is $0.
+  </Step>
+</Steps>
