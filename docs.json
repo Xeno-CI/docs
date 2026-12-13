@@ -119,7 +119,8 @@
                   "agents/connector",
                   "agents/skills",
                   "agents/free-ios-skills",
-                  "agents/runbook"
+                  "agents/runbook",
+                  "runner-setup"
                 ]
               }
             ]
@@ -300,7 +301,8 @@
                   "ko/agents/connector",
                   "ko/agents/skills",
                   "ko/agents/free-ios-skills",
-                  "ko/agents/runbook"
+                  "ko/agents/runbook",
+                  "ko/runner-setup"
                 ]
               }
             ]
