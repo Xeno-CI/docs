@@ -109,4 +109,7 @@ concurrency:
   <Accordion title="Do I need to set up a cache?">
     No. The cache is automatic.
   </Accordion>
+  <Accordion title="Can a job take a screenshot of the Mac screen?">
+    Not yet. macOS has not given the runner Screen Recording permission, so `screencapture` stops with `could not create image from display`. Simulator screenshots work: `xcrun simctl io booted screenshot shot.png`.
+  </Accordion>
 </AccordionGroup>
