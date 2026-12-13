@@ -16,7 +16,7 @@ XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청�
 
 Windows 또는 Linux에서 React Native 코드를 작성할 수 있지만 iOS 앱에는 여전히 Mac의 Apple Xcode 도구가 필요해요. XenoBox가 Mac 쪽 빌드와 테스트를 실행하며 소스는 로컬 프로젝트에 그대로 있어요.
 
-예제 프로젝트 [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac)은 box로 빌드하고 테스트하고 스크린샷을 찍을 수 있는 기본 React Native 앱이에요.
+예제 프로젝트 [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac)은 box로 빌드하고 스크린샷을 찍을 수 있는 기본 React Native 앱이에요. Jest 테스트는 `box exec -- sh -c 'npm install && npx jest'`로 돌려요.
 
 ## 시작하기 전에
 
@@ -44,7 +44,7 @@ box login
 
 ```text
 box build --platform ios
-box exec -- npx jest
+box exec -- sh -c 'npm install && npx jest'
 ```
 
 시뮬레이터 스크린샷은 `box screenshot --platform ios app.png`로 찍으세요. 잡의 로그와 스크린샷은 `.box/out/<job>/`에 저장돼요.

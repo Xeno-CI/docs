@@ -16,7 +16,7 @@ Each GitHub organization gets $10 of Mac time free every month (it does not roll
 
 You can write React Native code on Windows or Linux, but the iOS app still needs Apple's Xcode toolchain on a Mac. XenoBox runs the Mac-side build and tests while your source stays in your local project.
 
-Example project: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac) is a plain React Native app you can build and screenshot with box; its Jest tests run with `box exec -- npx jest`.
+Example project: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac) is a plain React Native app you can build and screenshot with box; its Jest tests run with `box exec -- sh -c 'npm install && npx jest'`.
 
 ## Before you start
 
@@ -44,7 +44,7 @@ From the project root, where the native iOS project is available, run:
 
 ```text
 box build --platform ios
-box exec -- npx jest
+box exec -- sh -c 'npm install && npx jest'
 ```
 
 For a simulator screenshot, run `box screenshot --platform ios app.png`. Jobs return their logs and screenshot under `.box/out/<job>/`.
