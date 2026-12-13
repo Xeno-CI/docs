@@ -14,7 +14,7 @@ Set up XenoBox with https://docs.xenobox.dev/setup
 
 **No GitHub organization yet?** Create a free one first at https://github.com/account/organizations/new?plan=free (about 10 seconds, $0), then run `box login`. Builds are billed to an organization, not a personal account.
 
-**No app yet?** `box build --example` builds our sample SwiftUI app on a Mac in about 1.5 minutes, with nothing uploaded from your computer.
+**No app yet?** `box build --example` builds our sample SwiftUI app on a Mac usually in under a minute once a Mac takes it, with nothing uploaded from your computer.
 
 No agent? Run it by hand:
 
@@ -57,7 +57,7 @@ The user asked you to install XenoBox. Each step below is one shell command; sho
   Success: a `box: mcp claude ...` and a `box: mcp codex ...` line, each saying `added` or `kept` (`skipped` means that agent is not installed; the line prints the command to run once it is). MCP tools appear after the agent restarts; keep using the CLI until then.
   </Step>
   <Step title="First build">
-  The user has no iOS app yet, or you are in an empty folder: run `box build --example` now, without asking. It builds our small sample SwiftUI app on a Mac (nothing from this folder is uploaded, no Apple account, about 1.5 minutes, billed by the second from the organization's free $10). If `box status` printed a `next` line saying the account is in no organization, give the user that free organization link first, then run `box login` again and `box build --example`.
+  The user has no iOS app yet, or you are in an empty folder: run `box build --example` now, without asking. It builds our small sample SwiftUI app on a Mac (nothing from this folder is uploaded, no Apple account, usually under a minute once a Mac takes it, billed by the second from the organization's free $10). If `box status` printed a `next` line saying the account is in no organization, give the user that free organization link first, then run `box login` again and `box build --example`.
 
   The user has an iOS app: run from its project root, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build`. Point at a project elsewhere with `--workspace path/App.xcodeproj`.
 
