@@ -259,8 +259,7 @@
                   "ko/ios/github-actions",
                   "ko/ios/mac-runner",
                   "ko/ios/why",
-                  "ko/ios/exec",
-                  "ko/ios/metrics"
+                  "ko/ios/exec"
                 ]
               },
               {
@@ -437,6 +436,11 @@
     {
       "source": "/ios/metrics",
       "destination": "/reference/commands",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/metrics",
+      "destination": "/ko/reference/commands",
       "permanent": true
     },
     {

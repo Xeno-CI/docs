@@ -89,9 +89,4 @@ error reports on: a failed command sends its name, exit code, step times, box ve
 
 ## AI 기능
 
-빌드 또는 테스트가 실패하면 `ai:` 줄, `box why`, `--compare` 판정을 위해 box가 근거를 AI 모델로 보내요. 근거에는 로그 끝부분, 테스트 결과, 크래시 스택, `--compare`에서 변경된 화면이 포함돼요. Microsoft Azure의 AI 모델을 사용하며 Azure가 응답하지 않으면 Anthropic을 사용해요. 먼저 토큰, 키, 비밀번호, 사용자 폴더 경로를 가려요. 소스 파일과 환경 값은 전송하지 않으며 두 서비스 모두 전송한 내용을 학습에 사용하지 않아요. 계정에서 끄려면 `box ai off`를 실행하세요. 자세한 내용은 [약관](/ko/about/box-terms#6-1-ai-features-and-your-data)과 [개인정보처리방침](/ko/about/privacy-policy)을 참고하세요
-
-```text
-$ box ai status
-box AI on: a failed job's log tail, test results and crash stacks, and changed screens, go to Microsoft Azure or Anthropic for the ai: line, box why and --compare (not used for training). `box ai off` stops it (this server has the AI features switched off right now, so nothing is sent)
-```
+box는 AI 모델에 아무것도 보내지 않아요. `box why`는 실패한 단계, 잡의 `box-out/why.txt`, 로그 마지막 200줄을 그대로 돌려줘요. 사용자의 에이전트(Claude Code, Codex 등)가 사용자의 컴퓨터에서 이 내용을 읽어요.
