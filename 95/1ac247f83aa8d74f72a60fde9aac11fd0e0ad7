@@ -1,0 +1,24 @@
+agents/team.mdx
+  h_e90f0321dd544b 87,90-93,96
+ko/agents/team.mdx
+  h_e90f0321dd544b 87,90-93,96
+ko/reference/commands.mdx
+  h_e90f0321dd544b 141
+ko/reference/exit-codes.mdx
+  h_e90f0321dd544b 17-18,21-22
+reference/commands.mdx
+  h_e90f0321dd544b 143
+reference/exit-codes.mdx
+  h_e90f0321dd544b 17-18,21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "951ac247f83aa8d74f72a60fde9aac11fd0e0ad7",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

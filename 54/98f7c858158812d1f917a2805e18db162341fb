@@ -1,0 +1,24 @@
+index.mdx
+  h_e90f0321dd544b 65-66
+ios/run.mdx
+  h_e90f0321dd544b 22-23
+ios/screenshot.mdx
+  h_e90f0321dd544b 41-44
+ios/test.mdx
+  h_e90f0321dd544b 25-26
+ios/ui.mdx
+  h_e90f0321dd544b 22-23
+quickstart.mdx
+  h_e90f0321dd544b 77-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5498f7c858158812d1f917a2805e18db162341fb",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

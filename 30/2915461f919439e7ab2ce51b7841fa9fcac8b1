@@ -1,0 +1,16 @@
+ios/account-key.mdx
+  h_e90f0321dd544b 42-59
+reference/commands.mdx
+  h_e90f0321dd544b 78-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "302915461f919439e7ab2ce51b7841fa9fcac8b1",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

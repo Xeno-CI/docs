@@ -1,0 +1,54 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 5,7-9,35-37,54
+about/terms-of-service.mdx
+  h_e90f0321dd544b 25,51,113-114,117
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 25
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 35
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 37
+guides/compare.mdx
+  h_e90f0321dd544b 15,23
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 31
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 33
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 29
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 34
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 38
+guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 27
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 33
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 36
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 49
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 37
+index.mdx
+  h_e90f0321dd544b 46
+ios/build.mdx
+  h_e90f0321dd544b 73
+ko/ios/build.mdx
+  h_e90f0321dd544b 73
+reference/hardware.mdx
+  h_e90f0321dd544b 22
+reference/pricing.mdx
+  h_e90f0321dd544b 3,5,10,27,29-31,39-40,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "059d7d1403b01e77750d3c1fa7219aa7d6e07668",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+ko/agents.mdx
+  h_e90f0321dd544b 1-77
+ko/agents/claude-code.mdx
+  h_e90f0321dd544b 1-79
+ko/agents/cloud.mdx
+  h_e90f0321dd544b 1-65
+ko/agents/codex.mdx
+  h_e90f0321dd544b 1-67
+ko/agents/cursor.mdx
+  h_e90f0321dd544b 1-61
+ko/agents/mcp.mdx
+  h_e90f0321dd544b 1-57
+ko/agents/runbook.mdx
+  h_e90f0321dd544b 1-31
+ko/agents/skills.mdx
+  h_e90f0321dd544b 1-48
+ko/android/build.mdx
+  h_e90f0321dd544b 1-61
+ko/android/exec.mdx
+  h_e90f0321dd544b 1-54
+ko/android/quickstart.mdx
+  h_e90f0321dd544b 1-117
+ko/android/run.mdx
+  h_e90f0321dd544b 1-98
+ko/android/screenshot.mdx
+  h_e90f0321dd544b 1-51
+ko/android/test.mdx
+  h_e90f0321dd544b 1-78
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 1-31
+ko/guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 1-31
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 1-37
+ko/guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 1-23
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 1-30
+ko/guides/index.mdx
+  h_e90f0321dd544b 1-18
+ko/guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 1-39
+ko/guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 1-44
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 1-33
+ko/index.mdx
+  h_e90f0321dd544b 1-101
+ko/ios/build.mdx
+  h_e90f0321dd544b 1-116
+ko/ios/debug.mdx
+  h_e90f0321dd544b 1-54
+ko/ios/exec.mdx
+  h_e90f0321dd544b 1-60
+ko/ios/install.mdx
+  h_e90f0321dd544b 1-61
+ko/ios/pre-push.mdx
+  h_e90f0321dd544b 1-71
+ko/ios/run.mdx
+  h_e90f0321dd544b 1-54
+ko/ios/screenshot.mdx
+  h_e90f0321dd544b 1-45
+ko/ios/test.mdx
+  h_e90f0321dd544b 1-104
+ko/ios/ui.mdx
+  h_e90f0321dd544b 1-72
+ko/ios/web.mdx
+  h_e90f0321dd544b 1-48
+ko/ios/why.mdx
+  h_e90f0321dd544b 1-86
+ko/quickstart.mdx
+  h_e90f0321dd544b 1-126
+ko/reference/commands.mdx
+  h_e90f0321dd544b 1-340
+ko/reference/exit-codes.mdx
+  h_e90f0321dd544b 1-56
+ko/reference/not-available-yet.mdx
+  h_e90f0321dd544b 1-16
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 1-102
+ko/reference/what-gets-sent.mdx
+  h_e90f0321dd544b 1-82
+ko/support.mdx
+  h_e90f0321dd544b 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "febcbf05df9616e4900d844fae4f5c173cce531f",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

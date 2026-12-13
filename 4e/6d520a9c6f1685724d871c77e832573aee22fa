@@ -1,0 +1,48 @@
+docs.json
+  h_e90f0321dd544b 206-207,235-254
+guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 3,7,39,41,43
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 19
+guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 67
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 3,7,24,26,28-30,33,37,39
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 9,27,29,35
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 17
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 2-3,17,19,21,23-25,28,30-32,34
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 17
+guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 2-3,7,9,11,14,17,19,21,23,25,27
+guides/index.mdx
+  h_e90f0321dd544b 14-15,20
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 44,46,49-50,53,55
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 46
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 2-3,17,19,21,23-24,27,29-31,33
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 19,56
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 65
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 61
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 3,30,32,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e6d520a9c6f1685724d871c77e832573aee22fa",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

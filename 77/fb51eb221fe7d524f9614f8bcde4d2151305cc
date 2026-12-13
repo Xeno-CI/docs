@@ -1,0 +1,18 @@
+ko/guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 46
+ko/guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 65
+ko/ios/exec.mdx
+  h_e90f0321dd544b 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "77fb51eb221fe7d524f9614f8bcde4d2151305cc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+agents.mdx
+  h_e90f0321dd544b 61-64
+agents/claude-code.mdx
+  h_e90f0321dd544b 5,8-9,14-59,64-67,81-83
+agents/cloud.mdx
+  h_e90f0321dd544b 5,10-12,14-15,26-27,37-38,48-49,67-69
+agents/codex.mdx
+  h_e90f0321dd544b 5,8-9,14-52,69-71
+agents/cursor.mdx
+  h_e90f0321dd544b 5,8-9,30-31,46-47,63-65
+agents/mcp.mdx
+  h_e90f0321dd544b 5,15-18
+agents/runbook.mdx
+  h_e90f0321dd544b 5
+agents/skills.mdx
+  h_e90f0321dd544b 5
+android/build.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+android/exec.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+android/quickstart.mdx
+  h_e90f0321dd544b 8-10,36-39
+android/run.mdx
+  h_e90f0321dd544b 5,10-12,25-28
+android/screenshot.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+android/test.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+index.mdx
+  h_e90f0321dd544b 8,10-23,59,61,63,65-67,69,71-101
+ios/build.mdx
+  h_e90f0321dd544b 5,10-11,13-16,28-31
+ios/debug.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+ios/exec.mdx
+  h_e90f0321dd544b 5,10-11,13-16,28-31
+ios/install.mdx
+  h_e90f0321dd544b 5,8-10,30-42,46-48,50-52,60,62-64,66-68,78-80,82-83
+ios/pre-push.mdx
+  h_e90f0321dd544b 5,10-11,13-15,27-30
+ios/run.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+ios/screenshot.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+ios/test.mdx
+  h_e90f0321dd544b 5,10-11,13-15,25-28
+ios/ui.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+ios/web.mdx
+  h_e90f0321dd544b 5,10-12,22-25
+ios/why.mdx
+  h_e90f0321dd544b 5,10-11,13-15,31-34
+reference/commands.mdx
+  h_e90f0321dd544b 5
+reference/exit-codes.mdx
+  h_e90f0321dd544b 5
+reference/not-available-yet.mdx
+  h_e90f0321dd544b 5
+reference/pricing.mdx
+  h_e90f0321dd544b 5,14,18,22,58-68,70-72
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 5
+support.mdx
+  h_e90f0321dd544b 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2c064089c5c184e98bf7c262116634c26d19371",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

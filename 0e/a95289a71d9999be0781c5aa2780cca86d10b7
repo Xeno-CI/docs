@@ -1,0 +1,14 @@
+quickstart.mdx
+  h_e90f0321dd544b 8-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ea95289a71d9999be0781c5aa2780cca86d10b7",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

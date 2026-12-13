@@ -1,0 +1,25 @@
+ko/reference/pricing.mdx
+  s_ef5131fe11b7c5::t_b153f7fc462db3 85
+ko/support.mdx
+  s_ef5131fe11b7c5::t_6d7e6f1f777d0b 18,55-57,63
+reference/pricing.mdx
+  s_ef5131fe11b7c5::t_bdc5bda60db668 85
+support.mdx
+  s_ef5131fe11b7c5::t_550075dd655351 18,55-57,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bd951e396b01eb582e9a3a6b99abc26812c0a9e2",
+  "prompts": {},
+  "sessions": {
+    "s_ef5131fe11b7c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "725584ea-a77e-4e10-b9e3-ddee960f5e16",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

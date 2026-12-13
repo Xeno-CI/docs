@@ -1,0 +1,20 @@
+ios/org-apple-key.mdx
+  h_e90f0321dd544b 29,32-34,38-48,97
+ko/ios/org-apple-key.mdx
+  h_e90f0321dd544b 29,32-34,38-48,97
+ko/reference/commands.mdx
+  h_e90f0321dd544b 384,388-393
+reference/commands.mdx
+  h_e90f0321dd544b 384,388-393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e6c681c43e9269079aa052e07323e442007a763",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

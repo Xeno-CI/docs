@@ -1,0 +1,22 @@
+docs.json
+  h_e90f0321dd544b 94,263,440-454
+index.mdx
+  h_e90f0321dd544b 42-44
+ios/web.mdx
+  h_e90f0321dd544b 1-21
+ko/index.mdx
+  h_e90f0321dd544b 48-49
+ko/ios/web.mdx
+  h_e90f0321dd544b 8,12,15,17-19,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aaa977b552d707fa608c9e94116adc31a2221a59",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

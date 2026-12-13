@@ -1,0 +1,22 @@
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 3
+index.mdx
+  h_e90f0321dd544b 3,89
+ios/install.mdx
+  h_e90f0321dd544b 12,23,28-33
+quickstart.mdx
+  h_e90f0321dd544b 19,36-39
+setup.mdx
+  h_e90f0321dd544b 12,25,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1452ab7ba9a002e5d8ceadcdb89428f9fed90f19",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

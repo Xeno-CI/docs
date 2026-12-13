@@ -1,0 +1,18 @@
+agents/free-ios-skills.mdx
+  h_e90f0321dd544b 1-67
+docs.json
+  h_e90f0321dd544b 118,295
+ko/agents/free-ios-skills.mdx
+  h_e90f0321dd544b 1-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0836de29b9cd177998610b6f1a6c3bb2083df8d6",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+docs-ask-full.txt
+  h_e90f0321dd544b 607-641,1851-1854,2454-2455,2479-2516
+docs-ask-index.json
+  h_e90f0321dd544b 1
+docs.json
+  h_e90f0321dd544b 51-52,83-84,153
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 9-10
+guides/frameworks.mdx
+  h_e90f0321dd544b 1-42
+ios/metrics.mdx
+  h_e90f0321dd544b 1-38
+reference/commands.mdx
+  h_e90f0321dd544b 227-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b393ee1f358a99aad2702da434421ebd2c662934",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

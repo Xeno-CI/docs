@@ -1,0 +1,21 @@
+agents/team.mdx
+  s_ef5131fe11b7c5::t_6fb6b47831c562 39,81
+ko/agents/team.mdx
+  s_ef5131fe11b7c5::t_42fe7cced38be7 39,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f5358060687fb3dc1eb695cd08397a591f287a33",
+  "prompts": {},
+  "sessions": {
+    "s_ef5131fe11b7c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "725584ea-a77e-4e10-b9e3-ddee960f5e16",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+about/terms-of-service.mdx
+  h_e90f0321dd544b 15
+index.mdx
+  h_e90f0321dd544b 96
+ko/about/terms-of-service.mdx
+  h_e90f0321dd544b 16
+ko/index.mdx
+  h_e90f0321dd544b 96
+ko/reference/not-available-yet.mdx
+  h_e90f0321dd544b 12
+ko/setup.mdx
+  h_e90f0321dd544b 48-49
+reference/not-available-yet.mdx
+  h_e90f0321dd544b 12
+setup.mdx
+  h_e90f0321dd544b 48-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2fbcc9cfe88c06ad5740f5a80b6faec5e2facb62",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+about/cookie-policy.mdx
+  h_e90f0321dd544b 13
+about/privacy-policy.mdx
+  h_e90f0321dd544b 131,151-153,161
+ko/about/cookie-policy.mdx
+  h_e90f0321dd544b 14
+ko/about/privacy-policy.mdx
+  h_e90f0321dd544b 132,152-154,162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "19b64dd104ad7eb20275591f13adf018beec5dfc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

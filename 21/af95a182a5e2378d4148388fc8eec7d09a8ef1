@@ -1,0 +1,36 @@
+agents.mdx
+  h_e90f0321dd544b 61-62
+agents/claude-code.mdx
+  h_e90f0321dd544b 64-65
+agents/mcp.mdx
+  h_e90f0321dd544b 15-16
+index.mdx
+  h_e90f0321dd544b 65-66
+ios/build.mdx
+  h_e90f0321dd544b 28-29
+ios/debug.mdx
+  h_e90f0321dd544b 22-23
+ios/exec.mdx
+  h_e90f0321dd544b 28-29
+ios/install.mdx
+  h_e90f0321dd544b 46-47
+ios/run.mdx
+  h_e90f0321dd544b 22-23
+ios/test.mdx
+  h_e90f0321dd544b 25-26
+ios/why.mdx
+  h_e90f0321dd544b 31-32
+quickstart.mdx
+  h_e90f0321dd544b 77-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "21af95a182a5e2378d4148388fc8eec7d09a8ef1",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

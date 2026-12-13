@@ -1,0 +1,44 @@
+agents/bots.mdx
+  h_e90f0321dd544b 71
+agents/cloud.mdx
+  h_e90f0321dd544b 51
+agents/cursor.mdx
+  h_e90f0321dd544b 44
+agents/mcp.mdx
+  h_e90f0321dd544b 12
+agents/team.mdx
+  h_e90f0321dd544b 15
+ios/install.mdx
+  h_e90f0321dd544b 53,57,62,111,128
+ko/agents/bots.mdx
+  h_e90f0321dd544b 71
+ko/agents/cloud.mdx
+  h_e90f0321dd544b 51
+ko/agents/cursor.mdx
+  h_e90f0321dd544b 44
+ko/agents/mcp.mdx
+  h_e90f0321dd544b 12
+ko/agents/team.mdx
+  h_e90f0321dd544b 15
+ko/ios/install.mdx
+  h_e90f0321dd544b 53,57,62,111,128
+ko/quickstart.mdx
+  h_e90f0321dd544b 25,29
+ko/setup.mdx
+  h_e90f0321dd544b 18,37
+quickstart.mdx
+  h_e90f0321dd544b 25,29
+setup.mdx
+  h_e90f0321dd544b 18,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8d2ec6b09f5b107ea6dde01158f4912e28d64a6",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

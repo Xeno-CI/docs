@@ -1,0 +1,96 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 9,29-32,48-49
+about/terms-of-service.mdx
+  h_e90f0321dd544b 23,49
+agents/mcp.mdx
+  h_e90f0321dd544b 48
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 25
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 35
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 37
+guides/compare.mdx
+  h_e90f0321dd544b 15,23
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 31
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 33
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 29
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 34
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 38
+guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 27
+guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 33
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 33
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 36
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 49
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 37
+index.mdx
+  h_e90f0321dd544b 52
+ko/about/box-terms.mdx
+  h_e90f0321dd544b 6-8,32-35,51
+ko/about/terms-of-service.mdx
+  h_e90f0321dd544b 24,50
+ko/agents/mcp.mdx
+  h_e90f0321dd544b 48
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 25
+ko/guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 35
+ko/guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 3,37
+ko/guides/compare.mdx
+  h_e90f0321dd544b 15,23
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 31
+ko/guides/eas-build-queue.mdx
+  h_e90f0321dd544b 33
+ko/guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 29
+ko/guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 34
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 38
+ko/guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 27
+ko/guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 33
+ko/guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 33
+ko/guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 36
+ko/guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 49
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 37
+ko/index.mdx
+  h_e90f0321dd544b 52
+ko/reference/hardware.mdx
+  h_e90f0321dd544b 3,22
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 3,10,15-19,31,33,38,41-42,56,59
+reference/hardware.mdx
+  h_e90f0321dd544b 3,22
+reference/pricing.mdx
+  h_e90f0321dd544b 3,10,15-23,35,37,42,45-46,60,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aa8dccb62e8e3082fc0f45a37273dc6bab7e30ae",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

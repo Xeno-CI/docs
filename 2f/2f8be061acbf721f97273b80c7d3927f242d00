@@ -1,0 +1,16 @@
+agents/mcp.mdx
+  h_e90f0321dd544b 69
+ko/agents/mcp.mdx
+  h_e90f0321dd544b 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f2f8be061acbf721f97273b80c7d3927f242d00",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

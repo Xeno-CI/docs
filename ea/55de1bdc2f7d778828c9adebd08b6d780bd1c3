@@ -1,0 +1,16 @@
+docs-ask-full.txt
+  h_e90f0321dd544b 1999-2000
+reference/pricing.mdx
+  h_e90f0321dd544b 33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ea55de1bdc2f7d778828c9adebd08b6d780bd1c3",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

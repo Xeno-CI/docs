@@ -1,0 +1,18 @@
+docs.json
+  h_e90f0321dd544b 185
+guides/cocoapods-to-spm.mdx
+  h_e90f0321dd544b 1-71
+guides/index.mdx
+  h_e90f0321dd544b 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b9030b0bc44ef16b4c684de3a241a0d7514e7b86",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

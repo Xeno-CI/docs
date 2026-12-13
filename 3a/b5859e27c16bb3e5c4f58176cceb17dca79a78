@@ -1,0 +1,26 @@
+docs-ask-full.txt
+  h_e90f0321dd544b 642-847,1098-1185,2650,2663,2666-2668,2671-2681,2763-3005
+docs.json
+  h_e90f0321dd544b 55-61,70-71,170
+guides/other-ci.mdx
+  h_e90f0321dd544b 1-269
+ios/recipes.mdx
+  h_e90f0321dd544b 1-91
+ios/sessions.mdx
+  h_e90f0321dd544b 1-98
+ios/ssh.mdx
+  h_e90f0321dd544b 1-115
+support.mdx
+  h_e90f0321dd544b 12,29,32-34,37-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3ab5859e27c16bb3e5c4f58176cceb17dca79a78",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

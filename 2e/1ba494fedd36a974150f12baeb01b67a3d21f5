@@ -1,0 +1,22 @@
+.github/workflows/docs-ask-index.yml
+  h_e90f0321dd544b 1-63
+.mintignore
+  h_e90f0321dd544b 2-6
+docs-ask-index.json
+  h_e90f0321dd544b 1
+docs-ask.js
+  h_e90f0321dd544b 1-401
+scripts/docs_ask_index.py
+  h_e90f0321dd544b 1-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2e1ba494fedd36a974150f12baeb01b67a3d21f5",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

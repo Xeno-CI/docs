@@ -1,0 +1,50 @@
+agents.mdx
+  h_e90f0321dd544b 4,35,54
+agents/cursor.mdx
+  h_e90f0321dd544b 4
+agents/runbook.mdx
+  h_e90f0321dd544b 4
+android/quickstart.mdx
+  h_e90f0321dd544b 90,93,99
+android/run.mdx
+  h_e90f0321dd544b 4
+android/test.mdx
+  h_e90f0321dd544b 4
+guides/index.mdx
+  h_e90f0321dd544b 4
+index.mdx
+  h_e90f0321dd544b 49,55,67,70,98
+ios/install.mdx
+  h_e90f0321dd544b 16,30
+ios/pre-push.mdx
+  h_e90f0321dd544b 4
+ios/test.mdx
+  h_e90f0321dd544b 4
+ios/ui.mdx
+  h_e90f0321dd544b 4
+ios/why.mdx
+  h_e90f0321dd544b 4
+quickstart.mdx
+  h_e90f0321dd544b 4-5,18-20,22,24,28-37,61-63,77-80,96-98,117,121-123,131,137
+reference/exit-codes.mdx
+  h_e90f0321dd544b 4
+reference/not-available-yet.mdx
+  h_e90f0321dd544b 4
+reference/pricing.mdx
+  h_e90f0321dd544b 4,12,16,43
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 4
+support.mdx
+  h_e90f0321dd544b 4,13,16,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0576ab3826c08dd42cf1ff2b19e4fb4b8c6a540e",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

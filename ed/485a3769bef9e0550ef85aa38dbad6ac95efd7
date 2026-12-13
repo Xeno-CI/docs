@@ -1,0 +1,20 @@
+docs.json
+  h_e90f0321dd544b 4-5,7-22,30,197,201-202,245-254,260-269,275-279,285-289,295-299,305-309,315-319,325-329,335-339,345-349,355-359,365-369,375-379,385-389,395-399,405-409,415-419,426-427
+favicon.svg
+  h_e90f0321dd544b 1
+logo/dark.svg
+  h_e90f0321dd544b 1
+logo/light.svg
+  h_e90f0321dd544b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ed485a3769bef9e0550ef85aa38dbad6ac95efd7",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

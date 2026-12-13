@@ -1,0 +1,14 @@
+docs-ask.js
+  h_e90f0321dd544b 10-15,26-27,94-193,248,259,265-294,304-306,321-322,352-354,358-360,368,384,396-397,413-418,420,457,481-482,503-565,572
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d34b77f565ca770252e3a1e82713a8f973b6ad2d",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

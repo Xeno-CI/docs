@@ -1,0 +1,18 @@
+agents/team.mdx
+  h_e90f0321dd544b 1-120
+docs.json
+  h_e90f0321dd544b 120-121,298-299
+ko/agents/team.mdx
+  h_e90f0321dd544b 1-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8fa64b7d8d75918a11254d3d449bac58e2e87dcd",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

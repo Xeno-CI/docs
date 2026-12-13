@@ -1,0 +1,33 @@
+guides/maximum-number-of-certificates.mdx
+  s_bd29ed2c86f6d2::t_5e0c1fd064efc2 46
+guides/rotate-mobile-ci-secrets.mdx
+  s_bd29ed2c86f6d2::t_d25d7480c360ae 65
+ios/exec.mdx
+  s_bd29ed2c86f6d2::t_e72d32c5c7e3e4 59-62,66-70
+ios/github-actions.mdx
+  s_bd29ed2c86f6d2::t_1f4ffde4cb6bae 90
+ko/guides/maximum-number-of-certificates.mdx
+  s_bd29ed2c86f6d2::t_24399d82fe7e23 46
+ko/guides/rotate-mobile-ci-secrets.mdx
+  s_bd29ed2c86f6d2::t_31920e33aa2208 65
+ko/ios/exec.mdx
+  s_bd29ed2c86f6d2::t_31495c098d8ce6 59-62,66-70
+ko/ios/github-actions.mdx
+  s_bd29ed2c86f6d2::t_86ee32fb56a2b7 88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bccf40296e473c8334ae45093792a0804acd79dd",
+  "prompts": {},
+  "sessions": {
+    "s_bd29ed2c86f6d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5200ae0-aa09-46b5-838f-62c2fd1f1129",
+        "model": "unknown"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

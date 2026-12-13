@@ -1,0 +1,24 @@
+ios/build.mdx
+  h_e90f0321dd544b 56-82
+ios/environments.mdx
+  h_e90f0321dd544b 26-27,43,57
+ios/web.mdx
+  h_e90f0321dd544b 51-79
+ko/ios/build.mdx
+  h_e90f0321dd544b 56-82
+ko/ios/environments.mdx
+  h_e90f0321dd544b 26-27,43,57
+ko/ios/web.mdx
+  h_e90f0321dd544b 51-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ec0ea13d80b6e8b3cb654b11b558d92977e15418",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+docs.json
+  h_e90f0321dd544b 51
+ios/github-actions.mdx
+  h_e90f0321dd544b 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36ac8d38d80d0457449d226c8df8fd90f31f1ce3",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

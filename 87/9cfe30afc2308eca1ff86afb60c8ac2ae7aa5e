@@ -1,0 +1,22 @@
+docs.json
+  h_e90f0321dd544b 84,427-446,574,579,584,589
+ios/account-key.mdx
+  h_e90f0321dd544b 11
+ios/environments.mdx
+  h_e90f0321dd544b 57
+ios/exec.mdx
+  h_e90f0321dd544b 69
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "879cfe30afc2308eca1ff86afb60c8ac2ae7aa5e",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

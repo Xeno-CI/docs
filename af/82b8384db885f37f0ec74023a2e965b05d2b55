@@ -1,0 +1,36 @@
+docs-ask-full.txt
+  h_e90f0321dd544b 2527-2528,2602-2603,2633-2634,2765-2766,2790-2791,2824-2825,2866-2867,3187-3188,3373-3374,3450-3451
+docs-ask-index.json
+  h_e90f0321dd544b 1
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31-33
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 31-33
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37-39
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 25-27
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 34-36
+guides/frameworks.mdx
+  h_e90f0321dd544b 43-44
+guides/index.mdx
+  h_e90f0321dd544b 26-27
+guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 39-41
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 45-47
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 33-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af82b8384db885f37f0ec74023a2e965b05d2b55",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
