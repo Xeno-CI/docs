@@ -20,6 +20,20 @@ Every `box` command ends with one of these codes, so an agent or a script can te
 
 A few commands answer with their own code instead: `box doctor` ends with 1 when a check needs fixing (including "not signed in", shown as `login: FIX`), and `box org use` ends with 2 for every refusal, sign-in included.
 
+<span id="job-exit-code" />
+
+## The job's own exit code
+
+`box job --json`, `box wait --json` and the MCP job view also show the job's `exit_code`: the code the build script ended with on the Mac. It is not the `box` exit code above, and `box` turns it into one of those
+
+| job `exit_code` | meaning | `box` ends with |
+|---|---|---|
+| 0 | Done | 0 |
+| 1 | The build or the tests failed | 1 |
+| 2 | The project or the request did not fit this Mac: no app target, a device or scheme it does not have | 1 (for `box ui`, 2) |
+| 75 | A problem on box's side, such as a simulator that would not start. Not billed | 3 |
+| any other | What your command returned (`box exec`) | 1 |
+
 <span id="examples" />
 
 ## What each looks like
