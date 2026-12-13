@@ -78,6 +78,8 @@ File storage: we entrust Cloudflare, Inc. (United States) with storing the proje
 
 Docs site: docs.xenobox.dev is hosted by Mintlify, Inc. (United States), which receives the connection details of visitors to the docs
 
+Product analytics: we entrust Mixpanel, Inc. (United States) with server-side product usage analytics for box (no browser tracking or cookies); it receives the GitHub organization numeric ID and login, GitHub App installation ID, job kind (runner or testbox), runner label, job duration, job success, billed amount, top-up amount, testbox warm-up event, event time, and internal-account flag, and does not receive source code, repository contents, logs, commands, environment variables, or personal email addresses
+
 Docs assistant: we entrust answering docs questions to OpenRouter, Inc. (United States), which passes them to Anthropic, PBC (United States), and to Microsoft Corporation (United States, Azure) when OpenRouter does not answer
 
 AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
@@ -109,6 +111,8 @@ Docs assistant: recipient OpenRouter, Inc. (United States, https://openrouter.ai
 Notification emails: recipient Resend (Plus Five Five, Inc., United States, support@resend.com), country United States, items the recipient's email and the message body, when and how sent over an encrypted connection (HTTPS) each time an email is sent, purpose notification emails, retention only as long as Resend needs it to deliver the email and meet its legal obligations, under its privacy policy (https://resend.com/legal/privacy-policy), how to refuse notices required for a transaction cannot be turned off; if you refuse the transfer, do not top up or run jobs, and nothing is sent
 
 Sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run `box login`, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run `box login`; nothing is sent, but you cannot use box
+
+Product analytics: recipient Mixpanel, Inc. (United States, https://mixpanel.com/legal/privacy-policy), items the GitHub organization numeric ID and login, GitHub App installation ID, job kind (runner or testbox), runner label, job duration, job success, billed amount, top-up amount, testbox warm-up event, event time, and internal-account flag (no source code, repository contents, logs, commands, environment variables, or personal email addresses), when and how sent over an encrypted connection (HTTPS) when the Company's servers record server-side usage events for box, purpose product usage analytics to improve box, retention under Mixpanel's privacy policy (https://mixpanel.com/legal/privacy-policy), how to refuse do not use box; no events are sent, but you cannot use box
 
 Dollar top-ups paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, when and how sent over an encrypted connection from the payment window at payment, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period, how to refuse top up with a card and nothing is sent
 
@@ -150,6 +154,8 @@ Name Hyunsoo Ju (CEO), IDEALAB, email help@xenobox.dev
 
 ## 10. Change history
 
+Effective December 14, 2026: server-side product usage analytics for box through Mixpanel, Inc. (United States) added to 4 and 5
+
 Effective December 11, 2026 (this version): account deletion by email within 30 days and the refund of unused paid credit added to 6, children under 14 added as 6-1, and the contact, country, retention and refusal of the Resend transfer filled in 5. The refund of unused paid credit is a change in users' favor, so it takes effect right away; the age clause and the account deletion notice take effect the same day
 
 Effective December 8, 2026: uploaded files and outputs stored in Cloudflare R2, the docs assistant, retention of outputs and backups, and storage encryption added to 1, 3, 4, 5 and 8
@@ -158,7 +164,7 @@ Effective December 1, 2026: narrowed to XenoCI Box, the only service the Company
 
 ## Effective date and version
 
-Version xenoci-privacy-2026-12-11b, effective 2026-12-11
+Version xenoci-privacy-2026-12-14, effective 2026-12-14
 
 ## Customer Support
 

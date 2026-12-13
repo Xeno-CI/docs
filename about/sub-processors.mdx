@@ -2,7 +2,7 @@
 title: "Sub-processors"
 ---
 
-Last updated: December 8, 2026
+Last updated: December 14, 2026
 
 | Processor | Purpose | Data | Region |
 |---|---|---|---|
@@ -17,3 +17,4 @@ Last updated: December 8, 2026
 | PayPal Pte. Ltd. | PayPal payments and cancellations for box dollar top-ups (provision of personal information to third parties, overseas transfer) | Payment order number, payment amount; PayPal account information is entered directly in the payment window | Singapore |
 | Microsoft Corporation (Azure) (from 2026-11-28) | Analysis of failure causes for box AI features (DeepSeek model operated on Azure, overseas transfer of personal information) | Failed jobs of accounts with box AI features turned on: end of execution logs, crash reports (symbolicated), names and stack traces of failed tests, simulator screenshots at the moment of failure; secrets and tokens are masked before sending | United States (Azure East US) |
 | Anthropic, PBC (from 2026-11-28) | Analysis of failure causes for box AI features (fallback path when Azure does not respond, overseas transfer of personal information) | Failed jobs of accounts with box AI features turned on: end of execution logs, crash reports (symbolicated), names and stack traces of failed tests, simulator screenshots at the moment of failure; secrets and tokens are masked before sending | United States |
+| Mixpanel, Inc. (from 2026-12-14) | Product usage analytics for box (server-side events only, no browser tracking or cookies; overseas transfer of personal information) | GitHub organization numeric ID and login, GitHub App installation ID, job kind (runner or testbox), runner label, job duration, job success, billed amount, top-up amount, testbox warm-up event, event time, internal-account flag; no source code, repository contents, logs, commands, environment variables, or personal email addresses | United States |
