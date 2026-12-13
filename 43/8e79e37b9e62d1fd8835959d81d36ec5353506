@@ -1,0 +1,16 @@
+ko/runner-setup.mdx
+  h_e90f0321dd544b 100,102
+runner-setup.mdx
+  h_e90f0321dd544b 99-100,102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "438e79e37b9e62d1fd8835959d81d36ec5353506",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
