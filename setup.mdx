@@ -6,11 +6,47 @@ icon: "square-terminal"
 ---
 
 <Note>
-**Here to try box yourself?** This page is the runbook your coding agent reads. Paste this line into Claude Code, Codex or Cursor and it installs box, signs you in with GitHub and runs your first build:
+**Here to try box yourself?** This page is the runbook your coding agent reads. Paste this line into your agent and it installs box, signs you in with GitHub and runs your first build:
 
-```text
-Set up XenoBox with https://docs.xenobox.dev/setup
+<Tabs>
+  <Tab title="Claude Code">
+    Start `claude` in any folder and paste this line:
+
+    ```text
+    Set up XenoBox with https://docs.xenobox.dev/setup
+    ```
+
+    More: [Claude Code](/agents/claude-code)
+  </Tab>
+  <Tab title="Cursor">
+    In your project, paste this line into the Cursor agent chat:
+
+    ```text
+    Set up XenoBox with https://docs.xenobox.dev/setup
+    ```
+
+    More: [Cursor](/agents/cursor)
+  </Tab>
+  <Tab title="Codex">
+    Start `codex` in any folder and paste this line:
+
+    ```text
+    Set up XenoBox with https://docs.xenobox.dev/setup
+    ```
+
+    More: [Codex](/agents/codex)
+  </Tab>
+</Tabs>
+
+No app to test yet? After `box login`, this builds our sample SwiftUI app on a Mac (no Apple account, nothing from your folder is uploaded):
+
+```bash
+box build --example
 ```
+
+- No card: sign in with GitHub. The free monthly $10 is below.
+- No Apple Developer account for simulator builds, tests and screenshots. TestFlight needs one.
+- Every job runs in a fresh macOS VM that is deleted when the job ends. Our copies of your files are deleted after 7 days without use.
 
 No agent? Run it by hand:
 
@@ -53,7 +89,9 @@ The user asked you to install XenoBox. Each step below is one shell command; sho
   Success: a `box: mcp claude ...` and a `box: mcp codex ...` line, each saying `added` or `kept` (`skipped` means that agent is not installed; the line prints the command to run once it is). MCP tools appear after the agent restarts; keep using the CLI until then.
   </Step>
   <Step title="First build">
-  Run it from the root of an iOS app project, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build`. No app yet: use the public example in [Quickstart](https://docs.xenobox.dev/quickstart) (`git clone https://github.com/barreiro-max/TODOListMVVM`), or point at a project with `--workspace path/App.xcodeproj`.
+  Quick check that box reaches a Mac (a few seconds of Mac time): `box exec -- xcodebuild -version`, from a folder with at least one file. Success: an `Xcode` line and a `Build version` line.
+
+  Run it from the root of an iOS app project, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build`. No app yet: run `box build --example` (our sample SwiftUI app, no Apple account, nothing from this folder uploaded), use the public example in [Quickstart](https://docs.xenobox.dev/quickstart) (`git clone https://github.com/barreiro-max/TODOListMVVM`), or point at a project with `--workspace path/App.xcodeproj`. If box answers `org_choice_required`, run the `box org use` line it prints, then the same command again.
 
   Success: a line `box: <id> succeeded, <n>s billed` and exit 0. Exit 1: fix the compile errors it lists and build again. Exit 2 in an empty folder means there was no app project to build; nothing was uploaded or billed. On failure read `.box/out/<job>/why.txt`. A compile error about a missing generated file (for example a source a `buildscripts/*.sh` writes) means the project needs a step before Xcode: put that command in `.box/setup` (a bash script; the Mac runs it before every build, test, run and ship, again only when it changes) and build again. `.box.toml` has no before key.
   </Step>
