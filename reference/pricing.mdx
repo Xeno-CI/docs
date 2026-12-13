@@ -11,11 +11,10 @@ XenoBox is prepaid: you top up a US dollar balance and each job takes what it ra
 
 <CardGroup cols={2}>
   <Card title="iOS" icon="apple">
-    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.05 / min"}</div>
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$0.025 / min"}</div>
     Build, test and screenshot on a real Mac
   </Card>
-  <Card title="Free every month" icon="gift">
-    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$10 / org"}</div>
+    <div style={{ fontSize: "1.75rem", fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap" }}>{"$5 / org"}</div>
     Each GitHub organization gets $5 of Mac time every month on the 1st of every month (KST). Unused credit does not roll over
   </Card>
 </CardGroup>
@@ -30,16 +29,16 @@ A job is charged by the second it runs on the Mac, at the price per minute, with
 
 Your balance is kept in whole cents. A part of a cent is not rounded away: it carries over within the GitHub organization that pays, so a job of a few seconds can show $0.00 and the next job picks up that part. Over many jobs the organization pays what its seconds cost, within one cent
 
-When a job starts, one minute of its price ($0.05) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the seconds it ran are charged and the rest goes back, so a balance of one minute is enough to start
+When a job starts, one minute of its price ($0.025) is held from your balance, and a few minutes ahead while it runs, never more than the balance. When it ends only the seconds it ran are charged and the rest goes back, so a balance of one minute is enough to start
 
 <CardGroup cols={2}>
   <Card title="A 5 minute iOS build" icon="hammer">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.25"}</div>
-    5 minutes x {"$0.05"}
+    5 minutes x {"$0.025"}
   </Card>
   <Card title="A 90 second iOS screenshot" icon="camera">
     <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{"$0.075"}</div>
-    90 s is 1.5 minutes x {"$0.05"}; the half cent carries over, so it shows as $0.07 or $0.08
+    90 s is 1.5 minutes x {"$0.025"}; the half cent carries over, so it shows as $0.07 or $0.08
   </Card>
 </CardGroup>
 
