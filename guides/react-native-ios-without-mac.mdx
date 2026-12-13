@@ -16,7 +16,7 @@ Each GitHub organization gets $10 of Mac time free every month (it does not roll
 
 You can write React Native code on Windows or Linux, but the iOS app still needs Apple's Xcode toolchain on a Mac. XenoBox runs the Mac-side build and tests while your source stays in your local project.
 
-Example project: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac) is a plain React Native app you can build, test and screenshot with box.
+Example project: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac) is a plain React Native app you can build and screenshot with box; its Jest tests run with `box exec -- sh -c 'npm install && npx jest'`.
 
 ## Before you start
 
@@ -44,14 +44,14 @@ From the project root, where the native iOS project is available, run:
 
 ```text
 box build --platform ios
-box test --platform ios
+box exec -- sh -c 'npm install && npx jest'
 ```
 
 For a simulator screenshot, run `box screenshot --platform ios app.png`. Jobs return their logs and screenshot under `.box/out/<job>/`.
 
 ## Troubleshooting
 
-If the project has no generated `ios/` folder, run your framework's documented native-project generation step before building. Box detects documented frameworks such as Flutter and Capacitor, but React Native is not listed among the automatic framework detections. For a React Native project, follow its own setup and build instructions, and make sure the Xcode project, workspace and dependencies are present for the Mac build.
+Box prepares a React Native or Expo app on the Mac before the build: it installs the packages with the lockfile's package manager (npm, Yarn, pnpm or Bun), runs `expo prebuild` for an Expo app with no Xcode project in `ios/`, and runs `pod install` in `ios/`. Run box from the app's folder, the one with `package.json` (or pass `--dir`). `box test` runs the app's XCTest target; a project with only Jest tests has none, so run those with `box exec -- npx jest`.
 
 Read the job's `build.log` if Xcode reports a build error. See [Build](/ios/build) and [Exec](/ios/exec) for running your own Mac command.
 
