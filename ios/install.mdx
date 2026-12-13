@@ -60,6 +60,8 @@ XenoBox is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     </CodeGroup>
 
     For another version, put it or `next` after `@`: `npm i -g --prefix ~/.local @xenoci/box@next`
+
+    If box was first installed with the script, npm stops with `EEXIST` because `~/.local/bin/box` is already there. Remove that file first (`rm ~/.local/bin/box`), or keep the script and use `BOX_VERSION` above instead of npm
   </Tab>
 </Tabs>
 

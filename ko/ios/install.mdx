@@ -60,6 +60,8 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     </CodeGroup>
 
     다른 판은 `@` 뒤에 그 판이나 `next` 를 붙여요: `npm i -g --prefix ~/.local @xenoci/box@next`
+
+    처음에 스크립트로 box 를 설치했다면 `~/.local/bin/box` 가 이미 있어서 npm 이 `EEXIST` 로 멈춰요. 그 파일을 먼저 지우거나(`rm ~/.local/bin/box`) npm 대신 위의 `BOX_VERSION` 으로 스크립트를 다시 실행하세요
   </Tab>
 </Tabs>
 
