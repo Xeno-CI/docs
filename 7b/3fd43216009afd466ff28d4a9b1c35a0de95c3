@@ -1,0 +1,72 @@
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 25
+ko/guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 14
+ko/guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 14,35
+ko/guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 14
+ko/guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 14
+ko/guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 37
+ko/guides/compare.mdx
+  h_e90f0321dd544b 15,23
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 31
+ko/guides/eas-build-queue.mdx
+  h_e90f0321dd544b 33
+ko/guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 14,29
+ko/guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 14,34
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 14,38
+ko/guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 27
+ko/guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 33
+ko/guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 14
+ko/guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 14,33
+ko/guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 14
+ko/guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 74
+ko/guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 14
+ko/guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 36
+ko/guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 14
+ko/guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 14,49
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 14,37
+ko/index.mdx
+  h_e90f0321dd544b 52
+ko/ios/install.mdx
+  h_e90f0321dd544b 83
+ko/ios/mac-runner.mdx
+  h_e90f0321dd544b 52
+ko/quickstart.mdx
+  h_e90f0321dd544b 66
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 3,10,14,23,25-27,32,35-36,46,79
+ko/setup.mdx
+  h_e90f0321dd544b 21
+reference/pricing.mdx
+  h_e90f0321dd544b 3,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b3fd43216009afd466ff28d4a9b1c35a0de95c3",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

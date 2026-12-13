@@ -1,0 +1,150 @@
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31
+guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 45
+guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 14,21,59
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 14,41
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 14,23,58
+guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 14
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 37,41
+guides/compare.mdx
+  h_e90f0321dd544b 23
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 33,37
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 14,35
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 14,34,36
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 14,44
+guides/frameworks.mdx
+  h_e90f0321dd544b 43
+guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 27,29
+guides/index.mdx
+  h_e90f0321dd544b 33
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 14,57
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 50
+guides/provisioning-profile-missing-certificate.mdx
+  h_e90f0321dd544b 50
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 14,33,35
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 14,23,60
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 74,79
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 14,21,63
+guides/upload-ipa-without-xcode.mdx
+  h_e90f0321dd544b 42
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 40
+guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 14,23,52
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 14,55
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 14,43
+index.mdx
+  h_e90f0321dd544b 3,46
+ios/install.mdx
+  h_e90f0321dd544b 83
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31
+ko/guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 45
+ko/guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 14,21,59
+ko/guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 14,41
+ko/guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 14,23,58
+ko/guides/cocoapods-trunk-read-only.mdx
+  h_e90f0321dd544b 14
+ko/guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 37,41
+ko/guides/compare.mdx
+  h_e90f0321dd544b 23
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37
+ko/guides/eas-build-queue.mdx
+  h_e90f0321dd544b 33,37
+ko/guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 14,35
+ko/guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 14,34,36
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 14,44
+ko/guides/frameworks.mdx
+  h_e90f0321dd544b 43
+ko/guides/github-actions-ios-simulator.mdx
+  h_e90f0321dd544b 27,29
+ko/guides/index.mdx
+  h_e90f0321dd544b 34
+ko/guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 39
+ko/guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 14,57
+ko/guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 50
+ko/guides/provisioning-profile-missing-certificate.mdx
+  h_e90f0321dd544b 50
+ko/guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 14,33,35
+ko/guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 14,23,60
+ko/guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 74,79
+ko/guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 14,21,63
+ko/guides/upload-ipa-without-xcode.mdx
+  h_e90f0321dd544b 42
+ko/guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 36,40
+ko/guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 14,23,52
+ko/guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 14,55
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 14,43
+ko/index.mdx
+  h_e90f0321dd544b 3,52
+ko/ios/install.mdx
+  h_e90f0321dd544b 83
+ko/quickstart.mdx
+  h_e90f0321dd544b 62,66
+ko/reference/commands.mdx
+  h_e90f0321dd544b 358
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 12,54,80
+ko/setup.mdx
+  h_e90f0321dd544b 21
+quickstart.mdx
+  h_e90f0321dd544b 62,66
+reference/commands.mdx
+  h_e90f0321dd544b 290
+reference/pricing.mdx
+  h_e90f0321dd544b 12,56,82
+setup.mdx
+  h_e90f0321dd544b 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3b1f5c703fe89e0cadb080f0f2400be34822de49",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
