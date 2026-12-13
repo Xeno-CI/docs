@@ -109,4 +109,7 @@ concurrency:
   <Accordion title="캐시를 따로 설정해야 하나요?">
     아니요. 캐시는 자동이에요.
   </Accordion>
+  <Accordion title="잡에서 맥 화면을 찍을 수 있나요?">
+    아직 안 돼요. 러너에 macOS 화면 기록 권한이 없어서 `screencapture` 가 `could not create image from display` 로 멈춰요. 시뮬레이터 화면은 찍을 수 있어요: `xcrun simctl io booted screenshot shot.png`.
+  </Accordion>
 </AccordionGroup>
