@@ -26,6 +26,8 @@ XenoBox is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     curl -fsSL https://xenobox.dev/install.sh | sh
     ```
 
+    When `~/.local/bin` is not on your PATH, the script adds it to `~/.zshrc`, `~/.bashrc` or `~/.profile` for your shell and prints that line. A terminal that was already open does not see it: open a new one, or run `export PATH="$HOME/.local/bin:$PATH"`. With `BOX_NO_MODIFY_PATH=1` it only prints the line
+
     A bare container (the `ubuntu` and `debian` images) has no curl: run `apt-get update && apt-get install -y curl ca-certificates` first
 
     On Windows, run this in PowerShell (from cmd: `powershell -ExecutionPolicy Bypass -c "irm https://xenobox.dev/install.ps1 | iex"`). It checks the file the same way, puts it at `%USERPROFILE%\.local\bin\box.exe` and adds that folder to your PATH
