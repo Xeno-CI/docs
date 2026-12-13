@@ -71,13 +71,13 @@ The cache needs no setup. Every job starts in a fresh VM and gets the repository
 
 A pull request from a fork reads the caches and never writes them, so code from outside the repository cannot change what the next job restores.
 
-The job log shows what happened with a `[xenobox]` line, for example `[xenobox] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
+The job log shows what happened with a `[xenoci]` line, for example `[xenoci] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
 
 ### Xcode compilation cache
 
 On Xcode 26 and later, when a step runs `xcodebuild`, xenobox sets `XCODE_XCCONFIG_FILE` to a generated settings file that turns on Xcode's compilation caching with xenobox's cache server. It is skipped when the workflow sets `XCODE_XCCONFIG_FILE` itself, on older Xcode versions, and when the step's environment has `xenobox_XCODE_CACHE_ENABLED=0`.
 
-The `[xenobox] Xcode compilation cache` line is printed when the job ends:
+The `[xenoci] Xcode compilation cache` line is printed when the job ends:
 
 - `hits` counts the cache lookups Xcode made that found a stored result. Xcode looks up keys for compile tasks without printing each one, so `hits` does not match the number of `Cache hit` lines in the build log.
 - `misses` counts lookups that found nothing; Xcode then compiles the task and stores the result.
@@ -85,7 +85,7 @@ The `[xenobox] Xcode compilation cache` line is printed when the job ends:
 
 ### Repository disk file times
 
-When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenobox]` repository disk line with the number of unchanged files whose time it set.
+When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenoci]` repository disk line with the number of unchanged files whose time it set.
 
 A fresh checkout gives every file the current time, which makes Xcode and SwiftPM rebuild everything. xenobox sets each tracked file that is unchanged from the commit to a time derived from its content, so the same file has the same time in every job and the build reuses `DerivedData` from the repository disk. File contents are not changed, and files the job has modified keep their time.
 
