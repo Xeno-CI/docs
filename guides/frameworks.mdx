@@ -23,7 +23,7 @@ box test
 box screenshot
 ```
 
-The first iOS job installs the Flutter SDK on your project's disk, about 2 GB. That takes 2 to 3 minutes once. Later jobs reuse it. box uses the version in `.fvmrc`, `.flutter-version` or an exact `flutter:` version under `environment:` in `pubspec.yaml`. Otherwise it uses the current stable version. Then it runs `flutter pub get`, `flutter precache --ios` and `pod install`.
+The first iOS job installs the Flutter SDK on your project's disk, about 2 GB. That takes 2 to 3 minutes once. Later jobs reuse it. box uses the version in `.fvmrc`, `.flutter-version` or an exact `flutter:` version under `environment:` in `pubspec.yaml`. Otherwise it uses the current stable version. Then it runs `flutter pub get` and `flutter precache --ios`, and `pod install` when the app has a `Podfile` (`bundle exec pod install` when your Gemfile has cocoapods). An app with no Podfile skips that step.
 
 `box test` runs `flutter test` and needs no simulator. It reports passed and failed tests like an Xcode test job.
 

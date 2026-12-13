@@ -23,7 +23,7 @@ box test
 box screenshot
 ```
 
-첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치해요. 처음 한 번 2~3분이 걸리고 이후 잡은 설치된 SDK를 다시 사용해요. box는 `.fvmrc`, `.flutter-version` 또는 `pubspec.yaml`의 `environment:` 아래에 정확히 지정된 `flutter:` 버전을 사용해요. 지정된 버전이 없으면 현재 안정 버전을 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`, `pod install`을 실행해요.
+첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치해요. 처음 한 번 2~3분이 걸리고 이후 잡은 설치된 SDK를 다시 사용해요. box는 `.fvmrc`, `.flutter-version` 또는 `pubspec.yaml`의 `environment:` 아래에 정확히 지정된 `flutter:` 버전을 사용해요. 지정된 버전이 없으면 현재 안정 버전을 사용해요. 그런 다음 `flutter pub get`과 `flutter precache --ios`를 실행하고, 앱에 `Podfile`이 있으면 `pod install`을 실행해요(Gemfile에 cocoapods가 있으면 `bundle exec pod install`). Podfile이 없는 앱은 이 단계를 건너뛰어요.
 
 `box test`는 시뮬레이터 없이 `flutter test`를 실행해요. Xcode 테스트 잡처럼 통과한 테스트와 실패한 테스트를 보고해요.
 
