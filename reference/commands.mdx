@@ -137,6 +137,7 @@ Build for the simulator, then open the app and return its first screen with a nu
 |---|---|
 | `--no-show` | Build only: do not open the app afterwards |
 | `--device-build` | An unsigned Release build for a device, saved as `device-build.zip` |
+| `--mac-app` | Build the scheme as a macOS app (Release unless `--configuration`, unsigned), saved as `mac-app.zip`. See [Mac apps](/ios/mac-app) |
 
 ### `box test`
 
@@ -147,6 +148,8 @@ Build and run the tests on a fresh simulator. Takes the options above (the scree
 | `--only-testing TEST` | Run one target, class or test, for example `AppTests/LoginTests` (iOS) |
 | `--screenshot [OUT]` | After the tests, launch the app in the same job and save a picture (one Mac job instead of two). Default `.box/out/<job>/screen.png` |
 | `--devices "A,B,C"` | Build once and run the tests on each named simulator in turn, with one result table. See [Test on several devices](/ios/devices) |
+
+A macOS app's tests run on the Mac itself with `--destination platform=macOS` (unit and XCUITest UI tests). See [Mac apps](/ios/mac-app)
 
 ### `box screenshot [OUT]`
 
