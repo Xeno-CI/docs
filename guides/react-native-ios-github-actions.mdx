@@ -18,13 +18,13 @@ A React Native iOS build needs a Mac. Instead of a macOS job in GitHub Actions, 
 
 ## Run the iOS build
 
-Install box and sign in as shown in [Install](/ios/install). React Native is not among box's automatic framework detections, so run your own steps with `box exec`:
+Install box and sign in as shown in [Install](/ios/install). From the app's folder, the one with `package.json`, run:
 
 ```bash
-box exec 'npm install && cd ios && bundle install && bundle exec pod install && cd .. && xcodebuild -workspace ios/xenoboxRN.xcworkspace -scheme xenoboxRN -sdk iphonesimulator -configuration Debug build'
+box build --platform ios
 ```
 
-The whole output is saved as `exec.log`, and the command's exit code decides the job. To get a file back, such as an archive, copy it into `$BOX_OUT`. A `.box/setup` script can hold the install steps so `box build` and `box test` run them first. See [Exec](/ios/exec) and [Build](/ios/build).
+Box prepares the React Native app on the Mac first: it installs the packages with the lockfile's package manager, runs `expo prebuild` for an Expo app with no Xcode project, and runs `pod install` in `ios/`, then builds the workspace. To run your own steps instead, use `box exec`; the command's exit code decides the job, its whole output is saved as `exec.log`, and files you copy into `$BOX_OUT` come back. A project with only Jest tests runs them with `box exec -- npx jest`. See [Build](/ios/build) and [Exec](/ios/exec).
 
 ## Read the result
 

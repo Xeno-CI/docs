@@ -18,13 +18,13 @@ React Native iOS 빌드에는 Mac이 필요해요. GitHub Actions에서 macOS �
 
 ## iOS 빌드 실행하기
 
-[설치](/ko/ios/install)에 나온 대로 box를 설치하고 로그인하세요. React Native는 box의 자동 프레임워크 감지 대상이 아니므로 `box exec`로 직접 단계를 실행하세요:
+[설치](/ko/ios/install)에 나온 대로 box를 설치하고 로그인하세요. `package.json`이 있는 앱 폴더에서 다음을 실행하세요:
 
 ```bash
-box exec 'npm install && cd ios && bundle install && bundle exec pod install && cd .. && xcodebuild -workspace ios/xenoboxRN.xcworkspace -scheme xenoboxRN -sdk iphonesimulator -configuration Debug build'
+box build --platform ios
 ```
 
-전체 출력은 `exec.log`에 저장되고 명령의 종료 코드가 잡의 성공 여부를 결정해요. 아카이브 같은 파일을 가져오려면 `$BOX_OUT`에 복사하세요. `.box/setup` 스크립트에 설치 단계를 넣으면 `box build`와 `box test`가 먼저 해당 단계를 실행해요. [실행](/ko/ios/exec)과 [빌드](/ko/ios/build)를 참고하세요.
+box는 Mac에서 먼저 React Native 앱을 준비해요: lockfile에 맞는 패키지 관리자로 패키지를 설치하고, Xcode 프로젝트가 없는 Expo 앱이면 `expo prebuild`를 돌리고, `ios/`에서 `pod install`을 실행한 뒤 워크스페이스를 빌드해요. 직접 단계를 실행하려면 `box exec`를 쓰세요. 명령의 종료 코드가 잡의 성공 여부를 결정하고, 전체 출력은 `exec.log`에 저장되며, `$BOX_OUT`에 복사한 파일이 돌아와요. Jest 테스트만 있는 프로젝트는 `box exec -- npx jest`로 실행하세요. [빌드](/ko/ios/build)와 [실행](/ko/ios/exec)을 참고하세요.
 
 ## 결과 확인하기
 

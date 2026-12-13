@@ -51,7 +51,7 @@ box test --platform ios
 
 ## 문제 해결
 
-프로젝트에 생성된 `ios/` 폴더가 없다면 빌드 전에 프레임워크 문서에 나온 네이티브 프로젝트 생성 단계를 실행하세요. Box는 Flutter와 Capacitor 등 문서화된 프레임워크를 감지하지만 React Native는 자동 감지 대상에 없어요. React Native 프로젝트는 자체 설정과 빌드 안내를 따르고 Mac 빌드에 필요한 Xcode 프로젝트, 워크스페이스 및 의존성이 있는지 확인하세요.
+Box는 빌드 전에 Mac에서 React Native·Expo 앱을 준비해요: lockfile에 맞는 패키지 관리자(npm, Yarn, pnpm, Bun)로 패키지를 설치하고, `ios/`에 Xcode 프로젝트가 없는 Expo 앱이면 `expo prebuild`를 돌리고, `ios/`에서 `pod install`을 실행해요. box는 `package.json`이 있는 앱 폴더에서 실행하세요(또는 `--dir`). `box test`는 앱의 XCTest 타깃을 실행해요. Jest 테스트만 있는 프로젝트는 XCTest 타깃이 없으니 `box exec -- npx jest`로 실행하세요.
 
 Xcode가 빌드 오류를 보고하면 잡의 `build.log`를 확인하세요. 직접 작성한 Mac 명령을 실행하는 방법은 [빌드](/ko/ios/build)와 [실행](/ko/ios/exec)을 참고하세요.
 
