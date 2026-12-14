@@ -1,0 +1,16 @@
+ko/quickstart.mdx
+  h_e90f0321dd544b 14,77,80
+quickstart.mdx
+  h_e90f0321dd544b 14,77,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4016c853ca2494a2001dea6b68f82b15dd8e257c",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
