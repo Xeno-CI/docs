@@ -1,155 +1,102 @@
 ---
 title: "Quickstart"
-description: "From nothing to a screenshot of your app in four steps. Every output below is what box printed for a real run"
-icon: "play"
+description: "Run your macOS GitHub Actions jobs on XenoBox Macs: install the app on your organization, change runs-on, run"
+icon: "rocket"
 sidebarTitle: "Quickstart"
 ---
 
-<Info>
-  **Start with a free GitHub organization.** XenoBox bills GitHub organizations, not personal accounts, because builds are billed to an organization prepaid wallet. [Create a free organization](https://github.com/account/organizations/new?plan=free) ($0), approve XenoBox under its Settings > Third-party access, then make your first repository from the [starter template](https://github.com/Xeno-CI/xenobox-ios-starter/generate) to see a first build before you move your own app.
-</Info>
-
 <Steps>
-<Step title="Paste one line into your agent">
-<span id="paste" />
+<Step title="Install the XenoBox app on your organization">
+<span id="install" />
 
-Open Claude Code, Codex or Cursor in your project and paste this. The agent installs XenoBox, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
+Sign in at [xenobox.dev](https://xenobox.dev) with GitHub, then [install the XenoBox app](https://github.com/apps/xenobox-dev/installations/new) on your organization and pick the repositories whose macOS jobs should run on XenoBox. Installing an app on an organization needs an organization owner.
 
-```bash
-Set up XenoBox with https://docs.xenobox.dev/setup
-```
+Top up the organization's balance from $5 at [xenobox.dev/usage](https://xenobox.dev/usage). A job that starts while the balance is $0 waits in the queue.
 
 <Note>
-  XenoBox runs on Windows, Linux and macOS (x64 and arm64). To install it by hand, pick one
+  XenoBox works for GitHub organizations, not personal accounts. To use a personal repository, [create a free organization](https://github.com/account/organizations/new?plan=free) and [transfer the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository) into it.
 </Note>
 
-<CodeGroup>
+<Accordion title="Don't see your organization on xenobox.dev?">
+  This can have a few causes:
 
-```bash npm
-npm i -g --prefix ~/.local @xenoci/box
-```
+  1. The XenoBox app is not installed on the organization. Install it from [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new) and reload the page.
+  2. The organization restricts third-party apps. An organization owner approves XenoBox under the organization's Settings > Third-party access, then you reload the page.
+  3. The organization uses SAML single sign-on and your GitHub session is not signed in to it. Sign in through your identity provider on GitHub, then reload the page.
+  4. You are not a member of the organization. Ask an owner to invite you.
 
-```bash npx (no install)
-npx -y @xenoci/box@latest <command>
-```
-
-```bash No Node
-curl -fsSL https://xenobox.dev/install.sh | sh
-```
-
-```powershell Windows (PowerShell)
-irm https://xenobox.dev/install.ps1 | iex
-```
-
-</CodeGroup>
-
-```bash
-box 0.2.6 installed at ~/.local/bin/box (API https://api.xenobox.dev/api)
-```
-
-</Step>
-<Step title="Sign in with GitHub">
-<span id="sign-in" />
-
-```bash
-box login
-```
-
-A sign-in page opens with the code your terminal shows. Press Continue with GitHub, approve on GitHub’s own page (box reads your email address and which organizations you belong to, to bill your organization; nothing is written to your account or code), and the terminal carries on by itself
-
-<Frame>
-  <img src="/images/docs-login.png" alt="The box sign-in page: the code from the terminal and a Continue with GitHub button" style={{ maxWidth: "480px" }} />
-</Frame>
-
-```text
-box: signed in as your-github-login
-  box: balance $0.00
-```
-
-<Note>
-  Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Top up at least $5 in $1 steps. Jobs are billed to a GitHub organization. Put personal repositories in an organization before using them.
-</Note>
-
-</Step>
-<Step title="Run your first build">
-<span id="build" />
-
-From the root of an iOS project. Here it is the public example app [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM) (MIT)
-
-```bash
-git clone https://github.com/barreiro-max/TODOListMVVM
-cd TODOListMVVM
-box build
-```
-
-<Note>
-  box bills a GitHub organization you belong to, never a personal account and never the owner of a repository you cloned. If you are in an organization, pick it once with `box org use <login>` before this build. If you are in none, `box build` stops with `repo_not_writable` and nothing is billed: create a free GitHub organization (github.com/organizations/plan), run `box login` again, then `box org use <login>`
-</Note>
-
-<Frame caption="Claude Code builds an example app on a real Mac with one box job and checks its first screen. Your own run builds TODOListMVVM from the commands above">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
-</Frame>
-
-```text
-box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
-…
-box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
-box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.025/min) submitted
-box: status: running
-box: machine: source unpacked
-box: cache: first build of this project on its disk, so everything is built once
-box: build: xcodebuild build
-box: build: done in 9s
-box: status: succeeded
-box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
-box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.03
-```
-
-<Accordion title="What if the build fails?">
-  A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1. [Why it failed](/ios/why) shows where to read a failure first
+  Still missing? Email [help@xenobox.dev](mailto:help@xenobox.dev) with your GitHub username and the organization's name.
 </Accordion>
 
 </Step>
-<Step title="See the app">
-<span id="screenshot" />
+<Step title="Change runs-on">
+<span id="runs-on" />
 
-```bash
-box screenshot app.png
+In each workflow under `.github/workflows/`, change the `runs-on` of every macOS job to `xenobox`. Nothing else in the workflow changes: not the steps, not the caches.
+
+| GitHub-hosted label | XenoBox label |
+|---|---|
+| `macos-latest` | `xenobox` |
+| `macos-15` | `xenobox` |
+| `macos-14` | `xenobox` |
+| `macos-13` | `xenobox` |
+| `macos-15-xlarge`, any other `macos-…` label | `xenobox` |
+
+```yaml .github/workflows/ci.yml
+jobs:
+  build:
+    runs-on: macos-latest # [!code --]
+    runs-on: xenobox # [!code ++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
-
-```text
-box: upload: 40 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fI2_p31QeIHfWFb0)
-box: queue: job bj_qMjtE9vhlbXZOd20 (screenshot, ios, $0.025/min) submitted
-box: build: done in 16s
-box: status: succeeded
-box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, screen.png)
-box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
-```
-
-<Frame caption="The file box saved, made smaller for this page">
-  <img src="/images/docs-screenshot.png" alt="TODOListMVVM&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator" style={{ maxWidth: "320px" }} />
-</Frame>
 
 <Note>
-  Add `--dark` or `--locale ja` for dark mode or another language
+  A workflow can have several jobs, and a matrix can list `runs-on` values. Change every macOS value; leave `ubuntu-…` and `windows-…` jobs on GitHub's runners.
 </Note>
 
+`xenoci-macos`, `xenoci-macos-latest` and `xenobox-standard` run on the same Macs as `xenobox`. See [Labels](/ios/mac-runner#labels).
+
+<Accordion title="Let your coding agent do it">
+  Paste your organization's name (or one repository as `owner/repo`), a dash and this address into Claude Code, Codex or Cursor:
+
+  ```text
+  my-org - https://docs.xenobox.dev/runner-setup
+  ```
+
+  The agent opens one pull request per repository that changes only the macOS `runs-on` lines. You review and merge them. See [Agent runner setup](/runner-setup).
+</Accordion>
+
+</Step>
+<Step title="Run">
+<span id="run" />
+
+Push the change, or open it as a pull request. The macOS jobs start on a XenoBox Mac and their logs stay on GitHub, as before. The first lines of each job log name the Mac it got.
+
+Each job is billed to the organization's balance at $0.025 per minute, by the second. [xenobox.dev/usage](https://xenobox.dev/usage) lists each job and what it cost.
+
+<Accordion title="A job stays queued">
+  Either the XenoBox app is not installed on that repository, or the organization's balance is $0. Add the repository to the app's installation, or top up at [xenobox.dev/usage](https://xenobox.dev/usage); the job starts within seconds. GitHub cancels a job that stays queued for 24 hours.
+</Accordion>
+
+</Step>
+<Step title="Cache, with no new steps">
+<span id="cache" />
+
+Every job starts in a fresh macOS VM and gets the repository disk (the checkout, dependencies and `DerivedData`) back before its first step. `actions/cache` saves to the XenoBox cache server, and the Xcode compilation cache is on for `xcodebuild` on Xcode 26 and later. You add no steps for any of them; each organization gets 25 GB of cache and 25 GB of repository disk.
+
+See [Cache](/ios/mac-runner#cache).
 </Step>
 </Steps>
 
 <span id="next" />
 
 <CardGroup cols={2}>
-  <Card title="Test" icon="flask-vial" href="/ios/test">
-    Run your tests on a simulator and read what failed
+  <Card title="Mac runners" icon="github" href="/ios/mac-runner">
+    Labels, cache and one run per branch
   </Card>
-  <Card title="Run the app" icon="play" href="/ios/run">
-    Keep it open and drive it with box ui
-  </Card>
-  <Card title="Test before every push" icon="code-branch" href="/ios/pre-push">
-    A git hook that runs box test first
-  </Card>
-  <Card title="Commands" icon="square-terminal" href="/reference/commands">
-    Debug, web pages, shell, jobs and usage
+  <Card title="Pricing" icon="circle-dollar" href="/reference/pricing">
+    What a minute costs and what is not billed
   </Card>
 </CardGroup>

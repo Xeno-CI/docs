@@ -1,93 +1,65 @@
 ---
 title: "XenoBox docs"
-description: "XenoBox runs iOS builds, tests and screenshots for your coding agent on a real Mac. Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization."
+description: "Mac runners for GitHub Actions. Install the XenoBox app on your GitHub organization, change runs-on, and your macOS jobs run on XenoBox Macs at $0.025 per minute, billed by the second"
 icon: "house"
 sidebarTitle: "Introduction"
 ---
 
-<span id="next" />
+XenoBox runs the macOS jobs of your GitHub Actions workflows on Macs. You install the XenoBox app on your GitHub organization, change the `runs-on` line of each macOS job, and the next run starts on a XenoBox Mac. The steps of your workflow stay the same.
+
+<span id="start" />
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Install, sign in, build and get a screenshot in four steps
+    Install the app, change runs-on, run. About five minutes
   </Card>
-  <Card title="Install and sign in" icon="download" href="/ios/install">
-    Every way to install, sign in and connect your agent
+  <Card title="Mac runners" icon="github" href="/ios/mac-runner">
+    Labels, cache, billing and what happens when the balance is empty
   </Card>
-  <Card title="Commands" icon="square-terminal" href="/reference/commands">
-    Everything box can do, one line each
+  <Card title="Move with your agent" icon="robot" href="/runner-setup">
+    Your coding agent opens one pull request per repository for you
   </Card>
   <Card title="Pricing" icon="circle-dollar" href="/reference/pricing">
-    What a minute costs and what is not billed
+    $0.025 per minute, billed by the second, prepaid
   </Card>
 </CardGroup>
 
-<span id="works" />
+<span id="how" />
 
-## What works today
+## How it works
 
-<CardGroup cols={2}>
-  <Card title="Build" icon="hammer" href="/ios/build">
-    Xcode projects and workspaces, Swift packages, and the iOS side of Flutter, React Native and Expo
-  </Card>
-  <Card title="Test" icon="flask-vial" href="/ios/test">
-    Your tests on an iPhone simulator, with each failure and its line
-  </Card>
-  <Card title="Screenshot" icon="camera" href="/ios/screenshot">
-    A picture of the app's screen, in dark mode or another language
-  </Card>
-  <Card title="Run and drive the app" icon="hand-pointer" href="/ios/ui">
-    Keep it open on a simulator: tap, type, swipe, read the screen, watch it live
-  </Card>
-  <Card title="A shell on the Mac" icon="terminal" href="/ios/exec">
-    One command on the Mac, or an unsigned Release build for a device (`box build --device-build`)
-  </Card>
-  <Card title="Prepaid by the minute" icon="circle-dollar" href="/reference/pricing">
-Prepaid: top up from $5, no subscription. Then prepaid, no subscription: top up from $5 in $1 steps, $0.025 per minute of iOS build and test time, billed by the second
-  </Card>
-</CardGroup>
+<Steps>
+  <Step title="Install the GitHub app">
+    Sign in at [xenobox.dev](https://xenobox.dev) with GitHub and install the XenoBox app on your organization. XenoBox works for GitHub organizations, not personal accounts
+  </Step>
+  <Step title="Change runs-on">
+    Set the `runs-on` of each macOS job to `xenobox`. Linux and Windows jobs stay where they are
+  </Step>
+  <Step title="Run">
+    Push. The job starts on a XenoBox Mac and its log stays on GitHub, as before
+  </Step>
+</Steps>
 
-<span id="what" />
-
-## What XenoBox is
-
-XenoBox is a command line tool and an MCP server. Your agent runs `box build`, `box test` or `box screenshot` in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
-
-<Frame caption="Claude Code builds the Shelf example app on a real Mac with one box job and checks its first screen">
-  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
-</Frame>
-
-This is what one build of a small public app printed, from a Linux machine
-
-```text
-box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
-box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.025/min) submitted
-box: status: running
-box: machine: source unpacked
-box: cache: first build of this project on its disk, so everything is built once
-box: build: xcodebuild build
-box: build: done in 9s
-box: status: succeeded
-box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
-box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.03
+```yaml .github/workflows/ci.yml
+jobs:
+  build:
+    runs-on: macos-latest # [!code --]
+    runs-on: xenobox # [!code ++]
 ```
 
-<span id="who" />
+<span id="price" />
 
-## Who it is for
+## Price
 
-- You write an iOS app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
-- You work on Windows, Linux, or a Mac you don’t want to fill with Xcode and simulators
-- You want your tests to pass on a Mac before you push, instead of waiting for CI
+- $0.025 per minute of a job, billed by the second, with no one-minute minimum
+- Prepaid: top up from $5, no subscription, no service fee, no free credit
+- Jobs are billed to the GitHub organization's balance. A job that fails because of us is not billed
+- The cache and the repository disk need no setup: 25 GB each per organization
 
-<span id="not-yet" />
+See [Pricing](/reference/pricing).
 
-<Warning>
-  **What does not work yet**
+<span id="box" />
 
-  - Physical iPhones (simulators only)
-  - Developer ID signing and notarization for Mac apps outside the Mac App Store
-  - Signing in as an organization (you sign in with your personal GitHub account and use your organization's shared balance)
-
-  You can pick the Xcode and iOS version (`--xcode`, `--runtime`, `box xcodes`) and work as a team ([Teams](/agents/team)). The full list is on [Not available yet](/reference/not-available-yet).
-</Warning>
+<Note>
+  Want your coding agent to build, test and screenshot an iOS app from Windows or Linux? See [Box (beta)](/box).
+</Note>
