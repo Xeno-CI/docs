@@ -124,4 +124,13 @@ pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. b
 | `xcode` | | Xcode 버전이에요. |
 | `wait` | `true` | `false`는 잡만 제출하며 단계는 실패해요. |
 
+## 출력
+
+| 출력 | |
+|---|---|
+| `job` | box 잡 id예요. `box results <job>`으로 결과를 받아요. |
+| `billed-seconds` | 이 잡에 청구된 Mac 사용 시간(초)이에요. |
+
+다음 단계에서 `steps.<id>.outputs.job`으로 읽어요. 단계에 `id`를 붙이세요.
+
 종료 코드는 `box`와 같아요. [종료 코드](/reference/exit-codes)를 참고하세요.
