@@ -20,7 +20,7 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     ```
   </Tab>
   <Tab title="설치 스크립트" icon="square-terminal">
-    Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. 서버 체크섬으로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요.
+    Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. npm 의 `@xenoci/box` 패키지를 받아 npm 이 알려 준 해시(sha512)와 패키지 안 `SHA256SUMS`로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요. 그 폴더가 `PATH`에 없으면 셸 설정 파일(`~/.zshrc`, `~/.bashrc` 또는 `~/.profile`)에 한 줄을 더해 새 터미널부터 `box`가 잡혀요. 설정 파일을 건드리지 않으려면 `BOX_NO_MODIFY_PATH=1`을 주세요.
 
     ```bash
     curl -fsSL https://xenobox.dev/install.sh | sh
