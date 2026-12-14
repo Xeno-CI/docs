@@ -1,0 +1,14 @@
+ios/mac-app.mdx
+  h_e90f0321dd544b 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ddd8cc9a17ce6c65424ed273c96619f94a365a45",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
