@@ -1,26 +1,26 @@
 ---
-title: "Box quickstart"
-description: "From nothing to a screenshot of your app in four steps. Every output below is what box printed for a real run"
+title: "Box 빠른 시작"
+description: "네 단계로 앱 스크린샷을 찍어보세요. 아래 출력은 모두 실제 box 실행 결과예요"
 icon: "play"
-sidebarTitle: "Box quickstart"
+sidebarTitle: "Box 빠른 시작"
 ---
 
 <Info>
-  **Start with a free GitHub organization.** XenoBox bills GitHub organizations, not personal accounts, because builds are billed to an organization prepaid wallet. [Create a free organization](https://github.com/account/organizations/new?plan=free) ($0), approve XenoBox under its Settings > Third-party access, then make your first repository from the [starter template](https://github.com/Xeno-CI/xenobox-ios-starter/generate) to see a first build before you move your own app.
+  **무료 GitHub 조직부터 시작하세요.** XenoBox는 개인 계정이 아니라 GitHub 조직에 청구해요. 빌드 비용은 조직 선불 지갑에서 나가요. [무료 조직을 만들고](https://github.com/account/organizations/new?plan=free)($0), Settings > Third-party access에서 XenoBox를 승인한 뒤, [시작 템플릿](https://github.com/Xeno-CI/xenobox-ios-starter/generate)으로 첫 저장소를 만들어 본인 앱을 옮기기 전에 첫 빌드를 확인해 보세요.
 </Info>
 
 <Steps>
-<Step title="Paste one line into your agent">
+<Step title="에이전트에 한 줄 붙여 넣기">
 <span id="paste" />
 
-Open Claude Code, Codex or Cursor in your project and paste this. The agent installs XenoBox, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
+프로젝트에서 Claude Code, Codex 또는 Cursor를 열고 다음을 붙여 넣으세요. 에이전트가 XenoBox를 설치하고 로그인한 다음 첫 빌드를 실행해요. 아래는 에이전트가 수행하는 단계이며 직접 실행해도 돼요
 
 ```bash
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
 <Note>
-  XenoBox runs on Windows, Linux and macOS (x64 and arm64). To install it by hand, pick one
+  XenoBox는 Windows, Linux, macOS(x64와 arm64)에서 실행돼요. 직접 설치하려면 방법 하나를 선택하세요
 </Note>
 
 <CodeGroup>
@@ -48,17 +48,17 @@ box 0.2.6 installed at ~/.local/bin/box (API https://api.xenobox.dev/api)
 ```
 
 </Step>
-<Step title="Sign in with GitHub">
+<Step title="GitHub로 로그인하기">
 <span id="sign-in" />
 
 ```bash
 box login
 ```
 
-A sign-in page opens with the code your terminal shows. Press Continue with GitHub, approve on GitHub’s own page (box reads your email address and which organizations you belong to, to bill your organization; nothing is written to your account or code), and the terminal carries on by itself
+터미널에 표시된 코드가 있는 로그인 페이지가 열려요. Continue with GitHub를 누르고 GitHub 페이지에서 승인하세요(box는 이메일 주소와 속한 조직을 읽어 조직에 청구해요. 계정이나 코드에는 쓰기를 하지 않아요). 터미널에서 자동으로 이어서 진행해요
 
 <Frame>
-  <img src="/images/docs-login.png" alt="The box sign-in page: the code from the terminal and a Continue with GitHub button" style={{ maxWidth: "480px" }} />
+  <img src="/images/docs-login.png" alt="box 로그인 페이지: 터미널에 표시된 코드와 Continue with GitHub 버튼" style={{ maxWidth: "480px" }} />
 </Frame>
 
 ```text
@@ -67,14 +67,14 @@ box: signed in as your-github-login
 ```
 
 <Note>
-  Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Top up at least $5 in $1 steps. Jobs are billed to a GitHub organization. Put personal repositories in an organization before using them.
+  선불: $5부터 충전, 구독 없음. iOS 빌드와 테스트 시간은 분당 $0.025, 초 단위 청구예요. 최소 $5부터 $1 단위로 충전해요. 잡은 GitHub 조직에 청구돼요. 개인 저장소는 쓰기 전에 조직에 넣으세요.
 </Note>
 
 </Step>
-<Step title="Run your first build">
+<Step title="첫 빌드 실행하기">
 <span id="build" />
 
-From the root of an iOS project. Here it is the public example app [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM) (MIT)
+iOS 프로젝트 루트에서 실행하세요. 여기서는 공개 예제 앱 [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM)(MIT)을 사용해요
 
 ```bash
 git clone https://github.com/barreiro-max/TODOListMVVM
@@ -83,10 +83,10 @@ box build
 ```
 
 <Note>
-  box bills a GitHub organization you belong to, never a personal account and never the owner of a repository you cloned. If you are in an organization, pick it once with `box org use <login>` before this build. If you are in none, `box build` stops with `repo_not_writable` and nothing is billed: create a free GitHub organization (github.com/organizations/plan), run `box login` again, then `box org use <login>`
+  box 는 내가 속한 GitHub 조직에 과금해요. 개인 계정이나 내려받은 저장소의 주인에게는 과금하지 않아요. 조직에 속해 있으면 이 빌드 전에 `box org use <login>` 으로 한 번 골라 두세요. 속한 조직이 없으면 `box build` 가 `repo_not_writable` 로 멈추고 과금은 없어요. 무료 GitHub 조직을 만들고(github.com/organizations/plan) `box login` 을 다시 한 다음 `box org use <login>` 을 하세요
 </Note>
 
-<Frame caption="Claude Code builds an example app on a real Mac with one box job and checks its first screen. Your own run builds TODOListMVVM from the commands above">
+<Frame caption="Claude Code가 box 잡 하나로 실제 Mac에서 예제 앱을 빌드하고 첫 화면을 확인해요. 직접 실행하면 위 명령으로 TODOListMVVM을 빌드해요">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
@@ -105,12 +105,12 @@ box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
 box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.03
 ```
 
-<Accordion title="What if the build fails?">
-  A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1. [Why it failed](/ios/why) shows where to read a failure first
+<Accordion title="빌드가 실패하면 어떻게 하나요?">
+  빌드에 실패하면 각 컴파일 오류가 로컬 경로와 주변 코드 줄을 포함한 `file:line:col` 형식으로 출력되고 종료 코드 1로 끝나요. 먼저 실패 원인을 확인하는 방법은 [실패 원인](/ios/why)을 참고하세요
 </Accordion>
 
 </Step>
-<Step title="See the app">
+<Step title="앱 화면 확인하기">
 <span id="screenshot" />
 
 ```bash
@@ -126,12 +126,12 @@ box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, sc
 box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
 ```
 
-<Frame caption="The file box saved, made smaller for this page">
-  <img src="/images/docs-screenshot.png" alt="TODOListMVVM&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator" style={{ maxWidth: "320px" }} />
+<Frame caption="box가 저장한 파일을 이 페이지에 맞게 축소했어요">
+  <img src="/images/docs-screenshot.png" alt="box가 iPhone 시뮬레이터에서 저장한 TODOListMVVM의 첫 화면, My TODOList" style={{ maxWidth: "320px" }} />
 </Frame>
 
 <Note>
-  Add `--dark` or `--locale ja` for dark mode or another language
+  다크 모드나 다른 언어를 사용하려면 `--dark` 또는 `--locale ja`를 추가하세요
 </Note>
 
 </Step>
@@ -140,16 +140,16 @@ box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
 <span id="next" />
 
 <CardGroup cols={2}>
-  <Card title="Test" icon="flask-vial" href="/ios/test">
-    Run your tests on a simulator and read what failed
+  <Card title="테스트" icon="flask-vial" href="/ios/test">
+    시뮬레이터에서 테스트를 실행하고 실패 원인을 확인해요
   </Card>
-  <Card title="Run the app" icon="play" href="/ios/run">
-    Keep it open and drive it with box ui
+  <Card title="앱 실행" icon="play" href="/ios/run">
+    box ui로 앱을 계속 열어 두고 조작해요
   </Card>
-  <Card title="Test before every push" icon="code-branch" href="/ios/pre-push">
-    A git hook that runs box test first
+  <Card title="매번 푸시 전에 테스트" icon="code-branch" href="/ios/pre-push">
+    먼저 box test를 실행하는 git 훅
   </Card>
-  <Card title="Commands" icon="square-terminal" href="/reference/commands">
-    Debug, web pages, shell, jobs and usage
+  <Card title="명령어" icon="square-terminal" href="/reference/commands">
+    디버그, 웹 페이지, 셸, 잡과 사용량
   </Card>
 </CardGroup>

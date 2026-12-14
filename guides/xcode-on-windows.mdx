@@ -1,52 +1,52 @@
 ---
-title: "Xcode on Windows: what works"
-description: "Xcode does not run on Windows. Keep editing on Windows and run iOS builds, simulator tests and screenshots on a real Mac with XenoBox."
+title: "Windows에서 Xcode로 할 수 있는 작업"
+description: "Xcode는 Windows에서 실행되지 않아요. Windows에서 계속 편집하면서 XenoBox를 통해 실제 Mac에서 iOS 빌드, 시뮬레이터 테스트, 스크린샷을 실행하세요."
 icon: "book-open"
 ---
 
 <Note>
-**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
 
 ```text
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization. A top-up is at least $5 in $1 steps.
+XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-Xcode is Apple's development environment for iOS apps, and it runs on macOS. You can't install or run Xcode on Windows. A virtual machine or compatibility layer doesn't turn a Windows PC into a supported Xcode environment.
+Xcode는 iOS 앱 개발을 위한 Apple 개발 환경이며 macOS에서 실행돼요. Windows에는 Xcode를 설치하거나 실행할 수 없어요. 가상 머신이나 호환성 계층을 사용해도 Windows PC가 지원되는 Xcode 환경으로 바뀌지는 않아요.
 
-What does work is writing your app on Windows and sending its project to a real Mac for Xcode builds, tests and simulator screenshots. XenoBox runs those jobs remotely and brings the result back to your project.
+Windows에서 앱을 작성하고 프로젝트를 실제 Mac으로 보내 Xcode 빌드, 테스트, 시뮬레이터 스크린샷을 실행하는 방법은 있어요. XenoBox가 원격으로 잡을 실행하고 결과를 프로젝트에 돌려줘요.
 
-## Before you start
+## 시작하기 전에
 
-Have an iOS project and PowerShell on Windows. Install box and sign in with GitHub. Jobs are billed to a GitHub organization, so put personal repositories in an organization:
+Windows에서 iOS 프로젝트와 PowerShell을 준비하세요. box를 설치하고 GitHub로 로그인하세요. 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요.
 
 ```powershell
 irm https://xenobox.dev/install.ps1 | iex
 box login
 ```
 
-## Build and test from Windows
+## Windows에서 빌드하고 테스트하기
 
-In PowerShell, change to your project folder, then build:
+PowerShell에서 프로젝트 폴더로 이동한 뒤 빌드하세요:
 
 ```powershell
 box build
 ```
 
-Run tests on a simulator with:
+시뮬레이터에서 테스트하려면 다음을 실행하세요:
 
 ```powershell
 box test
 ```
 
-To capture the app on a simulator, use `box screenshot app.png`. A successful job prints its status and saves logs and any screenshot under `.box/out/<job>/`.
+시뮬레이터에서 앱 화면을 캡처하려면 `box screenshot app.png`를 사용하세요. 성공한 잡은 상태를 출력하고 로그와 스크린샷을 `.box/out/<job>/`에 저장해요.
 
-## Troubleshooting
+## 문제 해결
 
-`xcodebuild` won't be available in a normal Windows shell because Xcode isn't installed there. Run `box build` from the root of your project instead. If box can't find a project, check that the folder contains its `.xcodeproj`, `.xcworkspace` or supported project files. Read the saved build log for compiler errors.
+일반 Windows 셸에서는 Xcode가 설치되어 있지 않아 `xcodebuild`를 사용할 수 없어요. 대신 프로젝트 루트에서 `box build`를 실행하세요. box가 프로젝트를 찾지 못하면 폴더에 `.xcodeproj`, `.xcworkspace` 또는 지원되는 프로젝트 파일이 있는지 확인하세요. 컴파일 오류는 저장된 빌드 로그에서 확인하세요.
 
-Related: [Build an iOS app on Windows](/guides/build-ios-app-on-windows), [iOS build on Linux](/guides/build-ios-from-linux), [Build](/ios/build), [Test](/ios/test).
+관련 문서: [Windows에서 iOS 앱 빌드하기](/guides/build-ios-app-on-windows), [Linux에서 iOS 빌드하기](/guides/build-ios-from-linux), [빌드](/ios/build), [테스트](/ios/test).
 
-[Set up XenoBox](https://xenobox.dev/?ref=docs-xcode-on-windows).
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-xcode-on-windows).

@@ -1,59 +1,61 @@
 ---
-title: "Build an iOS app on Windows"
-description: "Xcode cannot run on Windows, but you can build and test an iOS project from Windows by sending it to a real Mac with XenoBox."
+title: "Windows에서 iOS 앱 빌드하기"
+description: "Xcode는 Windows에서 실행되지 않지만, XenoBox로 실제 Mac에 프로젝트를 보내면 Windows에서 iOS 프로젝트를 빌드하고 테스트할 수 있어요."
 icon: "book-open"
 ---
 
 <Note>
-**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+**지금 사용해 보기:** 이 문장을 Claude Code, Codex 또는 Cursor에 붙여 넣으세요. box를 설치하고 GitHub 로그인을 진행한 뒤 첫 빌드를 실행해요.
 
 ```text
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization. A top-up is at least $5 in $1 steps.
+XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-Windows can't run Xcode, so an iOS build must run on a Mac. XenoBox gives your Windows project a remote Mac build while you keep using your editor and coding agent.
+Windows에서는 Xcode를 실행할 수 없으므로 iOS 빌드는 Mac에서 실행해야 해요. XenoBox는 Windows 프로젝트를 원격 Mac에서 빌드해요. 편집기와 코딩 에이전트는 계속 사용할 수 있어요.
 
-## Before you start
+## 시작하기 전에
 
-You need a Windows PC, an iOS project, PowerShell, and a GitHub account to sign in. Jobs are billed to a GitHub organization, so put personal repositories in an organization.
+Windows PC, iOS 프로젝트, PowerShell, 로그인에 사용할 GitHub 계정이 필요해요. 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요.
 
-## Install and sign in
+## 설치하고 로그인하기
 
-Open PowerShell and install box:
+PowerShell을 열고 box를 설치하세요.
 
 ```powershell
 irm https://xenobox.dev/install.ps1 | iex
 ```
 
-Then sign in:
+그런 다음 로그인하세요.
 
 ```powershell
 box login
 ```
 
-Approve the GitHub sign-in page opened by the command. From your project folder, run:
+명령이 연 GitHub 로그인 페이지에서 승인을 완료하세요. 프로젝트 폴더에서 다음을 실행하세요.
 
 ```powershell
 box build
 ```
 
-## Check the result
+## 결과 확인하기
 
-A successful build reports `** BUILD SUCCEEDED **` and saves its log under `.box/out/<job>/build.log`. To run project tests on an iOS simulator, use:
+빌드가 성공하면 `** BUILD SUCCEEDED **`가 표시되고 로그가 `.box/out/<job>/build.log`에 저장돼요. iOS 시뮬레이터에서 프로젝트 테스트를 실행하려면 다음 명령을 사용하세요.
 
 ```powershell
 box test
 ```
 
-For a simulator screenshot, run `box screenshot app.png`. The image is saved under that job's output folder.
+시뮬레이터 스크린샷을 찍으려면 `box screenshot app.png`를 실행하세요. 이미지는 해당 잡의 출력 폴더에 저장돼요.
 
-## Troubleshooting
+## 문제 해결
 
-If PowerShell says `box` is not recognized, open a new PowerShell window so the updated PATH is loaded. Run the command from the project root, where the Xcode project or workspace is located. If the build fails, read `build.log` and see [Why it failed](/ios/why).
+PowerShell에서 `box`를 인식하지 못하면 새 PowerShell 창을 열어 업데이트된 PATH를 불러오세요. Xcode 프로젝트나 워크스페이스가 있는 프로젝트 루트에서 명령을 실행하세요. 빌드에 실패하면 `build.log`를 확인하고 [실패 원인](/ios/why)을 참고하세요.
 
-Related: [Xcode on Windows](/guides/xcode-on-windows), [iOS build on Linux](/guides/build-ios-from-linux), [Install and sign in](/ios/install), [Build](/ios/build).
+관련 문서: [Windows에서 Xcode 사용하기](/guides/xcode-on-windows), [Linux에서 iOS 빌드하기](/guides/build-ios-from-linux), [설치하고 로그인하기](/ios/install), [빌드](/ios/build).
 
-[Set up XenoBox](https://xenobox.dev/?ref=docs-build-ios-app-on-windows).
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-build-ios-app-on-windows).
+
+

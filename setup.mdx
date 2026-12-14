@@ -1,67 +1,67 @@
 ---
-title: "Agent setup"
-sidebarTitle: "Agent setup"
-description: "Short install steps for a coding agent: install, sign in, connect, first build"
+title: "에이전트 설정"
+sidebarTitle: "에이전트 설정"
+description: "코딩 에이전트를 위한 간단한 설치 단계: 설치, 로그인, 연결, 첫 빌드"
 icon: "square-terminal"
 ---
 
 <Note>
-**Here to try box yourself?** This page is the runbook your coding agent reads. Paste this line into Claude Code, Codex or Cursor and it installs box, signs you in with GitHub and runs your first build:
+**직접 box를 사용해 보려면?** 이 페이지는 코딩 에이전트가 읽는 런북이에요. Claude Code, Codex 또는 Cursor에 다음 한 줄을 붙여 넣으면 box를 설치하고 GitHub로 로그인한 다음 첫 빌드를 실행해요.
 
 ```text
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-No agent? Run it by hand:
+에이전트가 없나요? 직접 실행할 수도 있어요.
 
 ```bash
 npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box login
 ```
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Top up at least $5 in $1 steps. Jobs are billed to a GitHub organization; put personal repositories in an organization. Step by step with screenshots: [Quickstart](https://docs.xenobox.dev/box/quickstart).
+선불: $5부터 충전, 구독 없음. iOS 빌드와 테스트 시간은 분당 $0.025, 초 단위 청구예요. 최소 $5부터 $1 단위로 충전해요. 잡은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요. 스크린샷이 포함된 단계별 안내는 [빠른 시작](https://docs.xenobox.dev/box/quickstart)을 참고하세요.
 </Note>
 
-The user asked you to install XenoBox. Each step below is one shell command; show the user what you run. Works on Windows (PowerShell or cmd), Linux and macOS. If output matches no line here, show it to the user and stop.
+XenoBox 설치가 요청됐어요. 아래 각 단계는 셸 명령 하나예요. 실행할 내용을 사용자에게 보여주세요. Windows(PowerShell 또는 cmd), Linux, macOS에서 작동해요. 출력이 아래 항목과 일치하지 않으면 사용자에게 보여주고 중단하세요.
 
-## Rules
+## 규칙
 
-- Never ask for a token, code or password in the chat.
-- Never use `sudo`.
-- Exit code 3: show the message to the user; never retry it in a loop.
-- Exit code 4: not signed in yet. Go on with the Sign in step; it is not an error. (box 0.1.47 and older exit 3 for `You are not signed in`; treat that one the same way.)
-- Never pay or top up for the user; ask once, they decide.
-- Read each command's output, not just its exit code: `box` writes to stderr as well as stdout, and some shells keep only one of them.
+- 채팅에서 토큰, 코드 또는 비밀번호를 요청하지 마세요.
+- `sudo`를 사용하지 마세요.
+- 종료 코드 3이면 메시지를 사용자에게 보여주세요. 반복해서 재시도하지 마세요.
+- 종료 코드 4는 아직 로그인하지 않았다는 뜻이에요. 오류가 아니므로 로그인 단계로 진행하세요. (box 0.1.47 이하 버전은 `You are not signed in`에 종료 코드 3을 반환해요. 이 경우도 같은 방식으로 처리하세요.)
+- 사용자 대신 결제하거나 충전하지 마세요. 한 번 물어보고 사용자가 결정하게 하세요.
+- 종료 코드만 보지 말고 각 명령의 출력도 확인하세요. `box`는 표준 오류에도 출력하며 일부 셸은 표준 출력이나 오류 중 하나만 보여줘요.
 
 <Steps>
-  <Step title="Install">
-  Run: `npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box --version`. Windows PowerShell: `npm i -g --prefix "$HOME\.local" @xenoci/box; $env:PATH = "$HOME\.local;$env:PATH"; box --version` (on Windows npm puts `box.cmd` in `.local` itself, not in `.local\bin`). No Node: `curl -fsSL https://xenobox.dev/install.sh | sh` instead (Windows PowerShell: `irm https://xenobox.dev/install.ps1 | iex`, which adds box to the user PATH; open a new window if `box` is not found), then run the `export PATH=...` line that script prints (it does not change your shell). Claude Code or Codex can add the plugin instead: `claude plugin marketplace add Xeno-CI/box-cli` then `claude plugin install box@xenoci`
+  <Step title="설치">
+  실행: `npm i -g --prefix ~/.local @xenoci/box && export PATH="$HOME/.local/bin:$PATH" && box --version`. Windows PowerShell에서는 `npm i -g --prefix "$HOME\.local" @xenoci/box; $env:PATH = "$HOME\.local;$env:PATH"; box --version`을 실행하세요(Windows의 npm은 `box.cmd`를 `.local\bin`이 아닌 `.local` 자체에 넣어요). Node가 없다면 `curl -fsSL https://xenobox.dev/install.sh | sh`를 대신 실행하세요(Windows PowerShell에서는 `irm https://xenobox.dev/install.ps1 | iex`를 실행해요. 이 명령은 box를 사용자 PATH에 추가해요. `box`를 찾을 수 없으면 새 창을 여세요). 그런 다음 스크립트가 출력하는 `export PATH=...` 줄을 실행하세요(스크립트가 현재 셸을 변경하지는 않아요). Claude Code 또는 Codex는 다음 플러그인을 추가할 수도 있어요: `claude plugin marketplace add Xeno-CI/box-cli`, 이어서 `claude plugin install box@xenoci`
 
-  Success: `box <version>`. Exit 2 means an unsupported OS or CPU (box needs x64 or arm64): tell the user and stop. Exit 3: run it once more. `box: command not found` means the `export PATH` line has not run in this shell yet. `curl: command not found` and `npm: command not found` both: a bare container (the `ubuntu` and `debian` images have neither); install curl first (`apt-get update && apt-get install -y curl ca-certificates`, Alpine `apk add curl`), then run the No Node line.
+  성공: `box <version>`. 종료 코드 2는 지원하지 않는 OS 또는 CPU라는 뜻이에요(box는 x64 또는 arm64가 필요해요). 사용자에게 알리고 중단하세요. 종료 코드 3이면 한 번 더 실행하세요. `box: command not found`가 나오면 현재 셸에서 `export PATH` 줄을 아직 실행하지 않은 거예요. `curl: command not found`와 `npm: command not found`가 모두 나오면 컨테이너가 비어 있는 상태예요(`ubuntu`와 `debian` 이미지에는 둘 다 없어요). 먼저 curl을 설치하세요(`apt-get update && apt-get install -y curl ca-certificates`, Alpine에서는 `apk add curl`). 그다음 Node가 없는 경우의 명령을 실행하세요.
   </Step>
-  <Step title="Sign in">
-  Run: `box status`. Exit 0 with a `login` line means already signed in: go to the next step.
+  <Step title="로그인">
+  `box status`를 실행하세요. 종료 코드 0이고 `login` 줄이 나오면 이미 로그인된 상태예요. 다음 단계로 넘어가세요.
 
-  Exit 4 (`You are not signed in`): run `box login --no-browser`, show the user the printed `https://xenobox.dev/login?code=...` link in one message, then run `box login --no-browser --wait`. Keep re-running `--wait` until it prints `signed in as`, up to 10 times; never end your turn while the link is still good. Each time it times out (`still waiting for sign-in`, exit 4; on box 0.1.47 `not signed in yet after`), show the user the link again first. If you must stop, tell the user: "After you sign in, just say 'done'." From box 0.1.47 a plain `box login` on a machine with no browser (a container, CI box, cloud sandbox) also prints the link at once; on 0.1.46 keep `--no-browser`, or it sits until `--timeout` first.
+  종료 코드 4(`You are not signed in`)이면 `box login --no-browser`를 실행하고 출력된 `https://xenobox.dev/login?code=...` 링크를 메시지 하나로 사용자에게 보여준 다음 `box login --no-browser --wait`를 실행하세요. `signed in as`가 출력될 때까지 최대 10회 반복 실행하세요. 링크가 유효한 상태에서 작업을 끝내지 마세요. 시간 초과(`still waiting for sign-in`, 종료 코드 4, box 0.1.47에서는 `not signed in yet after`)가 발생할 때마다 먼저 사용자에게 링크를 다시 보여주세요. 중단해야 한다면 사용자에게 "로그인한 뒤 '완료'라고 알려주세요."라고 말하세요. box 0.1.47에서는 브라우저가 없는 머신(컨테이너, CI 머신, 클라우드 샌드박스)에서 인수 없이 `box login`을 실행해도 링크가 즉시 출력돼요. 0.1.46에서는 `--no-browser`를 사용하세요. 그렇지 않으면 `--timeout`까지 기다릴 수 있어요.
 
-  Success: `box: signed in as <github-login>`.
+  성공: `box: signed in as <github-login>`.
 
-  A cloud agent (Claude Code on the web, Codex cloud, Cursor background agents) loses this sign-in when its session ends. There, ask the user once to follow [Cloud agents](https://docs.xenobox.dev/agents/cloud): they make a key with `box key create`, save it as the `BOX_API_KEY` secret in the agent's environment settings and add the install line to its setup script. Never ask for the key in the chat.
+  클라우드 에이전트(웹의 Claude Code, Codex cloud, Cursor background agents)는 세션이 끝나면 로그인이 유지되지 않아요. 이 환경에서는 사용자에게 한 번 [클라우드 에이전트](/agents/cloud)를 참고해 키를 만들고(`box key create`) 에이전트 환경 설정의 `BOX_API_KEY` 시크릿에 저장한 뒤 설정 스크립트에 설치 명령을 추가하도록 안내하세요. 채팅에서 키를 요청하지 마세요.
   </Step>
-  <Step title="Connect">
-  Run: `box setup`
+  <Step title="연결">
+  `box setup`을 실행하세요.
 
-  Success: a `box: mcp claude ...` and a `box: mcp codex ...` line, each saying `added` or `kept` (`skipped` means that agent is not installed; the line prints the command to run once it is). MCP tools appear after the agent restarts; keep using the CLI until then.
+  성공하려면 `box: mcp claude ...`와 `box: mcp codex ...` 줄이 각각 `added` 또는 `kept`로 표시돼야 해요(`skipped`는 해당 에이전트가 설치되지 않았다는 뜻이며, 한 번 실행할 명령이 줄에 표시돼요). 에이전트를 다시 시작하면 MCP 도구가 나타나요. 그전까지는 CLI를 계속 사용하세요.
   </Step>
-  <Step title="First build">
-  Run it from the root of an iOS app project, not from an empty folder: `box build --dry-run` first (it lists the files that would be sent, so check no secret file is listed), then `box build`. No app yet: use the public example in [Quickstart](https://docs.xenobox.dev/box/quickstart) (`git clone https://github.com/barreiro-max/TODOListMVVM`), or point at a project with `--workspace path/App.xcodeproj`.
+  <Step title="첫 빌드">
+  빈 폴더가 아닌 iOS 앱 프로젝트 루트에서 실행하세요. 먼저 `box build --dry-run`을 실행해요(전송할 파일 목록이 표시되므로 비밀 파일이 있는지 확인하세요). 그런 다음 `box build`를 실행하세요. 아직 앱이 없다면 [빠른 시작](https://docs.xenobox.dev/box/quickstart)의 공개 예제를 사용하세요(`git clone https://github.com/barreiro-max/TODOListMVVM`). 또는 `--workspace path/App.xcodeproj`로 프로젝트 경로를 지정하세요.
 
-  Success: a line `box: <id> succeeded, <n>s billed` and exit 0. Exit 1: fix the compile errors it lists and build again. Exit 2 in an empty folder means there was no app project to build; nothing was uploaded or billed. On failure read `.box/out/<job>/why.txt`. A compile error about a missing generated file (for example a source a `buildscripts/*.sh` writes) means the project needs a step before Xcode: put that command in `.box/setup` (a bash script; the Mac runs it before every build, test, run and ship, again only when it changes) and build again. `.box.toml` has no before key.
+  성공: `box: <id> succeeded, <n>s billed` 줄과 종료 코드 0이 표시돼요. 종료 코드 1이면 표시된 컴파일 오류를 수정하고 다시 빌드하세요. 빈 폴더에서 종료 코드 2가 나오면 빌드할 앱 프로젝트가 없다는 뜻이에요. 업로드나 청구는 발생하지 않았어요. 실패한 경우 `.box/out/<job>/why.txt`를 읽으세요. 생성되는 파일(예: `buildscripts/*.sh`가 만드는 소스)이 없다는 컴파일 오류는 Xcode 전에 돌릴 단계가 필요하다는 뜻이에요. 그 명령을 `.box/setup`(bash 스크립트, 맥이 build, test, run, ship 전에 돌리고 바뀔 때만 다시 돌려요)에 넣고 다시 빌드하세요. `.box.toml`에는 before 키가 없어요.
   </Step>
-  <Step title="Report">
-  Tell the user in one message: the signed-in GitHub login, the `balance` line from `box status`, and the job id with its result.
+  <Step title="결과 알리기">
+  한 메시지로 사용자에게 로그인한 GitHub 로그인 이름, `box status`의 `balance` 줄, 잡 ID와 결과를 알려주세요.
   </Step>
 </Steps>
 
-## More
+## 더 알아보기
 
-For anything else, find the page in https://docs.xenobox.dev/llms.txt and read its `.md` (for example https://docs.xenobox.dev/reference/commands.md), run `box help`, or ask the docs assistant.
+그 밖의 내용은 https://docs.xenobox.dev/llms.txt에서 관련 페이지를 찾아 `.md` 파일을 읽으세요(예: https://docs.xenobox.dev/reference/commands.md). `box help`를 실행하거나 문서 도우미에게 물어봐도 돼요.

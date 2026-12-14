@@ -1,30 +1,30 @@
 ---
-title: "Test before every push"
-description: "box setup --pre-push adds a git hook to one repository, so every git push runs box test first and stops when the tests fail"
+title: "푸시 전에 매번 테스트하기"
+description: "box setup --pre-push는 저장소에 git 훅을 추가해요. git push를 할 때마다 먼저 box test를 실행하고 테스트가 실패하면 푸시를 멈춰요"
 icon: "code-branch"
-sidebarTitle: "Test before every push"
+sidebarTitle: "푸시 전에 매번 테스트"
 ---
 
 <span id="when" />
 
 <Note>
-  **When to use it.**
+  **이럴 때 사용하세요.**
 
-  - You want a broken push to stop on your machine, before it starts a CI run
-  - Your agent pushes on its own and you want its tests checked every time
+  - CI 실행을 시작하기 전에 내 컴퓨터에서 실패한 푸시를 막고 싶을 때
+  - 에이전트가 직접 푸시하며 매번 테스트를 확인하고 싶을 때
 </Note>
 
 <span id="prepush" />
 
-## Turn it on
+## 켜기
 
-From the root of the git repository
+git 저장소 루트에서 실행하세요.
 
 ```bash
 box setup --pre-push
 ```
 
-<Frame caption="A git push in the Shelf repo: the box pre-push hook runs box test first and the push goes through">
+<Frame caption="Shelf 저장소에서 git push를 할 때 box pre-push 훅이 먼저 box test를 실행한 뒤 푸시하는 모습">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-prepush-poster.webp" src="/media/docs/shelf-prepush.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
@@ -35,7 +35,7 @@ box: every git push from this repository now runs `box test` first and stops whe
 
 <span id="push" />
 
-## What a push looks like
+## 푸시 동작
 
 ```text
 box: pre-push: running box test before the push (skip once: git push --no-verify)
@@ -51,10 +51,10 @@ box: bj_n7nWHXFKLvrVHlyS succeeded, 60s billed, $0.03
 ```
 
 <Note>
-  Job `bj_n7nWHXFKLvrVHlyS` on the production Mac: 60 s billed, $0.03
+  프로덕션 Mac의 잡 `bj_n7nWHXFKLvrVHlyS`: 60초 청구, $0.03
 </Note>
 
-With a failing test the push stops after the `FAIL` lines shown on the [Test](/ios/test) page, with this line, and nothing reaches the remote
+테스트가 실패하면 [테스트](/ios/test) 페이지의 `FAIL` 줄 뒤에 아래 줄이 표시되며 푸시가 중단돼요. 원격 저장소에는 아무것도 전송되지 않아요.
 
 ```text
 box: pre-push: the tests failed, so the push was stopped. Fix them and push again, or push anyway with: git push --no-verify
@@ -62,12 +62,12 @@ box: pre-push: the tests failed, so the push was stopped. Fix them and push agai
 
 <span id="rules" />
 
-## How it behaves
+## 동작 방식
 
-- Failing tests stop the push (exit 1). Fix them and push again
-- `git push --no-verify` skips the hook once
-- A push that only deletes branches runs nothing
-- The hook lives in this repository’s `.git/hooks` only, never in your git config. A pre-push hook that is not box’s is left alone; with husky or lefthook, add `box test` to their pre-push hook instead
+- 테스트가 실패하면 푸시를 중단하고 종료 코드 1을 반환해요. 문제를 고친 뒤 다시 푸시하세요.
+- `git push --no-verify`는 훅을 한 번 건너뛰어요.
+- 브랜치만 삭제하는 푸시는 아무것도 실행하지 않아요.
+- 훅은 이 저장소의 `.git/hooks`에만 있으며 git 설정에는 추가되지 않아요. box에서 설치하지 않은 pre-push 훅은 그대로 둬요. husky나 lefthook을 사용한다면 해당 도구의 pre-push 훅에 `box test`를 추가하세요.
 
 ```bash
 box setup --pre-push --off  # remove the hook

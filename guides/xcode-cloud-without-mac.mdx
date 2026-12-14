@@ -1,36 +1,36 @@
 ---
-title: "Can you use Xcode Cloud without a Mac?"
-description: "Xcode Cloud builds run on Apple's Macs, but the first setup has to happen in Xcode on a Mac. What you can do afterwards from App Store Connect and its API, and what to use when you have no Mac for the first step."
+title: "Mac 없이 Xcode Cloud를 사용할 수 있나요?"
+description: "Xcode Cloud 빌드는 Apple의 Mac에서 실행되지만 최초 설정은 Mac의 Xcode에서 해야 해요. 그 뒤 App Store Connect와 API로 할 수 있는 작업, 첫 단계를 위한 Mac이 없을 때 사용할 방법을 알아봐요."
 icon: "book-open"
 ---
 
-Short answer: not for the first step. Apple's guide to [configuring your first Xcode Cloud workflow](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow) says to use Xcode to configure a project for Xcode Cloud. After the first build has completed, you can create and edit workflows in either Xcode or App Store Connect.
+짧게 답하면 첫 단계에서는 사용할 수 없어요. Apple의 [첫 Xcode Cloud 워크플로 구성 안내](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow)에 따르면 Xcode에서 프로젝트를 Xcode Cloud용으로 구성해야 해요. 첫 빌드가 완료된 뒤에는 Xcode 또는 App Store Connect에서 워크플로를 만들고 수정할 수 있어요.
 
 {/* read from https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow and https://developer.apple.com/documentation/xcode/xcode-cloud-workflow-reference on 2026-12-02 */}
 
-## What needs a Mac
+## Mac이 필요한 작업
 
-- **The first setup.** Connecting the project to Xcode Cloud, granting access to your Git provider and starting the first build happen in Xcode.
-- **Fixing a build that fails only in Xcode Cloud.** You read the logs in App Store Connect, but reproducing the failure, changing build settings, schemes or `ci_scripts`, and checking the fix usually means running the same `xcodebuild` steps on a Mac.
+- **최초 설정.** 프로젝트를 Xcode Cloud에 연결하고 Git 제공업체의 액세스 권한을 부여한 뒤 첫 빌드를 시작하는 작업은 Xcode에서 이뤄져요.
+- **Xcode Cloud에서만 실패하는 빌드 수정.** App Store Connect에서 로그를 확인할 수 있지만, 실패 재현, 빌드 설정과 스킴 또는 `ci_scripts` 변경, 수정 확인에는 보통 같은 `xcodebuild` 단계를 Mac에서 실행해야 해요.
 
-## What works without a Mac, after the first build
+## 첫 빌드 후 Mac 없이 가능한 작업
 
-- **App Store Connect on the web.** Create, edit and start workflows, read build logs and test results, and download artifacts.
-- **The App Store Connect API.** The [Xcode Cloud workflows and builds](https://developer.apple.com/documentation/appstoreconnectapi/xcode-cloud-workflows-and-builds) resources let you read products, workflows and builds, create workflows (`POST /v1/ciWorkflows`) and start builds (`POST /v1/ciBuildRuns`) from any system, with a JWT signed by your API key.
-- **Git pushes and pull requests.** Workflows with a branch or pull request start condition run on every push, so day-to-day work only needs Git.
+- **웹의 App Store Connect.** 워크플로를 만들고 수정하고 시작하며, 빌드 로그와 테스트 결과를 확인하고 산출물을 다운로드할 수 있어요.
+- **App Store Connect API.** [Xcode Cloud 워크플로 및 빌드](https://developer.apple.com/documentation/appstoreconnectapi/xcode-cloud-workflows-and-builds) 리소스를 사용하면 제품, 워크플로, 빌드를 확인하고 워크플로(`POST /v1/ciWorkflows`)를 만들며 빌드(`POST /v1/ciBuildRuns`)를 시작할 수 있어요. API 키로 서명한 JWT를 사용하므로 어떤 시스템에서도 실행할 수 있어요.
+- **Git 푸시와 풀 리퀘스트.** 브랜치 또는 풀 리퀘스트 시작 조건이 있는 워크플로는 푸시마다 실행되므로 평소 작업에는 Git만 있으면 돼요.
 
-## Compute hours
+## 컴퓨팅 시간
 
-Apple Developer Program membership includes 25 compute hours a month, and Apple sells monthly plans for more. See Apple's [Xcode Cloud overview](https://developer.apple.com/xcode-cloud/) for current plans.
+Apple Developer Program 멤버십에는 월 25시간의 컴퓨팅 시간이 포함되며 Apple은 추가 월간 요금제를 판매해요. 최신 요금제는 Apple의 [Xcode Cloud 개요](https://developer.apple.com/xcode-cloud/)를 참고하세요.
 
 {/* read from https://developer.apple.com/xcode-cloud/ on 2026-12-02 */}
 
-## If you have no Mac for the first step
+## 첫 단계를 위한 Mac이 없는 경우
 
-You need macOS once, for about the length of a first build. Options:
+첫 빌드 정도의 시간 동안 한 번은 macOS가 필요해요. 다음 방법을 고려하세요:
 
-- Borrow a Mac for the setup, then work from App Store Connect and Git.
-- Use a different CI service that does not need a local Mac to set up, such as GitHub Actions macOS runners. See [Xcode Cloud alternative for iOS builds](/guides/xcode-cloud-alternative).
-- Use box. `box exec` runs commands on a real Mac from Windows or Linux, and `box build` builds your project there. box does not open the Xcode user interface, so it can't do the Xcode Cloud setup itself; it covers the build and test steps instead of Xcode Cloud. See [Build](/ios/build) and [Exec](/ios/exec).
+- Mac을 빌려 설정한 뒤 App Store Connect와 Git으로 작업하세요.
+- GitHub Actions macOS 러너처럼 로컬 Mac에서 설정할 필요가 없는 다른 CI 서비스를 사용하세요. [iOS 빌드를 위한 Xcode Cloud 대안](/guides/xcode-cloud-alternative)을 참고하세요.
+- box를 사용하세요. `box exec`는 Windows 또는 Linux에서 실제 Mac으로 명령을 실행하고, `box build`는 그곳에서 프로젝트를 빌드해요. box는 Xcode 사용자 인터페이스를 열지 않으므로 Xcode Cloud 자체를 설정할 수는 없어요. 대신 Xcode Cloud가 맡는 빌드와 테스트 단계를 처리해요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
 
-Related: [Xcode Cloud alternative for iOS builds](/guides/xcode-cloud-alternative), [Upload an IPA to App Store Connect without Xcode](/guides/upload-ipa-without-xcode), [Ship an iOS app from Linux](/guides/ship-ios-from-linux).
+관련 문서: [iOS 빌드를 위한 Xcode Cloud 대안](/guides/xcode-cloud-alternative), [Xcode 없이 App Store Connect에 IPA 업로드하기](/guides/upload-ipa-without-xcode), [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux).

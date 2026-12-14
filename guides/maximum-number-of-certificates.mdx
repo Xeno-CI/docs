@@ -1,50 +1,50 @@
 ---
-title: "Maximum number of certificates generated"
-description: "Why Apple says the maximum number of Apple Development or Apple Distribution certificates has been reached, what usually causes it in CI, and how to stop it coming back."
+title: "인증서 최대 생성 수에 도달함"
+description: "Apple Development 또는 Apple Distribution 인증서의 최대 허용 수에 도달했다는 Apple 오류의 뜻과 CI에서 주로 발생하는 원인, 재발 방지 방법을 알아봐요."
 icon: "book-open"
 ---
 
-The error means your team already has as many certificates of that type as Apple allows, so Xcode or your CI could not create a new one. It shows up most often in CI, where every run starts on a clean machine with an empty keychain.
+이 오류는 팀이 해당 유형의 인증서를 Apple 허용 수만큼 이미 보유해 Xcode 또는 CI가 새 인증서를 만들지 못했다는 뜻이에요. 매번 빈 키체인으로 시작하는 CI에서 주로 발생해요.
 
-## Why it keeps happening in CI
+## CI에서 반복되는 이유
 
-Apple's [certificates overview](https://developer.apple.com/help/account/certificates/certificates-overview) explains the split:
+Apple의 [인증서 개요](https://developer.apple.com/help/account/certificates/certificates-overview)에 따르면 종류별 차이는 다음과 같아요:
 
-- **Apple Development** certificates belong to individuals, and each machine that creates one adds a new entry named after that computer.
-- **Apple Distribution** certificates belong to the team, and only one of each distribution type is allowed per team.
+- **Apple Development** 인증서는 개인에게 속하며, 인증서를 만드는 머신마다 해당 컴퓨터 이름으로 새 항목이 추가돼요.
+- **Apple Distribution** 인증서는 팀에 속하며, 팀마다 배포 유형별로 하나만 허용돼요.
 
 {/* read from https://developer.apple.com/help/account/certificates/certificates-overview on 2026-12-02 */}
 
-When a build uses automatic signing with `-allowProvisioningUpdates` and there is no certificate with a private key in the runner's keychain, Xcode asks Apple for a new one. A throwaway runner never keeps that key, so the next run asks again. After enough runs the team reaches the limit and archiving fails.
+빌드에서 `-allowProvisioningUpdates`를 사용한 자동 서명을 설정했는데 러너 키체인에 개인 키가 있는 인증서가 없으면 Xcode가 Apple에 새 인증서를 요청해요. 일회용 러너는 해당 키를 보관하지 않으므로 다음 실행에서도 다시 요청해요. 요청이 누적되면 팀이 한도에 도달해 아카이브가 실패해요.
 
-## Fix it now
+## 지금 해결하기
 
-1. Sign in to your Apple developer account and open **Certificates, Identifiers & Profiles**.
-2. Under **Certificates**, look for entries created by API or named after CI machines. Their creation dates usually line up with your CI runs.
-3. Revoke the ones no machine uses any more. Revoking a development certificate doesn't affect apps already on the App Store.
+1. Apple 개발자 계정에 로그인하고 **Certificates, Identifiers & Profiles**를 여세요.
+2. **Certificates**에서 API로 만들었거나 CI 머신 이름으로 생성된 항목을 찾으세요. 생성 날짜가 보통 CI 실행 시점과 비슷해요.
+3. 더는 어떤 머신에서도 사용하지 않는 인증서를 취소하세요. 개발 인증서를 취소해도 App Store에 이미 올라간 앱에는 영향이 없어요.
 
-Be careful with **Apple Distribution**. The same overview says that builds signed with a revoked distribution certificate can be marked invalid if they were uploaded but not yet submitted for review. Revoke a distribution certificate only when you're sure no pending build depends on it.
+**Apple Distribution** 인증서는 주의해서 다루세요. 같은 개요 문서에 따르면 취소된 배포 인증서로 서명한 빌드는 업로드됐지만 심사 제출 전이라면 무효로 표시될 수 있어요. 대기 중인 빌드가 해당 인증서에 의존하지 않는지 확인한 뒤에만 취소하세요.
 
-## Stop it coming back
+## 재발 방지
 
-Create one certificate on purpose and give CI that same identity on every run instead of letting each run create its own:
+실행마다 새 인증서를 만들게 두지 말고 인증서 하나를 만들어 매번 같은 신원을 CI에 제공하세요:
 
-1. Create the certificate once and export it with its private key as a `.p12` file.
-2. Store the `.p12` (base64) and its password as CI secrets, along with the provisioning profile if you sign manually.
-3. At the start of each run, import the `.p12` into a temporary keychain and install the profile.
-4. Archive with that identity. Leave out `-allowProvisioningUpdates`, or keep it only with an identity already in the keychain, so the build can't silently create a new certificate.
-5. Make the job fail with a clear message when the secrets are missing. Without that, it falls back to creating a new certificate again.
+1. 인증서를 한 번 만들고 개인 키와 함께 `.p12` 파일로 내보내세요.
+2. 수동으로 서명한다면 프로비저닝 프로파일과 함께 `.p12` 파일의 base64 값과 비밀번호를 CI 비밀 정보로 저장하세요.
+3. 매 실행이 시작될 때 `.p12`를 임시 키체인으로 가져오고 프로파일을 설치하세요.
+4. 해당 신원으로 아카이브하세요. `-allowProvisioningUpdates`를 빼거나 키체인에 이미 해당 신원이 있을 때만 사용해 빌드가 새 인증서를 조용히 만들지 못하게 하세요.
+5. 비밀 정보가 없으면 명확한 메시지와 함께 잡이 실패하도록 하세요. 그렇지 않으면 다시 새 인증서를 만들 수 있어요.
 
-To check which identity a runner sees before archiving:
+아카이브 전에 러너가 어떤 신원을 확인하는지 보려면 다음을 실행하세요:
 
 ```bash
 security find-identity -v -p codesigning
 ```
 
-## Where box fits
+## box를 사용하는 경우
 
-box runs the Xcode build or your own archive script on a Mac and returns the files. It doesn't create certificates or profiles for you. If you want box jobs to sign with your one identity, store the `.p12` and its password with `box secrets set` (sealed on your computer before upload and stored sealed; a job gets the opened values only while it runs), then name them on the jobs that need them with `--secret NAME` or in `.box.toml` under `secrets`. `box build --device-build` makes an unsigned Release build that you sign with your own identity. See [Build](/ios/build) and [Exec](/ios/exec).
+box는 Xcode 빌드나 직접 작성한 아카이브 스크립트를 Mac에서 실행하고 파일을 돌려줘요. 인증서나 프로파일을 만들어주지는 않아요. box 잡에서 하나의 신원으로 서명하려면 `box secrets set`으로 `.p12`와 비밀번호를 저장하세요. 업로드 전에 컴퓨터에서 봉인되어 봉인된 채로 저장되고, 잡은 실행되는 동안에만 열린 값을 받아요. `box build --device-build`는 직접 서명할 수 있는 서명되지 않은 Release 빌드를 만들어요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
 
-Related: [Ship an iOS app from Linux](/guides/ship-ios-from-linux), [Provisioning profile doesn't include signing certificate](/guides/provisioning-profile-missing-certificate), [Upload an IPA without Xcode](/guides/upload-ipa-without-xcode).
+관련 문서: [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux), [프로비저닝 프로파일에 서명 인증서가 포함되지 않은 경우](/guides/provisioning-profile-missing-certificate), [Xcode 없이 IPA 업로드하기](/guides/upload-ipa-without-xcode).
 
-[Set up XenoBox](https://xenobox.dev/?ref=docs-maximum-number-of-certificates).
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-maximum-number-of-certificates).

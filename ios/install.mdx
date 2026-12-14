@@ -1,40 +1,40 @@
 ---
-title: "Install and sign in"
-description: "Install the CLI, sign in with GitHub, then connect your agents once per machine"
+title: "설치하고 로그인하기"
+description: "CLI를 설치하고 GitHub 계정으로 로그인한 다음, 머신마다 한 번 에이전트를 연결해요"
 icon: "download"
-sidebarTitle: "Install and sign in"
+sidebarTitle: "설치하고 로그인하기"
 ---
 
 <Steps>
-<Step title="Install">
+<Step title="설치">
 <span id="install" />
 
-XenoBox is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
+XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI예요. 다음 방법 중 하나를 선택하세요.
 
 <Tabs>
-  <Tab title="Your agent" icon="robot">
-    The easiest way is to paste one line into your agent. It installs box and walks you through the rest
+  <Tab title="에이전트" icon="robot">
+    에이전트에 한 줄을 붙여 넣는 방법이 가장 간단해요. box를 설치하고 나머지 설정을 안내해요.
 
     ```bash
     Set up XenoBox with https://docs.xenobox.dev/setup
     ```
   </Tab>
-  <Tab title="Install script" icon="square-terminal">
-    To install it yourself on Linux or macOS, run this. It checks the file against the server’s checksums and puts it at `~/.local/bin/box`
+  <Tab title="설치 스크립트" icon="square-terminal">
+    Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. 서버 체크섬으로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요.
 
     ```bash
     curl -fsSL https://xenobox.dev/install.sh | sh
     ```
 
-    A bare container (the `ubuntu` and `debian` images) has no curl: run `apt-get update && apt-get install -y curl ca-certificates` first
+    최소 구성 컨테이너(`ubuntu`, `debian` 이미지)에는 curl이 없어요. 먼저 `apt-get update && apt-get install -y curl ca-certificates`를 실행하세요.
 
-    On Windows, run this in PowerShell (from cmd: `powershell -ExecutionPolicy Bypass -c "irm https://xenobox.dev/install.ps1 | iex"`). It checks the file the same way, puts it at `%USERPROFILE%\.local\bin\box.exe` and adds that folder to your PATH
+    Windows에서는 PowerShell에서 실행하세요(cmd에서는 `powershell -ExecutionPolicy Bypass -c "irm https://xenobox.dev/install.ps1 | iex"`). 같은 방식으로 파일을 확인하고 `%USERPROFILE%\.local\bin\box.exe`에 설치한 뒤 해당 폴더를 PATH에 추가해요.
 
     ```powershell
     irm https://xenobox.dev/install.ps1 | iex
     ```
 
-    Both scripts install the latest release. To install another version, such as a fix that is published as `next` before it becomes the latest, set `BOX_VERSION` to the version or to `next`
+    두 스크립트는 최신 판을 설치해요. 다른 판을 설치하려면 `BOX_VERSION` 에 그 판이나 `next` 를 넣으세요. 고친 판이 최신이 되기 전에 `next` 로 먼저 나올 때 써요.
 
     ```bash
     curl -fsSL https://xenobox.dev/install.sh | BOX_VERSION=next sh
@@ -45,7 +45,7 @@ XenoBox is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
     ```
   </Tab>
   <Tab title="Node" icon="box">
-    Install it with npm, or run it without installing
+    npm으로 설치하거나 설치 없이 실행할 수 있어요.
 
     <CodeGroup>
 
@@ -59,43 +59,43 @@ XenoBox is one CLI for Windows, Linux and macOS (x64 and arm64). Pick one way
 
     </CodeGroup>
 
-    For another version, put it or `next` after `@`: `npm i -g --prefix ~/.local @xenoci/box@next`
+    다른 판은 `@` 뒤에 그 판이나 `next` 를 붙여요: `npm i -g --prefix ~/.local @xenoci/box@next`
   </Tab>
 </Tabs>
 
-<Frame caption="Installing box with one curl line in a clean home and checking the version">
+<Frame caption="깨끗한 홈 디렉터리에서 curl 한 줄로 box를 설치하고 버전을 확인하는 모습">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-install-poster.webp" src="/media/docs/shelf-install.mp4" width="1280" height="778" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
 </Step>
-<Step title="Sign in">
+<Step title="로그인">
 <span id="login" />
 
-box signs you in with your personal GitHub account. It only learns who you are and gets no access to your repositories or organizations
+box는 GitHub 계정으로 로그인해요. 누구인지와 내가 속한 조직 목록만 읽고, 저장소에는 접근하지 않아요. 조직 목록은 사용료를 낼 조직을 고르는 데만 써요.
 
 ```bash
 box login
 ```
 
-It opens a sign-in page; press Continue with GitHub there and the terminal carries on by itself. `box status` shows your account, balance, about how many iOS build minutes it buys and the minutes used today
+로그인 페이지가 열리면 Continue with GitHub를 누르세요. 터미널은 자동으로 계속 진행돼요. `box status`는 계정, 잔액, 해당 잔액으로 사용할 수 있는 대략적인 iOS 빌드 시간, 오늘 사용한 시간을 보여줘요.
 
 <Note>
-  Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Top up at least $5 in $1 steps. Jobs are billed to a GitHub organization; put personal repositories in an organization.
+  선불 방식이에요. 구독은 없어요. iOS 빌드와 테스트 시간은 분당 $0.025이며 초 단위로 청구돼요. 최소 $5부터 $1 단위로 충전할 수 있어요. 국내 카드나 간편 결제(Toss Payments)로 원화로 충전하며 수수료와 PayPal은 없어요. 무료 크레딧은 없어요. 잡 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣으세요.
 </Note>
 
 </Step>
-<Step title="Connect your agent">
+<Step title="에이전트 연결">
 <span id="connect" />
 
-Run it once per machine. Your agents then know about box in every project
+머신마다 한 번 실행하세요. 그러면 에이전트가 모든 프로젝트에서 box를 사용할 수 있어요.
 
 ```bash
 box setup
 ```
 
-`box setup` installs the box skill for Claude Code and Codex, adds a short box section to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` and registers the MCP server for both. It writes nothing into your project. For Cursor, or to commit the notes for your team, run `box setup --project` in the repository. Your agent reads its own instructions at [docs.xenobox.dev/setup](/setup)
+`box setup`은 Claude Code와 Codex용 box 스킬을 설치하고, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`에 box 설명을 짧게 추가하며, 두 도구에 MCP 서버를 등록해요. 프로젝트에는 아무것도 쓰지 않아요. Cursor에서 사용하거나 팀과 함께 안내문을 관리하려면 저장소에서 `box setup --project`를 실행하세요. 에이전트는 자체 안내를 [docs.xenobox.com/setup](/setup)에서 확인해요.
 
-<Accordion title="Which MCP tools does the server offer?">
+<Accordion title="서버에서 제공하는 MCP 도구는 무엇인가요?">
   `build``test``screenshot``run``debug``web``devices``exec``describe``find``tap``type``swipe``press_button``look``stop``report_problem``report_job``claims``status``why``ai``logs``usage``login``topup`
 </Accordion>
 
@@ -104,13 +104,13 @@ box setup
 
 <span id="update" />
 
-## Update and remove
+## 업데이트와 제거
 
-`box --version` shows the version you have. When a newer box is out, box says so once when it talks to the server
+`box --version` 으로 설치된 판을 볼 수 있어요. 더 새 판이 나오면 box 가 서버와 통신할 때 한 번 알려 줘요
 
-To update, run the same install line again; it replaces the file in place. With npm, run `npm i -g --prefix ~/.local @xenoci/box@latest`
+업데이트하려면 설치 명령을 그대로 다시 실행하세요. 같은 자리의 파일을 새 판으로 바꿔요. npm 으로 설치했다면 `npm i -g --prefix ~/.local @xenoci/box@latest` 를 실행하세요
 
-To remove box:
+box 를 지우려면:
 
 <CodeGroup>
 
@@ -130,4 +130,4 @@ npm rm -g --prefix ~/.local @xenoci/box
 
 </CodeGroup>
 
-The second line removes your sign-in. `box setup` also wrote a box section into `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; delete it there if you no longer want it
+두 번째 줄은 로그인 정보를 지워요. `box setup` 이 `~/.claude/CLAUDE.md` 와 `~/.codex/AGENTS.md` 에 box 절을 넣었으니, 필요 없으면 그 절도 지우세요

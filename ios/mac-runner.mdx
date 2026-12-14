@@ -1,23 +1,23 @@
 ---
-title: "Mac runners for GitHub Actions"
-description: "Run your macOS GitHub Actions jobs on xenobox Macs by changing one runs-on line, billed per second from your box balance"
+title: "GitHub Actions용 Mac 러너"
+description: "runs-on 한 줄만 바꾸면 macOS GitHub Actions 잡이 xenobox Mac에서 돌아요. box 잔액에서 초 단위로 청구돼요"
 icon: "github"
-sidebarTitle: "Mac runners"
+sidebarTitle: "Mac 러너"
 ---
 
 <span id="install" />
 
-## Install the GitHub App
+## GitHub 앱 설치
 
-1. Sign in at [xenobox.dev](https://xenobox.dev) with GitHub and pick your organization. Its balance is the one Mac runner jobs use
-2. Open [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new), pick the same organization and choose the repositories that should run on xenobox Macs. Installing an app on an organization needs an organization owner
-3. No OIDC, secrets or tokens to set up. The account page shows the installation and the latest runner jobs with what each one cost
+1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 조직을 고르세요. Mac 러너 잡은 그 조직 잔액을 써요
+2. [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)를 열어 같은 조직을 고르고 xenobox Mac에서 돌릴 저장소를 고르세요. 조직에 앱을 설치하려면 조직 오너여야 해요
+3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요
 
 <span id="runs-on" />
 
-## Change runs-on
+## runs-on 바꾸기
 
-Change only the `runs-on` line of a macOS job. Everything else in the workflow stays the same.
+macOS 잡의 `runs-on` 한 줄만 바꾸세요. 워크플로의 나머지는 그대로예요.
 
 ```yaml
 jobs:
@@ -28,72 +28,72 @@ jobs:
       - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-`xenoci-macos`, `xenoci-macos-latest` and `xenobox` all run on the same Mac. You can add `self-hosted`, `macos` or `arm64`. A list that also names a GitHub-hosted label such as `ubuntu-latest` is not picked up. Every job starts in a fresh macOS VM that is deleted when the job ends.
+`xenoci-macos`, `xenoci-macos-latest`, `xenobox`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
 <span id="labels" />
 
-### Labels
+### 라벨
 
-| `runs-on` label | Machine |
+| `runs-on` 라벨 | 기계 |
 |---|---|
-| `xenoci-macos-latest` | macOS on Apple silicon, the newest Xcode |
-| `xenoci-macos` | The same Mac |
-| `xenobox-standard` | The same Mac (an older name kept for existing workflows) |
-| `xenobox` | The same Mac |
+| `xenoci-macos-latest` | Apple silicon macOS, 최신 Xcode |
+| `xenoci-macos` | 같은 Mac |
+| `xenobox-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
+| `xenobox` | 같은 Mac |
 
-No label picks the machine size or image: each label can run on any Mac in service, an Apple M4 VM with 10 vCPU and 14 GB or 22 GB of memory, or an Apple M5 Pro VM with 7 vCPU and 11 GB, whose cores are faster. The price is the same on both. The first lines of the job log name the machine the job got. See [Machines in service](/reference/hardware).
+라벨이 기계 크기나 이미지를 고르지는 않아요. 라벨마다 운영 중인 어느 Mac 에서든 돌 수 있어요. Apple M4 VM 은 vCPU 10개에 메모리 14 GB 나 22 GB, Apple M5 Pro VM 은 vCPU 7개에 메모리 11 GB 이고 코어 하나가 더 빨라요. 요금은 같아요. 잡 로그 첫 줄들에 그 잡이 받은 기계가 나와요. [운영 중인 기계](/reference/hardware)를 참고하세요.
 
-Every xenobox label runs on a Mac today. There are no Linux runners yet: keep Linux jobs on GitHub-hosted runners (`runs-on: ubuntu-latest`), and a workflow that mixes both runs each job where its label points.
+지금은 xenobox 라벨이 모두 Mac에서 돌아요. 리눅스 러너는 아직 없어요. 리눅스 잡은 GitHub 호스트 러너(`runs-on: ubuntu-latest`)에 두면 되고, 둘이 섞인 워크플로는 잡마다 라벨이 가리키는 곳에서 돌아요.
 
 <span id="pricing" />
 
-## Pricing
+## 요금
 
-Mac runner jobs use the same balance and the same price as box: $0.025 per minute, billed per second. See [Pricing](/reference/pricing).
+Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025이고 초 단위로 청구돼요. [요금](/reference/pricing)을 참고하세요.
 
 <span id="balance" />
 
-## When the balance is empty
+## 잔액이 0일 때
 
-A job that is queued while your organization's balance is $0 is not started and stays queued on GitHub, and the account page lists it as waiting for balance. Top up at [xenobox.dev](https://xenobox.dev) and the job starts on the next check, within seconds. GitHub cancels a job that stays queued for 24 hours.
+조직 잔액이 $0일 때 들어온 잡은 시작하지 않고 GitHub에서 대기 상태로 남아요. 계정 화면에는 잔액 부족으로 대기라고 나와요. [xenobox.dev](https://xenobox.dev)에서 충전하면 다음 확인 때 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
 
 <span id="cache" />
 
-## Cache
+## 캐시
 
-The cache needs no setup. Every job starts in a fresh VM and gets the repository's cache back before its first step.
+캐시는 따로 설정하지 않아도 돼요. 잡마다 새 VM 에서 시작하고, 첫 단계 전에 저장소 캐시를 되돌려 받아요.
 
-| Cache | Who reads it | Who writes it |
+| 캐시 | 읽는 잡 | 쓰는 잡 |
 |---|---|---|
-| Repository disk (checkout, dependencies, `DerivedData`) | Every job of the repository | Jobs of the repository itself: `push`, `schedule`, `workflow_dispatch`, and pull requests from a branch of the same repository |
-| Xcode compilation cache (`xenoci-macos-latest`) | Every job of the repository | `push`, `schedule` and `workflow_dispatch` runs on the default branch only |
-| `actions/cache` | As on GitHub | As on GitHub; it is stored on xenobox's cache server |
+| 저장소 디스크(체크아웃, 의존성, `DerivedData`) | 저장소의 모든 잡 | 저장소 자신의 잡: `push`, `schedule`, `workflow_dispatch`, 같은 저장소 가지에서 연 풀 리퀘스트 |
+| Xcode 컴파일 캐시(`xenoci-macos-latest`) | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
+| `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. xenobox 캐시 서버에 저장돼요 |
 
-A pull request from a fork reads the caches and never writes them, so code from outside the repository cannot change what the next job restores.
+포크에서 연 풀 리퀘스트는 캐시를 읽기만 하고 쓰지 않아요. 저장소 밖의 코드가 다음 잡이 되돌려 받을 캐시를 바꿀 수 없어요.
 
-The job log shows what happened with a `[xenobox]` line, for example `[xenobox] Xcode compilation cache: hits=36 misses=4 errors=0`. A second run is faster when the default branch has already run once with the same dependencies. If `hits=0` on a pull request, check that the default branch has a recent `push` run.
+잡 로그의 `[xenobox]` 줄에 결과가 나와요. 예를 들면 `[xenobox] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
 
-### Xcode compilation cache
+### Xcode 컴파일 캐시
 
-On Xcode 26 and later, when a step runs `xcodebuild`, xenobox sets `XCODE_XCCONFIG_FILE` to a generated settings file that turns on Xcode's compilation caching with xenobox's cache server. It is skipped when the workflow sets `XCODE_XCCONFIG_FILE` itself, on older Xcode versions, and when the step's environment has `xenobox_XCODE_CACHE_ENABLED=0`.
+Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 xenobox 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `xenobox_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
 
-The `[xenobox] Xcode compilation cache` line is printed when the job ends:
+`[xenobox] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
 
-- `hits` counts the cache lookups Xcode made that found a stored result. Xcode looks up keys for compile tasks without printing each one, so `hits` does not match the number of `Cache hit` lines in the build log.
-- `misses` counts lookups that found nothing; Xcode then compiles the task and stores the result.
-- `hits=0` is normal on the first run of a repository, after the Xcode version changes, and on a pull request before the default branch has run with the same dependencies.
+- `hits` 는 Xcode 가 캐시를 조회해 저장된 결과를 찾은 횟수예요. Xcode 는 컴파일 작업마다 키를 조회하지만 조회를 하나하나 로그에 찍지 않아서, 빌드 로그의 `Cache hit` 줄 수와 `hits` 는 같지 않아요.
+- `misses` 는 조회했는데 결과가 없던 횟수예요. 그때 Xcode 가 컴파일하고 결과를 저장해요.
+- 저장소의 첫 실행, Xcode 판이 바뀐 뒤, 기본 가지가 같은 의존성으로 아직 돌지 않은 풀 리퀘스트에서는 `hits=0` 이 정상이에요.
 
-### Repository disk file times
+### 저장소 디스크 파일 시각
 
-When the repository disk is attached, the first `xcodebuild`, `xcrun` or `swift` call of a job prints a `[xenobox]` repository disk line with the number of unchanged files whose time it set.
+저장소 디스크가 붙은 잡에서는 처음 실행하는 `xcodebuild`, `xcrun`, `swift` 가 `[xenobox] 저장소 디스크: 바뀌지 않은 파일 52개의 시각을 맞췄어요` 같은 줄을 찍어요.
 
-A fresh checkout gives every file the current time, which makes Xcode and SwiftPM rebuild everything. xenobox sets each tracked file that is unchanged from the commit to a time derived from its content, so the same file has the same time in every job and the build reuses `DerivedData` from the repository disk. File contents are not changed, and files the job has modified keep their time.
+새로 체크아웃하면 모든 파일의 시각이 지금으로 바뀌어서 Xcode 와 SwiftPM 이 전부 다시 빌드해요. xenobox 는 커밋과 내용이 같은 추적 파일마다 내용에서 정한 시각을 넣어요. 그래서 같은 파일은 어느 잡에서나 시각이 같고, 빌드가 저장소 디스크의 `DerivedData` 를 다시 써요. 파일 내용은 바꾸지 않고, 잡이 고친 파일은 시각을 그대로 둬요.
 
 <span id="concurrency" />
 
-## One run per branch
+## 가지마다 실행 하나
 
-When the same branch is pushed several times in a row, each push starts its own run and each takes a Mac. Add `concurrency` so only the latest run of a branch keeps going:
+같은 가지에 여러 번 연달아 push 하면 push 마다 실행이 따로 시작되고 각각 Mac 을 하나씩 써요. `concurrency` 를 넣으면 가지마다 가장 최근 실행만 계속 돌아요:
 
 ```yaml
 concurrency:
@@ -103,10 +103,10 @@ concurrency:
 
 <span id="faq" />
 
-## FAQ
+## 자주 묻는 질문
 
 <AccordionGroup>
-  <Accordion title="Do I need to set up a cache?">
-    No. The cache is automatic.
+  <Accordion title="캐시를 따로 설정해야 하나요?">
+    아니요. 캐시는 자동이에요.
   </Accordion>
 </AccordionGroup>

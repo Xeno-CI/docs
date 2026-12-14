@@ -1,40 +1,40 @@
 ---
-title: "Xcode Cloud alternative for iOS builds"
-description: "When Xcode Cloud hours run out or a build is waiting, run your iOS build, tests or simulator screenshot with box from your project or your coding agent."
+title: "iOS 빌드를 위한 Xcode Cloud 대안"
+description: "Xcode Cloud 사용 시간이 끝났거나 빌드가 대기 중일 때 프로젝트 또는 코딩 에이전트에서 box로 iOS 빌드, 테스트, 시뮬레이터 스크린샷을 실행하세요."
 icon: "book-open"
 ---
 
-Xcode Cloud is built into Xcode and App Store Connect. If you have run through your available compute time, or a build is waiting, box gives your project another way to run Xcode jobs on a Mac.
+Xcode Cloud는 Xcode와 App Store Connect에 통합되어 있어요. 사용 가능한 컴퓨팅 시간을 모두 썼거나 빌드가 대기 중이라면 box로 Mac에서 Xcode 잡을 실행할 수 있어요.
 
-Apple's [Xcode Cloud overview](https://developer.apple.com/xcode-cloud/) says Apple Developer Program membership includes 25 compute hours per month and describes additional monthly subscriptions.
+Apple의 [Xcode Cloud 개요](https://developer.apple.com/xcode-cloud/)에 따르면 Apple Developer Program 멤버십에는 월 25시간의 컴퓨팅 시간이 포함되며 추가 월간 구독도 있어요.
 
 {/* read from https://developer.apple.com/xcode-cloud/ on 2026-12-01 */}
 
-## Run a build from your project
+## 프로젝트에서 빌드 실행하기
 
-Install box and sign in as described in [Install](/ios/install). From the project folder, run:
+[설치](/ios/install)에 나온 대로 box를 설치하고 로그인하세요. 프로젝트 폴더에서 다음을 실행하세요:
 
 ```bash
 box build
 ```
 
-To run the iOS tests or capture the app's first screen on a simulator:
+iOS 테스트를 실행하거나 시뮬레이터에서 앱의 첫 화면을 캡처하려면 다음을 실행하세요:
 
 ```bash
 box test
 box screenshot shot.png
 ```
 
-The job runs on a Mac. Read the build log and find returned files under `.box/out/<job>/`.
+잡은 Mac에서 실행돼요. 빌드 로그를 확인하고 반환된 파일은 `.box/out/<job>/`에서 찾으세요.
 
-## Let your agent run it
+## 에이전트가 실행하도록 하기
 
-Claude Code, Codex or Cursor can run `box build`, `box test` and `box screenshot` from the project folder and read the results. To get an archive or IPA from your own script, run it with `box exec` and copy the file into `$BOX_OUT`; it comes back to `.box/out/<job>/`. See [Exec](/ios/exec).
+Claude Code, Codex 또는 Cursor는 프로젝트 폴더에서 `box build`, `box test`, `box screenshot`을 실행하고 결과를 확인할 수 있어요. 아카이브나 IPA를 자체 스크립트에서 가져오려면 `box exec`로 스크립트를 실행하고 파일을 `$BOX_OUT`에 복사하세요. 결과는 `.box/out/<job>/`에 돌아와요. [실행](/ios/exec)을 참고하세요.
 
-## Compare the billing model
+## 요금 모델 비교
 
-Box is prepaid, with no subscription. iOS jobs cost $0.025 per minute, charged by the second, and Queue time and upload time aren't billed. See [pricing](/reference/pricing).
+Box는 구독 없이 선불로 사용할 수 있어요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. 충전은 $5 이상이며 $1 단위예요. 대기 시간과 업로드 시간에는 요금이 청구되지 않아요. [요금](/reference/pricing)을 참고하세요.
 
-Related: [Exec](/ios/exec), [Build](/ios/build), [Test](/ios/test), [Pricing](/reference/pricing).
+관련 문서: [실행](/ios/exec), [빌드](/ios/build), [테스트](/ios/test), [요금](/reference/pricing).
 
-[Set up XenoBox](https://xenobox.dev/?ref=docs-xcode-cloud-alternative).
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-xcode-cloud-alternative).

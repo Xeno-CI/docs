@@ -1,34 +1,34 @@
 ---
-title: "Fix \"xcodebuild: command not found\" on Linux CI"
-description: "xcodebuild ships with Xcode, and Xcode only runs on a Mac, so Linux CI says command not found. box runs the same xcodebuild on a real Mac and returns the log."
+title: "Linux CI의 \"xcodebuild: command not found\" 오류 해결하기"
+description: "xcodebuild는 Xcode에 포함되어 있고 Xcode는 Mac에서만 실행되므로 Linux CI에서 명령을 찾을 수 없다고 나와요. box는 실제 Mac에서 같은 xcodebuild를 실행하고 로그를 돌려줘요."
 icon: "book-open"
 ---
 
 <Note>
-**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
 
 ```text
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization. A top-up is at least $5 in $1 steps.
+XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-`xcodebuild` ships with Xcode, and Xcode only runs on a Mac. On a Linux machine the shell says so directly:
+`xcodebuild`는 Xcode에 포함되어 있고 Xcode는 Mac에서만 실행돼요. Linux 머신의 셸에서는 다음과 같이 표시돼요:
 
 ```text
 bash: xcodebuild: command not found
 ```
 
-Nothing installs Xcode on Linux. The build has to run on a Mac. XenoBox does that and returns the log.
+Linux에는 Xcode를 설치할 수 없어요. 빌드는 Mac에서 실행해야 해요. XenoBox가 빌드를 실행하고 로그를 돌려줘요.
 
-## Run it
+## 실행하기
 
 ```text
 box build
 ```
 
-The same project that fails on Linux builds on the Mac, job bj_QBEvaDCprIfgfmKE:
+Linux에서 실패한 프로젝트를 Mac에서 빌드한 실제 잡 bj_QBEvaDCprIfgfmKE 결과예요:
 
 ```text
 ** BUILD SUCCEEDED **
@@ -36,7 +36,7 @@ The same project that fails on Linux builds on the Mac, job bj_QBEvaDCprIfgfmKE:
 box: bj_QBEvaDCprIfgfmKE succeeded, 60s billed, $0.03
 ```
 
-To see the Xcode version the Mac is using, run `box exec -- xcodebuild -version`. A real run, job bj_r2K_CdYLlqz3PWGZ:
+Mac에서 사용하는 Xcode 버전을 확인하려면 `box exec -- xcodebuild -version`을 실행하세요. 실제 잡 bj_r2K_CdYLlqz3PWGZ 결과예요:
 
 ```text
 Xcode 27.2
@@ -44,15 +44,15 @@ Build version 27B52
 box: bj_r2K_CdYLlqz3PWGZ succeeded, 60s billed, $0.03
 ```
 
-## What it costs
+## 비용
 
-$0.025 per minute of build and test time on iOS, charged by the second. A job that fails because of box costs nothing.
+iOS 빌드 및 테스트 시간은 초 단위로 청구하며 분당 $0.025예요. box 문제로 실패한 잡에는 비용이 들지 않아요.
 
-## How else people do this
+## 다른 방법
 
-GitHub Actions macOS machines include Xcode and cost 10 times the Linux per-minute rate ([GitHub Actions billing](https://docs.github.com/billing/managing-billing-for-github-actions)).
+GitHub Actions macOS 머신에는 Xcode가 포함되어 있으며 Linux의 분당 요금보다 10배 비싸요 ([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)).
 
-To try it, paste `Set up XenoBox with https://docs.xenobox.dev/setup` into Claude Code, Codex or Cursor, or follow the [Quickstart](/box/quickstart). [Set up XenoBox](https://xenobox.dev/?ref=docs-xcodebuild-not-found).
+Claude Code, Codex 또는 Cursor에 `Set up XenoBox with https://docs.xenobox.dev/setup`을 붙여넣거나 [빠른 시작](/box/quickstart)을 따라 해 보세요. [XenoBox 설정하기](https://xenobox.dev/?ref=docs-xcodebuild-not-found).
 
 
-Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+Apple, Mac, macOS, iPhone, Xcode, Swift 및 SwiftUI는 미국과 기타 국가 및 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
