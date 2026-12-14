@@ -1,0 +1,14 @@
+agents/bots.mdx
+  h_e90f0321dd544b 13,47,63,69,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a0c3bb7f5d0454248646228368761e2e62df74a",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
