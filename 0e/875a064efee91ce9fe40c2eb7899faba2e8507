@@ -1,0 +1,19 @@
+ios/build.mdx
+  s_88f537fde5f318::t_e1a9b14fc1fe04 73-74,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e875a064efee91ce9fe40c2eb7899faba2e8507",
+  "prompts": {},
+  "sessions": {
+    "s_88f537fde5f318": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef758cb3-e269-47a0-ba06-533706571d1f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
