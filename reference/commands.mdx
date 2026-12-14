@@ -102,6 +102,18 @@ API 키를 삭제해요. 해당 키를 사용 중인 항목은 더 이상 작동
 
 계정, 잔액(사용할 수 있는 대략적인 빌드 시간 포함), 보류 금액, 오늘 사용한 시간, 실행 중인 잡과 마지막 잡을 보여줘요
 
+### `box doctor`
+
+잡을 시작하지 않고 설치, 로그인, 조직 결제 선택, 에이전트 연결, 서버와 Mac 연결을 확인해요. `--job`은 요금을 먼저 보여 준 뒤 실제 `true` 잡 하나를 보내요
+
+### `box storage`
+
+GitHub 조직의 저장소 디스크와 캐시 사용량을 보여줘요(읽기만 해요). 둘은 따로 25GB씩이고, 마지막으로 쓴 뒤 7일 동안 쓰지 않은 것과 25GB를 넘을 때 가장 오래 쓰지 않은 것부터 지워요. 별도 요금은 없어요. `--org LOGIN`으로 조직을 고를 수 있어요(기본값: 이 폴더가 결제하는 조직)
+
+### `box ci`
+
+GitHub Actions가 API 키 없이 GitHub OIDC 토큰으로 box에서 iOS 단계를 실행하게 해요. `connect`, `repos`, `disconnect`, `init`, `check-signing`이 있어요. [GitHub Actions](/ios/github-actions)를 참고하세요
+
 ## 에이전트 설정
 
 ### `box setup`
@@ -122,6 +134,10 @@ stdio를 통해 box를 로컬 MCP 서버로 실행해요. `box setup`이 등록�
 | option | 기능 |
 |---|---|
 | `--path PATH` | 도구가 사용할 프로젝트 폴더(기본값: 현재 폴더) |
+
+### `box connector`
+
+채팅 앱(Claude, ChatGPT, Grok)의 커스텀 커넥터에 붙여 넣을 주소를 출력해요. [채팅 앱 커넥터](/agents/connector)를 참고하세요
 
 ### `box xcodes`
 
@@ -320,6 +336,15 @@ box 팀에 보낼 오류 보고를 설정해요. `BOX_TELEMETRY=0` 또는 `DO_NO
 | option | 기능 |
 |---|---|
 | `--job JOB` | 마지막 잡 대신 첨부할 잡을 지정해요 |
+
+### `box report-issue "TEXT"`
+
+box 자체의 문제를 팀에 알려요(사람이 읽어요). 메모와 함께 이 계정의 잡과 세션 상태(id, 상태, 시간, 잡 로그 마지막 200줄, CLI 버전과 OS)를 서버가 붙여요. 메모 없이 실행하면 보낸 문의와 팀의 답을 보여줘요. `box feedback`과 같은 도구예요
+
+| option | 기능 |
+|---|---|
+| `--job JOB` | 로그와 상태를 붙일 잡(빼면 붙이지 않아요) |
+| `--session SESSION` | 상태를 붙일 세션(예: 열려 있는 `box run` 세션) |
 
 <span id="example" />
 
