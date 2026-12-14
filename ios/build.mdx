@@ -33,7 +33,7 @@ XenoBox uploads only the files that changed, builds on the Mac and streams one l
 
 ```text
 box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, .env never sent (snapshot snap_qRcPvBjI2nTNdITg)
-box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.05/min) submitted
+box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.025/min) submitted
 box: status: running
 box: machine: source unpacked
 box: cache: first build of this project on its disk, so everything is built once
@@ -42,11 +42,11 @@ box: build: xcodebuild build
 box: build: done in 6s
 box: status: succeeded
 box: results: saved to ./.box/out/bj_IT3ANGI6EQ0D6NpQ/ (build.log)
-box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
+box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.03
 ```
 
 <Note>
-  Job `bj_IT3ANGI6EQ0D6NpQ` on the production Mac: 60 s billed, $0.05
+  Job `bj_IT3ANGI6EQ0D6NpQ` on the production Mac: 60 s billed, $0.03
 </Note>
 
 After a simulator build box opens the app and sends back its first screen with a number on everything you can tap, ready for `box ui tap N` ([Tap by number](/ios/ui#numbers)); `box build --no-show` skips that. The whole log is in `.box/out/<job>/build.log`. When the build fails, each compile error comes as `file:line:col` with your local path and the lines around it, and box exits with 1. Add `--scheme`, `--configuration` or `--workspace` when the project has more than one
@@ -127,11 +127,11 @@ box: build: xcodebuild build for a device (Release, unsigned)
 box: build: done in 4s
 box: status: succeeded
 box: results: saved to ./.box/out/bj_uhnY5KdXm3RW3HOv/ (build.log, device-build.zip)
-box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.05
+box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.03
 ```
 
 <Note>
-  Job `bj_uhnY5KdXm3RW3HOv` on the production Mac: 60 s billed, $0.05
+  Job `bj_uhnY5KdXm3RW3HOv` on the production Mac: 60 s billed, $0.03
 </Note>
 
 <span id="ipa" />
