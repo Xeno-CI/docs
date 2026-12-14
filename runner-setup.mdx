@@ -63,7 +63,7 @@ XenoBox에서 도는 잡은 워크플로를 바꾸지 않아도 다음을 받아
 
   `runs-on`이 macOS를 가리키면 macOS 잡이에요: `macos-latest`, `macos-15`, `macos-14`, `macos-13`, `macos-15-xlarge` 같은 다른 `macos-…` 라벨, 또는 다른 제공자의 macOS 라벨. `runs-on: ${{ matrix.os }}`(또는 다른 matrix 키)면 그 matrix의 macOS 값만 해당돼요.
 
-  이미 `xenobox`, `xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`에 있는 잡은 끝난 거예요. macOS 잡이 없는 저장소는 건너뛰어요.
+  이미 `xenobox`, `xenoci`, `xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`, `xenoci-standard`에 있는 잡은 끝난 거예요. macOS 잡이 없는 저장소는 건너뛰어요.
   </Step>
   <Step title="runs-on 바꾸기">
   1. 저장소 클론: `gh repo clone <owner>/<repo> -- --depth 1`.
