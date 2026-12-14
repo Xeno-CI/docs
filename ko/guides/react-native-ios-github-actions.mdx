@@ -26,6 +26,18 @@ box exec 'npm install && cd ios && bundle install && bundle exec pod install && 
 
 전체 출력은 `exec.log`에 저장되고 명령의 종료 코드가 잡의 성공 여부를 결정해요. 아카이브 같은 파일을 가져오려면 `$BOX_OUT`에 복사하세요. `.box/setup` 스크립트에 설치 단계를 넣으면 `box build`와 `box test`가 먼저 해당 단계를 실행해요. [실행](/ko/ios/exec)과 [빌드](/ko/ios/build)를 참고하세요.
 
+## GitHub Actions 워크플로 그대로 쓰기
+
+이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox`로 바꿔요. Linux와 Windows 잡은 그대로 둬요.
+
+```yaml
+jobs:
+  ios:
+    runs-on: xenobox
+```
+
+저장소가 있는 GitHub 조직에 XenoBox 앱을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 그 조직에 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/ko/runner-setup)을 참고하세요.
+
 ## 결과 확인하기
 
 로그와 테스트 결과는 `.box/out/<job>/`에 돌아와요. 빌드나 테스트가 실패하면 종료 코드 1을 반환하고, 각 오류는 `file:line:col` 형식과 `why.txt`에 기록돼 에이전트가 코드를 수정하고 다시 실행할 수 있어요. [종료 코드](/ko/reference/exit-codes)를 참고하세요.
