@@ -64,11 +64,7 @@ title: "box 이용약관"
 
 ## 6-1. AI 기능과 데이터
 
-- box AI 기능은 잡이 실패한 이유를 설명하고 변경된 화면이 의도된 변경인지 확인해요. 로그인할 때 동의하는 이 약관에 따라 계정에서 AI 기능이 켜져 있어요. 원하지 않으면 언제든 `box ai off`를 실행하세요. 이후에는 아무것도 전송되지 않고 빌드와 테스트는 이전처럼 작동해요(`box ai on`을 실행하면 다시 켜져요). 2026-11-28 시행일 전에 만든 계정은 `box ai on`을 실행할 때까지 AI 기능이 꺼져 있어요
-- AI 기능을 끄지 않았다면 잡 실패 시, 분석을 요청할 때 또는 화면 비교를 요청할 때 잡 로그의 마지막 부분, 테스트 결과, 크래시 보고서(심볼 정보 포함), 실패한 테스트의 이름과 스택, 변경된 시뮬레이터 스크린샷을 AI 모델로 전송해요. 전송 전에 토큰, 키, 비밀번호처럼 보이는 값과 사용자 폴더 경로를 가려요. 소스 파일과 환경 변수 값은 전송하지 않아요
-- Microsoft가 미국(East US)의 Azure에서 DeepSeek 모델을 실행해요. Azure에서 응답이 없으면 같은 데이터가 대신 Anthropic으로 전송돼요(미국). 두 곳 모두 데이터를 모델 학습에 사용하지 않아요. Microsoft는 데이터를 모델에 포함하지 않으며, 악용 모니터링에서 표시된 일부만 검토를 위해 보관할 수 있어요([Microsoft](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy)). Anthropic은 30일 안에 데이터를 삭제하지만, 사용 정책 위반으로 표시된 데이터는 최대 2년 보관할 수 있어요([학습](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), [보관 기간](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data))
-- 분석은 모델이 제공하는 제안이며 틀릴 수 있어요. 실행하기 전에 내용을 확인하세요
-- [개인정보처리방침](/about/privacy-policy) 5항과 [수탁사 목록](/about/sub-processors)에 전송되는 정보와 수신자가 안내되어 있어요
+- box는 잡 로그, 테스트 결과, 크래시 보고서, 스크린샷을 AI 모델로 보내지 않아요. `box why`는 실패한 단계와 로그를 그대로 돌려주고, 사용자의 에이전트가 이를 읽어요
 
 ## 7. 금지 행위
 
