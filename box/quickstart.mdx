@@ -1,0 +1,155 @@
+---
+title: "Box quickstart"
+description: "From nothing to a screenshot of your app in four steps. Every output below is what box printed for a real run"
+icon: "play"
+sidebarTitle: "Box quickstart"
+---
+
+<Info>
+  **Start with a free GitHub organization.** XenoBox bills GitHub organizations, not personal accounts, because builds are billed to an organization prepaid wallet. [Create a free organization](https://github.com/account/organizations/new?plan=free) ($0), approve XenoBox under its Settings > Third-party access, then make your first repository from the [starter template](https://github.com/Xeno-CI/xenobox-ios-starter/generate) to see a first build before you move your own app.
+</Info>
+
+<Steps>
+<Step title="Paste one line into your agent">
+<span id="paste" />
+
+Open Claude Code, Codex or Cursor in your project and paste this. The agent installs XenoBox, signs you in and runs your first build; the steps below are what it does, so you can also run them yourself
+
+```bash
+Set up XenoBox with https://docs.xenobox.dev/setup
+```
+
+<Note>
+  XenoBox runs on Windows, Linux and macOS (x64 and arm64). To install it by hand, pick one
+</Note>
+
+<CodeGroup>
+
+```bash npm
+npm i -g --prefix ~/.local @xenoci/box
+```
+
+```bash npx (no install)
+npx -y @xenoci/box@latest <command>
+```
+
+```bash No Node
+curl -fsSL https://xenobox.dev/install.sh | sh
+```
+
+```powershell Windows (PowerShell)
+irm https://xenobox.dev/install.ps1 | iex
+```
+
+</CodeGroup>
+
+```bash
+box 0.2.6 installed at ~/.local/bin/box (API https://api.xenobox.dev/api)
+```
+
+</Step>
+<Step title="Sign in with GitHub">
+<span id="sign-in" />
+
+```bash
+box login
+```
+
+A sign-in page opens with the code your terminal shows. Press Continue with GitHub, approve on GitHub’s own page (box reads your email address and which organizations you belong to, to bill your organization; nothing is written to your account or code), and the terminal carries on by itself
+
+<Frame>
+  <img src="/images/docs-login.png" alt="The box sign-in page: the code from the terminal and a Continue with GitHub button" style={{ maxWidth: "480px" }} />
+</Frame>
+
+```text
+box: signed in as your-github-login
+  box: balance $0.00
+```
+
+<Note>
+  Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Top up at least $5 in $1 steps. Jobs are billed to a GitHub organization. Put personal repositories in an organization before using them.
+</Note>
+
+</Step>
+<Step title="Run your first build">
+<span id="build" />
+
+From the root of an iOS project. Here it is the public example app [barreiro-max/TODOListMVVM](https://github.com/barreiro-max/TODOListMVVM) (MIT)
+
+```bash
+git clone https://github.com/barreiro-max/TODOListMVVM
+cd TODOListMVVM
+box build
+```
+
+<Note>
+  box bills a GitHub organization you belong to, never a personal account and never the owner of a repository you cloned. If you are in an organization, pick it once with `box org use <login>` before this build. If you are in none, `box build` stops with `repo_not_writable` and nothing is billed: create a free GitHub organization (github.com/organizations/plan), run `box login` again, then `box org use <login>`
+</Note>
+
+<Frame caption="Claude Code builds an example app on a real Mac with one box job and checks its first screen. Your own run builds TODOListMVVM from the commands above">
+  <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
+</Frame>
+
+```text
+box: uploading 1/37 TODOListMVVM/Views/Buttons/ContextMenu/DeleteButton.swift
+…
+box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
+box: queue: job bj_7-3bV-glUcpaJYOu (build, ios, $0.025/min) submitted
+box: status: running
+box: machine: source unpacked
+box: cache: first build of this project on its disk, so everything is built once
+box: build: xcodebuild build
+box: build: done in 9s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_7-3bV-glUcpaJYOu/ (build.log, list.json)
+box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.03
+```
+
+<Accordion title="What if the build fails?">
+  A failed build prints each compile error as `file:line:col` with your local path and the lines around it, and exits 1. [Why it failed](/ios/why) shows where to read a failure first
+</Accordion>
+
+</Step>
+<Step title="See the app">
+<span id="screenshot" />
+
+```bash
+box screenshot app.png
+```
+
+```text
+box: upload: 40 files checked, 0 new (0 bytes), .gitignore respected, .env never sent (snapshot snap_fI2_p31QeIHfWFb0)
+box: queue: job bj_qMjtE9vhlbXZOd20 (screenshot, ios, $0.025/min) submitted
+box: build: done in 16s
+box: status: succeeded
+box: results: saved to ./.box/out/bj_qMjtE9vhlbXZOd20/ (build.log, list.json, screen.png)
+box: bj_qMjtE9vhlbXZOd20 succeeded, 120s billed, $0.10
+```
+
+<Frame caption="The file box saved, made smaller for this page">
+  <img src="/images/docs-screenshot.png" alt="TODOListMVVM&#x27;s first screen, My TODOList, as box saved it from an iPhone simulator" style={{ maxWidth: "320px" }} />
+</Frame>
+
+<Note>
+  Add `--dark` or `--locale ja` for dark mode or another language
+</Note>
+
+</Step>
+</Steps>
+
+<span id="next" />
+
+<CardGroup cols={2}>
+  <Card title="Test" icon="flask-vial" href="/ios/test">
+    Run your tests on a simulator and read what failed
+  </Card>
+  <Card title="Run the app" icon="play" href="/ios/run">
+    Keep it open and drive it with box ui
+  </Card>
+  <Card title="Test before every push" icon="code-branch" href="/ios/pre-push">
+    A git hook that runs box test first
+  </Card>
+  <Card title="Commands" icon="square-terminal" href="/reference/commands">
+    Debug, web pages, shell, jobs and usage
+  </Card>
+</CardGroup>
