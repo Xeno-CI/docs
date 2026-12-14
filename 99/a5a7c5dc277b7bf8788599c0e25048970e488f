@@ -1,0 +1,14 @@
+reference/pricing.mdx
+  h_e90f0321dd544b 56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "99a5a7c5dc277b7bf8788599c0e25048970e488f",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
