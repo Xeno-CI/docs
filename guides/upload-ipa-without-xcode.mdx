@@ -35,7 +35,7 @@ fastlane의 [`upload_to_app_store`](https://docs.fastlane.tools/actions/upload_t
 
 ## box를 사용하는 경우
 
-box는 업로드 전 Mac이 필요한 부분을 처리해요. `box build`와 `box test`는 실제 Mac에서 빌드와 테스트를 실행해요. `box build --device-build`는 서명되지 않은 Release 빌드를 돌려줘요. `box exec`는 직접 작성한 아카이브 스크립트를 실행하고 `$BOX_OUT`에 작성한 IPA를 돌려줘요. box에는 업로드 명령이 없고 서명 파일도 보관하지 않으므로 위 옵션 중 하나를 사용해 자체 자격 증명으로 서명하고 업로드하세요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
+box는 업로드 전 Mac이 필요한 부분을 처리해요. `box build`와 `box test`는 실제 Mac에서 빌드와 테스트를 실행해요. `box build --device-build`는 서명되지 않은 Release 빌드를 돌려줘요. `box exec`는 직접 작성한 아카이브 스크립트를 실행하고 `$BOX_OUT`에 작성한 IPA를 돌려줘요. `box ship`은 App Store Connect API 키로 Release 빌드를 아카이브하고 서명해 TestFlight에 업로드해요. 직접 서명한 IPA를 올리려면 위 옵션 중 하나를 쓰세요. [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux), [빌드](/ios/build), [실행](/ios/exec)을 참고하세요.
 
 관련 문서: [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux), [Windows에서 iOS 앱 빌드하기](/guides/build-ios-app-on-windows), [인증서 최대 생성 수에 도달함](/guides/maximum-number-of-certificates).
 
