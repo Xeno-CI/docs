@@ -1,0 +1,20 @@
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 30-41
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 29-40
+ko/guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 30-41
+ko/guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 29-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "849391acef8a03935dbd6c7ce85eb3b343ba3de7",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
