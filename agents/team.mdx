@@ -93,4 +93,4 @@ box: Choose an organization to bill this folder (box bills GitHub organizations 
 Run `box org use acme-team` (or `box org use 1` by number), then run the same command again.
 ```
 
-그 폴더에서 `box org use <login>` 을 한 번 실행해요. 잡 명령에는 `--org` 옵션이 없어요. git `origin` 이 내 조직 저장소인 폴더는 따로 할 일이 없어요. `box usage --by member`, `box topup`, `box org budget` 은 `--org <login>` 을 직접 받고, 빠지면 종료 코드 3 과 `Choose an organization with --org: ...` 로 멈춰요.
+그 폴더에서 `box org use <login>` 을 한 번 실행해요. 잡 명령에는 `--org` 옵션이 없어요. git `origin` 이 내 조직 저장소인 폴더는 따로 할 일이 없어요. `box usage --by member`, `box topup`, `box org budget` 은 `--org <login>` 을 직접 받아요. 빠졌을 때 `box usage --by member` 는 종료 코드 3 과 `Choose an organization with --org: ...` 로, `box topup` 은 종료 코드 2 와 `Choose an organization for top-up:` 목록으로 멈춰요. `box org budget` 은 `--org` 가 없으면 이 폴더에서 `box org use` 로 고른 조직을 써요.
