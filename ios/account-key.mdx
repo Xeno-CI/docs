@@ -8,10 +8,16 @@ box는 비밀값(`box secrets`, `box ship`을 위해 box가 만드는 Apple 배�
 
 ## 키 없이 되는 일
 
-로그인했지만 키가 없는 컴퓨터에서도 `box build`, `box test`, `box exec`, `box devices`, `box start`는 돌아가요. 비밀값을 쓸 수 있는 잡은 비밀값 없이 돌고, 넘기지 않은 비밀값 이름을 한 줄로 알려 줘요:
+로그인했지만 키가 없는 컴퓨터에서도 `box build`, `box test`, `box exec`, `box devices`, `box start`는 돌아가요. 잡이 비밀값을 고르지 않았으면(`--secret`, `.box.toml`의 `secrets` 없음) 비밀값 없이 돌고, 계정에 있는 비밀값 이름을 한 줄로 알려 줘요:
 
 ```
-box: secrets: API_TOKEN not passed, this computer has no account key (get it: `box login --approve` on a computer that has it, or `box login --recover` here)
+box: secrets: none passed (your account has API_TOKEN); a job gets only the secrets it names: --secret NAME or secrets = ["NAME"] in .box.toml (secrets = "all" for every one)
+```
+
+잡이 비밀값을 골랐는데 이 컴퓨터에 키가 없으면 아무것도 올리거나 청구하기 전에 멈추고 여는 방법을 알려 줘요:
+
+```
+box: This job needs the secret API_TOKEN. Open it on this computer: 1) with your passkey: box login --unlock  2) with your 12-word phrase: box login --recover  3) run without it: add --no-secrets (last resort: box login --approve on a computer that has the key) Nothing was uploaded or billed.
 ```
 
 `box ship`은 내 비밀값으로 서명하므로, 이런 컴퓨터에서는 아무것도 올리거나 청구하기 전에 멈추고 키를 가져오는 방법을 알려 줘요. `BOX_API_KEY`로 로그인하는 머신(CI 잡, 클라우드 에이전트)은 키를 갖지 않아요.
