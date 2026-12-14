@@ -26,6 +26,8 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     curl -fsSL https://xenobox.dev/install.sh | sh
     ```
 
+    `~/.local/bin`이 PATH에 없으면 스크립트가 셸에 맞는 `~/.zshrc`, `~/.bashrc` 또는 `~/.profile`에 추가하고 그 줄을 보여줘요. 이미 열려 있던 터미널에는 반영되지 않으니 새 터미널을 열거나 `export PATH="$HOME/.local/bin:$PATH"`를 실행하세요. `BOX_NO_MODIFY_PATH=1`이면 줄만 보여주고 파일은 바꾸지 않아요.
+
     최소 구성 컨테이너(`ubuntu`, `debian` 이미지)에는 curl이 없어요. 먼저 `apt-get update && apt-get install -y curl ca-certificates`를 실행하세요.
 
     Windows에서는 PowerShell에서 실행하세요(cmd에서는 `powershell -ExecutionPolicy Bypass -c "irm https://xenobox.dev/install.ps1 | iex"`). 같은 방식으로 파일을 확인하고 `%USERPROFILE%\.local\bin\box.exe`에 설치한 뒤 해당 폴더를 PATH에 추가해요.
