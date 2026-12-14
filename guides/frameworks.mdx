@@ -23,13 +23,13 @@ box test
 box screenshot
 ```
 
-첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치해요. 처음 한 번 2~3분이 걸리고 이후 잡은 설치된 SDK를 다시 사용해요. box는 `.fvmrc`, `.flutter-version` 또는 `pubspec.yaml`의 `environment:` 아래에 정확히 지정된 `flutter:` 버전을 사용해요. 지정된 버전이 없으면 현재 안정 버전을 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`, `pod install`을 실행해요.
+첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치해요. 처음 한 번 2~3분이 걸리고 이후 잡은 설치된 SDK를 다시 사용해요. box는 `.fvmrc`, `.flutter-version` 또는 `pubspec.yaml`의 `environment:` 아래에 정확히 지정된 `flutter:` 버전을 사용해요. 지정된 버전이 없으면 현재 안정 버전을 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`, `pod install`을 실행해요. 올린 폴더에 `ios/`가 없으면 먼저 `flutter create --platforms=ios .`로 만들어요.
 
-`box test`는 시뮬레이터 없이 `flutter test`를 실행해요. Xcode 테스트 잡처럼 통과한 테스트와 실패한 테스트를 보고해요.
+`box test`는 시뮬레이터 없이 `flutter test`를 실행해요. Xcode 테스트 잡처럼 통과한 테스트와 실패한 테스트를 보고해요. `flutter test`는 `test/`만 돌려요. `integration_test/`는 시뮬레이터가 필요해서 `box test`에서 돌지 않아요. `box exec -- flutter test integration_test -d <udid>`로 돌리세요(`box devices`가 udid를 보여줘요).
 
 ## Capacitor
 
-box는 `npm ci`를 실행하고(잠금 파일이 없으면 `npm install`), `package.json`에 빌드 스크립트가 있으면 `npm run build`를 실행한 뒤 `npx cap sync ios`를 실행해요. `@capacitor/cli`를 의존성에 포함하세요.
+box는 잠금 파일에 맞는 도구로 의존성을 설치해요(`bun.lock`이면 `bun install`, `pnpm-lock.yaml`이면 `pnpm install`, `yarn.lock`이면 `yarn install`, `package-lock.json`이면 `npm ci`, 없으면 `npm install`). `package.json`에 빌드 스크립트가 있으면 `npm run build`를 실행하고, 올린 폴더에 `ios/`가 없으면 `npx cap add ios`로 만든 뒤 `npx cap sync ios`를 실행해요. `@capacitor/cli`를 의존성에 포함하세요.
 
 ## Kotlin Multiplatform
 
