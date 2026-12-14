@@ -147,6 +147,12 @@ Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` �
 | `--only-testing TEST` | 하나의 타깃, 클래스 또는 테스트를 실행해요. 예: `AppTests/LoginTests`(iOS) |
 | `--screenshot [OUT]` | 테스트가 끝난 뒤 같은 잡에서 앱을 실행하고 이미지를 저장해요(Mac 잡 하나만 사용해요). 기본 경로는 `.box/out/<job>/screen.png`예요 |
 | `--devices "A,B,C"` | 한 번 빌드하고 이름을 지정한 각 시뮬레이터에서 차례로 테스트한 뒤 결과 표를 보여줘요. [여러 기기에서 테스트하기](/ios/devices)를 참고하세요 |
+| `--parallel` | iOS: 같은 Mac에서 시뮬레이터 복제본 여러 개에 테스트를 나눠 동시에 실행해요. 개수는 Mac의 코어와 메모리에 맞춰요. `--maestro`와 같이 쓸 수 없어요 |
+| `--quarantine [TEST,...]` | 실패해도 잡을 실패로 만들지 않고 따로 보고할 테스트예요. 이름은 `--only-testing`과 같아요(`Target/Class/test`). 이름 없이 쓰면 이 프로젝트에서 최근 30일 동안 통과와 실패가 모두 있었던 테스트를 써요 |
+| `--failure-bundle` | iOS: 실패하면 실패 순간의 화면, 실행 영상, 결과 요약, 시뮬레이터와 Xcode 버전을 이 컴퓨터의 `.box/out/<job>/failure-bundle.zip`에 남겨요(GitHub Actions에서는 단계 출력 `failure_bundle`도) |
+| `--maestro FLOW.yaml` | 단위 테스트 대신 프로젝트의 Maestro flow 파일을 iOS 시뮬레이터에서 실행해요. 영상, 스크린샷, 실패한 단계가 있으면 그 단계를 적은 `why.txt`가 돌아와요. 여러 개면 반복해요 |
+| `--maestro-env NAME=VALUE` | Maestro 변수(`-e NAME=value`)예요. 여러 개면 반복해요 |
+| `--pr [N]` | 결과를 풀 리퀘스트에 댓글로 남겨요(`pull-requests: write` 권한의 `GITHUB_TOKEN` 필요). N을 빼면 `pull_request` 이벤트의 번호를 써요 |
 
 ### `box screenshot [OUT]`
 
