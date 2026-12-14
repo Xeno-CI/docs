@@ -234,6 +234,32 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 
 ## 잡 확인 및 중지
 
+### `box fan`
+
+같은 폴더의 Mac 세션을 한 번에 여러 개 열고, 명령 하나를 모두에 보내요. 칸마다 한 줄로 결과를 봐요.
+
+| 하위 명령 | 기능 |
+|---|---|
+| `open N` | Mac 세션 N개(1~20, `box config fan-max` 이하)를 한 번 올려서 열어요. fan id와 실시간 화면 주소를 보여 줘요. `--max-duration`(기본 1시간, 최대 6시간), `--max-cost USD`, `--idle`(기본 5분)로 칸마다 끝낼 조건을 정해요 |
+| `exec COMMAND` | 모든 칸에 셸 명령을 보내고 기다린 뒤 칸마다 종료 코드와 마지막 줄을 보여 줘요. 한 칸이라도 실패하면 종료 코드 1이에요. `--cell 2,5`는 그 칸만 |
+| `retry` | 마지막 명령이 실패한 칸에만 다시 보내요 |
+| `status` | 칸마다 상태, 마지막 명령과 종료 코드, 지금까지 쓴 금액 |
+| `close` | 모든 칸을 닫아요. 청구가 끝나요 |
+
+### `box usertest`
+
+앱을 한 번 빌드해 시뮬레이터 VM 여러 개를 열고, 에이전트가 각 VM에서 페르소나로 앱을 써 보게 해요.
+
+| 하위 명령 | 기능 |
+|---|---|
+| `start --goal "..."` | VM을 열고 VM마다 페르소나를 보여 줘요. 명령이 도는 동안 VM이 열려 있어요(Ctrl-C로 닫혀요). `--personas 1~5`(기본 3) 또는 `--persona`를 최대 5번, `--max-vms`(`box config max-vms` 이하), `--max-cost USD`, `--minutes`(5~30, 기본 30) |
+| `finish ID --result FILE` | 에이전트가 찾은 것을 저장하고 VM을 모두 닫아요 |
+| `result ID` | 저장한 결과, 청구 줄, 화면과 영상 링크(`--full`이 아니면 2 KB) |
+
+### `box config`
+
+계정 설정이에요. `box config max-vms 1~5|off`는 usertest 하나가 한 번에 여는 VM 수, `box config fan-max 1~20|off`는 fan 하나가 한 번에 여는 Mac 수예요.
+
 ### `box jobs`
 
 최근 잡을 최신 순으로 보여줘요
