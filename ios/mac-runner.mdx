@@ -67,7 +67,7 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 | 캐시 | 읽는 잡 | 쓰는 잡 |
 |---|---|---|
 | 저장소 디스크(체크아웃, 의존성, `DerivedData`) | 저장소의 모든 잡 | 저장소 자신의 잡: `push`, `schedule`, `workflow_dispatch`, 같은 저장소 가지에서 연 풀 리퀘스트 |
-| Xcode 컴파일 캐시(`xenoci-macos-latest`) | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
+| Xcode 컴파일 캐시 | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
 | `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. xenobox 캐시 서버에 저장돼요 |
 
 포크에서 연 풀 리퀘스트는 캐시를 읽기만 하고 쓰지 않아요. 저장소 밖의 코드가 다음 잡이 되돌려 받을 캐시를 바꿀 수 없어요.
