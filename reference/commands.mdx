@@ -106,7 +106,7 @@ API 키를 삭제해요. 해당 키를 사용 중인 항목은 더 이상 작동
 
 ### `box setup`
 
-컴퓨터마다 한 번 실행해요. Claude Code와 Codex용 box 스킬, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`의 짧은 box 안내, 두 도구의 MCP 서버를 설정해요. 프로젝트에는 아무것도 쓰지 않아요. [에이전트](/agents)를 참고하세요
+컴퓨터마다 한 번 실행해요. Claude Code와 Codex용 box 스킬, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`의 짧은 box 안내, 두 도구의 MCP 서버를 설정해요. GitHub Copilot(`~/.copilot`), Cursor(`~/.cursor` 또는 `cursor` 명령), OpenCode(`~/.config/opencode`), Gemini CLI(`~/.gemini`)가 설치되어 있으면 그 설정 파일에도 box MCP 서버를 넣어요. 프로젝트에는 아무것도 쓰지 않아요. [에이전트](/agents)를 참고하세요
 
 | option | 기능 |
 |---|---|
@@ -114,6 +114,8 @@ API 키를 삭제해요. 해당 키를 사용 중인 항목은 더 이상 작동
 | `--path PATH` | `--project`와 함께 사용해 저장소 폴더를 지정해요(기본값: 현재 폴더) |
 | `--pre-push` | 테스트가 실패하면 push를 막는 git pre-push hook을 이 저장소에 추가해요. 이 저장소의 `.git/hooks`만 변경하며 git 설정은 바꾸지 않아요 |
 | `--off` | `--pre-push`와 함께 사용하면 hook을 제거해요 |
+| `--xcode-skills` | Xcode 27부터 들어 있는 Xcode 자체 에이전트 스킬(SwiftUI, 프리뷰, 테스트 등)을 box Mac에서 읽어 `~/.claude/skills`와 `~/.agents/skills`에 설치해요. 잡 하나로 읽고 보통 잡처럼 청구돼요. 다시 실행하면 바뀐 것만 받아요 |
+| `--xcode VERSION` | `--xcode-skills`와 함께 사용해 스킬을 읽을 Xcode를 골라요(기본값: Mac의 가장 새 Xcode) |
 
 ### `box mcp`
 
