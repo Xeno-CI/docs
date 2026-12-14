@@ -1,0 +1,14 @@
+ios/why.mdx
+  h_e90f0321dd544b 89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d181e492e67ad0da7fc812dea8710cd223c145fc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
