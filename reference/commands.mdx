@@ -166,6 +166,18 @@ Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` �
 
 이 폴더의 Mac 세션을 열거나 기존 세션을 재사용해요. `box exec`는 `box stop`을 실행하거나 제한 시간에 도달할 때까지 세션 안에서 실행돼요.
 
+### `box wait [JOB]`
+
+세션 안에서 돌고 있는 명령을 기다리고 남은 출력을 보여줘요. 명령의 종료 코드로 끝나고, 아직 돌고 있으면 75로 끝나요. `--wait SECONDS`로 기다릴 시간을 정해요(기본값 300초)
+
+### `box pull --from MAC_PATH`
+
+세션의 Mac 폴더에 있는 파일이나 폴더를 이 컴퓨터로 가져와요. `--from`은 세션 폴더 안의 경로(예: `build/out`, `Logs/run.txt`), `--to`는 받을 폴더(기본값: 현재 폴더), `--session`은 가져올 세션(기본값: 이 폴더의 열린 세션)이에요
+
+### `box attach SESSION`
+
+이 폴더의 `box exec`가 지정한 세션(`box status`에 보이는 것)을 쓰게 해요
+
 ### `box sync`
 
 이 폴더에서 변경된 파일을 열려 있는 Mac 세션으로 보내요. 비밀 파일, `.gitignore`, `.boxignore`는 보내지 않아요. `--watch`는 변경될 때마다 동기화하고, `--delete`는 이전에 `box sync`가 보냈지만 여기서 삭제된 파일을 제거하며, `--force`는 Mac에서 변경된 파일을 덮어써요.
@@ -231,6 +243,18 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 ### `box a11y`
 
 앱 화면에서 빠진 레이블, 작은 터치 영역, 낮은 명암비 텍스트와 중복 레이블을 확인하고 문제별 수정 내용을 출력해요. `--screen LABEL`은 컨트롤을 탭하고 다음 화면을 확인해요. `--json`은 보고서를 출력하며, 오류가 있으면 종료 코드 1로 끝나요. [접근성 감사](/ios/a11y)를 참고하세요
+
+## 이 컴퓨터에서 하는 검사
+
+아래 두 명령은 잡을 보내지 않고 요금도 없어요.
+
+### `box preflight`
+
+App Store와 Google Play에서 가장 자주 돌아오는 거절 사유를 이 컴퓨터에서 확인해요(아무것도 보내지 않아요). `--rejection FILE`(또는 `-`)에 심사 거절 메시지를 넣으면 box는 읽지 않고 내 AI 에이전트가 읽어 어디를 왜 고칠지 알려줘요. `--store`는 App Store Connect API 키(`BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`)로 TestFlight에 아직 필요한 것을 확인해요
+
+### `box audit`
+
+앱 의존성(npm, Flutter, SwiftPM, CocoaPods, Gradle 잠금 파일과 Gradle 버전 카탈로그)의 알려진 취약점을 OSV에서 찾아 고쳐진 버전과 CISA의 악용 목록 여부를 보여줘요. 패키지 이름과 버전만 api.osv.dev로 가고 box로는 아무것도 가지 않아요. `--sbom`은 CycloneDX 1.5 SBOM(JSON)을 출력해요
 
 ## 잡 확인 및 중지
 
