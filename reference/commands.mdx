@@ -22,6 +22,9 @@ XenoBox CLI인 `box`의 모든 명령어와 옵션이에요. 아래 내용은 bo
 | `--runtime IOS_VERSION` | iOS 시뮬레이터 런타임이에요. 예: `26.5`(기본값: `.box.toml`의 runtime, 없으면 이 Xcode에서 실행 가능한 최신 런타임) |
 | `--timeout MINUTES` | Mac에서 실행한 시간이 지정한 분을 넘으면 잡을 끝내요. 1분에서 360분까지 설정할 수 있고, 대기열에서 기다린 시간은 세지 않아요 |
 | `--detach` | 잡을 시작하고 로그를 따라가지 않은 채 ID를 출력해요. 나중에 `box logs`로 확인할 수 있어요 |
+| `--secret NAME` | 계정 비밀값 하나를 잡에 넘겨요. 여러 개면 반복해요(`.box.toml`의 `secrets = ["NAME"]` 또는 `"all"`도 같아요). 잡은 지정한 비밀값만 받아요. [exec](/ios/exec)를 참고하세요 |
+| `--no-secrets` | 계정 비밀값 없이 잡을 실행해요(이 컴퓨터에 계정 키가 없어도 돼요). `--secret`과 같이 쓸 수 없어요 |
+| `--force` | 같은 실패가 반복돼 box가 잡을 멈춘 뒤에도 계속 보내요 |
 | `--json` | 텍스트 대신 줄마다 JSON 이벤트를 출력하고, 마지막에는 `billed_seconds`가 포함된 `result`를 출력해요 |
 
 `build`, `test`, `screenshot`, `run`, `debug`에서도 사용할 수 있어요
