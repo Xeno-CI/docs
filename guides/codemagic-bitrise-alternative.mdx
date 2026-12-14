@@ -1,16 +1,16 @@
 ---
-title: "Codemagic and Bitrise alternatives for iOS builds"
-description: "Compare hosted CI choices when you need iOS builds from Linux, Windows or an agent, with per-minute Mac jobs your coding agent runs."
+title: "iOS 빌드용 Codemagic 및 Bitrise 대안"
+description: "Linux, Windows 또는 에이전트에서 iOS 빌드가 필요할 때 사용할 호스팅 CI 옵션을 비교해요. 코딩 에이전트가 실행하는 분 단위 Mac 잡을 알아보세요."
 icon: "book-open"
 ---
 
-Codemagic and Bitrise provide hosted CI for mobile projects. If you want a short path from a Linux or Windows project to an iOS build, box runs documented build, test and screenshot commands on a Mac and brings the results back to your project.
+Codemagic과 Bitrise는 모바일 프로젝트용 호스팅 CI를 제공해요. Linux 또는 Windows 프로젝트에서 빠르게 iOS를 빌드하려면 box를 사용할 수 있어요. Mac에서 문서화된 빌드, 테스트, 스크린샷 명령을 실행하고 결과를 프로젝트로 가져와요.
 
-This is a workflow option rather than a feature comparison. Check each provider's current plan and project requirements before choosing where to run a full release pipeline.
+이 페이지는 기능 비교가 아니라 워크플로 옵션을 소개해요. 전체 릴리스 파이프라인을 어디서 실행할지 결정하기 전에 각 제공업체의 최신 요금제와 프로젝트 요구사항을 확인하세요.
 
-## Run an iOS build from Linux
+## Linux에서 iOS 빌드하기
 
-Install box and sign in, then run commands from your project folder:
+box를 설치하고 로그인한 다음 프로젝트 폴더에서 명령을 실행하세요.
 
 ```bash
 curl -fsSL https://xenobox.dev/install.sh | sh
@@ -19,23 +19,25 @@ box build
 box test
 ```
 
-On Windows, install from PowerShell using the command on [Install](/ios/install). Box returns logs and job outputs in `.box/out/<job>/`.
+Windows에서는 [설치](/ios/install) 페이지의 명령을 PowerShell에서 실행해 설치하세요. Box는 로그와 잡 출력을 `.box/out/<job>/`에 반환해요.
 
-## Let your agent build and get the output
+## 에이전트가 빌드하고 결과를 가져오게 하기
 
-Your coding agent runs the same commands from the project folder, reads the result and fixes the code when a build or test fails:
+코딩 에이전트는 프로젝트 폴더에서 같은 명령을 실행하고 결과를 확인해요. 빌드나 테스트가 실패하면 코드를 수정할 수도 있어요.
 
 ```bash
 box build
 box test
 ```
 
-Logs, test results and any files your own script writes to `$BOX_OUT` (for example an IPA from `box exec`) come back to `.box/out/<job>/`. See [Exec](/ios/exec).
+로그, 테스트 결과와 직접 작성한 스크립트가 `$BOX_OUT`에 저장하는 파일(예: `box exec`로 만든 IPA)은 `.box/out/<job>/`에 반환돼요. [Exec](/ios/exec)를 참고하세요.
 
-## Check the cost and concurrency
+## 비용과 동시 실행 확인하기
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization.
+Box는 구독 없이 선불로 사용해요. iOS 잡은 초 단위로 청구하며 분당 $0.025예요.
 
-Related: [Build iOS from Linux](/guides/build-ios-from-linux), [Exec](/ios/exec), [Pricing](/reference/pricing).
+관련 문서: [Linux에서 iOS 빌드하기](/guides/build-ios-from-linux), [Exec](/ios/exec), [요금](/reference/pricing).
 
-[Set up XenoBox](https://xenobox.dev/?ref=docs-codemagic-bitrise-alternative).
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-codemagic-bitrise-alternative).
+
+

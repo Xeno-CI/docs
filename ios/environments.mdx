@@ -1,48 +1,48 @@
 ---
-title: "Test your app with large text, another location and a slow network"
-description: "box sets the simulator's text size, location and network before your app starts, and --vary takes several pictures with different settings after one build."
+title: "큰 텍스트, 다른 위치, 느린 네트워크로 앱 테스트하기"
+description: "box는 앱을 시작하기 전에 시뮬레이터의 텍스트 크기, 위치, 네트워크를 설정하고, --vary는 빌드 한 번으로 설정을 바꾼 사진을 여러 장 찍어요"
 icon: "sliders"
-sidebarTitle: "Text size, location, network"
+sidebarTitle: "텍스트 크기, 위치, 네트워크"
 ---
 
-## Run it
+## 실행하기
 
 ```text
 box screenshot --text-size a11y-xxxl --location 37.5665,126.9780 --network 3g
 ```
 
-The same options work with `box test` and `box run`:
+같은 옵션을 `box test`와 `box run`에서도 사용할 수 있어요.
 
 ```text
 box test --network offline
 box run --text-size xl
 ```
 
-| Option | Values | iOS simulator |
+| 옵션 | 값 | iOS 시뮬레이터 |
 | --- | --- | --- | --- |
-| `--text-size` | `xs`, `s`, `m`, `l` (default), `xl`, `xxl`, `xxxl`, `a11y-m`, `a11y-l`, `a11y-xl`, `a11y-xxl`, `a11y-xxxl` | Dynamic Type size (`a11y-*` are the Accessibility sizes) |
-| `--location LAT,LNG` | degrees, e.g. `37.5665,126.9780` | simulated location |
-| `--network` | `3g`, `lte`, `offline`, `loss` | the Mac's link is slowed or cut while the app runs; the status bar shows 3G or LTE |
-| `--orientation` | `portrait` (default), `landscape` | the simulator is turned before the app opens (Xcode 27.1 or later; otherwise the job says landscape was not applied) |
-| `--timezone` | an IANA name such as `Asia/Seoul`, `America/New_York`, `UTC` | the time zone the app reads |
-| `--dark`, `--locale` | as before | | |
+| `--text-size` | `xs`, `s`, `m`, `l` (기본값), `xl`, `xxl`, `xxxl`, `a11y-m`, `a11y-l`, `a11y-xl`, `a11y-xxl`, `a11y-xxxl` | Dynamic Type 크기 (`a11y-*`는 접근성 크기예요) |
+| `--location LAT,LNG` | 도 단위 좌표, 예: `37.5665,126.9780` | 시뮬레이션 위치 |
+| `--network` | `3g`, `lte`, `offline`, `loss` | 앱이 실행되는 동안 Mac의 연결 속도를 늦추거나 끊어요. 상태 표시줄에는 3G 또는 LTE가 표시돼요. |
+| `--orientation` | `portrait` (기본), `landscape` | 앱을 열기 전에 시뮬레이터를 돌려요 (Xcode 27.1 이상, 아니면 가로를 적용하지 못했다고 알려요) |
+| `--timezone` | `Asia/Seoul`, `America/New_York`, `UTC` 같은 IANA 이름 | 앱이 읽는 시간대예요 |
+| `--dark`, `--locale` | 이전과 같아요 | | |
 
-- `3g` is about 780 kbit/s down, 330 kbit/s up and 100 ms of delay. `lte` is about 12 Mbit/s with 50 ms. `loss` drops 10% of packets.
-- `offline` blocks new web connections and name lookups while the app runs. The build and the upload of results are not affected.
-- `box run --network offline` is refused: a run session needs the network so `box ui` can reach it.
-- Every setting is put back when the job ends.
+- `3g`는 다운로드 약 780 kbit/s, 업로드 330 kbit/s, 지연 시간 100 ms예요. `lte`는 약 12 Mbit/s에 50 ms예요. `loss`는 패킷의 10%를 버려요.
+- `offline`은 앱 실행 중 새 웹 연결과 이름 조회를 차단해요. 빌드와 결과 업로드에는 영향을 주지 않아요.
+- `box run --network offline`은 사용할 수 없어요. 실행 세션에서 `box ui`가 연결되려면 네트워크가 필요해요.
+- 잡이 끝나면 모든 설정을 원래대로 돌려놔요.
 
-## Several pictures from one build
+## 빌드 한 번으로 사진 여러 장 찍기
 
-`--vary` adds a picture with other settings after the first one. The app is built and installed once, then started cold for each variant:
+`--vary`를 사용하면 첫 사진 이후 다른 설정으로 사진을 추가해요. 앱은 한 번 빌드하고 설치한 뒤 각 변형마다 완전히 종료된 상태에서 시작해요.
 
 ```text
 box screenshot --vary dark --vary locale=ar --vary "text-size=a11y-xxxl,network=offline"
 ```
 
-A variant keeps the job's `--orientation` and `--timezone`. Each `--vary` is a comma-separated list of `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss` and `location=LAT,LNG`, up to 8 variants. A variant starts from the job's own settings and changes only what it names.
+변형도 잡의 `--orientation` 과 `--timezone` 을 그대로 써요. 각 `--vary`에는 쉼표로 구분한 `dark`, `light`, `locale=LANG`, `text-size=SIZE`, `network=3g|lte|offline|loss`, `location=LAT,LNG`를 최대 8개 변형까지 지정할 수 있어요. 변형은 잡 자체 설정에서 시작해 지정한 설정만 변경해요.
 
-The results are saved next to `screen.png`, which is the picture with the job's own settings:
+결과는 잡 자체 설정으로 찍은 사진인 `screen.png` 옆에 저장돼요.
 
 ```text
 screen.png
@@ -52,10 +52,10 @@ variant-03-a11y-xxxl-offline.png
 variants.json
 ```
 
-`variants.json` lists each picture with the settings it was taken with, and `ok: false` with an `error` for a variant that could not be captured. The other variants still run.
+`variants.json`에는 각 사진을 찍을 때 사용한 설정이 기록돼요. 캡처에 실패한 변형에는 `ok: false`와 `error`가 기록돼요. 나머지 변형은 계속 실행돼요.
 
-In MCP, the `screenshot` tool takes the same settings as `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network` and `variants` (a list of objects with those keys plus `appearance` and `locale`). The `test` and `run` tools take `text_size`, `location` and `network`. All three take `orientation` and `timezone`.
+MCP에서 `screenshot` 도구에는 `text_size`, `location` (`{"lat": 37.5, "lng": 127.0}`), `network`, `variants`를 같은 설정으로 전달해요. `variants`는 `appearance`, `locale`과 해당 키를 담은 객체 목록이에요. `test`와 `run` 도구에는 `text_size`, `location`, `network`를 전달해요. 세 도구 모두 `orientation` 과 `timezone` 을 받아요.
 
-## What it costs
+## 비용
 
-The job's normal minutes. Variants add the time each launch and picture takes, usually a few seconds each, with no second build.
+잡의 일반 사용 시간으로 청구돼요. 변형마다 실행과 사진 저장 시간이 추가되며, 보통 각각 몇 초예요. 빌드를 다시 하지는 않아요.

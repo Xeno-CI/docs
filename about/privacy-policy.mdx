@@ -1,173 +1,169 @@
 ---
-title: "Privacy Policy"
+title: "개인정보처리방침"
 ---
 
-IDEALAB (the Company) processes only the personal information it needs to provide XenoCI Box (xenobox.dev and the `box` command line tool), and gives the following notice under the Personal Information Protection Act of Korea
+IDEALAB(이하 회사)은 XenoCI Box(xenobox.dev 및 `box` 명령줄 도구)를 제공하는 데 필요한 개인정보만 처리하며, 개인정보 보호법에 따라 다음 내용을 안내해요
 
-## 1. Information we collect
+## 1. 수집하는 정보
 
-Sign-in: through GitHub device sign-in we receive the GitHub login name, the account's unique number, the GitHub primary email (verified) and the GitHub profile name (the login when none); if you decline the email permission or have no verified email you sign in without an email; box accepts personal GitHub accounts only
+로그인: GitHub 기기 로그인으로 GitHub 로그인 이름, 계정 고유 번호, GitHub 기본 이메일(인증됨) 및 GitHub 프로필 이름을 받아요(프로필 이름이 없으면 로그인 이름을 사용해요). 이메일 권한을 거부하거나 인증된 이메일이 없으면 이메일 없이 로그인해요. box는 내가 속한 GitHub 조직을 통해 쓰고 결제해요
 
-GitHub organizations: at sign-in we also read the list of GitHub organizations you belong to (the read:org permission), used only to let you choose which organization pays for your box use
+GitHub 조직: 로그인할 때 내가 속한 GitHub 조직 목록도 읽어요(read:org 권한). 이 목록은 box 사용료를 낼 조직을 고르는 데만 써요
 
-Jobs: the project files you upload with box commands, the project name, the command and its options, job status, start and end time, billed time and amount, the execution log and outputs (screenshots, recordings, test results, build products)
+잡: box 명령으로 업로드한 프로젝트 파일, 프로젝트 이름, 명령과 옵션, 잡 상태, 시작 및 종료 시각, 청구 시간과 금액, 실행 로그 및 출력(스크린샷, 녹화, 테스트 결과, 빌드 결과물)
 
-Error reports: when a box command fails, the CLI sends the command name, exit code, time per step, CLI version, operating system and CPU type, error code, the error message with paths and secrets removed, and the job ID; turn this off with `box telemetry off` or the environment variable BOX\_TELEMETRY=0 or DO\_NOT\_TRACK=1
+오류 보고서: box 명령이 실패하면 CLI가 명령 이름, 종료 코드, 단계별 시간, CLI 버전, 운영체제와 CPU 유형, 오류 코드, 경로와 비밀 값을 제거한 오류 메시지, 잡 ID를 전송해요. `box telemetry off` 또는 환경 변수 BOX\_TELEMETRY=0 또는 DO\_NOT\_TRACK=1로 전송을 끌 수 있어요
 
-Feedback: the text you send with `box feedback` and its job ID
+피드백: `box feedback` 명령으로 보내는 내용과 잡 ID
 
-IP address: used only in server memory to limit sign-in attempts, never stored
+IP 주소: 로그인 시도 횟수를 제한하기 위해 서버 메모리에서만 사용하며 저장하지 않아요
 
-Payments: the order number, amount, payment method (card or PayPal) and payment email of a dollar top-up; card details and PayPal account details are entered by you in the payment window and the Company neither receives nor stores them
+결제: 충전의 주문 번호, 금액, 결제 수단(국내 카드 또는 간편 결제), 결제 이메일을 받아요. 카드 정보는 결제 창에서 직접 입력하며 회사는 이를 받거나 저장하지 않아요
 
-AI features (failure cause analysis, screen comparison): under the terms you agree to when you sign in, the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against are analysed (except for accounts turned off with box ai off) with an AI model, and the analysis text, the model used, token counts and cost are recorded
+AI 기능(실패 원인 분석, 화면 비교): 로그인할 때 동의하는 약관에 따라 실패한 잡의 실행 로그 마지막 부분, 크래시 보고서(dSYM으로 심볼 정보를 표시한 스택), 실패한 테스트의 이름, 위치와 스택, 실패 시점 및 비교 대상 잡의 시뮬레이터 스크린샷을 AI 모델로 분석해요(box ai off로 기능을 끈 계정은 제외해요). 분석 내용, 사용한 모델, 토큰 수와 비용을 기록해요
 
-Docs assistant: the question you type into the Ask Assistant panel on docs.xenobox.dev, the two earlier turns of the same conversation and any files you attach to it (up to 3; text files cut to 8,000 characters, images up to 1.5 MB); you do not sign in to use it, and the address you ask from is counted only in server memory to limit questions, never stored
+문서 도우미: docs.xenobox.dev의 Ask Assistant 창에 입력한 질문, 같은 대화의 앞선 2번의 주고받음, 첨부한 파일(최대 3개, 텍스트 파일은 8,000자까지, 이미지는 1.5MB까지)이에요. 로그인 없이 쓸 수 있고, 질문 횟수 제한에 쓰는 접속 주소는 서버 메모리에서만 세고 저장하지 않아요
 
-Notification records: the time and type of payment, refund and balance notification emails sent
+알림 기록: 결제, 환불 및 잔액 알림 이메일의 발송 시각과 종류
 
-Inquiries: what you send us by email, including attached files
+문의: 첨부 파일을 포함해 이메일로 보내는 내용
 
-## 2. Purposes of use
+## 2. 이용 목적
 
-Running jobs and providing results, dollar prepaid top-ups and balance deduction, and fixing CLI defects from error reports
+잡 실행과 결과 제공, 선불 충전과 잔액 차감, 오류 보고서를 통한 CLI 결함 수정
 
-The GitHub primary email (verified) is used to send payment receipts and transaction notices, and the GitHub profile name (the login when none) to name you on the payment receipt
+GitHub 기본 이메일(인증됨)은 결제 영수증과 거래 알림 발송에 사용하고, GitHub 프로필 이름(없으면 로그인 이름)은 결제 영수증에 표시할 이름으로 사용해요
 
-Payment cancellations, payment receipts and cash receipts
+결제 취소, 결제 영수증 및 현금영수증 처리
 
-Incident response, preventing fraud and criminal use, and dispute handling
+사고 대응, 사기와 범죄 행위 방지, 분쟁 처리
 
-Notification emails and customer support
+알림 이메일 및 고객 지원
 
-AI features: used only to tell you briefly why a job failed and where to fix it, and whether a changed screen is an intended change
+AI 기능: 잡이 실패한 이유와 수정할 위치를 간단히 안내하고, 변경된 화면이 의도된 변경인지 확인하는 데만 사용해요
 
-We do not use the information for any other purpose
+그 밖의 목적으로는 정보를 사용하지 않아요
 
-## 3. Retention and destruction
+## 3. 보유 및 파기
 
-uploaded project files are deleted after 7 days unused, outputs 7 days after their job was created, and when an account holds more than 10 GiB of them the oldest are deleted first; box sign-in tokens expire after 90 days; raw execution logs are kept for 7 days after the job ends and then deleted
+업로드한 프로젝트 파일은 7일 동안 사용하지 않으면 삭제하고, 출력물은 잡을 만든 때부터 7일 뒤 삭제해요. 계정 하나가 이 파일들을 10GiB 넘게 가지면 오래된 것부터 삭제해요. box 로그인 토큰은 90일 후 만료돼요. 원시 실행 로그는 잡 종료 후 7일간 보관한 뒤 삭제해요
 
-Docs assistant questions are kept for 30 days and then deleted; attached files are not stored
+문서 도우미 질문은 30일 보관한 뒤 삭제해요. 첨부 파일은 저장하지 않아요
 
-Database backups are stored encrypted in Amazon Web Services (Seoul region) and kept for 7 days; a backup copy may also be held in the Cloudflare R2 storage described in 4
+데이터베이스 백업은 Amazon Web Services(서울 리전)에 암호화해 저장하고 7일 보관해요. 백업 사본 하나를 4항의 Cloudflare R2 저장소에 둘 수 있어요
 
-job records, error reports and feedback are kept while the account exists; email help@xenobox.dev to have them or your whole account deleted, and we delete them within 30 days of the request; payment records follow the legal rule above
+잡 기록, 오류 보고서 및 피드백은 계정이 있는 동안 보관해요. 이 정보나 계정 전체의 삭제를 원하면 help@xenobox.dev로 이메일을 보내세요. 요청 후 30일 안에 삭제해요. 결제 기록에는 위의 법정 보관 기간이 적용돼요
 
-the GitHub primary email and profile name are kept while the account exists and received again from GitHub at every `box login`
+GitHub 기본 이메일과 프로필 이름은 계정이 있는 동안 보관하며, `box login`을 실행할 때마다 GitHub에서 다시 받아요
 
-on your computer, box keeps the sign-in credentials (\~/.config/box/credentials, readable by you only) and error reports not yet sent (at most 20); remove them with `box logout` or by deleting the files
+컴퓨터에는 로그인 자격 증명(사용자만 읽을 수 있는 \~/.config/box/credentials)과 아직 전송하지 않은 오류 보고서(최대 20개)를 box가 보관해요. `box logout`을 실행하거나 파일을 삭제하면 제거할 수 있어요
 
-AI features: the analysis text and usage records are kept with the job records while the account exists; the material sent to the AI companies follows the 7-day rule for execution logs and outputs above and is not kept separately
+AI 기능: 분석 내용과 사용 기록은 잡 기록과 함께 계정이 있는 동안 보관해요. AI 회사로 전송된 자료에는 위 실행 로그와 출력물의 7일 보관 규칙이 적용되며 별도로 보관하지 않아요
 
-Payment and contract records that the Enforcement Decree of the Act on the Consumer Protection in Electronic Commerce (Article 6) requires are kept for the period the law sets
+전자상거래 등에서의 소비자보호에 관한 법률 시행령 제6조에서 요구하는 결제 및 계약 기록은 법에서 정한 기간 동안 보관해요
 
-Credit you top up can be used for 1 year from the payment day, and its payment records follow the legal rule above
+충전한 크레딧은 결제일로부터 1년 동안 사용할 수 있으며, 결제 기록에는 위 법정 보관 기간이 적용돼요
 
-Information past its retention period is deleted from the database or made unidentifiable, and files are deleted; nothing is kept on paper
+보유 기간이 지난 정보는 데이터베이스에서 삭제하거나 식별할 수 없게 처리하고 파일은 삭제해요. 종이 문서는 보관하지 않아요
 
-## 4. Entrusted processing
+## 4. 처리 위탁
 
-For payment processing, we send PortOne the payment order number, amount, payment email and name, and entrust it with connecting the payment window and delivering payment results
+결제 처리를 위해 PortOne에 결제 주문 번호, 금액, 결제 이메일과 이름을 보내고, 결제 창 연결 및 결제 결과 전달을 위탁해요
 
-For notification emails, we send Resend (United States) the recipient's email and the message body
+알림 이메일 발송을 위해 Resend(미국)에 수신자 이메일과 메시지 본문을 보내요
 
-Servers: we entrust Amazon Web Services (Seoul region) with storing and processing box accounts, job records and execution logs, the payment and top-up ledger, docs assistant questions and database backups, and with delivering xenobox.dev and its API (Amazon CloudFront)
+서버: Amazon Web Services(서울 리전)에 box 계정, 잡 기록과 실행 로그, 결제 및 충전 원장, 문서 도우미 질문, 데이터베이스 백업의 저장 및 처리와 xenobox.dev 및 API 전달(Amazon CloudFront)을 위탁해요
 
-File storage: we entrust Cloudflare, Inc. (United States) with storing the project files you upload and job outputs in Cloudflare R2, and with answering the DNS of xenobox.dev
+파일 저장: Cloudflare, Inc.(미국)에 업로드한 프로젝트 파일과 잡 출력물의 Cloudflare R2 저장, xenobox.dev의 DNS 응답을 위탁해요
 
-Docs site: docs.xenobox.dev is hosted by Mintlify, Inc. (United States), which receives the connection details of visitors to the docs
+문서 사이트: docs.xenobox.dev는 Mintlify, Inc.(미국)가 호스팅하며, 문서 방문자의 접속 정보를 받아요
 
-Product analytics: we entrust Mixpanel, Inc. (United States) with server-side product usage analytics for box (no browser tracking or cookies); it receives the GitHub organization numeric ID and login, GitHub App installation ID, job kind (runner or testbox), runner label, job duration, job success, billed amount, top-up amount, testbox warm-up event, event time, and internal-account flag, and does not receive source code, repository contents, logs, commands, environment variables, or personal email addresses
+제품 사용 분석: box의 서버 측 제품 사용 분석을 Mixpanel, Inc.(미국)에 위탁해요(브라우저 추적이나 쿠키는 쓰지 않아요). Mixpanel은 GitHub 조직의 숫자 ID와 로그인 이름, GitHub App 설치 ID, 잡 종류(runner 또는 testbox), 러너 레이블, 잡 실행 시간, 잡 성공 여부, 청구 금액, 충전 금액, testbox 준비 이벤트, 이벤트 시각, 내부 계정 표시를 받아요. 소스 코드, 저장소 내용, 로그, 명령, 환경 변수, 개인 이메일 주소는 받지 않아요
 
-Docs assistant: we entrust answering docs questions to OpenRouter, Inc. (United States), which passes them to Anthropic, PBC (United States), and to Microsoft Corporation (United States, Azure) when OpenRouter does not answer
+문서 도우미: 문서 질문 답변을 OpenRouter, Inc.(미국)에 위탁하고, OpenRouter는 이를 Anthropic, PBC(미국)에 전달해요. OpenRouter가 응답하지 않으면 Microsoft Corporation(미국, Azure)에 위탁해요
 
-AI features: we entrust failure cause analysis and changed-screen judgments to Microsoft Corporation (United States), with the DeepSeek model run on Azure, and to Anthropic, PBC (United States) as the fallback when Azure does not answer
+AI 기능: 실패 원인 분석과 변경된 화면 판단을 Microsoft Corporation(미국)에 위탁해요. DeepSeek 모델은 Azure에서 실행돼요. Azure가 응답하지 않으면 대체 경로로 Anthropic, PBC(미국)에 위탁해요
 
-Except where you consented under 4-1 below or where the law requires it (including material given to card companies and payment providers in a payment dispute), we do not provide personal information to third parties
+아래 4-1항에 따라 동의했거나 법률에서 요구하는 경우(결제 분쟁 시 카드사와 결제 제공업체에 제공하는 자료 포함)를 제외하고 개인정보를 제삼자에게 제공하지 않아요
 
-## 4-1. Provision to third parties
+## 4-1. 제삼자 제공
 
-Recipient: Toss Payments
+수신자: Toss Payments
 
-Items: payment order number, amount, billing email, name; card details are entered by you in the Toss Payments window and the Company neither receives nor stores them
+항목: 결제 주문 번호, 금액, 결제 이메일, 이름. 카드 정보는 Toss Payments 결제 창에서 직접 입력하며 회사는 이를 받거나 저장하지 않아요
 
-Purpose: card payment of credit top-ups and payment cancellation
+목적: 크레딧 충전 카드 결제 및 결제 취소
 
-Retention: until the end of Toss Payments' legal retention period
+보유 기간: Toss Payments의 법정 보관 기간이 끝날 때까지
 
-You may refuse, but then you cannot top up with a Korean card
+제공을 거부할 수 있지만, 거부하면 충전할 수 없어요
 
-For a dollar top-up paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period; if you refuse you cannot top up with PayPal, but you can with a card
+## 5. 개인정보의 국외 이전
 
-## 5. Transfer of personal information abroad
+아래 이전은 회사와 맺은 계약에 따라 box를 제공하는 데 필요한 처리위탁과 보관이며, 개인정보 보호법 제28조의8 제1항 제3호 가목에 따라 이 방침에 공개해요. 항목마다 이전받는 자와 연락처, 나라, 이전 시기와 방법, 항목, 목적, 보유 기간, 거부 방법과 거부의 효과를 적어요
 
-The transfers below are entrusted processing and storage needed to provide box under your contract with the Company, and are disclosed in this policy under Article 28-8(1)(3)(a) of the Personal Information Protection Act. For each: the recipient and its contact, the country, when and how the data is sent, the items, the purpose, how long the recipient keeps it, and how to refuse and what happens if you do
+파일 저장: 수신자는 Cloudflare, Inc.(미국, 101 Townsend St, San Francisco, CA 94107, dpo@cloudflare.com)예요. 나라: Cloudflare R2에 아시아태평양 위치 힌트로 저장해요. Cloudflare는 위치 힌트를 최선의 노력으로만 따르고 나라를 약속하지 않아요(https://developers.cloudflare.com/r2/reference/data-location/). 항목은 box 명령으로 업로드한 프로젝트 파일, 잡 출력물(스크린샷, 녹화, 테스트 결과, 빌드 결과물), 데이터베이스 백업 사본이에요. 파일을 업로드하거나 잡이 출력물을 저장할 때 암호화된 연결(HTTPS)로 전송해요. 목적은 잡과 다운로드를 위한 파일 저장이고, 3항에 따라 삭제할 때까지 보관해요(Cloudflare는 저장한 객체를 AES-256으로 암호화해요). 거부하려면 파일을 업로드하거나 잡을 실행하지 마세요. 아무 정보도 전송되지 않지만 잡을 실행할 수 없어요
 
-File storage: recipient Cloudflare, Inc. (United States, 101 Townsend St, San Francisco, CA 94107, dpo@cloudflare.com), country: stored in Cloudflare R2 with the Asia-Pacific location hint; Cloudflare treats a location hint as best effort and does not commit to a country (https://developers.cloudflare.com/r2/reference/data-location/), items the project files you upload with box commands and job outputs (screenshots, recordings, test results, build products), and a database backup copy, when and how sent over an encrypted connection (HTTPS) when you upload files or a job saves its outputs, purpose storing files for jobs and downloads, retention until deleted under 3 (Cloudflare encrypts stored objects with AES-256), how to refuse do not upload files or run jobs; nothing is sent, but you cannot run jobs
+문서 도우미: 수신자는 OpenRouter, Inc.(미국, https://openrouter.ai/privacy)와 이를 거쳐 Anthropic, PBC(미국, privacy@anthropic.com)이며, OpenRouter가 응답하지 않으면 Microsoft Corporation(미국, Azure East US 리전, https://aka.ms/privacyresponse)이에요. 항목은 1항의 질문, 앞선 대화, 첨부 파일이에요. 질문할 때마다 암호화된 연결(HTTPS)로 전송해요. 목적은 문서를 바탕으로 질문에 답하는 것이고, 보유 기간은 각 회사의 API 약관을 따라요(Anthropic: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data, Microsoft: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy). 거부하려면 Ask Assistant를 쓰지 마세요. 아무 정보도 전송되지 않고 문서는 그대로 볼 수 있어요
 
-Docs assistant: recipient OpenRouter, Inc. (United States, https://openrouter.ai/privacy) and through it Anthropic, PBC (United States, privacy@anthropic.com), and Microsoft Corporation (United States, Azure East US region, https://aka.ms/privacyresponse) when OpenRouter does not answer, items the question, earlier turns and attached files described in 1, when and how sent over an encrypted connection (HTTPS) each time you ask, purpose answering the question from the docs, retention under each company's API terms (Anthropic: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data; Microsoft: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy), how to refuse do not use Ask Assistant; nothing is sent and the docs work as before
+알림 이메일: 수신자는 Resend(Plus Five Five, Inc., 미국, support@resend.com)이고 이전 국가는 미국이에요. 제공 항목은 수신자 이메일과 메시지 본문이며, 이메일을 보낼 때마다 암호화된 연결(HTTPS)로 전송해요. 목적은 알림 이메일 발송이에요. Resend는 이메일을 전달하고 법적 의무를 지키는 데 필요한 동안만 보관해요(https://resend.com/legal/privacy-policy). 거래에 필요한 안내는 수신 거부할 수 없어요. 이전을 거부하려면 충전하거나 잡을 실행하지 마세요. 이 경우 아무 정보도 전송되지 않아요
 
-Notification emails: recipient Resend (Plus Five Five, Inc., United States, support@resend.com), country United States, items the recipient's email and the message body, when and how sent over an encrypted connection (HTTPS) each time an email is sent, purpose notification emails, retention only as long as Resend needs it to deliver the email and meet its legal obligations, under its privacy policy (https://resend.com/legal/privacy-policy), how to refuse notices required for a transaction cannot be turned off; if you refuse the transfer, do not top up or run jobs, and nothing is sent
+로그인: 수신자는 GitHub, Inc.(미국, https://support.github.com/request/privacy)예요. 제공 항목은 box 로그인 요청의 기기 코드와 승인한 GitHub 액세스 토큰(로그인 이름, 계정 번호, 기본 이메일 및 프로필 이름을 읽는 데만 사용해요)이에요. `box login`을 실행할 때 암호화된 연결(HTTPS)로 전송해요. 목적은 box 사용자를 확인하는 것이며, 보유 기간은 GitHub 개인정보 보호 안내를 따라요(회사는 액세스 토큰을 저장하지 않아요). 이전을 거부하려면 `box login`을 실행하지 마세요. 아무 정보도 전송되지 않지만 box를 사용할 수 없어요
 
-Sign-in: recipient GitHub, Inc. (United States, https://support.github.com/request/privacy), items the device code of your box sign-in request and the GitHub access token you approved (used only to read your login name, account number, primary email and profile name), when and how sent over an encrypted connection (HTTPS) when you run `box login`, purpose confirming who you are for box, retention under GitHub's privacy statement (the Company does not store the access token), how to refuse do not run `box login`; nothing is sent, but you cannot use box
+제품 사용 분석: 수신자는 Mixpanel, Inc.(미국, https://mixpanel.com/legal/privacy-policy)예요. 제공 항목은 GitHub 조직의 숫자 ID와 로그인 이름, GitHub App 설치 ID, 잡 종류(runner 또는 testbox), 러너 레이블, 잡 실행 시간, 잡 성공 여부, 청구 금액, 충전 금액, testbox 준비 이벤트, 이벤트 시각, 내부 계정 표시예요(소스 코드, 저장소 내용, 로그, 명령, 환경 변수, 개인 이메일 주소는 보내지 않아요). 회사 서버가 box의 사용 이벤트를 기록할 때 암호화된 연결(HTTPS)로 전송해요. 목적은 box 개선을 위한 제품 사용 분석이고, 보유 기간은 Mixpanel 개인정보 처리방침(https://mixpanel.com/legal/privacy-policy)을 따라요. 거부하려면 box를 사용하지 마세요. 이벤트는 전송되지 않지만 box를 사용할 수 없어요
 
-Product analytics: recipient Mixpanel, Inc. (United States, https://mixpanel.com/legal/privacy-policy), items the GitHub organization numeric ID and login, GitHub App installation ID, job kind (runner or testbox), runner label, job duration, job success, billed amount, top-up amount, testbox warm-up event, event time, and internal-account flag (no source code, repository contents, logs, commands, environment variables, or personal email addresses), when and how sent over an encrypted connection (HTTPS) when the Company's servers record server-side usage events for box, purpose product usage analytics to improve box, retention under Mixpanel's privacy policy (https://mixpanel.com/legal/privacy-policy), how to refuse do not use box; no events are sent, but you cannot use box
+AI 기능: 수신자는 Microsoft Corporation(미국, Azure East US 리전, https://aka.ms/privacyresponse)예요. 제공 항목은 실패한 잡의 실행 로그 마지막 부분, 크래시 보고서(dSYM으로 심볼 정보를 표시한 스택), 실패한 테스트의 이름, 위치와 스택, 실패 시점 및 비교 대상 잡의 시뮬레이터 스크린샷이에요. 전송 전에 토큰, 키, 비밀번호처럼 보이는 값과 컴퓨터의 사용자 폴더 경로를 가려요. 소스 파일과 환경 변수 값은 전송하지 않아요. AI 기능을 끄지 않은 계정의 잡이 실패하거나 분석 또는 화면 비교를 요청할 때 암호화된 연결(HTTPS)로 전송해요. 목적은 실패 원인 분석이에요. Microsoft는 전송한 정보를 모델 학습에 사용하지 않고 응답 후 모델에 보관하지 않아요. 악용 모니터링에서 표시된 일부만 같은 리전에서 검토용으로 보관할 수 있어요(https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy). 원하지 않으면 언제든 box ai off 명령으로 기능을 끄세요. 이후에는 아무것도 전송되지 않고 빌드와 테스트는 이전처럼 작동해요(box ai on으로 다시 켤 수 있어요). 이 버전이 2026년 11월 28일 시행되기 전에 만든 계정은 box ai on을 실행할 때까지 꺼져 있으며 아무것도 전송하지 않아요
 
-Dollar top-ups paid with PayPal: recipient PayPal Pte. Ltd. (Singapore), items the payment order number, amount, payment email and name, when and how sent over an encrypted connection from the payment window at payment, purpose top-up payment and cancellation, retention until the end of PayPal's legal retention period, how to refuse top up with a card and nothing is sent
+AI 기능(대체 경로): 수신자는 Anthropic, PBC(미국, privacy@anthropic.com)예요. 제공 항목은 위와 같아요. 전송 전에 토큰, 키, 비밀번호처럼 보이는 값과 컴퓨터의 사용자 폴더 경로를 가려요. 소스 파일과 환경 변수 값은 전송하지 않아요. Azure가 응답하지 않을 때에만 같은 시점에 암호화된 연결(HTTPS)로 전송해요. 목적은 실패 원인 분석이에요. Anthropic은 API를 통해 받은 정보를 모델 학습에 사용하지 않고(https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), 받은 날부터 30일 안에 삭제해요. 사용 정책 위반으로 표시된 경우 최대 2년 보관할 수 있어요(https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). 원하지 않으면 언제든 box ai off 명령으로 기능을 끄세요. 이후에는 아무것도 전송되지 않고 빌드와 테스트는 이전처럼 작동해요(box ai on으로 다시 켤 수 있어요). 이 버전이 2026년 11월 28일 시행되기 전에 만든 계정은 box ai on을 실행할 때까지 꺼져 있으며 아무것도 전송하지 않아요
 
-AI features: recipient Microsoft Corporation (United States, Azure East US region, https://aka.ms/privacyresponse), items the end of the failed job's execution log, crash reports (stacks symbolicated with dSYM), the names, locations and stacks of failed tests, and simulator screenshots from the moment of failure and from the job compared against (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) when a job of an account that has not turned box AI features off fails or you ask for an analysis or a screen comparison, purpose failure cause analysis, retention Microsoft does not use what is sent to train models and does not keep it in the model after answering; only a part flagged by abuse monitoring may be kept for review in the same region (https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
+## 6. 정보주체의 권리와 행사 방법
 
-AI features (fallback): recipient Anthropic, PBC (United States, privacy@anthropic.com), items as above (before sending, values shaped like tokens, keys and passwords and paths of user folders on the computer are masked; source files and environment variable values are not sent), when and how sent over an encrypted connection (HTTPS) at the same moments, only when Azure does not answer, purpose failure cause analysis, retention Anthropic does not use what it receives through its API to train models (https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) and deletes it within 30 days of receiving it, keeping it up to 2 years if flagged for a usage policy violation (https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), how to refuse if you do not want this, turn it off at any time with the box ai off command; from then on nothing is sent and builds and tests work as before (box ai on turns it back on); accounts created before this version took effect on 28 November 2026 stay off and send nothing until you run box ai on
+언제든 개인정보 열람, 정정, 삭제 또는 처리 정지를 요청할 수 있어요. help@xenobox.dev로 이메일을 보내면 지체 없이 처리하고 이메일로 답변해요
 
-## 6. Your rights and how to exercise them
+계정 삭제: 스스로 탈퇴하는 기능은 없어요. GitHub 계정의 이메일 주소로, 또는 GitHub 사용자 이름을 적어 help@xenobox.dev로 이메일을 보내면 요청 후 30일 안에 계정과 개인정보를 삭제해요. 결제 및 계약 기록은 3항처럼 법에서 정한 기간 동안 보관하고, 결제한 크레딧 중 쓰지 않은 금액은 먼저 [환불 정책](/about/refund-policy)에 따라 환불받을 수 있어요
 
-You may at any time ask to see, correct, delete or stop the processing of your personal information; email help@xenobox.dev and we handle it without delay and reply by email
+## 6-1. 만 14세 미만 아동
 
-Deleting your account: there is no self-service account deletion. Email help@xenobox.dev from the address on your GitHub account or with your GitHub username, and we delete the account and its personal information within 30 days of the request; payment and contract records are kept for the period the law sets, as in 3, and paid credit you have not used can be refunded first under the [Refund Policy](/about/refund-policy)
+box는 만 14세 미만을 위한 서비스가 아니며, 만 14세 미만의 개인정보를 받지 않아요. 만 14세 미만의 개인정보를 보관하고 있다는 것을 알게 되면 계정과 그 정보를 지체 없이 삭제해요
 
-## 6-1. Children under 14
+개인정보 침해 신고와 상담은 개인정보침해신고센터(118), 개인정보분쟁조정위원회(1833-6972), 대검찰청(1301) 또는 경찰청(182)에 문의할 수 있어요
 
-box is not for children under 14, and we do not collect personal information from anyone under 14. If we learn that we hold personal information of someone under 14, we delete the account and that information without delay
+## 7. 쿠키
 
-For help with a privacy infringement, you can contact the Personal Information Infringement Report Center (118), the Personal Information Dispute Mediation Committee (1833-6972), the Supreme Prosecutors' Office (1301) or the Korean National Police Agency (182)
+잡의 라이브 화면을 볼 때 해당 잡만 여는 쿠키(box\_live, 1일, HttpOnly)를 사용해요. xenobox.dev의 GitHub 로그인에는 짧게 유지되는 상태 쿠키(box\_login\_state, 15분, HttpOnly)를 사용해요. xenobox.dev는 브라우저 저장소에 표시 테마(box-theme)만 보관해요. 광고 또는 방문자 분석 도구는 사용하지 않아요. 전체 목록은 [쿠키 안내](/about/cookie-policy)에서 확인할 수 있어요
 
-## 7. Cookies
+## 8. 안전 조치
 
-Watching a job's live screen uses a cookie that opens only that job (box\_live, 1 day, HttpOnly), GitHub sign-in on xenobox.dev uses a short-lived state cookie (box\_login\_state, 15 minutes, HttpOnly), and xenobox.dev keeps the display theme only in browser storage (box-theme); we use no advertising or visitor analytics tools. The full list is in the [cookie notice](/about/cookie-policy)
+로그인 토큰은 해시로만 저장하고 잡 실행 키는 AES-256-GCM으로 암호화해 저장해요
 
-## 8. Security measures
+데이터베이스와 백업은 Amazon Web Services가, 업로드한 파일과 출력물은 Cloudflare R2가 암호화해 저장해요. 저장 단계의 암호화라서 회사 서버는 잡을 실행하려고 업로드한 프로젝트 파일을 읽을 수 있어요
 
-Sign-in tokens are stored only as hashes, and the job run key is stored encrypted with AES-256-GCM
+`box secrets set`으로 저장한 비밀 값은 올리기 전에 사용자 컴퓨터에서 계정 키로 봉인해요. 잡을 실행할 때 사용자 컴퓨터가 값을 열어 그 잡을 실행하는 Mac으로 함께 보내고, 잡이 끝나면 보관하지 않아요
 
-The database and its backups are stored encrypted by Amazon Web Services, and uploaded files and outputs are stored encrypted by Cloudflare R2; these are storage-level encryption, so the Company's servers can read uploaded project files to run your jobs
+AI 기능으로 정보를 전송하기 전에 비밀 값을 가려요. 자세한 내용은 5항을 확인하세요
 
-Secrets you store with `box secrets set` are sealed with your account key on your own computer before they are uploaded; when a job runs, your computer opens them and sends them with that job to the Mac that runs it, and they are not kept after the job
+라이브 화면 쿠키에는 HttpOnly 속성을 설정하고 사이트는 암호화된 연결(HTTPS)로 제공해요
 
-Secrets are masked before anything is sent to the AI features, as described in 5
+## 9. 개인정보 보호 책임자
 
-The live-screen cookie is set with the HttpOnly attribute, and the site is served over an encrypted connection (HTTPS)
+성명: IDEALAB 대표이사 주현수, 이메일: help@xenobox.dev
 
-## 9. Privacy officer
+## 10. 변경 이력
 
-Name Hyunsoo Ju (CEO), IDEALAB, email help@xenobox.dev
+시행일 2026년 12월 14일(현재 버전): Mixpanel, Inc.(미국)를 통한 box 서버 측 제품 사용 분석을 4항과 5항에 추가했어요. 해외 결제(PayPal)를 없애 결제는 국내 카드와 간편 결제(Toss Payments)만 남았고, 1항과 4-1항, 5항에서 PayPal 내용을 뺐어요
 
-## 10. Change history
+시행일 2026년 12월 11일: 6항에 이메일로 하는 계정 삭제(30일 안)와 쓰지 않은 결제 크레딧 환불을, 6-1항에 만 14세 미만 아동을 추가하고, 5항 Resend 이전의 연락처, 국가, 보유 기간, 거부 방법을 채웠어요. 쓰지 않은 결제 크레딧 환불은 이용자에게 유리한 변경이라 바로 시행하고, 연령 조항과 계정 삭제(탈퇴) 안내도 같은 날 시행해요
 
-Effective December 14, 2026: server-side product usage analytics for box through Mixpanel, Inc. (United States) added to 4 and 5
+시행일 2026년 12월 8일: 업로드한 파일과 출력물의 Cloudflare R2 저장, 문서 도우미, 출력물과 백업의 보관 기간, 저장 암호화를 1, 3, 4, 5, 8항에 추가했어요
 
-Effective December 11, 2026 (this version): account deletion by email within 30 days and the refund of unused paid credit added to 6, children under 14 added as 6-1, and the contact, country, retention and refusal of the Resend transfer filled in 5. The refund of unused paid credit is a change in users' favor, so it takes effect right away; the age clause and the account deletion notice take effect the same day
+시행일 2026년 12월 1일: 회사가 운영하는 유일한 서비스인 XenoCI Box에 한정했어요. 결제, 환불 및 이용 기록은 법에서 요구하는 결제 및 계약 기록으로 법정 기간 동안 보관해요
 
-Effective December 8, 2026: uploaded files and outputs stored in Cloudflare R2, the docs assistant, retention of outputs and backups, and storage encryption added to 1, 3, 4, 5 and 8
+## 시행일 및 버전
 
-Effective December 1, 2026: narrowed to XenoCI Box, the only service the Company runs; payment, refund and usage records are kept as the payment and contract records the law requires, for the period it sets
+버전 xenoci-privacy-2026-12-14, 시행일 2026-12-14
 
-## Effective date and version
-
-Version xenoci-privacy-2026-12-14, effective 2026-12-14
-
-## Customer Support
+## 고객 지원
 
 [help@xenobox.dev](mailto:help@xenobox.dev)
 
-IDEALAB, CEO Hyunsoo Ju, Business Registration No. 412-06-98811, Phone 010-5954-9915, Exempt from mail-order business registration (simplified taxpayer), Unit 203, 1, Wanjeong-ro 165beonan-gil, Geomdan-gu, Incheon (Wanggil-dong, Geomdan e-Pyeonhan Plaza)
+IDEALAB, 대표이사 주현수, 사업자등록번호 412-06-98811, 전화 010-5954-9915, 통신판매업 신고 면제(간이과세자), 인천광역시 검단구 완정로165번안길 1, 203호(왕길동, 검단e편한플라자)

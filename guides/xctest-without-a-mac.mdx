@@ -1,26 +1,26 @@
 ---
-title: "Xcode without a Mac: run xcodebuild and XCTest from Linux"
-description: "No Mac on your desk? box runs your Xcode build and XCTest on a simulator on a real Mac and returns the results to Windows, Linux or a cloud agent. From Linux alone the test command fails before a single test starts."
+title: "Mac 없이 Xcode 사용하기: Linux에서 xcodebuild와 XCTest 실행하기"
+description: "Mac이 없어도 box가 실제 Mac의 시뮬레이터에서 Xcode 빌드와 XCTest를 실행하고 Windows, Linux 또는 클라우드 에이전트에 결과를 돌려줘요. Linux만으로 실행하면 테스트가 하나도 시작되기 전에 명령이 실패해요."
 icon: "book-open"
 ---
 
 <Note>
-**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
 
 ```text
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization. A top-up is at least $5 in $1 steps.
+XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-## Run it
+## 실행하기
 
 ```text
 box test
 ```
 
-A real run, job bj_FsKyhQhqbroz8BoM:
+실제 잡 bj_FsKyhQhqbroz8BoM 결과예요:
 
 ```text
 Test Case '-[BoxDemoTests.CountTests testStartsAtZero]' passed (0.004 seconds).
@@ -30,17 +30,17 @@ box: tests 1 passed, 0 failed
 box: bj_FsKyhQhqbroz8BoM succeeded, 120s billed, $0.10
 ```
 
-The result bundle is saved at `.box/out/bj_FsKyhQhqbroz8BoM/test.xcresult.zip`.
+결과 번들은 `.box/out/bj_FsKyhQhqbroz8BoM/test.xcresult.zip`에 저장돼요.
 
-## What it costs
+## 비용
 
-$0.025 per minute of build and test time on iOS, charged by the second. The run above was two minutes, which includes booting the simulator.
+iOS 빌드 및 테스트 시간은 초 단위로 청구하며 분당 $0.025예요. 위 실행은 시뮬레이터 부팅을 포함해 2분 걸렸어요.
 
-## How else people do this
+## 다른 방법
 
-Xcode Cloud runs tests on Apple's Macs and is billed in compute hours ([https://developer.apple.com/xcode-cloud/](https://developer.apple.com/xcode-cloud/)). GitHub Actions macOS machines cost 10 times the Linux per-minute rate ([GitHub Actions billing](https://docs.github.com/billing/managing-billing-for-github-actions)).
+Xcode Cloud는 Apple의 Mac에서 테스트를 실행하고 컴퓨팅 시간 단위로 요금을 청구해요 ([https://developer.apple.com/xcode-cloud/](https://developer.apple.com/xcode-cloud/)). GitHub Actions macOS 머신은 Linux의 분당 요금보다 10배 비싸요 ([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)).
 
-To try it, paste `Set up XenoBox with https://docs.xenobox.dev/setup` into Claude Code, Codex or Cursor, or follow the [Quickstart](/box/quickstart). [Set up XenoBox](https://xenobox.dev/?ref=docs-xctest-without-a-mac).
+Claude Code, Codex 또는 Cursor에 `Set up XenoBox with https://docs.xenobox.dev/setup`을 붙여넣거나 [빠른 시작](/box/quickstart)을 따라 해 보세요. [XenoBox 설정하기](https://xenobox.dev/?ref=docs-xctest-without-a-mac).
 
 
-Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+Apple, Mac, macOS, iPhone, Xcode, Swift 및 SwiftUI는 미국과 기타 국가 및 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.

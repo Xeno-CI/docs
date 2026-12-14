@@ -1,16 +1,16 @@
 ---
-title: "iOS simulator screenshots from Claude Code, Codex or Cursor"
-description: "Claude Code, Codex and Cursor often run on Linux, where there is no iOS simulator to take a picture of. box launches the app on a simulator on a real Mac and saves the picture next to the project."
+title: "Claude Code, Codex 또는 Cursor에서 iOS 시뮬레이터 스크린샷 찍기"
+description: "Claude Code, Codex와 Cursor는 iOS 시뮬레이터가 없어 스크린샷을 찍을 수 없는 Linux에서 실행되는 경우가 많아요. box는 실제 Mac의 시뮬레이터에서 앱을 실행하고 프로젝트 옆에 스크린샷을 저장해요."
 icon: "book-open"
 ---
 
-## Run it
+## 실행하기
 
 ```text
 box screenshot
 ```
 
-A real run, job bj_FPl9JQhoF98_IT2E:
+실제 실행 예시, 잡 bj_FPl9JQhoF98_IT2E:
 
 ```text
 [box] 03:07:16 screenshot box-out/screen.png
@@ -18,17 +18,19 @@ box: saved ./.box/out/bj_FPl9JQhoF98_IT2E/screen.png
 box: bj_FPl9JQhoF98_IT2E succeeded, 120s billed, $0.10
 ```
 
-The PNG shows the app as it launched. Add `--dark` for a dark appearance or `--locale ko_KR` for another language.
+PNG에는 앱을 실행한 모습이 담겨요. 어두운 화면을 원하면 `--dark`를, 다른 언어를 원하면 `--locale ko_KR`을 추가하세요.
 
-## What it costs
+## 비용
 
-$0.025 per minute of build and test time on iOS, charged by the second. The run above was two minutes.
+iOS 빌드와 테스트 시간은 초 단위로 청구하며 분당 $0.025예요. 위 실행은 2분이 걸렸어요.
 
-## How else people do this
+## 다른 방법
 
-Taking the screenshot in Xcode needs a Mac. GitHub Actions macOS machines cost 10 times the Linux per-minute rate ([GitHub Actions billing](https://docs.github.com/billing/managing-billing-for-github-actions)) and are built for a workflow file, not for an agent that wants one picture.
+Xcode에서 스크린샷을 찍으려면 Mac이 필요해요. GitHub Actions의 macOS 머신은 Linux 분당 요금의 10배이고([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)), 워크플로 파일을 실행하도록 만들어졌어요. 스크린샷 한 장이 필요한 에이전트용은 아니에요.
 
-To try it, paste `Set up XenoBox with https://docs.xenobox.dev/setup` into Claude Code, Codex or Cursor, or follow the [Quickstart](/box/quickstart). [Set up XenoBox](https://xenobox.dev/?ref=docs-agent-simulator-screenshots).
+사용하려면 Claude Code, Codex 또는 Cursor에 `Set up XenoBox with https://docs.xenobox.dev/setup`을 붙여 넣거나 [빠른 시작](/box/quickstart)을 따라 하세요. [XenoBox 설정하기](https://xenobox.dev/?ref=docs-agent-simulator-screenshots).
 
 
-Apple, Mac, macOS, iPhone, Xcode, Swift and SwiftUI are trademarks of Apple Inc., registered in the U.S. and other countries and regions. box is an independent service and is not affiliated with, sponsored or endorsed by Apple Inc.
+Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
+
+

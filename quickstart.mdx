@@ -1,46 +1,46 @@
 ---
-title: "Quickstart"
-description: "Run your macOS GitHub Actions jobs on XenoBox Macs: install the app on your organization, change runs-on, run"
+title: "빠른 시작"
+description: "macOS GitHub Actions 잡을 XenoBox Mac에서 돌려요. 조직에 앱을 설치하고 runs-on을 바꾸고 실행해요"
 icon: "rocket"
-sidebarTitle: "Quickstart"
+sidebarTitle: "빠른 시작"
 ---
 
 <Steps>
-<Step title="Install the XenoBox app on your organization">
+<Step title="조직에 XenoBox 앱 설치">
 <span id="install" />
 
-Sign in at [xenobox.dev](https://xenobox.dev) with GitHub, then [install the XenoBox app](https://github.com/apps/xenobox-dev/installations/new) on your organization and pick the repositories whose macOS jobs should run on XenoBox. Installing an app on an organization needs an organization owner.
+[xenobox.dev](https://xenobox.dev)에 GitHub로 로그인한 다음, 조직에 [XenoBox 앱을 설치](https://github.com/apps/xenobox-dev/installations/new)하고 macOS 잡을 XenoBox에서 돌릴 저장소를 고르세요. 조직에 앱을 설치하려면 조직 오너여야 해요.
 
-Top up the organization's balance at [the usage page](https://xenobox.dev/usage), from $5. A job that starts while the balance is empty waits in the queue.
+[사용량 페이지](https://xenobox.dev/usage)에서 조직 잔액을 $5부터 충전하세요. 잔액이 없을 때 시작한 잡은 대기열에서 기다려요.
 
 <Note>
-  XenoBox works for GitHub organizations, not personal accounts. To use a personal repository, [create a free organization](https://github.com/account/organizations/new?plan=free) and [transfer the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository) into it.
+  XenoBox는 개인 계정이 아니라 GitHub 조직에서만 써요. 개인 저장소를 쓰려면 [무료 조직을 만들고](https://github.com/account/organizations/new?plan=free) 저장소를 [그 조직으로 옮기세요](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository).
 </Note>
 
-<Accordion title="Don't see your organization on xenobox.dev?">
-  This can have a few causes:
+<Accordion title="xenobox.dev에 조직이 안 보이나요?">
+  이런 이유일 수 있어요.
 
-  1. The XenoBox app is not installed on the organization. Install it from [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new) and reload the page.
-  2. The organization restricts third-party apps. An organization owner approves XenoBox under the organization's Settings > Third-party access, then you reload the page.
-  3. The organization uses SAML single sign-on and your GitHub session is not signed in to it. Sign in through your identity provider on GitHub, then reload the page.
-  4. You are not a member of the organization. Ask an owner to invite you.
+  1. 조직에 XenoBox 앱이 설치되지 않았어요. [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)에서 설치하고 페이지를 새로 고치세요.
+  2. 조직이 외부 앱을 제한해요. 조직 오너가 조직의 Settings > Third-party access에서 XenoBox를 승인한 뒤 페이지를 새로 고치세요.
+  3. 조직이 SAML 싱글 사인온을 쓰는데 GitHub 세션이 아직 그 조직에 로그인하지 않았어요. GitHub에서 ID 공급자로 로그인한 뒤 페이지를 새로 고치세요.
+  4. 그 조직의 멤버가 아니에요. 조직 오너에게 초대를 부탁하세요.
 
-  Still missing? Email [help@xenobox.dev](mailto:help@xenobox.dev) with your GitHub username and the organization's name.
+  그래도 안 보이면 GitHub 사용자 이름과 조직 이름을 적어 [help@xenobox.dev](mailto:help@xenobox.dev)로 메일 주세요.
 </Accordion>
 
 </Step>
-<Step title="Change runs-on">
+<Step title="runs-on 바꾸기">
 <span id="runs-on" />
 
-In each workflow under `.github/workflows/`, change the `runs-on` of every macOS job to `xenobox`. Nothing else in the workflow changes: not the steps, not the caches.
+`.github/workflows/` 아래 워크플로마다 macOS 잡의 `runs-on`을 모두 `xenobox`로 바꾸세요. 워크플로의 다른 부분은 단계도 캐시도 바꾸지 않아요.
 
-| GitHub-hosted label | XenoBox label |
+| GitHub 호스트 라벨 | XenoBox 라벨 |
 |---|---|
 | `macos-latest` | `xenobox` |
 | `macos-15` | `xenobox` |
 | `macos-14` | `xenobox` |
 | `macos-13` | `xenobox` |
-| `macos-15-xlarge`, any other `macos-…` label | `xenobox` |
+| `macos-15-xlarge` 등 다른 `macos-…` 라벨 | `xenobox` |
 
 ```yaml .github/workflows/ci.yml
 jobs:
@@ -53,50 +53,50 @@ jobs:
 ```
 
 <Note>
-  A workflow can have several jobs, and a matrix can list `runs-on` values. Change every macOS value; leave `ubuntu-…` and `windows-…` jobs on GitHub's runners.
+  워크플로에는 잡이 여러 개 있을 수 있고, matrix에 `runs-on` 값이 여러 개 있을 수도 있어요. macOS 값은 모두 바꾸고 `ubuntu-…`, `windows-…` 잡은 GitHub 러너에 그대로 두세요.
 </Note>
 
-`xenoci-macos`, `xenoci-macos-latest` and `xenobox-standard` run on the same Macs as `xenobox`. See [Labels](/ios/mac-runner#labels).
+`xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`도 `xenobox`와 같은 Mac에서 돌아요. [라벨](/ios/mac-runner#labels)을 참고하세요.
 
-<Accordion title="Let your coding agent do it">
-  Paste your organization's name (or one repository as `owner/repo`), a dash and this address into Claude Code, Codex or Cursor:
+<Accordion title="코딩 에이전트에게 맡기기">
+  Claude Code, Codex 또는 Cursor에 조직 이름(저장소 하나면 `owner/repo`), 대시, 이 주소를 붙여 넣으세요.
 
   ```text
   my-org - https://docs.xenobox.dev/runner-setup
   ```
 
-  The agent opens one pull request per repository that changes only the macOS `runs-on` lines. You review and merge them. See [Agent runner setup](/runner-setup).
+  에이전트가 저장소마다 macOS `runs-on` 줄만 바꾸는 PR을 하나씩 열어요. 검토와 병합은 직접 해요. [에이전트 러너 설정](/runner-setup)을 참고하세요.
 </Accordion>
 
 </Step>
-<Step title="Run">
+<Step title="실행">
 <span id="run" />
 
-Push the change, or open it as a pull request. The macOS jobs start on a XenoBox Mac and their logs stay on GitHub, as before. The first lines of each job log name the Mac it got.
+바꾼 내용을 push하거나 PR로 여세요. macOS 잡이 XenoBox Mac에서 시작하고 로그는 지금처럼 GitHub에 남아요. 잡 로그 첫 줄들에 그 잡이 받은 Mac이 나와요.
 
-Each job is billed to the organization's balance at $0.025 per minute, by the second. [the usage page](https://xenobox.dev/usage) lists each job and what it cost.
+잡마다 조직 잔액에서 분당 $0.025, 초 단위로 청구돼요. [사용량 페이지](https://xenobox.dev/usage)에서 잡마다 든 금액을 볼 수 있어요.
 
-<Accordion title="A job stays queued">
-  Either the XenoBox app is not installed on that repository, or the organization's balance is $0. Add the repository to the app's installation, or top up at [the usage page](https://xenobox.dev/usage); the job starts within seconds. GitHub cancels a job that stays queued for 24 hours.
+<Accordion title="잡이 대기 상태로 남아요">
+  그 저장소에 XenoBox 앱이 설치되지 않았거나 조직 잔액이 $0이에요. 앱 설치에 저장소를 추가하거나 [사용량 페이지](https://xenobox.dev/usage)에서 충전하면 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
 </Accordion>
 
 </Step>
-<Step title="Cache, with no new steps">
+<Step title="캐시는 단계 추가 없이">
 <span id="cache" />
 
-Every job starts in a fresh macOS VM and gets the repository disk (the checkout, dependencies and `DerivedData`) back before its first step. `actions/cache` saves to the XenoBox cache server, and the Xcode compilation cache is on for `xcodebuild` on Xcode 26 and later. You add no steps for any of them; each organization gets 25 GB of cache and 25 GB of repository disk.
+잡마다 새 macOS VM에서 시작하고, 첫 단계 전에 저장소 디스크(체크아웃, 의존성, `DerivedData`)를 되돌려 받아요. `actions/cache`는 XenoBox 캐시 서버에 저장하고, Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져요. 어느 것도 단계를 추가할 필요가 없고, 조직마다 캐시 25GB와 저장소 디스크 25GB를 써요.
 
-See [Cache](/ios/mac-runner#cache).
+[캐시](/ios/mac-runner#cache)를 참고하세요.
 </Step>
 </Steps>
 
 <span id="next" />
 
 <CardGroup cols={2}>
-  <Card title="Mac runners" icon="github" href="/ios/mac-runner">
-    Labels, cache and one run per branch
+  <Card title="Mac 러너" icon="github" href="/ios/mac-runner">
+    라벨, 캐시, 가지마다 실행 하나
   </Card>
-  <Card title="Pricing" icon="circle-dollar" href="/reference/pricing">
-    What a minute costs and what is not billed
+  <Card title="요금" icon="circle-dollar" href="/reference/pricing">
+    분당 요금과 청구되지 않는 항목
   </Card>
 </CardGroup>

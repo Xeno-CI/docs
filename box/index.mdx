@@ -1,67 +1,67 @@
 ---
 title: "Box (beta)"
-description: "XenoBox runs iOS builds, tests and screenshots for your coding agent on a real Mac. Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization."
+description: "XenoBox는 코딩 에이전트가 실제 Mac에서 iOS 빌드, 테스트, 스크린샷을 돌리게 해요. 선불: $5부터 충전, 구독 없음. iOS 빌드와 테스트 시간은 분당 $0.025, 초 단위 청구. 잡은 GitHub 조직에 청구돼요"
 icon: "box"
-sidebarTitle: "Box introduction"
+sidebarTitle: "Box 소개"
 ---
 
 <Note>
-  Box is in beta. Its commands and MCP tools can change between releases. Box jobs use the same organization balance and price as the Mac runners.
+  Box는 베타예요. 명령과 MCP 도구가 판마다 바뀔 수 있어요. Box 잡도 Mac 러너와 같은 조직 잔액, 같은 요금을 써요.
 </Note>
 
 <span id="next" />
 
 <CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/box/quickstart">
-    Install, sign in, build and get a screenshot in four steps
+  <Card title="빠른 시작" icon="rocket" href="/box/quickstart">
+    설치, 로그인, 빌드, 스크린샷까지 네 단계로 진행해요
   </Card>
-  <Card title="Install and sign in" icon="download" href="/ios/install">
-    Every way to install, sign in and connect your agent
+  <Card title="설치와 로그인" icon="download" href="/ios/install">
+    설치, 로그인, 에이전트 연결 방법을 모두 모았어요
   </Card>
-  <Card title="Commands" icon="square-terminal" href="/reference/commands">
-    Everything box can do, one line each
+  <Card title="명령어" icon="square-terminal" href="/reference/commands">
+    box의 모든 기능을 한 줄씩 확인해요
   </Card>
-  <Card title="Pricing" icon="circle-dollar" href="/reference/pricing">
-    What a minute costs and what is not billed
+  <Card title="요금" icon="circle-dollar" href="/reference/pricing">
+    분당 요금과 청구되지 않는 항목을 확인해요
   </Card>
 </CardGroup>
 
 <span id="works" />
 
-## What works today
+## 현재 지원하는 기능
 
 <CardGroup cols={2}>
-  <Card title="Build" icon="hammer" href="/ios/build">
-    Xcode projects and workspaces, Swift packages, and the iOS side of Flutter, React Native and Expo
+  <Card title="빌드" icon="hammer" href="/ios/build">
+    Xcode 프로젝트와 워크스페이스, Swift 패키지, Flutter, React Native, Expo의 iOS 앱
   </Card>
-  <Card title="Test" icon="flask-vial" href="/ios/test">
-    Your tests on an iPhone simulator, with each failure and its line
+  <Card title="테스트" icon="flask-vial" href="/ios/test">
+    iPhone 시뮬레이터에서 테스트하고 실패 항목과 줄 번호를 확인해요
   </Card>
-  <Card title="Screenshot" icon="camera" href="/ios/screenshot">
-    A picture of the app's screen, in dark mode or another language
+  <Card title="스크린샷" icon="camera" href="/ios/screenshot">
+    다크 모드나 다른 언어로 앱 화면을 캡처해요
   </Card>
-  <Card title="Run and drive the app" icon="hand-pointer" href="/ios/ui">
-    Keep it open on a simulator: tap, type, swipe, read the screen, watch it live
+  <Card title="앱 실행과 조작" icon="hand-pointer" href="/ios/ui">
+    시뮬레이터에서 앱을 계속 열어 두고 탭, 입력, 스와이프를 하거나 화면을 읽고 실시간으로 확인해요
   </Card>
-  <Card title="A shell on the Mac" icon="terminal" href="/ios/exec">
-    One command on the Mac, or an unsigned Release build for a device (`box build --device-build`)
+  <Card title="Mac 셸 사용" icon="terminal" href="/ios/exec">
+    Mac에서 명령을 실행하거나 기기용 서명되지 않은 Release 빌드를 만들어요(`box build --device-build`)
   </Card>
-  <Card title="Prepaid by the minute" icon="circle-dollar" href="/reference/pricing">
-Prepaid: top up from $5, no subscription. Then prepaid, no subscription: top up from $5 in $1 steps, $0.025 per minute of iOS build and test time, billed by the second
+  <Card title="분 단위 선불" icon="circle-dollar" href="/reference/pricing">
+    선불: $5부터 충전, 구독 없음. $1 단위로 충전하고 iOS 빌드와 테스트 시간은 분당 $0.025, 초 단위 청구예요
   </Card>
 </CardGroup>
 
 <span id="what" />
 
-## What XenoBox is
+## XenoBox 소개
 
-XenoBox is a command line tool and an MCP server. Your agent runs `box build`, `box test` or `box screenshot` in your project folder; box sends the files that changed to a Mac, runs Xcode there and brings back the log, the test results and the pictures. The Mac keeps the project’s build between jobs, so the next build only compiles what changed
+XenoBox는 명령줄 도구이자 MCP 서버예요. 에이전트가 프로젝트 폴더에서 `box build`, `box test` 또는 `box screenshot`을 실행하면 변경된 파일을 Mac으로 보내고 그곳에서 Xcode를 실행한 뒤 로그, 테스트 결과, 이미지를 가져와요. Mac은 잡 사이에 프로젝트 빌드 결과를 유지하므로 다음 빌드에서는 변경된 항목만 컴파일해요
 
-<Frame caption="Claude Code builds the Shelf example app on a real Mac with one box job and checks its first screen">
+<Frame caption="Claude Code가 box 잡 하나로 실제 Mac에서 Shelf 예제 앱을 빌드하고 첫 화면을 확인해요">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-hero-poster.webp" src="/media/docs/shelf-hero.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
-This is what one build of a small public app printed, from a Linux machine
+Linux 머신에서 공개 앱을 빌드했을 때 출력된 내용이에요
 
 ```text
 box: upload: 40 files checked, 37 new (48 KB), .gitignore respected, .env never sent (snapshot snap_U6yR_XryxDkXiZRz)
@@ -78,20 +78,20 @@ box: bj_7-3bV-glUcpaJYOu succeeded, 60s billed, $0.03
 
 <span id="who" />
 
-## Who it is for
+## 이런 분께 적합해요
 
-- You write an iOS app with Claude Code, Codex or Cursor and want the agent to check its own work: build, run the tests, look at the screen
-- You work on Windows, Linux, or a Mac you don’t want to fill with Xcode and simulators
-- You want your tests to pass on a Mac before you push, instead of waiting for CI
+- Claude Code, Codex 또는 Cursor로 iOS 앱을 개발하며 에이전트가 빌드와 테스트를 실행하고 화면을 확인하길 원하는 분
+- Windows, Linux를 사용하거나 Xcode와 시뮬레이터를 설치하고 싶지 않은 Mac 사용자
+- CI를 기다리는 대신 푸시 전에 Mac에서 테스트를 통과시키고 싶은 분
 
 <span id="not-yet" />
 
 <Warning>
-  **What does not work yet**
+  **아직 지원하지 않는 기능**
 
-  - Physical iPhones (simulators only)
-  - Developer ID signing and notarization for Mac apps outside the Mac App Store
-  - Signing in as an organization (you sign in with your personal GitHub account and use your organization's shared balance)
+  - 실제 iPhone 사용(시뮬레이터만 지원)
+  - Mac App Store 밖에 배포하는 Mac 앱의 Developer ID 서명과 공증
+  - 조직 계정 자체로 로그인하기(로그인은 내 GitHub 계정으로 하고 소속 조직의 공용 잔액을 써요)
 
-  You can pick the Xcode and iOS version (`--xcode`, `--runtime`, `box xcodes`) and work as a team ([Teams](/agents/team)). The full list is on [Not available yet](/reference/not-available-yet).
+  Xcode 와 iOS 버전은 고를 수 있고(`--xcode`, `--runtime`, `box xcodes`), 팀으로도 쓸 수 있어요([팀](/agents/team)). 전체 목록은 [아직 지원하지 않는 기능](/reference/not-available-yet)에 있어요.
 </Warning>

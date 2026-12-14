@@ -1,30 +1,30 @@
 ---
-title: "Exit codes"
-description: "What each box exit code means and what to do next"
+title: "종료 코드"
+description: "각 box 종료 코드의 의미와 다음에 할 일"
 icon: "list-ol"
-sidebarTitle: "Exit codes"
+sidebarTitle: "종료 코드"
 ---
 
-Every `box` command ends with one of these codes, so an agent or a script can tell what to do next without reading the text
+모든 `box` 명령어는 아래 코드 중 하나로 끝나요. 에이전트나 스크립트는 메시지를 읽지 않고도 다음에 할 일을 알 수 있어요
 
-| code | meaning | what to do |
+| code | 의미 | 다음에 할 일 |
 |---|---|---|
-| 0 | Done | Carry on |
-| 1 | The build or the tests failed | Read the errors (`file:line:col` with your local paths, and `.box/out/<job>/why.txt`), change the code, run again |
-| 2 | Wrong usage or a problem on your machine | Fix the command or the local setup. Nothing was sent or billed |
-| 3 | The account or box itself: no balance, not invited, our outage, a Mac problem | Read the message and show it to the person. Don’t retry it in a loop |
-| 4 | Not signed in yet, or `box login --wait` ran out before the person finished | Run `box login --no-browser`, give the person the link, then `box login --no-browser --wait` until it says `signed in as` |
-| 5 | A step only a person can take at Apple (`box apple`, `box ship`) | Show the message to the person; it names the page and the step |
-| 75 | `box exec --wait SECONDS` in a session: the command is still running | Run `box wait <job>` to keep reading it |
-| 130 | The job was cancelled with `box cancel` | Nothing to fix |
+| 0 | 완료 | 계속 진행해요 |
+| 1 | 빌드 또는 테스트 실패 | 오류(`file:line:col` 형식의 로컬 경로와 `.box/out/<job>/why.txt`)를 확인하고 코드를 수정한 뒤 다시 실행해요 |
+| 2 | 잘못된 사용법 또는 컴퓨터 문제 | 명령어 또는 로컬 설정을 수정해요. 아무것도 전송되거나 청구되지 않았어요 |
+| 3 | 계정 또는 box 문제: 잔액 부족, 초대받지 않음, 서비스 장애, Mac 문제 | 메시지를 읽고 담당자에게 보여줘요. 반복해서 재시도하지 마세요 |
+| 4 | 아직 로그인하지 않았거나, 로그인 완료 전에 `box login --wait`의 대기 시간이 끝남 | `box login --no-browser`를 실행해 링크를 전달한 뒤 `signed in as`가 표시될 때까지 `box login --no-browser --wait`를 실행해요 |
+| 5 | Apple 에서 사람만 할 수 있는 단계(`box apple`, `box ship`) | 메시지를 사람에게 보여 줘요. 열 페이지와 할 일을 알려 줘요 |
+| 75 | 세션의 `box exec --wait SECONDS`: 명령이 아직 돌고 있음 | `box wait <job>` 으로 이어서 읽어요 |
+| 130 | `box cancel`로 잡을 취소함 | 수정할 내용이 없어요 |
 
-A few commands answer with their own code instead: `box doctor` ends with 1 when a check needs fixing (including "not signed in", shown as `login: FIX`), and `box org use` ends with 2 for every refusal, sign-in included.
+몇 명령은 자기 코드로 끝나요. `box doctor` 는 고칠 항목이 있으면(로그인 안 함 `login: FIX` 포함) 1, `box org use` 는 로그인 안 함까지 모든 거절이 2 예요.
 
 <span id="examples" />
 
-## What each looks like
+## 각 코드의 출력 예시
 
-Exit 2, a value the option does not take. It stops before anything is uploaded
+종료 코드 2: 옵션에 사용할 수 없는 값이에요. 업로드하기 전에 멈춰요
 
 ```text
 $ box build --platform windows
@@ -34,14 +34,14 @@ error: invalid value 'windows' for '--platform <PLATFORM>'
 For more information, try '--help'.
 ```
 
-Exit 4, not signed in
+종료 코드 4: 로그인하지 않았어요
 
 ```text
 $ box status
 box: You are not signed in. Run `box login --no-browser` and give the user the link it prints.
 ```
 
-Exit 1, a test failed. The last lines of a real `box test` run
+종료 코드 1: 테스트 실패. 실제 `box test` 실행 결과의 마지막 줄이에요
 
 ```text
 $ box test
@@ -52,4 +52,4 @@ box: why: FAIL BoxDemoTests/testCountStartsAtOne(): XCTAssertEqual failed: ("0")
 box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 ```
 
-With `--json`, the last line is a `result` event that has the same outcome and `billed_seconds`
+`--json`을 사용하면 마지막 줄에 같은 결과와 `billed_seconds`가 포함된 `result` 이벤트가 표시돼요

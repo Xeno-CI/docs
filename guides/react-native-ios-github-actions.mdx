@@ -1,34 +1,34 @@
 ---
-title: "React Native iOS build without a GitHub Actions macOS runner"
-description: "Let your coding agent run a React Native iOS build with npm, CocoaPods and xcodebuild on a Mac through box, and get the output back."
+title: "GitHub Actions macOS 러너 없이 React Native iOS 빌드하기"
+description: "코딩 에이전트가 box를 통해 Mac에서 npm, CocoaPods, xcodebuild로 React Native iOS 빌드를 실행하고 결과물을 가져오도록 설정해요."
 icon: "book-open"
 ---
 
 <Note>
-**Try it now:** paste this line into Claude Code, Codex or Cursor. It installs box, signs you in with GitHub and runs your first build:
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
 
 ```text
 Set up XenoBox with https://docs.xenobox.dev/setup
 ```
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization. A top-up is at least $5 in $1 steps.
+XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-A React Native iOS build needs a Mac. Instead of a macOS job in GitHub Actions, your coding agent can run the app's install, CocoaPods and Xcode steps on a Mac with box. Example project: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac).
+React Native iOS 빌드에는 Mac이 필요해요. GitHub Actions에서 macOS 잡을 쓰는 대신 코딩 에이전트가 box를 이용해 Mac에서 앱 설치, CocoaPods, Xcode 단계를 실행할 수 있어요. 예제 프로젝트: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac).
 
-## Run the iOS build
+## iOS 빌드 실행하기
 
-Install box and sign in as shown in [Install](/ios/install). React Native is not among box's automatic framework detections, so run your own steps with `box exec`:
+[설치](/ios/install)에 나온 대로 box를 설치하고 로그인하세요. React Native는 box의 자동 프레임워크 감지 대상이 아니므로 `box exec`로 직접 단계를 실행하세요:
 
 ```bash
 box exec 'npm install && cd ios && bundle install && bundle exec pod install && cd .. && xcodebuild -workspace ios/xenoboxRN.xcworkspace -scheme xenoboxRN -sdk iphonesimulator -configuration Debug build'
 ```
 
-The whole output is saved as `exec.log`, and the command's exit code decides the job. To get a file back, such as an archive, copy it into `$BOX_OUT`. A `.box/setup` script can hold the install steps so `box build` and `box test` run them first. See [Exec](/ios/exec) and [Build](/ios/build).
+전체 출력은 `exec.log`에 저장되고 명령의 종료 코드가 잡의 성공 여부를 결정해요. 아카이브 같은 파일을 가져오려면 `$BOX_OUT`에 복사하세요. `.box/setup` 스크립트에 설치 단계를 넣으면 `box build`와 `box test`가 먼저 해당 단계를 실행해요. [실행](/ios/exec)과 [빌드](/ios/build)를 참고하세요.
 
-## Keep your GitHub Actions workflow
+## GitHub Actions 워크플로 그대로 쓰기
 
-If the build already runs in GitHub Actions, change only the macOS job's `runs-on` to `xenobox`. Linux and Windows jobs stay where they are.
+이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox`로 바꿔요. Linux와 Windows 잡은 그대로 둬요.
 
 ```yaml
 jobs:
@@ -36,12 +36,12 @@ jobs:
     runs-on: xenobox
 ```
 
-Install the XenoBox app on the GitHub organization that owns the repository, then top up that organization at [xenobox.dev/usage](https://xenobox.dev/usage). A job waits in the queue while the balance is $0. See [Mac runner setup](/runner-setup).
+저장소가 있는 GitHub 조직에 XenoBox 앱을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 그 조직에 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.
 
-## Read the result
+## 결과 확인하기
 
-Logs and test results come back to `.box/out/<job>/`. A failed build or test exits with 1, with each error as `file:line:col` and `why.txt`, so the agent can fix the code and run again. See [Exit codes](/reference/exit-codes).
+로그와 테스트 결과는 `.box/out/<job>/`에 돌아와요. 빌드나 테스트가 실패하면 종료 코드 1을 반환하고, 각 오류는 `file:line:col` 형식과 `why.txt`에 기록돼 에이전트가 코드를 수정하고 다시 실행할 수 있어요. [종료 코드](/reference/exit-codes)를 참고하세요.
 
-Prepaid: top up from $5, no subscription. iOS build and test time costs $0.025 per minute, billed by the second. Jobs are billed to a GitHub organization. See [pricing](/reference/pricing).
+iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요. [요금](/reference/pricing)을 참고하세요.
 
-[Set up XenoBox](https://xenobox.dev/?ref=docs-react-native-ios-github-actions).
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-react-native-ios-github-actions).

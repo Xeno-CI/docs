@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "XenoBox",
-  "description": "XenoBox runs the macOS jobs of your GitHub Actions workflows on Macs: install the app on your organization and change runs-on",
+  "description": "XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 실행해요. 조직에 앱을 설치하고 runs-on만 바꾸면 돼요",
   "colors": {
     "primary": "#393C00",
     "light": "#393C00",
@@ -28,177 +28,113 @@
     "href": "https://xenobox.dev"
   },
   "navigation": {
-    "languages": [
-      {
-        "language": "en",
-        "default": true,
-        "global": {
-          "anchors": [
-            {
-              "anchor": "Status",
-              "icon": "signal-bars",
-              "href": "https://status.xenobox.dev"
-            },
-            {
-              "anchor": "Pricing",
-              "icon": "dollar-sign",
-              "href": "/reference/pricing"
-            },
-            {
-              "anchor": "Support",
-              "icon": "bell-concierge",
-              "href": "/support"
-            }
-          ]
+    "global": {
+      "anchors": [
+        {
+          "anchor": "상태",
+          "icon": "signal-bars",
+          "href": "https://status.xenobox.dev"
         },
-        "tabs": [
+        {
+          "anchor": "요금",
+          "icon": "dollar-sign",
+          "href": "/reference/pricing"
+        },
+        {
+          "anchor": "지원",
+          "icon": "bell-concierge",
+          "href": "/support"
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tab": "Mac 러너",
+        "icon": "github",
+        "groups": [
           {
-            "tab": "Mac runners",
-            "icon": "github",
-            "groups": [
-              {
-                "group": "Get started",
-                "pages": [
-                  "index",
-                  "quickstart",
-                  "ios/mac-runner",
-                  "runner-setup"
-                ]
-              },
-              {
-                "group": "Billing and support",
-                "pages": [
-                  "reference/pricing",
-                  "reference/hardware",
-                  "support"
-                ]
-              },
-              {
-                "group": "Box (beta)",
-                "icon": "box",
-                "pages": [
-                  {
-                    "group": "Get started with Box",
-                    "pages": [
-                      "box/index",
-                      "box/quickstart",
-                      "setup",
-                      "ios/install",
-                      "ios/account-key"
-                    ]
-                  },
-                  {
-                    "group": "Build and test",
-                    "pages": [
-                      "ios/build",
-                      "ios/mac-app",
-                      "ios/test",
-                      "ios/devices",
-                      "ios/pre-push",
-                      "ios/github-actions",
-                      "ios/why",
-                      "ios/exec"
-                    ]
-                  },
-                  {
-                    "group": "Drive the app",
-                    "pages": [
-                      "ios/screenshot",
-                      "ios/environments",
-                      "ios/run",
-                      "ios/ui",
-                      "ios/a11y"
-                    ]
-                  },
-                  {
-                    "group": "Connect your agent",
-                    "pages": [
-                      "agents",
-                      "agents/claude-code",
-                      "agents/codex",
-                      "agents/cursor",
-                      "agents/cloud",
-                      "agents/team"
-                    ]
-                  },
-                  {
-                    "group": "What your agent uses",
-                    "pages": [
-                      "agents/mcp",
-                      "agents/bots",
-                      "agents/connector",
-                      "agents/skills",
-                      "agents/free-ios-skills",
-                      "agents/runbook"
-                    ]
-                  },
-                  {
-                    "group": "Box reference",
-                    "pages": [
-                      "reference/commands",
-                      "reference/exit-codes",
-                      "reference/what-gets-sent",
-                      "reference/not-available-yet"
-                    ]
-                  }
-                ]
-              }
+            "group": "시작하기",
+            "pages": [
+              "index",
+              "quickstart",
+              "ios/mac-runner",
+              "runner-setup"
             ]
           },
           {
-            "tab": "Guides",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "Guides",
-                "pages": [
-                  "guides/index",
-                  "guides/compare",
-                  "guides/agent-simulator-screenshots",
-                  "guides/build-ios-from-linux",
-                  "guides/build-ios-app-on-windows",
-                  "guides/capacitor-ios-without-mac",
-                  "guides/cut-macos-minutes",
-                  "guides/expo-ios-without-eas",
-                  "guides/flutter-ios-from-windows",
-                  "guides/frameworks",
-                  "guides/app-store-screenshots-automation",
-                  "guides/codemagic-bitrise-alternative",
-                  "guides/eas-build-queue",
-                  "guides/macos-job-not-acquired",
-                  "guides/github-actions-ios-simulator",
-                  "guides/flutter-build-ios-github-actions",
-                  "guides/react-native-ios-github-actions",
-                  "guides/react-native-ios-without-mac",
-                  "guides/ship-ios-from-linux",
-                  "guides/upload-ipa-without-xcode",
-                  "guides/cocoapods-trunk-read-only",
-                  "guides/cocoapods-to-spm",
-                  "guides/xcode-cloud-without-mac",
-                  "guides/maximum-number-of-certificates",
-                  "guides/provisioning-profile-missing-certificate",
-                  "guides/rotate-mobile-ci-secrets",
-                  "guides/xcode-cloud-alternative",
-                  "guides/xcodebuild-not-found",
-                  "guides/xcode-on-windows",
-                  "guides/xctest-without-a-mac"
-                ]
-              }
+            "group": "요금과 지원",
+            "pages": [
+              "reference/pricing",
+              "reference/hardware",
+              "support"
             ]
           },
           {
-            "tab": "About",
-            "icon": "scale-balanced",
-            "groups": [
+            "group": "Box (beta)",
+            "icon": "box",
+            "pages": [
               {
-                "group": "Legal",
+                "group": "Box 시작하기",
                 "pages": [
-                  "about/terms-of-service",
-                  "about/box-terms",
-                  "about/privacy-policy",
-                  "about/refund-policy",
-                  "about/cookie-policy",
-                  "about/sub-processors"
+                  "box/index",
+                  "box/quickstart",
+                  "setup",
+                  "ios/install",
+                  "ios/account-key"
+                ]
+              },
+              {
+                "group": "빌드와 테스트",
+                "pages": [
+                  "ios/build",
+                  "ios/mac-app",
+                  "ios/test",
+                  "ios/devices",
+                  "ios/pre-push",
+                  "ios/github-actions",
+                  "ios/why",
+                  "ios/exec"
+                ]
+              },
+              {
+                "group": "앱 조작",
+                "pages": [
+                  "ios/screenshot",
+                  "ios/environments",
+                  "ios/run",
+                  "ios/ui",
+                  "ios/a11y"
+                ]
+              },
+              {
+                "group": "에이전트 연결",
+                "pages": [
+                  "agents",
+                  "agents/claude-code",
+                  "agents/codex",
+                  "agents/cursor",
+                  "agents/cloud",
+                  "agents/team"
+                ]
+              },
+              {
+                "group": "에이전트가 쓰는 것",
+                "pages": [
+                  "agents/mcp",
+                  "agents/bots",
+                  "agents/connector",
+                  "agents/skills",
+                  "agents/free-ios-skills",
+                  "agents/runbook"
+                ]
+              },
+              {
+                "group": "Box 레퍼런스",
+                "pages": [
+                  "reference/commands",
+                  "reference/exit-codes",
+                  "reference/what-gets-sent",
+                  "reference/not-available-yet"
                 ]
               }
             ]
@@ -206,186 +142,59 @@
         ]
       },
       {
-        "language": "ko",
-        "navbar": {
-          "primary": {
-            "type": "button",
-            "label": "에이전트 설정",
-            "href": "/ko/setup"
+        "tab": "가이드",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "가이드",
+            "pages": [
+              "guides/index",
+              "guides/compare",
+              "guides/agent-simulator-screenshots",
+              "guides/build-ios-from-linux",
+              "guides/build-ios-app-on-windows",
+              "guides/capacitor-ios-without-mac",
+              "guides/cut-macos-minutes",
+              "guides/expo-ios-without-eas",
+              "guides/flutter-ios-from-windows",
+              "guides/frameworks",
+              "guides/app-store-screenshots-automation",
+              "guides/codemagic-bitrise-alternative",
+              "guides/eas-build-queue",
+              "guides/macos-job-not-acquired",
+              "guides/github-actions-ios-simulator",
+              "guides/flutter-build-ios-github-actions",
+              "guides/react-native-ios-github-actions",
+              "guides/react-native-ios-without-mac",
+              "guides/ship-ios-from-linux",
+              "guides/upload-ipa-without-xcode",
+              "guides/cocoapods-trunk-read-only",
+              "guides/cocoapods-to-spm",
+              "guides/xcode-cloud-without-mac",
+              "guides/maximum-number-of-certificates",
+              "guides/provisioning-profile-missing-certificate",
+              "guides/rotate-mobile-ci-secrets",
+              "guides/xcode-cloud-alternative",
+              "guides/xcodebuild-not-found",
+              "guides/xcode-on-windows",
+              "guides/xctest-without-a-mac"
+            ]
           }
-        },
-        "global": {
-          "anchors": [
-            {
-              "anchor": "상태",
-              "icon": "signal-bars",
-              "href": "https://status.xenobox.dev"
-            },
-            {
-              "anchor": "요금",
-              "icon": "dollar-sign",
-              "href": "/ko/reference/pricing"
-            },
-            {
-              "anchor": "지원",
-              "icon": "bell-concierge",
-              "href": "/ko/support"
-            }
-          ]
-        },
-        "tabs": [
+        ]
+      },
+      {
+        "tab": "정보",
+        "icon": "scale-balanced",
+        "groups": [
           {
-            "tab": "Mac 러너",
-            "icon": "github",
-            "groups": [
-              {
-                "group": "시작하기",
-                "pages": [
-                  "ko/index",
-                  "ko/quickstart",
-                  "ko/ios/mac-runner",
-                  "ko/runner-setup"
-                ]
-              },
-              {
-                "group": "요금과 지원",
-                "pages": [
-                  "ko/reference/pricing",
-                  "ko/reference/hardware",
-                  "ko/support"
-                ]
-              },
-              {
-                "group": "Box (beta)",
-                "icon": "box",
-                "pages": [
-                  {
-                    "group": "Box 시작하기",
-                    "pages": [
-                      "ko/box/index",
-                      "ko/box/quickstart",
-                      "ko/setup",
-                      "ko/ios/install",
-                      "ko/ios/account-key"
-                    ]
-                  },
-                  {
-                    "group": "빌드와 테스트",
-                    "pages": [
-                      "ko/ios/build",
-                      "ko/ios/test",
-                      "ko/ios/devices",
-                      "ko/ios/pre-push",
-                      "ko/ios/github-actions",
-                      "ko/ios/why",
-                      "ko/ios/exec",
-                      "ko/ios/metrics"
-                    ]
-                  },
-                  {
-                    "group": "앱 조작",
-                    "pages": [
-                      "ko/ios/screenshot",
-                      "ko/ios/environments",
-                      "ko/ios/run",
-                      "ko/ios/ui",
-                      "ko/ios/debug",
-                      "ko/ios/web",
-                      "ko/ios/a11y"
-                    ]
-                  },
-                  {
-                    "group": "에이전트 연결",
-                    "pages": [
-                      "ko/agents",
-                      "ko/agents/claude-code",
-                      "ko/agents/codex",
-                      "ko/agents/cursor",
-                      "ko/agents/cloud",
-                      "ko/agents/team"
-                    ]
-                  },
-                  {
-                    "group": "에이전트가 쓰는 것",
-                    "pages": [
-                      "ko/agents/mcp",
-                      "ko/agents/bots",
-                      "ko/agents/connector",
-                      "ko/agents/skills",
-                      "ko/agents/free-ios-skills",
-                      "ko/agents/runbook"
-                    ]
-                  },
-                  {
-                    "group": "Box 레퍼런스",
-                    "pages": [
-                      "ko/reference/commands",
-                      "ko/reference/exit-codes",
-                      "ko/reference/what-gets-sent",
-                      "ko/reference/not-available-yet"
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "가이드",
-            "icon": "book-open",
-            "groups": [
-              {
-                "group": "가이드",
-                "pages": [
-                  "ko/guides/index",
-                  "ko/guides/compare",
-                  "ko/guides/agent-simulator-screenshots",
-                  "ko/guides/build-ios-from-linux",
-                  "ko/guides/build-ios-app-on-windows",
-                  "ko/guides/capacitor-ios-without-mac",
-                  "ko/guides/cut-macos-minutes",
-                  "ko/guides/expo-ios-without-eas",
-                  "ko/guides/flutter-ios-from-windows",
-                  "ko/guides/frameworks",
-                  "ko/guides/app-store-screenshots-automation",
-                  "ko/guides/codemagic-bitrise-alternative",
-                  "ko/guides/eas-build-queue",
-                  "ko/guides/macos-job-not-acquired",
-                  "ko/guides/github-actions-ios-simulator",
-                  "ko/guides/flutter-build-ios-github-actions",
-                  "ko/guides/react-native-ios-github-actions",
-                  "ko/guides/lldb-from-a-sandbox",
-                  "ko/guides/react-native-ios-without-mac",
-                  "ko/guides/ship-ios-from-linux",
-                  "ko/guides/upload-ipa-without-xcode",
-                  "ko/guides/cocoapods-trunk-read-only",
-                  "ko/guides/cocoapods-to-spm",
-                  "ko/guides/xcode-cloud-without-mac",
-                  "ko/guides/maximum-number-of-certificates",
-                  "ko/guides/provisioning-profile-missing-certificate",
-                  "ko/guides/rotate-mobile-ci-secrets",
-                  "ko/guides/xcode-cloud-alternative",
-                  "ko/guides/xcodebuild-not-found",
-                  "ko/guides/xcode-on-windows",
-                  "ko/guides/xctest-without-a-mac"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "정보",
-            "icon": "scale-balanced",
-            "groups": [
-              {
-                "group": "약관과 정책",
-                "pages": [
-                  "ko/about/terms-of-service",
-                  "ko/about/box-terms",
-                  "ko/about/privacy-policy",
-                  "ko/about/refund-policy",
-                  "ko/about/cookie-policy",
-                  "ko/about/sub-processors"
-                ]
-              }
+            "group": "약관과 정책",
+            "pages": [
+              "about/terms-of-service",
+              "about/box-terms",
+              "about/privacy-policy",
+              "about/refund-policy",
+              "about/cookie-policy",
+              "about/sub-processors"
             ]
           }
         ]
@@ -395,18 +204,18 @@
   "navbar": {
     "primary": {
       "type": "button",
-      "label": "Quickstart",
-      "href": "/quickstart"
+      "label": "에이전트 설정",
+      "href": "/setup"
     }
   },
   "markdown": {
     "instructions": [
       "## XenoBox",
-      "To run the macOS jobs of a GitHub Actions workflow on XenoBox Macs, install the XenoBox app on the GitHub organization and set each macOS job's runs-on to `xenobox` (https://docs.xenobox.dev/quickstart.md); a coding agent can open those pull requests with https://docs.xenobox.dev/runner-setup.md. Box (beta) lets an agent build, test or screenshot an iOS app on a Mac: install and sign in with https://docs.xenobox.dev/setup.md, then run `box build`, `box test` or `box screenshot app.png` from the project folder."
+      "GitHub Actions 워크플로의 macOS 잡을 XenoBox Mac에서 실행하려면 GitHub 조직에 XenoBox 앱을 설치하고 각 macOS 잡의 runs-on을 `xenobox`로 바꿔요(https://docs.xenobox.dev/quickstart.md). 코딩 에이전트가 그 PR을 열게 하려면 https://docs.xenobox.dev/runner-setup.md 를 써요. Box (beta)는 에이전트가 Mac에서 iOS 앱을 빌드, 테스트, 스크린샷하게 해요. https://docs.xenobox.dev/setup.md 로 설치하고 로그인한 뒤 프로젝트 폴더에서 `box build`, `box test`, `box screenshot app.png`를 실행해요."
     ]
   },
   "search": {
-    "prompt": "Search the XenoBox docs"
+    "prompt": "XenoBox 문서 검색"
   },
   "seo": {
     "metatags": {
@@ -430,6 +239,26 @@
     }
   },
   "redirects": [
+    {
+      "source": "/ko/ios/web",
+      "destination": "/reference/commands",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/debug",
+      "destination": "/reference/commands",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/metrics",
+      "destination": "/reference/commands",
+      "permanent": true
+    },
+    {
+      "source": "/ko/guides/lldb-from-a-sandbox",
+      "destination": "/guides",
+      "permanent": true
+    },
     {
       "source": "/ios/web",
       "destination": "/reference/commands",
@@ -723,6 +552,16 @@
     {
       "source": "/about/sub-processors/:slug*",
       "destination": "/about/sub-processors",
+      "permanent": true
+    },
+    {
+      "source": "/ko",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/:slug*",
+      "destination": "/:slug*",
       "permanent": true
     },
     {

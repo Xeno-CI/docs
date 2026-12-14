@@ -1,5 +1,7 @@
 # Agents
 
-docs.xenoci.com is in English and Korean (owner 2026-12-08, replaces the 2026-12-01 English-only rule). English is the default language and keeps its addresses without a prefix (`/quickstart`); Korean pages live under `ko/` with the same file names (`ko/quickstart.mdx` is `/ko/quickstart`). `/en/...` redirects to the English page. Visitors are routed by browser language (Mintlify dashboard, Site, Language routing, Auto-route by language: Pages without a language).
+docs.xenobox.dev is in Korean only (owner 2026-12-14: no English-speaking market, only Korean card payments; replaces the 2026-12-08 English and Korean rule). Every page is Korean and lives at its address without a language prefix (`runner-setup.mdx` is `/runner-setup`). There is no language switcher. Old `/ko/...` and `/en/...` addresses redirect to the same page in `docs.json`.
 
-When you change an English page, change its `ko/` page in the same pull request. Korean style: short, plain polite form (~해요), commands, code, flags, paths and product names unchanged, no middle dot (·), internal links prefixed with `/ko`. The full rules are in the lane notes; the docs assistant index (`scripts/docs_ask_index.py`) reads the English pages only.
+Korean style: short, plain polite form (~해요), commands, code, flags, paths and product names unchanged, no middle dot (·). English appears only in commands, code and names.
+
+Facts the pages must match: Mac time is $0.025 a minute, charged by the second; there is no free credit of any kind; top-ups start at $5, are paid with a Korean card or simple payment through Toss Payments in won, with no fee; unused paid credit is refunded on request to help@xenobox.dev.

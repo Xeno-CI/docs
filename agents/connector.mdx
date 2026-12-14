@@ -1,13 +1,13 @@
 ---
-title: "Connect box to Claude, ChatGPT or Grok"
-description: "Add box as a connector: paste one address, sign in with GitHub"
+title: "Claude, ChatGPT, Grok 에 box 연결"
+description: "주소 하나 붙여 넣고 GitHub 로 로그인하면 돼요"
 icon: "link"
-sidebarTitle: "Chat app connector"
+sidebarTitle: "채팅 앱 커넥터"
 ---
 
-Chat apps and cloud bots (Claude on the web and phone, Claude agents, ChatGPT, Grok and Grok bots) cannot run the box CLI, but they can add a remote MCP server as a connector. box is one. You add it the way you connect Gmail: paste the address, sign in with GitHub once, done. No Mac and no CLI on your side.
+채팅 앱과 클라우드 봇(웹과 폰의 Claude, Claude 에이전트, ChatGPT, Grok 과 Grok 봇)은 box CLI 를 못 돌리지만 원격 MCP 서버를 커넥터로 붙일 수 있어요. box 가 그 서버예요. Gmail 연결하듯 주소를 붙여 넣고 GitHub 로 한 번 로그인하면 끝나요. 내 컴퓨터에 맥도 CLI 도 필요 없어요.
 
-The address:
+주소:
 
 ```
 https://xenobox.dev/api/v1/mcp
@@ -15,55 +15,57 @@ https://xenobox.dev/api/v1/mcp
 
 ## Claude
 
-1. Open **Plugins** in the sidebar (or [claude.ai/customize/connectors](https://claude.ai/customize/connectors)).
-2. Select **Add > Add custom connector** and paste the address in **Server URL**, then **Continue**.
-3. Select **Connect**. A box page opens and continues with **Sign in with GitHub**.
+1. 왼쪽 메뉴에서 **플러그인** 을 열어요([claude.ai/customize/connectors](https://claude.ai/customize/connectors)).
+2. **추가 > 커스텀 커넥터 추가** 를 누르고 **서버 URL** 에 주소를 붙여 넣은 뒤 **계속** 을 눌러요.
+3. **연결** 을 누르면 box 페이지가 열리고 **Sign in with GitHub** 로 이어져요.
 
-The connector then works in Claude chats, in Claude Duet and in Claude Code cloud sessions. On Team and Enterprise plans an Owner adds it once under **Organization settings > Connectors**; members then select **Connect**.
+![커스텀 커넥터 추가 창: 서버 URL 칸 하나](/images/claude-add-custom-connector-ko.png)
+
+이렇게 붙인 커넥터는 Claude 대화, Claude Duet, Claude Code 클라우드 세션에서 같이 쓰여요. Team, Enterprise 요금제는 Owner 가 **Organization settings > Connectors** 에서 한 번 추가하고, 멤버는 **연결** 만 누르면 돼요.
 
 ## ChatGPT
 
-1. Turn on developer mode, then open **Plugins** (or [chatgpt.com/plugins](https://chatgpt.com/plugins)).
-2. Select **+ > Add custom MCP server**, name it `box` and paste the address. Authentication: **OAuth**.
-3. Create it, then sign in with GitHub when the box page opens.
+1. 개발자 모드를 켜고 **Plugins**([chatgpt.com/plugins](https://chatgpt.com/plugins))를 열어요.
+2. **+ > Add custom MCP server** 를 누르고 이름은 `box`, 주소를 붙여 넣어요. 인증은 **OAuth** 예요.
+3. 만든 뒤 box 페이지가 열리면 GitHub 로 로그인해요.
 
 ## Grok
 
-1. Open [grok.com/connectors](https://grok.com/connectors).
-2. Select **New Connector > Custom** and paste the address.
-3. Sign in with GitHub when the box page opens. The connector is then available to your Grok chats and Grok bots.
+1. [grok.com/connectors](https://grok.com/connectors) 를 열어요.
+2. **New Connector > Custom** 을 누르고 주소를 붙여 넣어요.
+3. box 페이지가 열리면 GitHub 로 로그인해요. 그 뒤로 Grok 대화와 Grok 봇에서 쓸 수 있어요.
 
-## Ask in plain words
+## 평소 말로 시키기
 
-"Build github.com/me/my-app on branch main and show me a screenshot." The app calls box's tools. The connector has **20 tools**:
+"github.com/me/my-app 의 main 브랜치를 빌드하고 스크린샷 보여 줘." 앱이 box 도구를 불러요. 커넥터에는 **도구 20개**가 있어요.
 
-| Tool | What it does |
+| 도구 | 하는 일 |
 | --- | --- |
-| `build`, `test`, `screenshot`, `exec` | Run on a Mac from a **public GitHub repository**: `repo` (`owner/app` or the full address), `ref` (branch, tag or commit) and `dir` for an app in a folder of the repository. |
-| `web` | A page in Safari on a Mac and on an iPhone simulator, both pictures and the page's errors. |
-| `devices` | The simulators a Mac has (a short job). |
-| `job` | A job's status. When it has ended: screenshots inline, every file as a download link good for 15 minutes (call `job` again for fresh links), and a link to the whole log. |
-| `logs`, `why` | The end of a job's log; why a failed job failed. |
-| `stop` | Stop a job by its id. |
-| `status`, `usage`, `team_usage`, `storage` | Balance and history: yours, your GitHub organization's spend, the organization's storage. |
-| `claims`, `issues`, `report_issue` | Your refund claims, your support issues and their replies, a new support issue. |
-| `runner_setup`, `runner_workflow`, `runner_status` | Connect GitHub Actions to Mac runners, move a workflow's macOS jobs to them, and see their latest jobs. |
+| `build`, `test`, `screenshot`, `exec` | **공개 GitHub 저장소**에서 맥으로 실행해요. `repo`(`owner/app` 또는 전체 주소), `ref`(브랜치, 태그, 커밋), 저장소 안의 앱 폴더는 `dir`. |
+| `web` | 맥 Safari와 iPhone 시뮬레이터 Safari에서 페이지를 열고, 두 화면 사진과 페이지 오류를 받아요. |
+| `devices` | 맥에 있는 시뮬레이터 목록(짧은 잡). |
+| `job` | 잡 상태. 끝나면 스크린샷 인라인, 모든 파일은 15분 동안 유효한 내려받기 링크(`job`을 다시 호출하면 링크를 새로 받아요), 전체 로그 링크. |
+| `logs`, `why` | 잡 로그 끝부분, 실패한 잡이 왜 실패했는지. |
+| `stop` | id로 잡을 멈춰요. |
+| `status`, `usage`, `team_usage`, `storage` | 잔액과 기록: 내 것, GitHub 조직 지출, 조직 저장소. |
+| `claims`, `issues`, `report_issue` | 환불 신고, 지원 문의와 답변, 새 지원 문의. |
+| `runner_setup`, `runner_workflow`, `runner_status` | GitHub Actions를 맥 러너에 연결하고, 워크플로의 macOS 잡을 옮기고, 최근 잡을 봐요. |
 
-Jobs take minutes, so the app calls `job` again until the job has ended. Every tool that starts a job is billed per second from when the job starts, from the paying organization's prepaid balance; nothing is billed while it waits for a Mac.
+잡은 몇 분 걸려서 앱이 `job`을 다시 호출해 끝날 때까지 기다려요. 잡을 시작하는 모든 도구는 잡이 시작된 시점부터 초 단위로 과금하고, 결제 조직의 선불 잔액에서 차감해요. 맥을 기다리는 동안에는 청구되지 않아요.
 
-The local server, [`box mcp`](/agents/mcp), has more tools (simulator control, sessions, App Store Connect and TestFlight, secrets, user tests): it works on the folder on your computer, so use it from a coding agent such as Claude Code or Codex.
+로컬 서버 [`box mcp`](/agents/mcp)에는 도구가 더 많아요(시뮬레이터 제어, 세션, App Store Connect와 TestFlight, 비밀값, 사용자 테스트): 컴퓨터의 폴더를 대상으로 하므로 Claude Code나 Codex 같은 코딩 에이전트에서 써요.
 
-Left out on purpose: anything that spends or moves money (top-up, refunds), App Store uploads, and secrets. Those stay with you in the [console](https://xenobox.dev) or the [CLI](/box/quickstart).
+일부러 뺀 것: 돈을 쓰거나 옮기는 일(충전, 환불), App Store 업로드, 비밀값. 이건 [콘솔](https://xenobox.dev)이나 [CLI](/box/quickstart)에서 직접 해요.
 
-## Limits
+## 제한
 
-- Repositories must be public for now. For private code, use the [CLI](/box/quickstart) from the project folder.
-- Remove the connector in the app to stop using it. The sign-in is an ordinary box token that expires after 90 days.
+- 지금은 공개 저장소만 돼요. 비공개 코드는 프로젝트 폴더에서 [CLI](/box/quickstart)를 써요.
+- 그만 쓰려면 앱에서 커넥터를 지워요. 로그인은 90일 뒤 끝나는 보통 box 토큰이에요.
 
-## How the sign-in works
+## 로그인 방식
 
-The connector follows the MCP authorization spec: OAuth 2.1 with PKCE (S256), dynamic client registration and protected resource metadata at `https://xenobox.dev/.well-known/oauth-protected-resource/api/v1/mcp`. Codes go only to the Claude, ChatGPT, Grok and Cursor connector callbacks and to loopback addresses, are good for 10 minutes and work once.
+MCP 인증 규격을 따라요. PKCE(S256)를 쓰는 OAuth 2.1, 동적 클라이언트 등록, `https://xenobox.dev/.well-known/oauth-protected-resource/api/v1/mcp` 의 보호 리소스 메타데이터. 코드는 Claude, ChatGPT, Grok, Cursor 커넥터 콜백과 루프백 주소로만 가고, 10분 동안 한 번만 써요.
 
-## Directories
+## 디렉터리
 
-The connector is also listed on [Glama](https://glama.ai/mcp/connectors/dev.xenobox/xeno-box), where you can see its tools and health checks.
+커넥터는 [Glama](https://glama.ai/mcp/connectors/dev.xenobox/xeno-box)에도 등록되어 있어요. 거기서 도구와 상태 점검을 볼 수 있어요.

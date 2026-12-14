@@ -1,6 +1,6 @@
 ---
-title: "Use box from GitHub Actions (no API key)"
-description: "Run the iOS step of a GitHub Actions workflow on a box Mac with GitHub's OIDC token: no API key, no GitHub App, no runner to register"
+title: "GitHub Actions에서 API 키 없이 box 사용하기"
+description: "GitHub의 OIDC 토큰으로 GitHub Actions 워크플로의 iOS 단계를 box Mac에서 실행해요. API 키, GitHub App, 등록할 러너가 필요 없어요"
 icon: "github"
 sidebarTitle: "GitHub Actions"
 ---
@@ -8,47 +8,47 @@ sidebarTitle: "GitHub Actions"
 <span id="when" />
 
 <Note>
-  **When to use it.**
+  **이럴 때 사용하세요.**
 
-  - Your workflow already runs on GitHub's Linux runners and only the iOS build or test needs a Mac
-  - You do not want an API key in your repository secrets, a GitHub App on your organization, or a self-hosted runner
+  - 워크플로는 이미 GitHub Linux 러너에서 실행되고 iOS 빌드나 테스트에만 Mac이 필요할 때
+  - 저장소 비밀 정보에 API 키를 넣거나 조직에 GitHub App을 설치하거나 자체 호스팅 러너를 등록하고 싶지 않을 때
 </Note>
 
-Linux jobs stay as they are. Only the Mac (iOS) step runs on box. GitHub gives each job a short OIDC token that says which repository, workflow and ref it runs for. box checks that token against the repositories connected to your GitHub organization, then runs the job and bills the organization.
+Linux 잡은 그대로 유지돼요. Mac을 쓰는 iOS 단계만 box에서 실행돼요. GitHub는 각 잡에 저장소, 워크플로, ref 정보가 담긴 짧은 수명의 OIDC 토큰을 제공해요. box는 이 토큰을 GitHub 조직에 연결된 저장소와 대조한 뒤 잡을 실행하고 그 조직에 비용을 청구해요.
 
-## Connect the repository
+## 저장소 연결하기
 
-From a folder where `box login` is done, with `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token` giving a GitHub token that can push to the repository (it is used once to check access and never kept):
+`box login`을 완료한 폴더에서 실행하세요. `GH_TOKEN`, `GITHUB_TOKEN` 또는 `gh auth token`에 저장소에 push할 수 있는 GitHub 토큰이 있어야 해요. 이 토큰은 권한 확인에 한 번만 쓰고 저장하지 않아요.
 
 ```bash
 box ci connect OWNER/NAME
 ```
 
-`OWNER` must be a GitHub organization, for example `box ci connect acme/app`. Personal repositories are not supported: [create an organization](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch) and [transfer the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository) into it. The repository is connected to the organization, and the organization's balance pays for its runs, whoever connected it. The organization is found by its GitHub id, so renaming it keeps the connection.
+`OWNER`는 GitHub 조직이어야 해요. 예를 들어 `box ci connect acme/app`처럼 실행해요. 개인 저장소는 지원하지 않아요. [조직을 만들고](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch) [저장소를 조직으로 옮기세요](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository). 저장소는 조직에 연결되고, 누가 연결했든 실행 비용은 조직 잔액에서 나가요. 조직은 GitHub 숫자 id로 찾으므로 조직 이름을 바꿔도 연결은 그대로예요.
 
-By default every ref of the repository may build, from the workflow file `.github/workflows/box.yml`. Narrow it with `--ref` and `--workflow`, each repeatable:
+기본적으로 저장소의 모든 ref가 `.github/workflows/box.yml` 워크플로 파일을 통해 빌드될 수 있어요. `--ref`와 `--workflow`를 반복해서 범위를 좁히세요.
 
 ```bash
 box ci connect OWNER/NAME --ref refs/heads/main --ref 'refs/tags/v*' --workflow .github/workflows/box.yml
 ```
 
-To cap what one repository's runs may spend, add `--monthly-usd`. When the repository's runs have spent that much in the last 30 days, the next run stops before it starts with `ci_cap_reached` and nothing is billed. Connecting again without the flag removes the cap.
+저장소 하나의 실행 비용 한도를 설정하려면 `--monthly-usd`를 추가하세요. 최근 30일간 해당 저장소의 실행 비용이 한도에 도달하면 다음 실행은 시작 전에 `ci_cap_reached`로 중단되고 요금이 청구되지 않아요. 이 플래그 없이 다시 연결하면 한도가 해제돼요.
 
 ```bash
 box ci connect OWNER/NAME --monthly-usd 40
 ```
 
-`box ci repos` lists the connected repositories of your organizations with the organization that pays, their 30-day cap and last use. `box ci disconnect OWNER/NAME` stops them; an admin of the organization runs it.
+`box ci repos`는 내 조직에 연결된 저장소와 비용을 내는 조직, 30일 한도, 마지막 사용 시점을 보여줘요. `box ci disconnect OWNER/NAME`은 연결을 해제해요. 조직 관리자가 실행해요.
 
-## Add the step
+## 단계 추가하기
 
-From the root of the repository:
+저장소 루트에서 실행하세요.
 
 ```bash
 box ci init
 ```
 
-It writes `.github/workflows/box.yml` with the app folder, workspace, scheme and Xcode version it finds. Use `--print` to see it first, and `--force` to replace an existing file. The file looks like this:
+이 명령은 찾은 앱 폴더, 워크스페이스, 스킴, Xcode 버전을 사용해 `.github/workflows/box.yml`을 작성해요. 먼저 확인하려면 `--print`, 기존 파일을 바꾸려면 `--force`를 사용하세요. 파일은 다음과 같아요.
 
 ```yaml
 name: box
@@ -79,22 +79,22 @@ jobs:
           command: test
 ```
 
-`permissions: id-token: write` lets the job ask GitHub for the token. Without it the step stops with exit code 2.
+`permissions: id-token: write`는 잡이 GitHub에 토큰을 요청하도록 허용해요. 이 설정이 없으면 단계는 종료 코드 2로 중단돼요.
 
-## What a run does
+## 실행 동작
 
-- Uploads only the files that changed since the repository's last run. Dependency caches (SwiftPM, CocoaPods, DerivedData, node_modules) stay on the Mac for the repository.
-- Waits for the Mac job and ends the step with its result, so the pull request check shows the iOS result. With `wait: false` the step only submits the job and fails on purpose, so a submission is never read as a pass.
-- Shows the job's Mac seconds and cost in the job summary. A new push cancels the previous run through `concurrency`.
-- On a failed build, puts the first error line on the run as an annotation. Logs and outputs stay with the box job, not in GitHub's artifact storage: the job summary names the job, and `box results <job>` fetches them.
-- Runs a job once more when it fails on box's side. A job that fails on box's side is not charged.
-- GitHub Actions sessions authenticated with `BOX_TOKEN` from OIDC don't read account secrets.
+- 저장소의 이전 실행 이후 변경된 파일만 업로드해요. SwiftPM, CocoaPods, DerivedData, node_modules 의존성 캐시는 저장소별로 Mac에 유지돼요.
+- Mac 잡이 끝날 때까지 기다린 다음 결과와 함께 단계를 끝내요. 따라서 pull request 검사에 iOS 결과가 표시돼요. `wait: false`를 사용하면 잡만 제출하고 일부러 실패 처리해요. 제출됐다는 사실을 통과로 오해하지 않게 해요.
+- 잡 요약에 Mac 사용 시간과 비용을 표시해요. 새 푸시가 들어오면 `concurrency` 설정으로 이전 실행을 취소해요.
+- 빌드가 실패하면 첫 오류 줄을 실행에 주석으로 남겨요. 로그와 출력 파일은 GitHub 아티팩트가 아니라 box 잡에 남아요. 잡 요약에 잡 이름이 나오고 `box results <job>`으로 받을 수 있어요.
+- box 측 문제로 실패한 잡은 한 번 더 실행해요. box 측 문제로 실패한 잡에는 요금이 청구되지 않아요.
+- OIDC의 `BOX_TOKEN`으로 인증한 GitHub Actions 세션은 계정 비밀값을 읽지 않아요.
 
-## Pull requests and TestFlight
+## Pull request와 TestFlight
 
-A pull request run builds and tests on a simulator only. box refuses signing, TestFlight and secrets for it. Pull requests from forks get no OIDC token, so they cannot build on your organization's balance; the `if:` line `box ci init` writes on the `ios` job skips them instead of failing their check. `pull_request_target` runs are refused.
+pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. box는 서명, TestFlight, 비밀 정보 사용을 허용하지 않아요. 포크에서 온 pull request에는 OIDC 토큰이 제공되지 않으므로 조직 잔액으로 빌드할 수 없어요. `box ci init`이 `ios` 잡에 넣는 `if:` 줄이 이런 실행을 실패 대신 건너뛰게 해요. `pull_request_target` 실행은 거부돼요.
 
-To ship to TestFlight from a tag, add a job with `command: ship` that runs only for tags and waits for approval through a GitHub environment:
+태그에서 TestFlight로 배포하려면 태그에서만 실행되고 GitHub 환경을 통해 승인을 기다리는 `command: ship` 잡을 추가하세요.
 
 ```yaml
   testflight:
@@ -110,18 +110,18 @@ To ship to TestFlight from a tag, add a job with `command: ship` that runs only 
           command: ship
 ```
 
-`box ci check-signing` tells you whether your account has what TestFlight needs (an App Store Connect key and a distribution certificate with its private key). It shows names and dates only, never a value, and exits with 2 when something is missing.
+`box ci check-signing`은 계정에 TestFlight에 필요한 항목(App Store Connect 키와 개인 키가 포함된 배포 인증서)이 있는지 알려줘요. 이름과 날짜만 표시하고 값은 공개하지 않아요. 필요한 항목이 없으면 종료 코드 2를 반환해요.
 
-## Inputs
+## 입력
 
-| Input | Default | |
+| 입력 | 기본값 | |
 |---|---|---|
-| `account` | | Your GitHub organization's login. The organization that owns the repository pays. |
-| `command` | `test` | `test` or `build` on a simulator, or `ship` to TestFlight. |
-| `path` | `.` | The app folder. |
-| `workspace` | | The `.xcworkspace` or `.xcodeproj`. |
-| `scheme` | | The Xcode scheme. |
-| `xcode` | | The Xcode version. |
-| `wait` | `true` | `false` only submits the job, and the step fails. |
+| `account` | | GitHub 조직 로그인 이름이에요. 비용은 저장소를 가진 조직이 내요. |
+| `command` | `test` | 시뮬레이터에서 실행하는 `test` 또는 `build`, TestFlight에 배포하는 `ship`이에요. |
+| `path` | `.` | 앱 폴더예요. |
+| `workspace` | | `.xcworkspace` 또는 `.xcodeproj`예요. |
+| `scheme` | | Xcode 스킴이에요. |
+| `xcode` | | Xcode 버전이에요. |
+| `wait` | `true` | `false`는 잡만 제출하며 단계는 실패해요. |
 
-Exit codes are the same as `box`: see [Exit codes](/reference/exit-codes).
+종료 코드는 `box`와 같아요. [종료 코드](/reference/exit-codes)를 참고하세요.

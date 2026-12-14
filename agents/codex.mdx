@@ -1,12 +1,12 @@
 ---
-title: "Codex with an iOS simulator"
-description: "One command connects Codex in every project, so it can build, test and screenshot your app on an iOS simulator on a real Mac"
+title: "iOS 시뮬레이터에서 Codex 사용하기"
+description: "명령 하나로 모든 프로젝트에서 Codex를 연결해 실제 Mac의 iOS 시뮬레이터에서 앱을 빌드하고 테스트하고 스크린샷을 찍어요"
 icon: "code"
 sidebarTitle: "Codex"
 ---
 
 <Steps>
-<Step title="Connect it once">
+<Step title="한 번 연결하기">
 <span id="setup" />
 <span id="by-hand" />
 <span id="plugin" />
@@ -17,7 +17,7 @@ sidebarTitle: "Codex"
     box setup
     ```
 
-    It installs the XenoBox skill in `~/.agents/skills/box`, adds a short box section to `~/.codex/AGENTS.md` (the rest of the file is kept) and adds `[mcp_servers.box]` to `~/.codex/config.toml`. What it printed
+    XenoBox 스킬을 `~/.agents/skills/box`에 설치하고 `~/.codex/AGENTS.md`에 짧은 box 섹션을 추가해요(파일의 나머지 내용은 유지돼요). `~/.codex/config.toml`에도 `[mcp_servers.box]`를 추가해요. 출력 예시예요
 
     ```text
     $ box setup
@@ -32,27 +32,27 @@ sidebarTitle: "Codex"
     box: done for every project on this machine; nothing was written into this folder. MCP tools load when the agent restarts
     ```
 
-    The MCP tools load when Codex restarts. Check the server
+    Codex를 다시 시작하면 MCP 도구가 로드돼요. 서버를 확인하세요
 
     ```bash
     codex mcp get box
     ```
   </Tab>
-  <Tab title="MCP server by hand" icon="plug">
+  <Tab title="MCP 서버 직접 설정" icon="plug">
     ```bash
     codex mcp add box -- box mcp
     ```
   </Tab>
-  <Tab title="Plugin" icon="puzzle-piece">
-    The same plugin repository works for Codex: [Xeno-CI/box-cli](https://github.com/Xeno-CI/box-cli)
+  <Tab title="플러그인" icon="puzzle-piece">
+    Codex에서도 같은 플러그인 저장소를 사용할 수 있어요: [Xeno-CI/box-cli](https://github.com/Xeno-CI/box-cli)
   </Tab>
 </Tabs>
 
 </Step>
-<Step title="Then ask">
+<Step title="요청하기">
 <span id="use" />
 
-Ask for the result, not the command: *run the tests and fix what fails*. A failed test comes back with its file and line
+명령어가 아니라 원하는 결과를 요청하세요. *테스트를 실행하고 실패한 항목을 수정해줘*. 실패한 테스트의 파일과 줄 번호가 표시돼요
 
 ```text
 $ box test
@@ -64,7 +64,7 @@ box: details: .box/out/bj_aDxtZUJUe0bpuoFx/why.txt
 ```
 
 <Frame>
-  <img src="/images/docs-agents-screen.png" alt="The example app the tests ran against: Hello from box with a counter" style={{ maxWidth: "320px" }} />
+  <img src="/images/docs-agents-screen.png" alt="테스트 대상 예제 앱 화면: 카운터가 있는 Hello from box" style={{ maxWidth: "320px" }} />
 </Frame>
 
 </Step>

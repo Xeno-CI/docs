@@ -1,29 +1,29 @@
 ---
-title: "Tap and type"
-description: "box ui reads the elements on the simulator screen and taps, types and swipes in the app"
+title: "탭하고 입력하기"
+description: "box ui는 시뮬레이터 화면의 요소를 읽고 앱에서 탭, 입력, 스와이프를 실행해요"
 icon: "hand-pointer"
-sidebarTitle: "Tap and type in the app"
+sidebarTitle: "앱에서 탭하고 입력하기"
 ---
 
 <span id="when" />
 
 <Note>
-  **When to use it.** Your agent has to reach a screen behind a button, fill a field or check what is on screen without reading pixels. `box ui` lists what is on the simulator screen and taps, types and swipes in the app
+  **이럴 때 사용하세요.** 에이전트가 버튼 뒤에 있는 화면으로 이동하거나, 입력란을 채우거나, 픽셀을 읽지 않고 화면 내용을 확인해야 할 때예요. `box ui`는 시뮬레이터 화면의 항목을 나열하고 앱에서 탭, 입력, 스와이프를 실행해요.
 </Note>
 
 <span id="run" />
 
-## Run it
+## 실행하기
 
 ```bash
 box ui describe
 ```
 
-<Frame caption="box ui finds an element in Shelf, taps it and saves the new screen">
+<Frame caption="box ui가 Shelf에서 요소를 찾아 탭한 뒤 새 화면을 저장하는 모습">
   <video controls muted loop playsInline autoPlay preload="metadata" poster="/media/docs/shelf-ui-poster.webp" src="/media/docs/shelf-ui.mp4" width="2560" height="1600" style={{ width: "100%", height: "auto" }} />
 </Frame>
 
-Each line is one element: its role, label, value and the ref `tap --id` takes. This is what box printed for the Settings screen of Shelf, a small SwiftUI reading app, while `box run` kept it open; the lines without a label are left out
+각 줄은 요소 하나를 나타내며 역할, 레이블, 값, `tap --id`에서 사용하는 ref가 포함돼요. 다음은 `box run`으로 앱을 열어 둔 상태에서 작은 SwiftUI 독서 앱 Shelf의 Settings 화면에서 출력한 내용이에요. 레이블이 없는 줄은 생략했어요.
 
 ```text
 [box] 04:14:16 ui describe rc=0
@@ -42,10 +42,10 @@ AXRadioButton "Settings" ref=gearshape
 ```
 
 <Frame>
-  <img src="/images/docs-shelf-settings.png" alt="Shelf's Settings screen box described: the name field, the daily goal stepper, Reading reminders and the Save button" style={{ maxWidth: "320px" }} />
+  <img src="/images/docs-shelf-settings.png" alt="box가 설명한 Shelf 설정 화면. 이름 입력란, 하루 목표 스테퍼, Reading reminders, Save 버튼이 보여요" style={{ maxWidth: "320px" }} />
 </Frame>
 
-The screen `box ui screen` saved just before (job `bj_ldfsv-0mqXzKonvX`), made smaller for this page. Then tap an element by its ref
+직전에 `box ui screen`으로 저장한 화면이에요(잡 `bj_ldfsv-0mqXzKonvX`). 페이지에 맞게 축소했어요. 그런 다음 ref로 요소를 탭하세요.
 
 ```bash
 box ui tap --id saveButton
@@ -55,23 +55,23 @@ box ui tap --id saveButton
 [box] 04:15:21 ui tap rc=0
 ```
 
-While `box run` keeps the app open, `box ui` jobs use that session: 78 of the 79 `box ui` jobs behind this page's examples were 0 s billed
+`box run`으로 앱을 열어 둔 상태에서 `box ui` 잡은 해당 세션을 사용해요. 이 페이지 예제에 나온 `box ui` 잡 79개 중 78개는 청구 시간이 0초였어요.
 
 <span id="numbers" />
 
-## Tap by number
+## 번호로 탭하기
 
-`box build` now opens the app on a simulator when the build is done and sends back its first screen with a number on every button, field, switch, cell and link it finds, plus the same numbers as a list (controls inside a web page, in Safari or a WKWebView, are listed too). Tap one with `box ui tap 3` or fill a field with `box ui type "ada@example.com" --into 2`: no coordinates and no reading pixels, so a small model can drive the app. Just before acting, box reads the screen again and finds that element where it is now, so a keyboard that pushed the form up or a scroll does not send the tap to the wrong place. Every numbered tap and `box ui screen` returns the next numbered screen. `box build --no-show` builds without opening the app; the MCP `build`, `tap`, `type` and `look` tools do the same with `show` and `n`
+이제 `box build`가 완료되면 시뮬레이터에서 앱을 열고, 찾은 모든 버튼, 입력란, 스위치, 셀, 링크에 번호를 표시한 첫 화면과 같은 번호 목록을 돌려줘요. 웹 페이지 안의 컨트롤도 목록에 포함돼요. Safari나 WKWebView에서도 마찬가지예요. `box ui tap 3`으로 항목을 탭하거나 `box ui type "ada@example.com" --into 2`로 입력란을 채우세요. 좌표나 픽셀 판독이 필요 없어 작은 모델도 앱을 조작할 수 있어요. 동작 직전에 box가 화면을 다시 읽어 현재 위치에서 요소를 찾아요. 키보드 때문에 폼이 위로 밀렸거나 화면을 스크롤해도 잘못된 위치를 탭하지 않아요. 번호가 있는 탭 동작과 `box ui screen`은 다음 번호 화면을 반환해요. `box build --no-show`는 앱을 열지 않고 빌드해요. MCP의 `build`, `tap`, `type`, `look` 도구도 `show`와 `n`으로 같은 동작을 해요.
 
-## Commands
+## 명령
 
-- `box ui describe` lists the elements, `--tree` nests them under their parent, `--json` prints all fields
-- `box ui find TEXT` prints the one element whose label, value or ref contains TEXT
-- `box ui tap N` taps element N of the last numbered screen; `--label TEXT`, `--id REF` or a point `X Y` also work
-- `box ui type "text"` types into the focused field, `--into N` into field N
-- `box ui swipe X1 Y1 X2 Y2`, `box ui button home` (or lock, side, siri)
-- `box ui screen out.png` saves a picture of the screen
-- `box ui openurl URL` opens an `http`, `https` or app-scheme address on the simulator. iOS does not open `data:` addresses this way (it answers `LSApplicationWorkspaceErrorDomain` 115), so put the page on a server and open its address
-- The simulator's network goes out through box's proxy, which looks the name up when the page loads. A public address is open, tunnels such as trycloudflare.com and pinggy included, while the tunnel is running. It refuses a name that does not resolve, a private or local network address, IP lookup services, mining pools and box's own hosts, and Safari then shows `egress destination blocked`. A tunnel's name resolves only while it runs (a free pinggy tunnel ends after 60 minutes), so open the address while the tunnel is up
+- `box ui describe`는 요소를 나열해요. `--tree`는 부모 요소 아래에 계층으로 표시하고, `--json`은 모든 필드를 출력해요.
+- `box ui find TEXT`는 레이블, 값 또는 ref에 TEXT가 포함된 요소를 출력해요.
+- `box ui tap N`은 마지막 번호 화면에서 N번 요소를 탭해요. `--label TEXT`, `--id REF` 또는 좌표 `X Y`도 사용할 수 있어요.
+- `box ui type "text"`는 포커스된 입력란에 입력해요. `--into N`은 N번 입력란에 입력해요.
+- `box ui swipe X1 Y1 X2 Y2`, `box ui button home`(또는 lock, side, siri)
+- `box ui screen out.png`는 화면 이미지를 저장해요.
+- `box ui openurl URL`은 시뮬레이터에서 `http`, `https` 또는 앱 스킴 주소를 열어요. iOS는 이 방식으로 `data:` 주소를 열지 않아요(`LSApplicationWorkspaceErrorDomain` 115). 페이지를 서버에 두고 그 주소를 여세요.
+- 시뮬레이터의 네트워크는 box 프록시를 통해 나가며, 페이지를 불러올 때 이름을 조회해요. 공개 주소는 열리며 터널이 켜져 있는 동안 trycloudflare.com이나 pinggy 같은 터널도 돼요. 이름이 조회되지 않는 주소, 사설이나 로컬 네트워크 주소, IP 조회 서비스, 마이닝 풀, box 자체 호스트는 거부되며 Safari에는 `egress destination blocked`가 표시돼요. 터널 이름은 실행 중에만 조회되므로(무료 pinggy 터널은 60분 후 종료) 터널이 켜진 동안 주소를 여세요.
 
-Start with [`box run`](/ios/run) to keep the app open between commands
+명령을 실행하는 동안 앱을 열어 두려면 [`box run`](/ios/run)부터 시작하세요.
