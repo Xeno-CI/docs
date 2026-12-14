@@ -1,0 +1,64 @@
+agents.mdx
+  h_e90f0321dd544b 72
+agents/claude-code.mdx
+  h_e90f0321dd544b 75
+agents/cloud.mdx
+  h_e90f0321dd544b 88
+agents/cursor.mdx
+  h_e90f0321dd544b 57
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 18
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 26
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 33
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 30
+ios/build.mdx
+  h_e90f0321dd544b 109
+ios/screenshot.mdx
+  h_e90f0321dd544b 32,51
+ko/agents.mdx
+  h_e90f0321dd544b 72
+ko/agents/claude-code.mdx
+  h_e90f0321dd544b 75
+ko/agents/cloud.mdx
+  h_e90f0321dd544b 88
+ko/agents/cursor.mdx
+  h_e90f0321dd544b 57
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 18
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 26
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 33
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 30
+ko/ios/build.mdx
+  h_e90f0321dd544b 109
+ko/ios/debug.mdx
+  h_e90f0321dd544b 46
+ko/ios/screenshot.mdx
+  h_e90f0321dd544b 32,52
+ko/ios/web.mdx
+  h_e90f0321dd544b 32
+ko/quickstart.mdx
+  h_e90f0321dd544b 122
+ko/reference/pricing.mdx
+  h_e90f0321dd544b 35-36
+quickstart.mdx
+  h_e90f0321dd544b 126
+reference/pricing.mdx
+  h_e90f0321dd544b 35-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6eec28463397be1560cb0473ecc9382b2d8a42ea",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
