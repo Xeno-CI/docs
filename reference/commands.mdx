@@ -137,6 +137,8 @@ Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` �
 |---|---|
 | `--no-show` | 빌드만 하고 그 뒤에 앱을 열지 않아요 |
 | `--device-build` | 서명되지 않은 Release 빌드를 만들어 `device-build.zip`에 저장해요 |
+| `--mac-app` | scheme을 macOS 앱으로 빌드해(`--configuration`이 없으면 Release, 서명 없음) `mac-app.zip`에 저장해요. Developer ID 서명과 공증은 아직 box에 없어요. [Mac 앱](/ios/mac-app)을 참고하세요 |
+| `--arch arm64\|x86_64\|universal` | `--mac-app`과 함께 Apple silicon, Intel, 또는 둘 다 담은 앱으로 빌드해요(기본값: Xcode 표준 아키텍처) |
 
 ### `box test`
 
@@ -178,9 +180,22 @@ Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` �
 
 App Store Connect API 키를 사용해 Release 빌드를 아카이브하고 서명한 뒤 TestFlight용으로 업로드해요. `--group NAME`으로 TestFlight 그룹을 선택하고 `--notes TEXT`로 "What to Test" 내용을 설정해요. `--dry-run`은 키를 확인하고 전송할 항목을 나열한 뒤 업로드나 요금 청구 없이 끝나요.
 
+| option | 기능 |
+|---|---|
+| `--build-number N` | 이 업로드의 빌드 번호(CFBundleVersion)예요. 예: CI 카운터. 기본값은 UTC 초(예: `20261128134507`)라 둘이 동시에 보내도 겹치지 않아요 |
+| `--key-id`, `--issuer-id`, `--key-file PATH` | App Store Connect 키 id, issuer id, `AuthKey_<key id>.p8` 파일이에요(기본값: `BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`) |
+| `--team TEAM_ID` | 프로젝트에 Apple 팀 id가 없을 때 지정해요 |
+| `--mac-app` | scheme의 macOS 앱을 보내요. macOS용으로 아카이브하고 Apple Distribution과 Mac Installer Distribution 인증서로 서명한 뒤 설치 패키지를 TestFlight에 올려요 |
+
 ### `box testflight`
 
 `.ipa`를 TestFlight에 업로드하거나 이미 보낸 업로드를 계속 확인해요. `--notes TEXT`로 "What to Test" 내용을 설정하고 `--encryption yes|no`로 Apple 수출 규정 준수 질문에 답해요.
+
+| option | 기능 |
+|---|---|
+| `--upload ID` | 앞에서 보낸 업로드(이전 실행이 출력한 id)를 이어서 확인해요 |
+| `--org LOGIN` | `--upload`와 함께, 내 키 없이 GitHub 조직의 App Store Connect 키로 `box ship`한 업로드를 마쳐요. Apple 처리가 끝나면 box가 노트와 그룹을 설정해요 |
+| `--group NAME` | `--upload`, `--org`와 함께, Apple 처리가 끝나면 빌드를 이 TestFlight 그룹에 넣어요 |
 
 ### `box devices`
 
