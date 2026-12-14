@@ -1,0 +1,80 @@
+agents/connector.mdx
+  h_e90f0321dd544b 56,60
+box/index.mdx
+  h_e90f0321dd544b 1-97
+box/quickstart.mdx
+  h_e90f0321dd544b 1-155
+docs.json
+  h_e90f0321dd544b 5,56-57,65,69,71-73,77-78,80-143,238-239,247,251,253-255,259-260,262-327,398-399,405
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31
+guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 41
+guides/compare.mdx
+  h_e90f0321dd544b 54
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37
+guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 35
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 44
+guides/frameworks.mdx
+  h_e90f0321dd544b 43
+guides/index.mdx
+  h_e90f0321dd544b 33
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 55
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 43
+index.mdx
+  h_e90f0321dd544b 3,8-10,14,16-17,19-20,23,27-47,50,52,54-57,59,61,63-65
+ko/agents/connector.mdx
+  h_e90f0321dd544b 52,56
+ko/box/index.mdx
+  h_e90f0321dd544b 1-103
+ko/box/quickstart.mdx
+  h_e90f0321dd544b 1-151
+ko/guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 31
+ko/guides/build-ios-from-linux.mdx
+  h_e90f0321dd544b 41
+ko/guides/compare.mdx
+  h_e90f0321dd544b 54
+ko/guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 37
+ko/guides/expo-ios-without-eas.mdx
+  h_e90f0321dd544b 35
+ko/guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 44
+ko/guides/frameworks.mdx
+  h_e90f0321dd544b 43
+ko/guides/index.mdx
+  h_e90f0321dd544b 34
+ko/guides/lldb-from-a-sandbox.mdx
+  h_e90f0321dd544b 39
+ko/guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 55
+ko/guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 43
+ko/index.mdx
+  h_e90f0321dd544b 3,8-10,14,16-17,19-20,23,27-47,50,52,54-57,59,61,63-65
+ko/quickstart.mdx
+  h_e90f0321dd544b 3-4,9-10,12,14,17,20-21,23-26,28-29,32-52,56,59,61-62,64-66,68,72-73,75,77,79-81,83-87,89,96-97,99-100
+ko/setup.mdx
+  h_e90f0321dd544b 21,56
+quickstart.mdx
+  h_e90f0321dd544b 3-4,9-10,12,14,17,20-21,23-26,28-29,32-52,56,59,61-62,64-66,68,72-73,75,77,79-81,83-87,89,96-97,99-100,102
+setup.mdx
+  h_e90f0321dd544b 21,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3583d30f5680854dcbcb919a0f75fa88b7a2b538",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
