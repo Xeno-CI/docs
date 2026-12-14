@@ -101,6 +101,20 @@ concurrency:
   cancel-in-progress: true
 ```
 
+<span id="test-diagnostics" />
+
+## 테스트 실패 진단 자료
+
+GitHub Actions 잡에서는 `xcodebuild test` 의 진단 수집을 바꾸지 않고 Xcode 기본값을 그대로 써요. 잡 로그 처음에 `[xenoci] This Mac: ...; test diagnostics Xcode default` 줄이 나와요.
+
+Xcode 기본값은 테스트가 실패하면 진단 자료를 모아 `.xcresult` 에 넣어요. 실패한 테스트가 있는 잡 하나에서 `.xcresult` 가 122MB(수집 6초)였고, 같은 잡에 `-collect-test-diagnostics never` 를 넣으면 160KB(2초)였어요. 실패 테스트의 이름과 오류 메시지는 두 경우 모두 남아요.
+
+`.xcresult` 를 아티팩트로 올리거나 실패한 잡을 빨리 끝내고 싶다면 테스트 단계에 옵션을 직접 넣으세요. 넣을지는 직접 골라요.
+
+```yaml
+      - run: xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' -collect-test-diagnostics never
+```
+
 <span id="faq" />
 
 ## 자주 묻는 질문
