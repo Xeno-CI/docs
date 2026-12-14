@@ -1,0 +1,14 @@
+reference/commands.mdx
+  h_e90f0321dd544b 8,326-354
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d1a3db46c580850036c9c9362f3d33ec58f0b8e0",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
