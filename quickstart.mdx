@@ -11,7 +11,7 @@ sidebarTitle: "Quickstart"
 
 Sign in at [xenobox.dev](https://xenobox.dev) with GitHub, then [install the XenoBox app](https://github.com/apps/xenobox-dev/installations/new) on your organization and pick the repositories whose macOS jobs should run on XenoBox. Installing an app on an organization needs an organization owner.
 
-Top up the organization's balance from $5 at [xenobox.dev/usage](https://xenobox.dev/usage). A job that starts while the balance is $0 waits in the queue.
+Top up the organization's balance at [the usage page](https://xenobox.dev/usage), from $5. A job that starts while the balance is empty waits in the queue.
 
 <Note>
   XenoBox works for GitHub organizations, not personal accounts. To use a personal repository, [create a free organization](https://github.com/account/organizations/new?plan=free) and [transfer the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository) into it.
@@ -74,10 +74,10 @@ jobs:
 
 Push the change, or open it as a pull request. The macOS jobs start on a XenoBox Mac and their logs stay on GitHub, as before. The first lines of each job log name the Mac it got.
 
-Each job is billed to the organization's balance at $0.025 per minute, by the second. [xenobox.dev/usage](https://xenobox.dev/usage) lists each job and what it cost.
+Each job is billed to the organization's balance at $0.025 per minute, by the second. [the usage page](https://xenobox.dev/usage) lists each job and what it cost.
 
 <Accordion title="A job stays queued">
-  Either the XenoBox app is not installed on that repository, or the organization's balance is $0. Add the repository to the app's installation, or top up at [xenobox.dev/usage](https://xenobox.dev/usage); the job starts within seconds. GitHub cancels a job that stays queued for 24 hours.
+  Either the XenoBox app is not installed on that repository, or the organization's balance is $0. Add the repository to the app's installation, or top up at [the usage page](https://xenobox.dev/usage); the job starts within seconds. GitHub cancels a job that stays queued for 24 hours.
 </Accordion>
 
 </Step>
