@@ -31,6 +31,6 @@ Apple Developer Program 멤버십에는 월 25시간의 컴퓨팅 시간이 포�
 
 - Mac을 빌려 설정한 뒤 App Store Connect와 Git으로 작업하세요.
 - GitHub Actions macOS 러너처럼 로컬 Mac에서 설정할 필요가 없는 다른 CI 서비스를 사용하세요. [iOS 빌드를 위한 Xcode Cloud 대안](/guides/xcode-cloud-alternative)을 참고하세요.
-- box를 사용하세요. `box exec`는 Windows 또는 Linux에서 실제 Mac으로 명령을 실행하고, `box build`는 그곳에서 프로젝트를 빌드해요. box는 Xcode 사용자 인터페이스를 열지 않으므로 Xcode Cloud 자체를 설정할 수는 없어요. 대신 Xcode Cloud가 맡는 빌드와 테스트 단계를 처리해요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
+- box를 사용하세요. `box exec`는 Windows 또는 Linux에서 실제 Mac으로 명령을 실행하고, `box build`는 그곳에서 프로젝트를 빌드해요. box는 Xcode 사용자 인터페이스를 열지 않으므로 Xcode Cloud 자체를 설정할 수는 없어요. 대신 Xcode Cloud가 맡는 빌드와 테스트 단계를 처리해요. TestFlight에 올리려면 App Store Connect API 키와 함께 `box ship`을 실행하세요. Release 빌드를 아카이브하고 서명해 업로드해요. [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux)를 참고하세요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
 
 관련 문서: [iOS 빌드를 위한 Xcode Cloud 대안](/guides/xcode-cloud-alternative), [Xcode 없이 App Store Connect에 IPA 업로드하기](/guides/upload-ipa-without-xcode), [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux).

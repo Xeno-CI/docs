@@ -30,7 +30,7 @@ box build
 box test
 ```
 
-로그, 테스트 결과와 직접 작성한 스크립트가 `$BOX_OUT`에 저장하는 파일(예: `box exec`로 만든 IPA)은 `.box/out/<job>/`에 반환돼요. [Exec](/ios/exec)를 참고하세요.
+로그, 테스트 결과와 직접 작성한 스크립트가 `$BOX_OUT`에 저장하는 파일(예: `box exec`로 만든 IPA)은 `.box/out/<job>/`에 반환돼요. [Exec](/ios/exec)를 참고하세요. TestFlight에 올리려면 App Store Connect API 키와 함께 `box ship`을 실행하세요. Release 빌드를 아카이브하고 서명해 업로드해요. [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux)를 참고하세요.
 
 ## 비용과 동시 실행 확인하기
 
