@@ -71,11 +71,13 @@ jobs:
   ios:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
           account: YOUR_ORG
+          path: .
           command: test
 ```
 
@@ -102,11 +104,13 @@ pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. b
     needs: ios
     runs-on: ubuntu-latest
     environment: testflight
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: Xeno-CI/box-build@v1
         with:
           account: YOUR_ORG
+          path: .
           command: ship
 ```
 
