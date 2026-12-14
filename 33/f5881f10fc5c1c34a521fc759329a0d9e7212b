@@ -1,0 +1,14 @@
+ios/test.mdx
+  h_e90f0321dd544b 98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33f5881f10fc5c1c34a521fc759329a0d9e7212b",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
