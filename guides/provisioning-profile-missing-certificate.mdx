@@ -43,7 +43,7 @@ security find-identity -v -p codesigning
 
 ## box를 사용하는 경우
 
-box는 인증서나 프로파일을 보관하지 않아요. `box build --device-build`는 직접 서명할 수 있는 서명되지 않은 Release 빌드를 돌려줘요. `box exec`는 프로젝트 폴더의 파일을 사용해 Mac에서 직접 작성한 아카이브 또는 서명 스크립트를 실행하고, 스크립트가 `$BOX_OUT`에 작성한 파일을 돌려줘요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
+App Store Connect API 키가 있으면 `box sign`이 배포 인증서와 그 인증서가 든 App Store 프로파일을 함께 만들어 `.box/signing`에 둬요. 인증서의 개인 키는 계정 키로 봉인해 보관해요. 직접 서명하려면 `box build --device-build`는 직접 서명할 수 있는 서명되지 않은 Release 빌드를 돌려줘요. `box exec`는 프로젝트 폴더의 파일을 사용해 Mac에서 직접 작성한 아카이브 또는 서명 스크립트를 실행하고, 스크립트가 `$BOX_OUT`에 작성한 파일을 돌려줘요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
 
 관련 문서: [Xcode 없이 IPA 업로드하기](/guides/upload-ipa-without-xcode), [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux), [Xcode 빌드를 찾을 수 없음](/guides/xcodebuild-not-found).
 
