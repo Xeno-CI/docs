@@ -39,19 +39,19 @@ box: every git push from this repository now runs `box test` first and stops whe
 
 ```text
 box: pre-push: running box test before the push (skip once: git push --no-verify)
-box: queue: job bj_n7nWHXFKLvrVHlyS (test, ios, $0.05/min) submitted
+box: queue: job bj_n7nWHXFKLvrVHlyS (test, ios, $0.025/min) submitted
 box: status: running
 box: build: xcodebuild build-for-testing
 box: build: done in 9s
 box: test: running the tests on the simulator
 box: status: succeeded
 box: tests 1 passed, 0 failed
-box: bj_n7nWHXFKLvrVHlyS succeeded, 60s billed, $0.05
+box: bj_n7nWHXFKLvrVHlyS succeeded, 60s billed, $0.03
  * [new branch]      HEAD -> main
 ```
 
 <Note>
-  Job `bj_n7nWHXFKLvrVHlyS` on the production Mac: 60 s billed, $0.05
+  Job `bj_n7nWHXFKLvrVHlyS` on the production Mac: 60 s billed, $0.03
 </Note>
 
 With a failing test the push stops after the `FAIL` lines shown on the [Test](/ios/test) page, with this line, and nothing reaches the remote

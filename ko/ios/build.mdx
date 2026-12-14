@@ -33,7 +33,7 @@ XenoBox는 변경된 파일만 업로드하고 Mac에서 빌드해요. 각 단�
 
 ```text
 box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, .env never sent (snapshot snap_qRcPvBjI2nTNdITg)
-box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.05/min) submitted
+box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.025/min) submitted
 box: status: running
 box: machine: source unpacked
 box: cache: first build of this project on its disk, so everything is built once
@@ -42,11 +42,11 @@ box: build: xcodebuild build
 box: build: done in 6s
 box: status: succeeded
 box: results: saved to ./.box/out/bj_IT3ANGI6EQ0D6NpQ/ (build.log)
-box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.05
+box: bj_IT3ANGI6EQ0D6NpQ succeeded, 60s billed, $0.03
 ```
 
 <Note>
-  프로덕션 Mac의 잡 `bj_IT3ANGI6EQ0D6NpQ`: 60초 청구, $0.05
+  프로덕션 Mac의 잡 `bj_IT3ANGI6EQ0D6NpQ`: 60초 청구, $0.03
 </Note>
 
 시뮬레이터 빌드가 끝나면 box가 앱을 열고, 탭할 수 있는 항목마다 번호를 표시한 첫 화면을 돌려줘요. `box ui tap N`으로 탭할 수 있어요([번호로 탭하기](/ko/ios/ui#numbers)). `box build --no-show`를 지정하면 이 동작을 건너뛰어요. 전체 로그는 `.box/out/<job>/build.log`에 있어요. 빌드가 실패하면 컴파일 오류마다 로컬 경로와 주변 줄이 `file:line:col` 형식으로 표시되고, box는 종료 코드 1을 반환해요. 프로젝트에 구성 요소가 여러 개라면 `--scheme`, `--configuration` 또는 `--workspace`를 추가하세요.
@@ -127,11 +127,11 @@ box: build: xcodebuild build for a device (Release, unsigned)
 box: build: done in 4s
 box: status: succeeded
 box: results: saved to ./.box/out/bj_uhnY5KdXm3RW3HOv/ (build.log, device-build.zip)
-box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.05
+box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.03
 ```
 
 <Note>
-  프로덕션 Mac의 잡 `bj_uhnY5KdXm3RW3HOv`: 60초 청구, $0.05
+  프로덕션 Mac의 잡 `bj_uhnY5KdXm3RW3HOv`: 60초 청구, $0.03
 </Note>
 
 <span id="ipa" />

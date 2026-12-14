@@ -39,19 +39,19 @@ box: every git push from this repository now runs `box test` first and stops whe
 
 ```text
 box: pre-push: running box test before the push (skip once: git push --no-verify)
-box: queue: job bj_n7nWHXFKLvrVHlyS (test, ios, $0.05/min) submitted
+box: queue: job bj_n7nWHXFKLvrVHlyS (test, ios, $0.025/min) submitted
 box: status: running
 box: build: xcodebuild build-for-testing
 box: build: done in 9s
 box: test: running the tests on the simulator
 box: status: succeeded
 box: tests 1 passed, 0 failed
-box: bj_n7nWHXFKLvrVHlyS succeeded, 60s billed, $0.05
+box: bj_n7nWHXFKLvrVHlyS succeeded, 60s billed, $0.03
  * [new branch]      HEAD -> main
 ```
 
 <Note>
-  프로덕션 Mac의 잡 `bj_n7nWHXFKLvrVHlyS`: 60초 청구, $0.05
+  프로덕션 Mac의 잡 `bj_n7nWHXFKLvrVHlyS`: 60초 청구, $0.03
 </Note>
 
 테스트가 실패하면 [테스트](/ko/ios/test) 페이지의 `FAIL` 줄 뒤에 아래 줄이 표시되며 푸시가 중단돼요. 원격 저장소에는 아무것도 전송되지 않아요.
