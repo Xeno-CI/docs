@@ -27,6 +27,18 @@ box test
 
 box는 `pubspec.yaml`에서 Flutter를 감지해요. 첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치하며, 처음 한 번 2~3분이 걸려요. 이후 잡은 설치된 SDK를 다시 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`, `pod install`을 실행해요. [Flutter, Capacitor, Kotlin Multiplatform](/ko/guides/frameworks)을 참고하세요.
 
+## GitHub Actions 워크플로 그대로 쓰기
+
+이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox`로 바꿔요. Linux와 Windows 잡은 그대로 둬요.
+
+```yaml
+jobs:
+  ios:
+    runs-on: xenobox
+```
+
+저장소가 있는 GitHub 조직에 XenoBox 앱을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 그 조직에 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/ko/runner-setup)을 참고하세요.
+
 ## 결과 확인하기
 
 로그와 테스트 결과는 `.box/out/<job>/`에 반환돼요. 빌드나 테스트가 실패하면 종료 코드 1을 반환하고 각 오류의 `file:line:col`과 `why.txt`를 제공해요. 에이전트는 코드를 수정한 뒤 다시 실행할 수 있어요. [종료 코드](/ko/reference/exit-codes)를 참고하세요.

@@ -45,7 +45,7 @@ So a pull request changes `runs-on` only. Its body says what the move turns on.
   <Step title="Check GitHub access">
   Run: `gh auth status`.
 
-  - Success: a `Logged in to github.com` line.
+  - Success: a `Logged in to github.com` line. A `Missing required token scopes: 'read:org'` warning next to it is fine for one `owner/repo`; for a whole organization ask the user to run `gh auth refresh -s read:org` first, so private repositories are listed.
   - `gh: command not found`: ask the user to install the GitHub CLI (https://cli.github.com) and stop.
   - Not logged in: ask the user to run `gh auth login` themselves, then run `gh auth status` again.
   </Step>

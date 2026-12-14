@@ -26,6 +26,18 @@ box exec 'npm install && cd ios && bundle install && bundle exec pod install && 
 
 The whole output is saved as `exec.log`, and the command's exit code decides the job. To get a file back, such as an archive, copy it into `$BOX_OUT`. A `.box/setup` script can hold the install steps so `box build` and `box test` run them first. See [Exec](/ios/exec) and [Build](/ios/build).
 
+## Keep your GitHub Actions workflow
+
+If the build already runs in GitHub Actions, change only the macOS job's `runs-on` to `xenobox`. Linux and Windows jobs stay where they are.
+
+```yaml
+jobs:
+  ios:
+    runs-on: xenobox
+```
+
+Install the XenoBox app on the GitHub organization that owns the repository, then top up that organization at [xenobox.dev/usage](https://xenobox.dev/usage). A job waits in the queue while the balance is $0. See [Mac runner setup](/runner-setup).
+
 ## Read the result
 
 Logs and test results come back to `.box/out/<job>/`. A failed build or test exits with 1, with each error as `file:line:col` and `why.txt`, so the agent can fix the code and run again. See [Exit codes](/reference/exit-codes).
