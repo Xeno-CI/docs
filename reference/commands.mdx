@@ -234,6 +234,15 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 
 ## 잡 확인 및 중지
 
+### `box jobs`
+
+최근 잡을 최신 순으로 보여줘요
+
+| option | 기능 |
+|---|---|
+| `--limit N` | 표시할 잡 수(기본값 10) |
+| `--project NAME` | 이 프로젝트의 잡만 표시해요 |
+
 ### `box fan`
 
 같은 폴더의 Mac 세션을 한 번에 여러 개 열고, 명령 하나를 모두에 보내요. 칸마다 한 줄로 결과를 봐요.
@@ -259,15 +268,6 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 ### `box config`
 
 계정 설정이에요. `box config max-vms 1~5|off`는 usertest 하나가 한 번에 여는 VM 수, `box config fan-max 1~20|off`는 fan 하나가 한 번에 여는 Mac 수예요.
-
-### `box jobs`
-
-최근 잡을 최신 순으로 보여줘요
-
-| option | 기능 |
-|---|---|
-| `--limit N` | 표시할 잡 수(기본값 10) |
-| `--project NAME` | 이 프로젝트의 잡만 표시해요 |
 
 ### `box logs [JOB]`
 
