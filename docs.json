@@ -28,173 +28,179 @@
     "href": "https://xenobox.dev"
   },
   "navigation": {
-    "global": {
-      "anchors": [
-        {
-          "anchor": "상태",
-          "icon": "signal-bars",
-          "href": "https://status.xenobox.dev"
-        },
-        {
-          "anchor": "요금",
-          "icon": "dollar-sign",
-          "href": "/reference/pricing"
-        },
-        {
-          "anchor": "지원",
-          "icon": "bell-concierge",
-          "href": "/support"
-        }
-      ]
-    },
-    "tabs": [
+    "languages": [
       {
-        "tab": "Mac 러너",
-        "icon": "github",
-        "groups": [
+        "language": "ko",
+        "default": true,
+        "global": {
+          "anchors": [
+            {
+              "anchor": "상태",
+              "icon": "signal-bars",
+              "href": "https://status.xenobox.dev"
+            },
+            {
+              "anchor": "요금",
+              "icon": "dollar-sign",
+              "href": "/reference/pricing"
+            },
+            {
+              "anchor": "지원",
+              "icon": "bell-concierge",
+              "href": "/support"
+            }
+          ]
+        },
+        "tabs": [
           {
-            "group": "시작하기",
-            "pages": [
-              "index",
-              "quickstart",
-              "ios/mac-runner",
-              "runner-setup"
-            ]
-          },
-          {
-            "group": "요금과 지원",
-            "pages": [
-              "reference/pricing",
-              "reference/hardware",
-              "support"
-            ]
-          },
-          {
-            "group": "Box (beta)",
-            "icon": "box",
-            "pages": [
+            "tab": "Mac 러너",
+            "icon": "github",
+            "groups": [
               {
-                "group": "Box 시작하기",
+                "group": "시작하기",
                 "pages": [
-                  "box/index",
-                  "box/quickstart",
-                  "setup",
-                  "ios/install",
-                  "ios/account-key"
+                  "index",
+                  "quickstart",
+                  "ios/mac-runner",
+                  "runner-setup"
                 ]
               },
               {
-                "group": "빌드와 테스트",
+                "group": "요금과 지원",
                 "pages": [
-                  "ios/build",
-                  "ios/mac-app",
-                  "ios/test",
-                  "ios/devices",
-                  "ios/pre-push",
-                  "ios/github-actions",
-                  "ios/why",
-                  "ios/exec"
+                  "reference/pricing",
+                  "reference/hardware",
+                  "support"
                 ]
               },
               {
-                "group": "앱 조작",
+                "group": "Box (beta)",
+                "icon": "box",
                 "pages": [
-                  "ios/screenshot",
-                  "ios/environments",
-                  "ios/run",
-                  "ios/ui",
-                  "ios/a11y"
-                ]
-              },
-              {
-                "group": "에이전트 연결",
-                "pages": [
-                  "agents",
-                  "agents/claude-code",
-                  "agents/codex",
-                  "agents/cursor",
-                  "agents/cloud",
-                  "agents/team"
-                ]
-              },
-              {
-                "group": "에이전트가 쓰는 것",
-                "pages": [
-                  "agents/mcp",
-                  "agents/bots",
-                  "agents/connector",
-                  "agents/skills",
-                  "agents/free-ios-skills",
-                  "agents/runbook"
-                ]
-              },
-              {
-                "group": "Box 레퍼런스",
-                "pages": [
-                  "reference/commands",
-                  "reference/exit-codes",
-                  "reference/what-gets-sent",
-                  "reference/not-available-yet"
+                  {
+                    "group": "Box 시작하기",
+                    "pages": [
+                      "box/index",
+                      "box/quickstart",
+                      "setup",
+                      "ios/install",
+                      "ios/account-key"
+                    ]
+                  },
+                  {
+                    "group": "빌드와 테스트",
+                    "pages": [
+                      "ios/build",
+                      "ios/mac-app",
+                      "ios/test",
+                      "ios/devices",
+                      "ios/pre-push",
+                      "ios/github-actions",
+                      "ios/why",
+                      "ios/exec"
+                    ]
+                  },
+                  {
+                    "group": "앱 조작",
+                    "pages": [
+                      "ios/screenshot",
+                      "ios/environments",
+                      "ios/run",
+                      "ios/ui",
+                      "ios/a11y"
+                    ]
+                  },
+                  {
+                    "group": "에이전트 연결",
+                    "pages": [
+                      "agents",
+                      "agents/claude-code",
+                      "agents/codex",
+                      "agents/cursor",
+                      "agents/cloud",
+                      "agents/team"
+                    ]
+                  },
+                  {
+                    "group": "에이전트가 쓰는 것",
+                    "pages": [
+                      "agents/mcp",
+                      "agents/bots",
+                      "agents/connector",
+                      "agents/skills",
+                      "agents/free-ios-skills",
+                      "agents/runbook"
+                    ]
+                  },
+                  {
+                    "group": "Box 레퍼런스",
+                    "pages": [
+                      "reference/commands",
+                      "reference/exit-codes",
+                      "reference/what-gets-sent",
+                      "reference/not-available-yet"
+                    ]
+                  }
                 ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "tab": "가이드",
-        "icon": "book-open",
-        "groups": [
+          },
           {
-            "group": "가이드",
-            "pages": [
-              "guides/index",
-              "guides/compare",
-              "guides/agent-simulator-screenshots",
-              "guides/build-ios-from-linux",
-              "guides/build-ios-app-on-windows",
-              "guides/capacitor-ios-without-mac",
-              "guides/cut-macos-minutes",
-              "guides/expo-ios-without-eas",
-              "guides/flutter-ios-from-windows",
-              "guides/frameworks",
-              "guides/app-store-screenshots-automation",
-              "guides/codemagic-bitrise-alternative",
-              "guides/eas-build-queue",
-              "guides/macos-job-not-acquired",
-              "guides/github-actions-ios-simulator",
-              "guides/flutter-build-ios-github-actions",
-              "guides/react-native-ios-github-actions",
-              "guides/react-native-ios-without-mac",
-              "guides/ship-ios-from-linux",
-              "guides/upload-ipa-without-xcode",
-              "guides/cocoapods-trunk-read-only",
-              "guides/cocoapods-to-spm",
-              "guides/xcode-cloud-without-mac",
-              "guides/maximum-number-of-certificates",
-              "guides/provisioning-profile-missing-certificate",
-              "guides/rotate-mobile-ci-secrets",
-              "guides/xcode-cloud-alternative",
-              "guides/xcodebuild-not-found",
-              "guides/xcode-on-windows",
-              "guides/xctest-without-a-mac"
+            "tab": "가이드",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "가이드",
+                "pages": [
+                  "guides/index",
+                  "guides/compare",
+                  "guides/agent-simulator-screenshots",
+                  "guides/build-ios-from-linux",
+                  "guides/build-ios-app-on-windows",
+                  "guides/capacitor-ios-without-mac",
+                  "guides/cut-macos-minutes",
+                  "guides/expo-ios-without-eas",
+                  "guides/flutter-ios-from-windows",
+                  "guides/frameworks",
+                  "guides/app-store-screenshots-automation",
+                  "guides/codemagic-bitrise-alternative",
+                  "guides/eas-build-queue",
+                  "guides/macos-job-not-acquired",
+                  "guides/github-actions-ios-simulator",
+                  "guides/flutter-build-ios-github-actions",
+                  "guides/react-native-ios-github-actions",
+                  "guides/react-native-ios-without-mac",
+                  "guides/ship-ios-from-linux",
+                  "guides/upload-ipa-without-xcode",
+                  "guides/cocoapods-trunk-read-only",
+                  "guides/cocoapods-to-spm",
+                  "guides/xcode-cloud-without-mac",
+                  "guides/maximum-number-of-certificates",
+                  "guides/provisioning-profile-missing-certificate",
+                  "guides/rotate-mobile-ci-secrets",
+                  "guides/xcode-cloud-alternative",
+                  "guides/xcodebuild-not-found",
+                  "guides/xcode-on-windows",
+                  "guides/xctest-without-a-mac"
+                ]
+              }
             ]
-          }
-        ]
-      },
-      {
-        "tab": "정보",
-        "icon": "scale-balanced",
-        "groups": [
+          },
           {
-            "group": "약관과 정책",
-            "pages": [
-              "about/terms-of-service",
-              "about/box-terms",
-              "about/privacy-policy",
-              "about/refund-policy",
-              "about/cookie-policy",
-              "about/sub-processors"
+            "tab": "정보",
+            "icon": "scale-balanced",
+            "groups": [
+              {
+                "group": "약관과 정책",
+                "pages": [
+                  "about/terms-of-service",
+                  "about/box-terms",
+                  "about/privacy-policy",
+                  "about/refund-policy",
+                  "about/cookie-policy",
+                  "about/sub-processors"
+                ]
+              }
             ]
           }
         ]
