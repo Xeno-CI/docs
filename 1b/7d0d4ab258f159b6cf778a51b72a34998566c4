@@ -1,0 +1,14 @@
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1b7d0d4ab258f159b6cf778a51b72a34998566c4",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
