@@ -1,0 +1,14 @@
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 44-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d41941a564c40d3f1c86f291e6c0a5b7c8b75019",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
