@@ -196,6 +196,14 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 
 ## 실행 중인 앱 조작하기
 
+### `box signing`
+
+`box sign`이 만든 Apple 서명 파일(`.box/signing`)이 언제 만료되는지 보여 줘요. 파일 이름과 날짜만 이 컴퓨터 밖으로 나가고, `box status`와 메일이 만료 30일 전에 알려 줘요. `--asc`는 App Store Connect API 키(`BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`)로 팀의 모든 인증서와 프로파일도 읽어요. `box signing renew`는 새 App Store 프로파일을 만들어 써요(`--bundle-id`, `--certificate ID`).
+
+### `box connector url`
+
+채팅 앱(Claude, ChatGPT)의 커스텀 커넥터에 붙여 넣을 주소를 출력해요. [채팅 앱 커넥터](/agents/connector)를 참고하세요.
+
 ### `box ui describe`
 
 화면의 요소를 한 줄씩 보여줘요. 각 줄에는 역할, 레이블, 값과 `tap --id`에서 사용할 ref가 포함돼요
