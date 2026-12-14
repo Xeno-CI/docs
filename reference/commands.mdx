@@ -186,6 +186,10 @@ App Store Connect API 키를 사용해 Release 빌드를 아카이브하고 서�
 
 `--device`에 지정할 수 있는 시뮬레이터의 이름, 런타임, udid를 표시해요. 다른 잡과 마찬가지로 요금이 청구되는 짧은 잡이에요
 
+### `box web URL`
+
+공개 웹 페이지를 Mac Safari와 iPhone 시뮬레이터 Safari에서 열어요. 두 화면 사진(`safari-mac.png`, `safari-ios.png`)과 페이지의 JavaScript 오류, 실패한 요청을 담은 `web.json`이 `.box/out/<job>/`으로 돌아와요. 주소는 `https://example.com`처럼 `http` 또는 `https`로 시작해야 해요. `--dark`는 다크 모드로 열어요. 다른 잡과 마찬가지로 실행 시간만큼 청구돼요
+
 ### `box exec -- COMMAND`
 
 Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` 또는 `box-out/`에 만든 파일은 `.box/out/<job>/`으로 돌아와요
