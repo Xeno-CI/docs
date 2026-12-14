@@ -1,0 +1,18 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 5-7,52
+about/terms-of-service.mdx
+  h_e90f0321dd544b 39,117-118,121
+reference/pricing.mdx
+  h_e90f0321dd544b 56,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9fcfad0e3e12105b3ab9887d880fe77abc91cdc5",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
