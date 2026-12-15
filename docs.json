@@ -187,6 +187,10 @@
                   "guides/xcodebuild-not-found",
                   "guides/xcode-on-windows",
                   "guides/xctest-without-a-mac"
+                  ,"guides/private-packages"
+                  ,"guides/macos-notarize"
+                  ,"guides/public-repos"
+                  ,"guides/signing-errors"
                 ]
               }
             ]

@@ -1,0 +1,67 @@
+---
+title: "Mac 앱 공증을 GitHub Actions 에서 직접"
+description: "XenoBox 는 Developer ID 서명과 공증을 하지 않아요. 본인 인증서로 notarytool, stapler, DMG 를 워크플로에서 직접 돌려요"
+icon: "stamp"
+sidebarTitle: "Mac 앱 공증 직접 하기"
+---
+
+XenoBox 는 Mac 앱의 Developer ID 서명과 Apple 공증을 하지 않아요. `box build --mac-app` 이 만드는 `mac-app.zip` 은 서명되지 않아요. Mac App Store 밖 배포는 아래처럼 본인 Developer ID Application 인증서로 워크플로에서 직접 해요. 자동 공증은 아직 없어요. [아직 없는 기능](/reference/not-available-yet)을 참고하세요.
+
+<span id="secrets" />
+
+## 필요한 시크릿
+
+| 시크릿 | 내용 |
+|---|---|
+| `APPLE_CERTIFICATE_P12_BASE64` | Developer ID Application 인증서 .p12 를 base64 로 |
+| `APPLE_CERTIFICATE_PASSWORD` | 그 .p12 암호 |
+| `APPLE_ID` | 공증에 쓸 Apple ID |
+| `APPLE_APP_SPECIFIC_PASSWORD` | 그 Apple ID 의 앱 암호 |
+| `APPLE_TEAM_ID` | 팀 ID |
+
+<span id="workflow" />
+
+## 워크플로
+
+```yaml
+jobs:
+  notarize:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 인증서 가져오기
+        env:
+          P12: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/build.keychain"
+          security create-keychain -p "" "$KEYCHAIN"
+          security default-keychain -s "$KEYCHAIN"
+          security unlock-keychain -p "" "$KEYCHAIN"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "" "$KEYCHAIN"
+          rm -f "$RUNNER_TEMP/cert.p12"
+      - name: 빌드와 서명
+        run: |
+          xcodebuild -scheme MyMacApp -destination platform=macOS -archivePath "$RUNNER_TEMP/app.xcarchive" archive
+          codesign --force --options runtime --sign "Developer ID Application" "$RUNNER_TEMP/app.xcarchive/Products/Applications/MyMacApp.app"
+      - name: DMG
+        run: hdiutil create -volname MyMacApp -srcfolder "$RUNNER_TEMP/app.xcarchive/Products/Applications/MyMacApp.app" -ov -format UDZO "$RUNNER_TEMP/MyMacApp.dmg"
+      - name: 공증과 스테이플
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcrun notarytool submit "$RUNNER_TEMP/MyMacApp.dmg" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
+          xcrun stapler staple "$RUNNER_TEMP/MyMacApp.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyMacApp-dmg
+          path: ${{ runner.temp }}/MyMacApp.dmg
+```
+
+키체인은 `$RUNNER_TEMP` 에만 만들고 .p12 파일은 가져온 뒤 바로 지워요. 잡은 끝날 때 VM 이 지워지지만, 시크릿 값을 `echo` 하거나 `set -x` 로 찍지 마세요. [시크릿이 로그에 남지 않게](/guides/private-packages#logs)를 참고하세요.
+
+공증은 Apple 이 처리하는 동안 그 단계가 기다려요. 기다리는 시간도 잡이 Mac 에서 실행 중인 시간이라 초 단위로 청구돼요. 잡 하나의 최대 시간은 360분이에요.

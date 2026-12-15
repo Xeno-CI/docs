@@ -60,6 +60,21 @@ sidebarTitle: "개인 vs 조직 1분 시작"
 1. 앱을 "Only select repositories"로 설치했다면 그 저장소가 앱의 Repository access에 있는지 확인하세요. 개인 계정은 Settings > Applications > XenoBox Personal > Configure, 조직은 Settings > GitHub Apps > xenobox.dev > Configure예요.
 2. 잔액이 $0이면 잡은 시작하지 않고 기다려요. 충전하면 다음 확인 때 시작하고, 대기 시간은 청구하지 않아요.
 
+<span id="roles" />
+
+## 콘솔에서 오너와 멤버
+
+GitHub 조직 오너만 앱을 설치할 수 있어요. 콘솔의 역할은 따로예요.
+
+| | 조직 오너 (owner) | 멤버 (member) |
+|---|---|---|
+| 앱 설치와 저장소 선택 | 할 수 있음 | 못 함 |
+| 콘솔에서 그 조직의 잡과 사용량 보기 | 할 수 있음 | 자기에게 허용된 워크스페이스만 |
+| 충전 | 할 수 있음. 처음 설치한 조직의 잡은 설치한 사람의 잔액에서 나감 | 그 잔액의 주인만 충전 |
+| Apple 서명 키 올리기 | 할 수 있음 | 못 함 |
+
+admin 은 오너와 같이 조직 전체의 잡과 사용량을 봐요. 그 밖의 멤버는 자기가 속한 워크스페이스만 봐요. 역할 판정은 콘솔 API 의 조직 멤버 역할(`owner`, `admin`, 그 밖)을 따릅니다.
+
 비용 비교와 프레임워크별 예시는 [macos-latest 비용 60% 줄이기](/guides/github-actions-macos-cost-cut), 자세한 러너 안내는 [Mac 러너](/ios/mac-runner)에 있어요.
 
 [XenoBox 시작하기](https://xenobox.dev/?ref=docs-personal-vs-org-start)

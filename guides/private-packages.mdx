@@ -1,0 +1,61 @@
+---
+title: "비공개 Swift 패키지와 CocoaPods 인증"
+description: "비공개 SPM 과 CocoaPods 저장소를 GitHub Actions 시크릿으로 받는 방법과, 시크릿이 빌드 로그에 남지 않게 하는 주의예요"
+icon: "key"
+sidebarTitle: "비공개 패키지 인증"
+---
+
+비공개 Swift 패키지와 비공개 CocoaPods 저장소는 잡이 받는 GitHub 시크릿으로 인증해요. XenoBox 는 그 시크릿을 읽거나 저장하지 않아요. 시크릿은 그 잡의 단계 안에서만 쓰이고, 잡이 끝나면 VM 과 함께 사라져요.
+
+<span id="spm" />
+
+## 비공개 Swift 패키지 (SSH)
+
+배포 키를 GitHub 시크릿 `PRIVATE_PACKAGES_KEY` 에 넣고, 단계 안에서만 `ssh-agent` 에 올려요. `echo` 로 키를 찍지 마세요.
+
+```yaml
+jobs:
+  build:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.PRIVATE_PACKAGES_KEY }}
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
+```
+
+패키지 주소가 HTTPS 라면 SSH 로 바꾸세요. `insteadOf` 는 그 잡에서만 적용되고, 시크릿 값은 명령에 넣지 않아요.
+
+```yaml
+      - run: git config --global url."git@github.com:".insteadOf "https://github.com/"
+```
+
+<span id="cocoapods" />
+
+## 비공개 CocoaPods 저장소
+
+사설 spec 저장소가 토큰을 요구하면 `.netrc` 를 단계 안에서 만들고, 그 줄을 로그에 남기지 마세요. `set -x` 와 `echo` 로 토큰이 찍히면 GitHub 가 가리지 못해요.
+
+```yaml
+      - name: 사설 spec 인증
+        env:
+          POD_TOKEN: ${{ secrets.POD_TOKEN }}
+        run: |
+          umask 077
+          printf 'machine pods.example.com login ci password %s\n' "$POD_TOKEN" > "$HOME/.netrc"
+      - run: pod install
+```
+
+`$POD_TOKEN` 을 `echo` 하거나 파일 내용을 `cat` 하면 그 값이 빌드 로그에 남아요. 토큰은 환경 변수로만 넘기고, 명령줄 인자에 넣지 마세요.
+
+<span id="logs" />
+
+## 시크릿이 로그에 남지 않게
+
+- GitHub Actions 는 그 저장소 시크릿 값과 똑같이 찍힌 줄만 가려요. 값을 자르거나 인코딩하거나 다른 문자열에 붙이면 가리지 못해요.
+- `set -x`, `bash -x`, `echo "$SECRET"`, `env`, `printenv` 를 시크릿이 있는 단계에서 쓰지 마세요.
+- `git config --global url."https://<토큰>@github.com/".insteadOf ...` 처럼 토큰을 URL 에 넣지 마세요. 그 URL 은 `git remote -v` 와 오류 메시지에 나와요.
+- 실패한 잡의 로그는 잡 종료 후 7일 뒤 지워져요. 그 안에 시크릿이 찍혔다면 그 시크릿을 바로 폐기하고 새로 만드세요.
+
+공개 저장소의 포크에서 연 풀 리퀘스트는 시크릿을 받지 않아요. 그 실행에서 비공개 패키지 단계가 실패하는 것은 정상이에요. [공개 저장소와 포크](/guides/public-repos)를 참고하세요.

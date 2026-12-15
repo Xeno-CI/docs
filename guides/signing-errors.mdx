@@ -1,0 +1,18 @@
+---
+title: "서명 오류 색인"
+description: "errSecInternalComponent, 키체인 잠김, 프로비저닝 프로파일 불일치가 로그에 나올 때 확인하는 곳이에요"
+icon: "triangle-exclamation"
+sidebarTitle: "서명 오류 색인"
+---
+
+서명은 잡의 단계가 하는 일이에요. 아래 문자열은 Xcode 와 `security` 가 찍는 것이고, XenoBox 가 따로 번역하지 않아요.
+
+| 로그 문자열 | 의미 | 확인 |
+|---|---|---|
+| `errSecInternalComponent` | 키체인에서 그 인증서의 개인 키를 꺼내지 못함 | 그 단계 전에 `security unlock-keychain` 이 있는지, `security set-key-partition-list` 로 `codesign` 이 그 키체인을 쓰도록 했는지. [공증 워크플로](/guides/macos-notarize#workflow)의 키체인 단계를 보세요 |
+| `The specified item could not be found in the keychain` | 그 이름의 인증서가 이 잡의 키체인에 없음 | .p12 를 그 잡에서 가져왔는지, 다른 잡이 만든 키체인을 기대하고 있지 않은지. 잡마다 새 VM 에서 시작해요 |
+| `codesign: errSecInternalComponent` 와 함께 키체인 암호 창 | 키체인이 잠겨 있는데 CI 에는 암호를 입력할 화면이 없음 | `security unlock-keychain -p` 를 서명 단계 앞에 두고, 암호를 시크릿으로만 넘기세요 |
+| `Provisioning profile "..." doesn't include signing certificate "..."` | 프로파일에 그 인증서가 없음 | [프로비저닝 프로파일에 서명 인증서가 없음](/guides/provisioning-profile-missing-certificate) |
+| `No profiles for '...' were found` | 번들 ID 와 맞는 프로파일이 이 잡에 없음 | 콘솔 Apple 탭에서 그 저장소를 서명 허용에 넣었는지, 또는 그 잡이 프로파일을 직접 설치하는지. [Apple 서명](/apple-signing) |
+
+XenoBox 서명(`xenobox-dev/box-build@v1` 의 `command: ship`)을 쓰면 인증서와 프로파일은 그 잡에만 설치되고 임시 키체인은 잡이 끝나면 지워져요. 그 경로에서는 위 키체인 단계를 워크플로에 넣지 마세요.
