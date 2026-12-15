@@ -44,7 +44,7 @@ https://xenobox.dev/api/v1/mcp
 커넥터 도구 셋이 저장소의 macOS 잡을 GitHub 호스티드 러너에서 xenobox 맥 러너로 옮겨요. 이 도구들은 충전이나 결제를 하지 않아요.
 
 1. **`runner_setup`** 이 GitHub 링크를 줘요. 한 번 열어서 내 계정이나 조직, 저장소를 고르고 **Install** 을 누르면 돼요. 기본은 조직이고, 개인 계정 저장소면 `account_type: personal`.
-2. **`runner_workflow`** 는 워크플로 파일 글을 받아 GitHub 호스티드 macOS 잡(`runs-on: macos-latest`, `macos-15`, `macos-15-xlarge` 등)을 `runs-on: xenobox-macos-latest` 로 바꾼 글을 돌려줘요. 리눅스와 윈도우 잡, Intel(`macos-*-intel`) 잡, macOS 26보다 오래된 잡은 이유와 함께 그대로 둬요. XenoBox Mac은 macOS 26.6.2예요. `runs-on: ${{ matrix.os }}` 나 self-hosted 목록처럼 손대지 않은 잡도 알려 줘요.
+2. **`runner_workflow`** 는 워크플로 파일 글을 받아 GitHub 호스티드 macOS 잡(`runs-on: macos-latest`, `macos-15`, `macos-15-xlarge` 등)을 `runs-on: xenobox-macos-latest` 로 바꾼 글을 돌려줘요. 리눅스와 윈도우 잡, Intel(`macos-*-intel`) 잡, macOS 26보다 오래된 잡은 이유와 함께 그대로 둬요. XenoBox Mac은 macOS 27.2.1이에요. `runs-on: ${{ matrix.os }}` 나 self-hosted 목록처럼 손대지 않은 잡도 알려 줘요.
 3. 봇이 자기 GitHub 권한으로 새 파일을 커밋해요(예: PR). box 는 내 저장소에 쓰지 않아요.
 4. **`runner_status`** 는 연결된 GitHub 계정과 xenobox 러너에서 돈 최근 잡을 보여 줘요: 상태, 결과, 기다리는 이유(예: `balance_exhausted`), 분, 요금, GitHub 링크.
 
