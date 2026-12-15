@@ -1,0 +1,14 @@
+apple-signing.mdx
+  h_e90f0321dd544b 73-79,201,210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c505ab14d68b17da43f39442d84163879a97dbce",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
