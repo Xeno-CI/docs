@@ -57,6 +57,8 @@ box login
 
 터미널에 표시된 코드가 있는 로그인 페이지가 열려요. Continue with GitHub를 누르고 GitHub 페이지에서 승인하세요(box는 이메일 주소와 속한 조직을 읽어 조직에 청구해요. 계정이나 코드에는 쓰기를 하지 않아요). 터미널에서 자동으로 이어서 진행해요
 
+브라우저가 없는 컴퓨터(서버, 컨테이너, 에이전트의 클라우드 셸)에서는 `box login --no-browser`를 실행하세요. 링크가 출력되면 아무 기기에서나 열어 Continue with GitHub를 누르고, `box login --no-browser --wait`를 실행하면 로그인이 끝날 때 돌아와요.
+
 <Frame>
   <img src="/images/docs-login.png" alt="box 로그인 페이지: 터미널에 표시된 코드와 Continue with GitHub 버튼" style={{ maxWidth: "480px" }} />
 </Frame>
