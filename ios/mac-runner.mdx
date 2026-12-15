@@ -9,9 +9,20 @@ sidebarTitle: "Mac 러너"
 
 ## GitHub 앱 설치
 
-1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 조직을 고르세요. Mac 러너 잡은 그 조직 잔액을 써요
-2. [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)를 열어 같은 조직을 고르고 xenobox Mac에서 돌릴 저장소를 고르세요. 조직에 앱을 설치하려면 조직 오너여야 해요
+1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하세요
+2. 저장소 주인에 맞는 앱을 열어 xenobox Mac에서 돌릴 저장소를 고르세요. 개인 계정 저장소는 [github.com/apps/xenoci-with-personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직 저장소는 [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)예요. 조직에 앱을 설치하려면 조직 오너여야 해요
 3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요
+
+<span id="accounts" />
+
+### 개인 계정과 조직
+
+| 저장소 주인 | 앱 | 잡 요금이 나가는 곳 |
+|---|---|---|
+| 내 개인 계정 | [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new) | 내 잔액 |
+| GitHub 조직 | [XenoBox](https://github.com/apps/xenobox-dev/installations/new) | 그 조직이 쓰는 잔액 |
+
+잔액은 사람마다 하나로 합쳐 써요(통합 지갑). 개인 계정 잡은 내 잔액에서 나가요. 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 쓰고, 이미 자기 잔액이 있던 조직은 그 잔액을 그대로 써요. 두 앱의 `runs-on` 라벨과 요금은 같아요
 
 <span id="runs-on" />
 
@@ -56,7 +67,7 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 
 ## 잔액이 0일 때
 
-조직 잔액이 $0일 때 들어온 잡은 시작하지 않고 GitHub에서 대기 상태로 남아요. 계정 화면에는 잔액 부족으로 대기라고 나와요. [xenobox.dev](https://xenobox.dev)에서 충전하면 다음 확인 때 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
+잔액이 $0일 때 들어온 잡은 시작하지 않고 GitHub에서 대기 상태로 남아요. 계정 화면에는 잔액 부족으로 대기라고 나와요. [xenobox.dev](https://xenobox.dev)에서 충전하면 다음 확인 때 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
 
 <span id="cache" />
 
