@@ -73,7 +73,7 @@ box는 [공식 MCP Registry](https://registry.modelcontextprotocol.io/v0/servers
 | `storage` | 조직 공유 저장소 풀을 읽어요. |
 | `signing` | sign이 쓴 Apple 서명 파일(.box/signing: 프로파일과 배포 인증서) 만료 시각을 읽고 이름과 날짜만 저장해요. status와 메일이 30일 전에 경고해요. |
 | `login` | 로그인해요. |
-| `topup` | GitHub 조직 잔액 충전 링크를 만들어요(아무것도 열지 않음, 사용자에게 전달). |
+| `topup` | 사람마다 하나인 잔액(통합 지갑)의 충전 링크를 만들어요(아무것도 열지 않음, 사용자에게 전달). 이미 자기 잔액이 있던 조직은 그 잔액의 링크예요. |
 | `secrets_audit` | CI 제공업체 유출 후 먼저 바꿀 잡 비밀과 쓰이지 않는 비밀: 비밀별 사용 기간, 마지막으로 간 잡, 상태(rotate: 180일 넘게 미교체, unused: 잡 미사용, ok). |
 | `secrets_list` | 계정의 잡 비밀(이름, 종류, 크기, 수정 시각)과 값을 기다리는 공유 링크. |
 | `secrets_rotate` | 같은 종류의 새 값으로 기존 비밀을 교체해요(유출 후 secrets_audit이 먼저 권장한 것). |

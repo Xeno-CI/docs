@@ -94,7 +94,7 @@ jobs:
 
 ## Pull request와 TestFlight
 
-pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. box는 서명, TestFlight, 비밀 정보 사용을 허용하지 않아요. 포크에서 온 pull request에는 OIDC 토큰이 제공되지 않으므로 조직 잔액으로 빌드할 수 없어요. `box ci init`이 `ios` 잡에 넣는 `if:` 줄이 이런 실행을 실패 대신 건너뛰게 해요. `pull_request_target` 실행은 거부돼요.
+pull request 실행은 시뮬레이터에서만 빌드와 테스트를 해요. box는 서명, TestFlight, 비밀 정보 사용을 허용하지 않아요. 포크에서 온 pull request에는 OIDC 토큰이 제공되지 않으므로 잔액으로 빌드할 수 없어요. 요금은 사람마다 하나인 잔액(통합 지갑)에서 나가요. `box ci init`이 `ios` 잡에 넣는 `if:` 줄이 이런 실행을 실패 대신 건너뛰게 해요. `pull_request_target` 실행은 거부돼요.
 
 태그에서 TestFlight로 배포하려면 태그에서만 실행되고 GitHub 환경을 통해 승인을 기다리는 `command: ship` 잡을 추가하세요.
 
