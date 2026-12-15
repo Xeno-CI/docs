@@ -28,7 +28,7 @@ jobs:
       - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-`xenobox`, `xenoci-macos`, `xenoci-macos-latest`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
+`xenobox`, `xenobox-macos-latest`, `xenoci-macos`, `xenoci-macos-latest`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
 <span id="labels" />
 
@@ -37,6 +37,7 @@ jobs:
 | `runs-on` 라벨 | 기계 |
 |---|---|
 | `xenobox` | Apple silicon macOS, 최신 Xcode(기본) |
+| `xenobox-macos-latest` | 같은 Mac(콘솔이 복사해 주는 라벨) |
 | `xenoci-macos-latest` | 같은 Mac |
 | `xenoci-macos` | 같은 Mac |
 | `xenoci` | 같은 Mac |
