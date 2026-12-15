@@ -56,6 +56,19 @@ box claims
 
 결제한 크레딧 중 쓰지 않은 금액을 돌려받거나 계정을 삭제하려면 GitHub 사용자 이름(환불이면 결제 건도)을 적어 같은 주소로 보내세요. [환불 정책](/about/refund-policy)과 [개인정보처리방침](/about/privacy-policy)을 확인하세요
 
+<span id="errors" />
+
+## 자주 막히는 오류
+
+대표 증상 네 가지예요. 테스트가 실패한 원인은 [실패 원인](/ios/why)을 보세요.
+
+| 증상 | 의미 | 확인 |
+|---|---|---|
+| 잡이 대기만 하고 로그가 없음 | 그 저장소에 앱이 없거나 잔액이 $0 | 앱 설치의 Repository access, [사용량](https://xenobox.dev/usage)에서 충전. 대기 중 청구 없음. 24시간 안에 시작하지 못하면 GitHub가 취소 |
+| `runs-on` 라벨 오타 | `xenobox-macos-latest` 가 아닌 철자면 XenoBox가 받지 않음. 잡은 GitHub 대기 또는 다른 러너로 감 | 철자를 공식 라벨로. 옛 이름 `xenobox`, `xenobox-macos`, `xenobox-standard` 만 그대로 받음. [라벨](/ios/mac-runner#labels) |
+| 최대 시간 초과 | 잡 하나 최대 6시간(360분). 그 시각에 끝내고 그 시각까지만 청구 | 워크플로 `timeout-minutes` 는 1에서 360. 더 큰 값은 거절. [시간 제한](/ios/mac-runner#queue) |
+| 잔액 부족으로 시작 전 종료 | 시작에 필요한 1분 요금($0.025)이 없음. box 잡은 종료 코드 3 | [사용량](https://xenobox.dev/usage)에서 $5부터 충전. $5는 분당 $0.025 기준 200분 |
+
 <span id="status" />
 
 ## box 서비스 상태

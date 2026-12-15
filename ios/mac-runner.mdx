@@ -39,7 +39,7 @@ jobs:
       - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-공식 라벨은 `xenobox-macos-latest` 하나예요. 옛 이름 `xenobox`, `xenobox-macos`, `xenobox-macos-latest`도 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
+공식 라벨은 `xenobox-macos-latest` 하나예요. 옛 이름 `xenobox`, `xenobox-macos`, `xenobox-standard`도 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
 <span id="labels" />
 
@@ -69,7 +69,7 @@ jobs:
 | Xcode 전환 | `maxim-lobanov/setup-xcode` 의 `xcode-version` 으로 그 Mac에 있는 Xcode를 고름. `xcode-select -s` 와 `DEVELOPER_DIR=/Applications/Xcode_….app` 직접 지정은 쓰지 않음 |
 | Intel, x86 macOS (`macos-*-intel`, `macos-*-large`) | 미지원. Apple silicon만 |
 | 리눅스 러너, 안드로이드 러너 | 미지원. 그 잡은 `ubuntu-latest` 에 둠 |
-| 고정 아웃바운드 IP | 제공하지 않음 |
+| 고정 아웃바운드 IP | 제공하지 않음. 방화벽 허용 목록에 넣을 고정 주소도 없어요. [보안과 권한](/ios/github-app#security) |
 
 <span id="cirrus" />
 
@@ -85,6 +85,10 @@ jobs:
 ## 요금
 
 Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025이고 초 단위로 청구돼요. 실패, 취소, 시간 제한마다의 청구는 [요금의 실패, 취소, 시간 제한](/reference/pricing#outcomes)에 있어요.
+
+최소 충전은 $5예요. 분당 $0.025이면 $5는 200분이에요($5 ÷ $0.025 = 200). 200분은 예를 들어 10분짜리 잡 20번이에요. 청구는 초 단위라 200분보다 짧게 써도 쓴 초만 나가요.
+
+하루 사용량 제한과 저장소별 월 한도는 없어요. 잔액이 있는 동안 잡을 시작해요. 잔액이 $0이면 잡은 시작하지 않고 기다리고, 대기 동안은 청구하지 않아요. 계산과 충전은 [요금](/reference/pricing#examples)에 있어요.
 
 <span id="queue" />
 
@@ -127,6 +131,22 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 | 브랜치 삭제, PR 종료 | 그 범위의 캐시를 정리해요 |
 
 캐시는 장비 고장 등으로 비워질 수 있으니 중요한 파일은 저장소나 아티팩트에 두세요.
+
+<span id="lfs" />
+
+### Git LFS, 서브모듈, fetch-depth
+
+체크아웃은 워크플로의 `actions/checkout` 그대로예요. XenoBox가 LFS 파일이나 서브모듈을 따로 받거나 빼지 않아요.
+
+| 워크플로 | 캐시와 스티키 |
+|---|---|
+| `lfs: true` | LFS 파일은 그 잡의 체크아웃에 들어와요. 저장소 디스크(스티키)에 남는 것은 체크아웃, 의존성, `DerivedData`예요. LFS 원본 보관소 전체를 스티키에 복사하지는 않아요 |
+| `submodules: true` (또는 `recursive`) | 서브모듈도 그 잡에서 받아요. 받은 트리가 저장소 디스크에 남고, 다음 잡 첫 단계 전에 돌아와요 |
+| `fetch-depth: 1` 또는 더 얕은 클론 | 그 깊이만 받아요. 얕은 클론도 저장소 디스크에 그대로 남아요. 다음 잡이 전체 히스토리가 필요하면 워크플로에서 `fetch-depth: 0` 으로 바꾸세요 |
+
+저장소 디스크와 캐시는 종류마다 25GB(25,000,000,000바이트)예요. 한 종류가 25GB를 넘으면 그 종류에서 가장 오래 쓰지 않은 항목부터 지우고, 그 잡 자체는 막지 않아요. 체크아웃한 트리(LFS 파일과 서브모듈 포함)가 그 잡의 VM 디스크에 들어가면 빌드는 진행돼요. 25GB는 저장소 하나를 거절하는 한도가 아니에요.
+
+7일 동안 쓰지 않은 저장소 디스크와 캐시 항목은 지워요. 브랜치를 지우거나 풀 리퀘스트를 닫으면 그 범위의 캐시도 정리해요.
 
 <span id="cache-limits" />
 
@@ -183,6 +203,9 @@ Xcode 기본값은 테스트가 실패하면 진단 자료를 모아 `.xcresult`
 
 <AccordionGroup>
   <Accordion title="캐시를 따로 설정해야 하나요?">
-    아니요. 캐시는 자동이에요.
+    아니요. 캐시는 자동이에요. Git LFS, 서브모듈, fetch-depth 도 워크플로에 적은 대로 동작해요. [Git LFS, 서브모듈, fetch-depth](#lfs)를 참고하세요.
+  </Accordion>
+  <Accordion title="잡이 시작하지 않아요">
+    그 저장소에 앱이 없거나, 잔액이 $0이에요. 대기 중에는 청구하지 않아요. GitHub는 24시간 동안 시작하지 못한 잡을 취소해요. 라벨을 잘못 적었는지도 보세요. [자주 막히는 오류](/support#errors)에 있어요.
   </Accordion>
 </AccordionGroup>

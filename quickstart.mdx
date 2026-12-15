@@ -80,7 +80,7 @@ jobs:
 
 바꾼 내용을 push하거나 PR로 여세요. macOS 잡이 XenoBox Mac에서 시작하고 로그는 지금처럼 GitHub에 남아요. 잡 로그 첫 줄들에 그 잡이 받은 Mac이 나와요.
 
-잡마다 잔액에서 분당 $0.025, 초 단위로 청구돼요. [사용량 페이지](https://xenobox.dev/usage)에서 잡마다 든 금액을 볼 수 있어요.
+잡마다 잔액에서 분당 $0.025, 초 단위로 청구돼요. 최소 충전 $5는 200분이에요. [사용량 페이지](https://xenobox.dev/usage)에서 잔액, 이번 달 사용량, 잡별 내역을 볼 수 있어요. 하루 한도와 저장소 월 한도는 없어요. [요금](/reference/pricing#examples)을 참고하세요.
 
 <Accordion title="잡이 대기 상태로 남아요">
   그 저장소에 XenoBox 앱이 설치되지 않았거나 잔액이 $0이에요. 앱 설치에 저장소를 추가하거나 [사용량 페이지](https://xenobox.dev/usage)에서 충전하면 몇 초 안에 시작해요. GitHub는 24시간 동안 대기한 잡을 취소해요.
@@ -92,7 +92,7 @@ jobs:
 
 잡마다 새 macOS VM에서 시작하고, 첫 단계 전에 저장소 디스크(체크아웃, 의존성, `DerivedData`)를 되돌려 받아요. `actions/cache`는 XenoBox 캐시 서버에 저장하고, 운영 맥은 macOS 27.2.1이고 기본 Xcode는 27.2예요. Xcode 27.1, 26.6, 26.5, 26.4.1도 있어요. Xcode 26.6 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져요. 어느 것도 단계를 추가할 필요가 없고, 캐시 25GB와 저장소 디스크 25GB를 써요. 조직 저장소는 그 조직 몫이고, 개인 계정 저장소는 그 개인 계정의 통합 잔액 몫으로 같아요.
 
-[캐시](/ios/mac-runner#cache)를 참고하세요.
+[캐시](/ios/mac-runner#cache)를 참고하세요. Git LFS, 서브모듈, `fetch-depth` 는 [여기](/ios/mac-runner#lfs)에 있어요.
 </Step>
 </Steps>
 

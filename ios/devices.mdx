@@ -29,6 +29,8 @@ iPad (A16)                  iOS 27.2  passed              3       0        0    
 - `--json`을 사용하면 표가 `{"t": "matrix", "devices": [...]}` 한 줄로 출력돼요. 각 행에는 `device`, `runtime`, `result`, `passed`, `failed`, `skipped`, `seconds`, `failures`가 있어요.
 - 각 기기의 결과 번들은 `test-<n>.xcresult.zip`으로 저장되고, 행은 `matrix.json`에 저장돼요.
 
+기기 하나의 `box test` 는 `.box/out/<job>/test.xcresult.zip` 하나를 남겨요. `--devices` 는 기기 순서대로 `test-1.xcresult.zip`, `test-2.xcresult.zip` 처럼 나뉘어요. 실패 이름과 줄은 `why.txt`, 개수는 `test-summary.json` 에 있어요. Mac 이 없어도 그 파일로 원인을 봐요. [테스트](/ios/test)를 참고하세요.
+
 MCP에서 `test` 도구의 `devices`에는 이름 목록을 전달해요.
 
 ## 비용

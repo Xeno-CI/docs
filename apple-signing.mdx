@@ -11,6 +11,22 @@ sidebarTitle: "Apple 서명과 TestFlight"
 
 조직의 Apple 개발자 키(.p8)를 [xenobox.dev](https://xenobox.dev) 콘솔에 한 번만 올려 두면, 허용한 저장소의 릴리스 워크플로가 XenoBox Mac 러너에서 서명하고 TestFlight 까지 올려요. 배포 인증서와 프로비저닝 프로파일은 XenoBox 가 그 키로 만들고 갱신해요. GitHub Secrets 에 인증서, 비밀번호, 프로파일을 넣지 않아도 돼요.
 
+<span id="match" />
+
+### 지금 쓰는 fastlane match 와 XenoBox 서명
+
+둘 중 하나만 쓰면 돼요. 저장소의 다른 레인(스크린샷, 메타데이터)이 match 를 쓰면 Fastfile 은 두고, TestFlight 로 올리는 잡만 바꾸면 돼요.
+
+| | fastlane match 유지 | XenoBox 서명 |
+|---|---|---|
+| 비밀 | `MATCH_PASSWORD`, git URL, `.p12` 를 GitHub Secrets 에 둠 | 콘솔 Apple 탭에 .p8 한 번. 잡 시크릿 없음 |
+| 인증서 | match 저장소의 인증서와 프로파일 | XenoBox 가 .p8 로 만들고 갱신. 러너에는 그 잡의 인증서와 프로파일만 |
+| 워크플로 | 기존 match, gym, pilot 단계 | `xenobox-dev/box-build@v1` 의 `command: ship` 한 단계 |
+| 돌리는 곳 | `runs-on: xenobox-macos-latest` 에서도 기존 단계 그대로 | 릴리스 잡은 `ubuntu-latest` 에서 액션이 Mac 빌드를 기다림 |
+| 그만둘 때 | Secrets 와 match 저장소는 직접 정리 | 콘솔에서 저장소 빼기 또는 키 끊기. 다음 잡부터 서명 안 함 |
+
+match 저장소는 XenoBox 가 지우지 않아요. 옮긴 뒤에도 그 저장소는 그대로예요.
+
 - Apple 서명은 GitHub 조직 단위로 관리해요. 먼저 [Mac 러너](/ios/mac-runner#install)처럼 조직에 XenoBox 앱을 설치하세요.
 - `.p8` 키는 암호화해서 보관하고 러너 Mac 에는 복사하지 않아요. 잡이 받는 것은 서명에 쓸 인증서와 프로파일뿐이에요.
 - 잡이 끝나면 임시 키체인을 바로 지우고, 잡마다 새 macOS VM 에서 시작해요.
