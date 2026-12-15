@@ -1,11 +1,11 @@
 ---
 title: "XenoBox 문서"
-description: "GitHub Actions용 Mac 러너예요. GitHub 조직에 XenoBox 앱을 설치하고 runs-on을 바꾸면 macOS 잡이 XenoBox Mac에서 분당 $0.025, 초 단위로 돌아요"
+description: "GitHub Actions용 Mac 러너예요. 개인 계정이나 GitHub 조직에 XenoBox 앱을 설치하고 runs-on을 바꾸면 macOS 잡이 XenoBox Mac에서 분당 $0.025, 초 단위로 돌아요"
 icon: "house"
 sidebarTitle: "소개"
 ---
 
-XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. GitHub 조직에 XenoBox 앱을 설치하고 macOS 잡의 `runs-on` 한 줄을 바꾸면, 다음 실행부터 XenoBox Mac에서 시작해요. 워크플로의 단계는 그대로예요.
+XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개인 계정이나 GitHub 조직에 XenoBox 앱을 설치하고 macOS 잡의 `runs-on` 한 줄을 바꾸면, 다음 실행부터 XenoBox Mac에서 시작해요. 워크플로의 단계는 그대로예요.
 
 <span id="start" />
 
@@ -30,7 +30,7 @@ XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. GitH
 
 <Steps>
   <Step title="GitHub 앱 설치">
-    [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 조직에 XenoBox 앱을 설치하세요. XenoBox는 개인 계정이 아니라 GitHub 조직에서만 써요
+    [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 앱을 설치하세요. 개인 계정은 [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직은 [XenoBox](https://github.com/apps/xenobox-dev/installations/new) 앱이에요
   </Step>
   <Step title="runs-on 바꾸기">
     macOS 잡의 `runs-on`을 `xenobox`로 바꾸세요. Linux와 Windows 잡은 그대로 둬요
@@ -53,7 +53,7 @@ jobs:
 
 - 잡 1분에 $0.025, 초 단위로 청구하고 1분 최소 요금은 없어요
 - 선불이에요. $5부터 충전하고 구독, 수수료, 무료 크레딧은 없어요
-- 잡 요금은 GitHub 조직 잔액에서 나가요. 우리 쪽 문제로 실패한 잡은 청구하지 않아요
+- 잡 요금은 잔액 하나에서 나가요. 개인 계정과 조직 잡을 같은 잔액으로 쓸 수 있어요. 우리 쪽 문제로 실패한 잡은 청구하지 않아요
 - 캐시와 저장소 디스크는 설정이 필요 없고 조직마다 각각 25GB예요
 
 [요금](/reference/pricing)을 참고하세요.
