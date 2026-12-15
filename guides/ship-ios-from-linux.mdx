@@ -14,11 +14,11 @@ Set up XenoBox with https://docs.xenobox.dev/setup
 XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-Linux에서는 Xcode를 실행할 수 없으므로 iOS 앱을 직접 빌드하거나 업로드할 수 없어요. 소스와 워크플로는 Linux에 두고 Mac 빌드를 원격으로 실행한 다음 자체 Apple 개발자 계정과 출시 절차로 서명하고 배포할 수 있어요.
+Linux에서는 Xcode를 실행할 수 없어요. 소스와 워크플로는 Linux에 두고, box가 Mac에서 빌드하고 `box ship`이 Release 빌드를 아카이브하고 서명해 TestFlight에 올려요. 직접 서명하는 출시 절차가 있다면 서명 없는 빌드를 받아 그 절차를 써도 돼요.
 
 ## 시작하기 전에
 
-Linux 셸, iOS 프로젝트, box 로그인에 사용할 GitHub 계정이 필요해요. Apple 배포 단계에는 직접 관리하는 개발자 계정과 서명 자격 증명이 필요해요. 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요.
+Linux 셸, iOS 프로젝트, box 로그인에 사용할 GitHub 계정이 필요해요. TestFlight 배포에는 Apple 개발자 계정과 App Store Connect API 키(키 ID, 발급자 ID, `.p8` 파일)가 필요해요. 배포 인증서와 프로파일은 `box sign`이 그 키로 만들어요. 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요.
 
 ## 설치하고 로그인하기
 
