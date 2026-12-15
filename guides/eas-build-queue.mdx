@@ -26,7 +26,7 @@ box screenshot --platform ios out.png
 
 ## 에이전트가 실행하게 하기
 
-Claude Code, Codex 또는 Cursor는 프로젝트 폴더에서 `box build --platform ios`와 `box test --platform ios`를 실행할 수 있어요. 잡이 실패하면 `build.log`를 읽고 코드를 수정한 뒤 다시 실행해요. 직접 만든 아카이브 스크립트에서 생성한 IPA처럼 Mac에서만 만들 수 있는 파일은 `box exec --platform ios`로 명령을 실행하고 파일을 `$BOX_OUT`에 복사하세요. 파일은 `.box/out/<job>/`에 반환돼요. [Exec](/ios/exec)을 참고하세요.
+Claude Code, Codex 또는 Cursor는 프로젝트 폴더에서 `box build --platform ios`와 `box test --platform ios`를 실행할 수 있어요. 잡이 실패하면 `build.log`를 읽고 코드를 수정한 뒤 다시 실행해요. 직접 만든 아카이브 스크립트에서 생성한 IPA처럼 Mac에서만 만들 수 있는 파일은 `box exec --platform ios`로 명령을 실행하고 파일을 `$BOX_OUT`에 복사하세요. 파일은 `.box/out/<job>/`에 반환돼요. [Exec](/ios/exec)을 참고하세요. TestFlight에 올리려면 App Store Connect API 키와 함께 `box ship`을 실행하세요. Release 빌드를 아카이브하고 서명해 업로드해요. [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux)를 참고하세요.
 
 ## 실행 전에 요금 확인하기
 
