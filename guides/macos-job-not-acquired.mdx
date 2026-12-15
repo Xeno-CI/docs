@@ -41,13 +41,13 @@ gh run rerun <run id> --failed
 
 **Mac이 필요한 잡만 macOS에서 실행하세요.** Xcode 빌드, iOS 시뮬레이터 실행, TestFlight 서명 및 업로드에는 Mac이 필요해요. 모든 풀 리퀘스트 대신 메인 브랜치 푸시에서만 실행하면 대기 중인 macOS 잡이 줄어들지만 피드백은 늦어져요.
 
-**macOS 잡을 XenoBox Mac에서 실행하세요.** 저장소가 있는 GitHub 조직이나 개인 계정에 앱을 설치하고(조직은 XenoBox, 개인 계정은 XenoCI with Personal) macOS 잡의 `runs-on`을 `xenobox`로 바꾸면 GitHub 호스팅 대기열을 거치지 않고 XenoBox Mac에서 돌아요. 워크플로의 단계는 그대로예요. [빠른 시작](/quickstart)을 참고하세요.
+**macOS 잡을 XenoBox Mac에서 실행하세요.** 저장소가 있는 GitHub 조직이나 개인 계정에 앱을 설치하고(조직은 XenoBox, 개인 계정은 XenoCI with Personal) macOS 잡의 `runs-on`을 `xenobox-macos-latest`로 바꾸면 GitHub 호스팅 대기열을 거치지 않고 XenoBox Mac에서 돌아요. 워크플로의 단계는 그대로예요. [빠른 시작](/quickstart)을 참고하세요.
 
 ```yaml
 jobs:
   build:
     runs-on: macos-latest # [!code --]
-    runs-on: xenobox # [!code ++]
+    runs-on: xenobox-macos-latest # [!code ++]
 ```
 
 **자체 Mac을 쓰세요.** 자체 Mac을 자체 호스팅 러너로 쓰면 호스팅 대기열을 피할 수 있지만, 공개 저장소에서는 포크의 풀 리퀘스트 코드가 그 머신에서 실행될 수 있으므로 주의해야 해요. 머신이 오프라인일 때를 위한 계획도 필요해요.

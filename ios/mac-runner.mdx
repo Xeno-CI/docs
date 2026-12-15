@@ -33,13 +33,13 @@ macOS 잡의 `runs-on` 한 줄만 바꾸세요. 워크플로의 나머지는 그
 ```yaml
 jobs:
   build:
-    runs-on: xenobox
+    runs-on: xenobox-macos-latest
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-`xenobox`, `xenoci-macos`, `xenoci-macos-latest`는 모두 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
+공식 라벨은 `xenobox-macos-latest` 하나예요. 옛 이름 `xenobox`, `xenoci-macos`, `xenoci-macos-latest`도 같은 Mac에서 돌아요. `self-hosted`, `macos`, `arm64`를 같이 써도 돼요. `ubuntu-latest`처럼 GitHub 호스트 라벨이 섞인 목록은 받지 않아요. 잡마다 새 macOS VM에서 시작하고 잡이 끝나면 VM을 지워요.
 
 <span id="labels" />
 
@@ -47,11 +47,8 @@ jobs:
 
 | `runs-on` 라벨 | 기계 |
 |---|---|
-| `xenobox` | Apple silicon macOS, 최신 Xcode(기본) |
-| `xenoci-macos-latest` | 같은 Mac |
-| `xenoci-macos` | 같은 Mac |
-| `xenoci` | 같은 Mac |
-| `xenobox-standard`, `xenoci-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
+| `xenobox-macos-latest` | Apple silicon macOS, 최신 Xcode(공식 라벨, 새 워크플로는 이것만 쓰세요) |
+| 옛 이름 `xenobox`, `xenoci`, `xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`, `xenoci-standard` | 같은 Mac(기존 워크플로가 멈추지 않도록 받기만 해요) |
 
 라벨이 기계 크기나 이미지를 고르지는 않아요. 라벨마다 운영 중인 어느 Mac 에서든 돌 수 있어요. Apple M4 VM 은 vCPU 10개에 메모리 14 GB 나 22 GB, Apple M5 Pro VM 은 vCPU 7개에 메모리 11 GB 이고 코어 하나가 더 빨라요. 요금은 같아요. 잡 로그 첫 줄들에 그 잡이 받은 기계가 나와요. [운영 중인 기계](/reference/hardware)를 참고하세요.
 
