@@ -1,0 +1,28 @@
+apple-signing.mdx
+  h_e90f0321dd544b 14-29
+ios/devices.mdx
+  h_e90f0321dd544b 32-33
+ios/github-app.mdx
+  h_e90f0321dd544b 65-107
+ios/mac-runner.mdx
+  h_e90f0321dd544b 42,72,89-92,135-150,206-209
+quickstart.mdx
+  h_e90f0321dd544b 83,95
+reference/pricing.mdx
+  h_e90f0321dd544b 65-68,123-143
+runner-setup.mdx
+  h_e90f0321dd544b 42-43
+support.mdx
+  h_e90f0321dd544b 59-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e413715157bfa4800a22128b14ac65fc0ba239b3",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
