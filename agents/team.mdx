@@ -72,10 +72,10 @@ mac capacity: OK: 6 Mac jobs running; no queued jobs ahead
 <Step title="팀장: 누가 얼마 썼는지 보기">
 ```text
 $ box usage --by member --org acme-team
-acme-team 2026-11-10 to 2026-12-09: $12.40
+acme-team 2026-11-10 to 2026-12-09: $6.20
 member                     jobs   minutes       cost  share  failed cost
-alex                     30       160      $8.00    65%        $0.50
-sam                      21        88      $4.40    35%        $0.00
+alex                         30       160      $4.00    64%        $0.25
+sam                          21        88      $2.20    35%        $0.00
 ```
 
 관리자는 모든 팀원과 하루 예산, 잔액을 보고, 팀원은 자기 작업만 봐요. `--csv` 는 같은 표를 엑셀용 파일로 저장해요.
@@ -84,7 +84,7 @@ sam                      21        88      $4.40    35%        $0.00
 
 ## 팀원이 조직 여러 곳에 속해 있을 때
 
-어느 지갑으로 결제할지 정하지 못한 잡 명령(`build`, `test`, `screenshot`, `exec` 등)은 아무것도 올리기 전에 종료 코드 2 로 멈추고 고를 것을 보여 줘요:
+어느 조직 잔액으로 결제할지 정하지 못한 잡 명령(`build`, `test`, `screenshot`, `exec` 등)은 아무것도 올리기 전에 종료 코드 2 로 멈추고 고를 것을 보여 줘요:
 
 ```text
 box: Choose an organization to bill this folder (box bills GitHub organizations only, not a personal account):
