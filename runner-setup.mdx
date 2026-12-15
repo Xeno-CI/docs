@@ -97,7 +97,8 @@ XenoBox에서 도는 잡은 워크플로를 바꾸지 않아도 다음을 받아
 
   - PR 링크마다 옮긴 잡
   - 건너뛴 저장소와 이유
+  - 한 줄: XenoBox 앱을 "Only select repositories"로 설치했다면 위 저장소를 모두 GitHub 조직 Settings > GitHub Apps > XenoBox > Configure > Repository access 에 넣어 주세요. 그 목록에 없는 저장소는 XenoBox에 닿지 않아 macOS 체크가 오류 없이 계속 대기해요.
 
-  PR 체크는 XenoBox Mac에서 돌아요. `gh pr checks <number> --repo <owner>/<repo>`로 볼 수 있어요. 체크가 계속 대기 중이면 둘 중 하나예요: 그 저장소에 XenoBox 앱이 설치되지 않았거나, 조직 잔액이 $0이에요.
+  PR 체크는 XenoBox Mac에서 돌아요. `gh pr checks <number> --repo <owner>/<repo>`로 볼 수 있어요. 체크가 계속 대기 중이면 둘 중 하나예요: XenoBox 앱에 그 저장소가 없거나(위 줄), 조직 잔액이 $0이에요(https://xenobox.dev/usage 에서 충전).
   </Step>
 </Steps>
