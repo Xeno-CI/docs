@@ -1,0 +1,64 @@
+---
+title: "GitHub 앱 권한"
+description: "개인 계정 앱 XenoCI with Personal과 조직 앱 xenobox.dev가 GitHub에 요청하는 권한과, 저장소 내용을 읽고 쓰는 범위"
+icon: "shield"
+sidebarTitle: "GitHub 앱 권한"
+---
+
+<span id="which" />
+
+저장소 주인에 따라 앱이 달라요. 개인 계정 저장소는 [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직 저장소는 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)예요. GitHub Settings의 조직 앱 이름은 xenobox.dev예요. 설치 화면의 권한 목록이 아래 표와 같아요.
+
+<span id="personal" />
+
+## 개인 계정 앱
+
+앱 슬러그는 `xenoci-with-personal`이고 구독 이벤트는 `workflow_job` 하나예요.
+
+| 권한 | 수준 | 쓰는 이유 |
+|---|---|---|
+| Actions | 읽기 | 워크플로 잡 이벤트를 받아 Mac에서 실행 |
+| Administration | 쓰기 | 저장소에 잡은 러너를 등록하고 잡이 끝나면 제거 |
+| Metadata | 읽기 | 저장소 기본 정보 (GitHub 앱이 항상 가지는 권한) |
+
+이 앱은 Contents 권한이 없어요. 개인 계정 저장소의 소스 파일을 앱이 읽거나 쓰지 않아요.
+
+<span id="org" />
+
+## 조직 앱
+
+앱 슬러그는 `xenobox-dev`이고 구독 이벤트는 `workflow_job` 하나예요.
+
+| 권한 | 수준 | 쓰는 이유 |
+|---|---|---|
+| Actions | 쓰기 | 잡 실행, 취소, 실패한 잡 다시 실행, 체크 런 |
+| Contents | 쓰기 | 아래 적은 파일만. 저장소 전체를 읽고 쓰지 않음 |
+| Emails | 읽기 | 계정에 연결된 메일 주소 |
+| Members | 읽기 | 조직 멤버와 역할 확인 |
+| Metadata | 읽기 | 저장소 기본 정보 |
+| Organization self-hosted runners | 쓰기 | 조직 러너 등록과 제거 |
+| Pull requests | 쓰기 | 워크플로 이전 PR을 열고 닫기 |
+| Workflows | 쓰기 | 워크플로 파일 변경 |
+
+<span id="contents" />
+
+## Contents로 읽고 쓰는 파일
+
+조직 앱의 Contents 쓰기는 저장소 전체 권한이 아니에요. 앱이 GitHub에 보내는 호출은 아래 경로만 통과해요.
+
+읽기:
+
+- 저장소 루트의 파일 이름 목록
+- `.github/workflows` 아래 워크플로 파일
+- 루트의 `Package.swift`, `Podfile`
+- `ci_scripts` 디렉터리의 파일
+- 잠금 파일과 `Dockerfile`: `Podfile.lock`, `Package.resolved`, `pnpm-lock.yaml`, `package-lock.json`, `Cargo.lock`, `go.sum`, `gradle.lockfile`
+
+쓰기:
+
+- `.github/workflows` 아래 워크플로 파일 (runs-on 이전)
+- 루트의 `Package.swift`, `Podfile`
+
+그 밖 소스 경로의 읽기와 쓰기는 거부해요. 개인 계정 앱은 이 목록 자체가 없어요.
+
+설치와 `runs-on` 변경은 [Mac 러너](/ios/mac-runner)와 [빠른 시작](/quickstart)을 참고하세요.

@@ -62,6 +62,7 @@
                   "index",
                   "quickstart",
                   "ios/mac-runner",
+                  "ios/github-app",
                   "runner-setup",
                   "apple-signing"
                 ]
