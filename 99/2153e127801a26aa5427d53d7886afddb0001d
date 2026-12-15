@@ -1,0 +1,54 @@
+agents/bots.mdx
+  h_e90f0321dd544b 72
+agents/cursor.mdx
+  h_e90f0321dd544b 44
+agents/mcp.mdx
+  h_e90f0321dd544b 12
+agents/team.mdx
+  h_e90f0321dd544b 15
+box/quickstart.mdx
+  h_e90f0321dd544b 9,29
+docs.json
+  h_e90f0321dd544b 5,221
+guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 21
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 23
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 40
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 40
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 23
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 21
+guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 23
+index.mdx
+  h_e90f0321dd544b 3,8,33,54,57
+ios/github-actions.mdx
+  h_e90f0321dd544b 27
+ios/install.mdx
+  h_e90f0321dd544b 57,89
+ios/mac-runner.mdx
+  h_e90f0321dd544b 13,23,85
+quickstart.mdx
+  h_e90f0321dd544b 3,9,17,19,29,93
+reference/pricing.mdx
+  h_e90f0321dd544b 23
+runner-setup.mdx
+  h_e90f0321dd544b 15,21,92,102
+setup.mdx
+  h_e90f0321dd544b 18,21,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "992153e127801a26aa5427d53d7886afddb0001d",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
