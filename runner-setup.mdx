@@ -37,7 +37,7 @@ XenoBox에서 도는 잡은 워크플로를 바꾸지 않아도 다음을 받아
 
 - `actions/cache`는 GitHub에서처럼 XenoBox 캐시 서버에 저장하고 복원해요.
 - 저장소 디스크(체크아웃, 의존성, `DerivedData`)가 모든 잡의 첫 단계 전에 돌아와요.
-- Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져 있어요.
+- 운영 맥은 macOS 26.6.2이고 Xcode 27.0과 26.6이 있어요(기본 26.6). Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져 있어요.
 
 그래서 PR은 `runs-on`만 바꿔요. PR 본문에는 옮기면 무엇이 켜지는지 적어요.
 
@@ -65,7 +65,7 @@ XenoBox에서 도는 잡은 워크플로를 바꾸지 않아도 다음을 받아
 
   이미 `xenobox-macos-latest`, `xenobox`, `xenobox`, `xenobox-macos`, `xenobox-macos-latest`, `xenobox-standard`, `xenobox-standard`에 있는 잡은 끝난 거예요. macOS 잡이 없는 저장소는 건너뛰어요.
 
-  옮기지 않고 보고에 이유를 적는 잡도 있어요. XenoBox Mac은 Apple silicon이라 Intel 라벨(`macos-15-intel`, `macos-15-large`처럼 `-intel`이나 `-large`로 끝나는 라벨)은 그대로 둬요. XenoBox Mac은 macOS 15 이상만 돌려서 `macos-14`, `macos-13`처럼 15보다 오래된 macOS에 고정한 잡도 그대로 두고, `macos-15` 이상으로 먼저 옮기라고 적어요.
+  옮기지 않고 보고에 이유를 적는 잡도 있어요. XenoBox Mac은 Apple silicon이라 Intel 라벨(`macos-15-intel`, `macos-15-large`처럼 `-intel`이나 `-large`로 끝나는 라벨)은 그대로 둬요. XenoBox Mac은 macOS 26.6.2만 돌려서 `macos-15`, `macos-14`처럼 그보다 오래된 macOS에 고정한 잡도 그대로 두고, `macos-26`으로 먼저 옮기라고 적어요.
   </Step>
   <Step title="runs-on 바꾸기">
   1. 저장소 클론: `gh repo clone <owner>/<repo> -- --depth 1`.
@@ -89,7 +89,7 @@ XenoBox에서 도는 잡은 워크플로를 바꾸지 않아도 다음을 받아
   - Repository disk: the checkout, dependencies and DerivedData come back before the first step
   - Xcode compilation cache for `xcodebuild` on Xcode 26 and later
 
-  Billed to the XenoBox balance of the account that owns this repository: the organization's balance when the repository belongs to a GitHub organization, the owner's personal balance when the repository belongs to a personal account. $0.025 per minute by the second. https://docs.xenobox.dev/ios/mac-runner
+  Billed to one XenoBox balance per person (the same balance for a personal account and an organization). Only an organization that already has its own balance keeps that balance. $0.025 per minute by the second. https://docs.xenobox.dev/ios/mac-runner
   ```
 
   `xenobox-runners`에 이미 열린 PR이 있으면 그 PR을 쓰고 그렇다고 알려요.

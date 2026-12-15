@@ -45,7 +45,7 @@ sidebarTitle: "빠른 시작"
 | `macos-15` | `xenobox-macos-latest` |
 | `macos-26` | `xenobox-macos-latest` |
 | `macos-15-xlarge` 등 다른 `macos-…` 라벨 | `xenobox-macos-latest` |
-| `macos-14`, `macos-13` | 그대로 두기(XenoBox Mac은 macOS 15 이상만 돌려요. 먼저 `macos-15` 이상으로 옮기세요) |
+| `macos-14`, `macos-13` | 그대로 두기(XenoBox Mac은 macOS 26.6.2만 돌려요. 먼저 `macos-26`으로 옮기세요) |
 | `macos-15-intel` 등 `-intel`, `-large` 라벨 | 그대로 두기(XenoBox Mac은 Apple silicon이에요) |
 
 ```yaml .github/workflows/ci.yml
@@ -90,7 +90,7 @@ jobs:
 <Step title="캐시는 단계 추가 없이">
 <span id="cache" />
 
-잡마다 새 macOS VM에서 시작하고, 첫 단계 전에 저장소 디스크(체크아웃, 의존성, `DerivedData`)를 되돌려 받아요. `actions/cache`는 XenoBox 캐시 서버에 저장하고, Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져요. 어느 것도 단계를 추가할 필요가 없고, 캐시 25GB와 저장소 디스크 25GB를 써요. 조직 저장소는 그 조직 몫이고, 개인 계정 저장소는 그 개인 계정의 통합 잔액 몫으로 같아요.
+잡마다 새 macOS VM에서 시작하고, 첫 단계 전에 저장소 디스크(체크아웃, 의존성, `DerivedData`)를 되돌려 받아요. `actions/cache`는 XenoBox 캐시 서버에 저장하고, 운영 맥은 macOS 26.6.2이고 Xcode 27.0과 26.6이 있어요(기본 26.6). Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져요. 어느 것도 단계를 추가할 필요가 없고, 캐시 25GB와 저장소 디스크 25GB를 써요. 조직 저장소는 그 조직 몫이고, 개인 계정 저장소는 그 개인 계정의 통합 잔액 몫으로 같아요.
 
 [캐시](/ios/mac-runner#cache)를 참고하세요.
 </Step>
