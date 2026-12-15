@@ -9,7 +9,6 @@ sidebarTitle: "접근성 검사"
 
 ```sh
 box a11y
-box a11y
 box a11y --screen "Settings"
 box a11y --min-contrast 7 --min-target 48 --json
 ```
@@ -20,7 +19,7 @@ box a11y --min-contrast 7 --min-target 48 --json
 
 텍스트 출력에는 문제 표가 표시돼요. `--json`은 화면별 보고서와 개수를 JSON으로 출력해요. 보고서와 스크린샷은 `.box/out/<run-job-id>/a11y.json`과 `a11y-<screen>.png`에 저장돼요. 오류가 있으면 검사는 종료 코드 1로 끝나요. 빌드 실패나 탭할 수 없는 `--screen` 레이블도 마찬가지예요. 잘못된 옵션은 종료 코드 2를 반환해요.
 
-각 문제에는 플랫폼별 수정 안내가 포함돼요. 예를 들어 SwiftUI 컨트롤에는 `.accessibilityLabel("Save")`를, Compose 컨트롤에는 `Modifier.minimumInteractiveComponentSize()`를 추가하세요.
+각 문제에는 플랫폼별 수정 안내가 포함돼요. 예를 들어 레이블이 없는 컨트롤에는 SwiftUI라면 `.accessibilityLabel("Save")`를 추가하고, UIKit이라면 `accessibilityLabel`을 설정하라고 알려줘요.
 
 작은 "Open" 버튼 두 개와 작은 아이콘 버튼 하나, 회색 텍스트가 있는 화면의 보고서는 다음과 같아요.
 

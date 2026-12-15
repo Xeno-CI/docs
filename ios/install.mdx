@@ -20,11 +20,13 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     ```
   </Tab>
   <Tab title="설치 스크립트" icon="square-terminal">
-    Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. 서버 체크섬으로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요.
+    Linux 또는 macOS에 직접 설치하려면 다음 명령을 실행하세요. npm 의 `@xenoci/box` 패키지를 받아 npm 이 알려 준 해시(sha512)와 패키지 안 `SHA256SUMS`로 파일을 확인한 뒤 `~/.local/bin/box`에 설치해요.
 
     ```bash
     curl -fsSL https://xenobox.dev/install.sh | sh
     ```
+
+    `~/.local/bin`이 PATH에 없으면 스크립트가 셸에 맞는 `~/.zshrc`, `~/.bashrc` 또는 `~/.profile`에 추가하고 그 줄을 보여줘요. 이미 열려 있던 터미널에는 반영되지 않으니 새 터미널을 열거나 `export PATH="$HOME/.local/bin:$PATH"`를 실행하세요. `BOX_NO_MODIFY_PATH=1`이면 줄만 보여주고 파일은 바꾸지 않아요.
 
     최소 구성 컨테이너(`ubuntu`, `debian` 이미지)에는 curl이 없어요. 먼저 `apt-get update && apt-get install -y curl ca-certificates`를 실행하세요.
 
@@ -43,6 +45,8 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     ```powershell
     $env:BOX_VERSION = 'next'; irm https://xenobox.dev/install.ps1 | iex
     ```
+
+    다른 폴더에 설치하려면 `BOX_INSTALL_DIR` 에 그 폴더를 넣으세요(기본값 `~/.local/bin`, Windows 는 `%USERPROFILE%\.local\bin`). npm 레지스트리 미러를 쓰는 회사망에서는 `BOX_NPM_REGISTRY` 에 미러 주소를 넣으면 거기서 받아요.
   </Tab>
   <Tab title="Node" icon="box">
     npm으로 설치하거나 설치 없이 실행할 수 있어요.
@@ -79,6 +83,8 @@ box login
 
 로그인 페이지가 열리면 Continue with GitHub를 누르세요. 터미널은 자동으로 계속 진행돼요. `box status`는 계정, 잔액, 해당 잔액으로 사용할 수 있는 대략적인 iOS 빌드 시간, 오늘 사용한 시간을 보여줘요.
 
+브라우저가 없는 컴퓨터(서버, 컨테이너, 에이전트의 클라우드 셸)에서는 `box login --no-browser`를 실행하세요. 링크가 출력되면 아무 기기에서나 열어 Continue with GitHub를 누르고, `box login --no-browser --wait`를 실행하면 로그인이 끝날 때 돌아와요.
+
 <Note>
   선불 방식이에요. 구독은 없어요. iOS 빌드와 테스트 시간은 분당 $0.025이며 초 단위로 청구돼요. 최소 $5부터 $1 단위로 충전할 수 있어요. 국내 카드나 간편 결제(Toss Payments)로 원화로 충전하며 수수료와 PayPal은 없어요. 무료 크레딧은 없어요. 잡 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣으세요.
 </Note>
@@ -93,10 +99,10 @@ box login
 box setup
 ```
 
-`box setup`은 Claude Code와 Codex용 box 스킬을 설치하고, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`에 box 설명을 짧게 추가하며, 두 도구에 MCP 서버를 등록해요. 프로젝트에는 아무것도 쓰지 않아요. Cursor에서 사용하거나 팀과 함께 안내문을 관리하려면 저장소에서 `box setup --project`를 실행하세요. 에이전트는 자체 안내를 [docs.xenobox.com/setup](/setup)에서 확인해요.
+`box setup`은 Claude Code와 Codex용 box 스킬을 설치하고, `~/.claude/CLAUDE.md`와 `~/.codex/AGENTS.md`에 box 설명을 짧게 추가하며, 두 도구에 MCP 서버를 등록해요. GitHub Copilot, Cursor, OpenCode, Gemini CLI가 설치되어 있으면 그 설정에도 box MCP 서버를 넣어요. 프로젝트에는 아무것도 쓰지 않아요. Cursor에서 사용하거나 팀과 함께 안내문을 관리하려면 저장소에서 `box setup --project`를 실행하세요. 에이전트는 자체 안내를 [docs.xenobox.dev/setup](/setup)에서 확인해요.
 
 <Accordion title="서버에서 제공하는 MCP 도구는 무엇인가요?">
-  `build``test``screenshot``run``debug``web``devices``exec``describe``find``tap``type``swipe``press_button``look``stop``report_problem``report_job``claims``status``why``ai``logs``usage``login``topup`
+  `build`, `test`, `screenshot`, `run`, `devices`, `exec`, `describe`, `find`, `tap`, `type`, `swipe`, `press_button`, `look`, `stop`, `report_problem`, `report_job`, `claims`, `status`, `why`, `logs`, `usage`, `login`, `topup` 등이에요. 전체 목록은 [MCP](/agents/mcp)를 참고하세요.
 </Accordion>
 
 </Step>

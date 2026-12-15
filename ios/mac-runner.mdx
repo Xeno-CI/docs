@@ -39,7 +39,8 @@ jobs:
 | `xenobox` | Apple silicon macOS, 최신 Xcode(기본) |
 | `xenoci-macos-latest` | 같은 Mac |
 | `xenoci-macos` | 같은 Mac |
-| `xenobox-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
+| `xenoci` | 같은 Mac |
+| `xenobox-standard`, `xenoci-standard` | 같은 Mac(기존 워크플로를 위해 남긴 옛 이름) |
 
 라벨이 기계 크기나 이미지를 고르지는 않아요. 라벨마다 운영 중인 어느 Mac 에서든 돌 수 있어요. Apple M4 VM 은 vCPU 10개에 메모리 14 GB 나 22 GB, Apple M5 Pro VM 은 vCPU 7개에 메모리 11 GB 이고 코어 하나가 더 빨라요. 요금은 같아요. 잡 로그 첫 줄들에 그 잡이 받은 기계가 나와요. [운영 중인 기계](/reference/hardware)를 참고하세요.
 
@@ -66,18 +67,24 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 | 캐시 | 읽는 잡 | 쓰는 잡 |
 |---|---|---|
 | 저장소 디스크(체크아웃, 의존성, `DerivedData`) | 저장소의 모든 잡 | 저장소 자신의 잡: `push`, `schedule`, `workflow_dispatch`, 같은 저장소 가지에서 연 풀 리퀘스트 |
-| Xcode 컴파일 캐시(`xenoci-macos-latest`) | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
+| Xcode 컴파일 캐시 | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
 | `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. xenobox 캐시 서버에 저장돼요 |
 
 포크에서 연 풀 리퀘스트는 캐시를 읽기만 하고 쓰지 않아요. 저장소 밖의 코드가 다음 잡이 되돌려 받을 캐시를 바꿀 수 없어요.
 
-잡 로그의 `[xenobox]` 줄에 결과가 나와요. 예를 들면 `[xenobox] Xcode compilation cache: hits=36 misses=4 errors=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
+<span id="cache-limits" />
+
+조직마다 저장소 디스크 25GB와 캐시(`actions/cache`, Xcode 컴파일 캐시) 25GB를 따로 두고 추가 요금은 없어요. 한쪽이 25GB를 넘으면 그쪽에서 가장 오래 쓰지 않은 것부터 지워요. 마지막으로 쓴 뒤 7일 동안 쓰지 않은 것도 지워요. 캐시는 장비 고장 등으로 비워질 수 있으니 중요한 파일은 저장소나 아티팩트에 두세요.
+
+지금 얼마나 쓰고 있는지와 다음에 지워질 항목은 `box storage --org <조직>`으로 볼 수 있어요(읽기만 해요).
+
+잡 로그의 `[xenoci]` 줄에 결과가 나와요. 예를 들면 `[xenoci] Xcode compilation cache: hits=134 misses=0 errors=0 uploads=0 cas_uploads=0` 이에요. 같은 의존성으로 기본 가지가 한 번 돈 뒤에는 두 번째 실행이 더 빨라요. 풀 리퀘스트에서 `hits=0` 이면 기본 가지에 최근 `push` 실행이 있는지 확인하세요.
 
 ### Xcode 컴파일 캐시
 
-Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 xenobox 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `xenobox_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
+Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 xenobox 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `XENOCI_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
 
-`[xenobox] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
+`[xenoci] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
 
 - `hits` 는 Xcode 가 캐시를 조회해 저장된 결과를 찾은 횟수예요. Xcode 는 컴파일 작업마다 키를 조회하지만 조회를 하나하나 로그에 찍지 않아서, 빌드 로그의 `Cache hit` 줄 수와 `hits` 는 같지 않아요.
 - `misses` 는 조회했는데 결과가 없던 횟수예요. 그때 Xcode 가 컴파일하고 결과를 저장해요.
@@ -85,7 +92,7 @@ Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE
 
 ### 저장소 디스크 파일 시각
 
-저장소 디스크가 붙은 잡에서는 처음 실행하는 `xcodebuild`, `xcrun`, `swift` 가 `[xenobox] 저장소 디스크: 바뀌지 않은 파일 52개의 시각을 맞췄어요` 같은 줄을 찍어요.
+저장소 디스크가 붙은 잡에서는 처음 실행하는 `xcodebuild`, `xcrun`, `swift` 가 `[xenoci] 저장소 디스크: 바뀌지 않은 파일 19개의 시각을 파일 내용 기준으로 맞췄어요(빌드가 바뀐 파일만 다시 컴파일하도록)` 같은 줄을 찍어요.
 
 새로 체크아웃하면 모든 파일의 시각이 지금으로 바뀌어서 Xcode 와 SwiftPM 이 전부 다시 빌드해요. xenobox 는 커밋과 내용이 같은 추적 파일마다 내용에서 정한 시각을 넣어요. 그래서 같은 파일은 어느 잡에서나 시각이 같고, 빌드가 저장소 디스크의 `DerivedData` 를 다시 써요. 파일 내용은 바꾸지 않고, 잡이 고친 파일은 시각을 그대로 둬요.
 
@@ -99,6 +106,20 @@ Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+```
+
+<span id="test-diagnostics" />
+
+## 테스트 실패 진단 자료
+
+GitHub Actions 잡에서는 `xcodebuild test` 의 진단 수집을 바꾸지 않고 Xcode 기본값을 그대로 써요. 잡 로그 처음에 `[xenoci] This Mac: ...; test diagnostics Xcode default` 줄이 나와요.
+
+Xcode 기본값은 테스트가 실패하면 진단 자료를 모아 `.xcresult` 에 넣어요. 실패한 테스트가 있는 잡 하나에서 `.xcresult` 가 122MB(수집 6초)였고, 같은 잡에 `-collect-test-diagnostics never` 를 넣으면 160KB(2초)였어요. 실패 테스트의 이름과 오류 메시지는 두 경우 모두 남아요.
+
+`.xcresult` 를 아티팩트로 올리거나 실패한 잡을 빨리 끝내고 싶다면 테스트 단계에 옵션을 직접 넣으세요. 넣을지는 직접 골라요.
+
+```yaml
+      - run: xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' -collect-test-diagnostics never
 ```
 
 <span id="faq" />

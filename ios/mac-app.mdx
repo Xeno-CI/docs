@@ -13,7 +13,7 @@ box는 iOS에 쓰는 것과 같은 Mac에서 macOS 앱도 빌드해요. 아래 �
 box build --mac-app --scheme MyMacApp
 ```
 
-`--mac-app`은 스킴을 macOS 앱으로 빌드해요(`--configuration`을 넘기지 않으면 Release). 서명 없이 `.box/out/<job>/mac-app.zip`으로 저장해요. iOS와 macOS를 모두 빌드하는 프로젝트라면 `--scheme`으로 macOS 스킴 이름을 지정하세요. 지정하지 않으면 box가 이름 순으로 첫 공유 스킴을 고릅니다. `box build --mac-app --dry-run`은 보내지 않고 계획, 스킴, Xcode 버전을 보여줘요.
+`--mac-app`은 스킴을 macOS 앱으로 빌드해요(`--configuration`을 넘기지 않으면 Release). 서명 없이 `.box/out/<job>/mac-app.zip`으로 저장해요. `--arch arm64`, `x86_64` 또는 `universal`로 Apple silicon, Intel 또는 둘 다 든 앱을 만들 수 있고, 지정하지 않으면 Xcode 기본 아키텍처예요. iOS와 macOS를 모두 빌드하는 프로젝트라면 `--scheme`으로 macOS 스킴 이름을 지정하세요. 지정하지 않으면 box가 이름 순으로 첫 공유 스킴을 고릅니다. `box build --mac-app --dry-run`은 보내지 않고 계획, 스킴, Xcode 버전을 보여줘요.
 
 채팅 앱이나 봇 커넥터에서는 `build`를 `mac_app: true`로 호출하세요.
 

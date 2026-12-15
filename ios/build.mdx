@@ -32,7 +32,7 @@ box build
 XenoBox는 변경된 파일만 업로드하고 Mac에서 빌드해요. 각 단계는 한 줄씩 출력돼요.
 
 ```text
-box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, .env never sent (snapshot snap_qRcPvBjI2nTNdITg)
+box: upload: 4 files checked, 4 new (3 KB), .gitignore respected, secrets never sent (snapshot snap_qRcPvBjI2nTNdITg)
 box: queue: job bj_IT3ANGI6EQ0D6NpQ (build, ios, $0.025/min) submitted
 box: status: running
 box: machine: source unpacked
@@ -70,13 +70,15 @@ plan (nothing is sent or billed by --dry-run):
   simulator  iPhone 17 (the default; --device NAME picks another (box devices lists them))
   before     none (nothing to generate: the Mac builds the project as uploaded)
   upload     1431 files, 82.3 MB (only files changed since the last job are uploaded)
-  billing    per second of the machine at the price per minute, from when the job starts on the machine, preparation steps included; box status shows your price per minute and balance
+  billing    per second of the machine, from when the job starts on the machine, preparation steps included; box status shows your price per minute and balance
+  pays       the GitHub organization that owns Ranchero-Software/NetNewsWire, if you belong to it; else box asks you to pick one with box org use
   warning    3 shared schemes: box builds NetNewsWire iOS Share Extension unless you pass --scheme NAME (NetNewsWire-iOS, NetNewsWire)
 ```
 
 - **project, scheme**: Mac 이 고를 워크스페이스나 프로젝트, 스킴과 그 이유예요. 공유 스킴이 여럿이면 나머지를 `--scheme NAME` 과 함께 보여줘요
 - **xcode, runtime**: `--xcode`, `--runtime`, 없으면 `.box.toml`, 그것도 없으면 Mac 의 기본값이에요
 - **before**: 빌드 전에 도는 단계를 순서대로 보여줘요. `.box/setup`, `xcodegen generate` (project.yml), `flutter pub get`, `npx cap sync ios`, `npx expo prebuild`, `pod install` (Podfile)
+- **pays**: 이 폴더의 잡을 낼 GitHub 조직이에요. `box org use` 로 고른 조직, 아니면 git `origin` 저장소의 조직이고, 둘 다 없으면 실제 실행에서 고르라고 해요
 - **warning**: Tuist (`Project.swift`) 와 Carthage (`Cartfile`) 는 box 가 돌리지 않아요. `.box/setup` 에 `tuist install && tuist generate --no-open` 이나 `carthage bootstrap --use-xcframeworks --platform iOS` 를 넣거나, 만들어진 파일을 커밋하세요
 - `box test`, `box screenshot`, `box run` 도 `--dry-run` 을 받아요. `--json` 은 같은 계획을 `plan` 에 넣고, MCP 의 `build`, `test`, `screenshot`, `run` 도구는 `dry_run: true` 로 돌려줘요
 
@@ -86,7 +88,7 @@ plan (nothing is sent or billed by --dry-run):
   <Step title="업로드">
     box는 모든 파일을 확인하고 새 파일이나 변경된 파일만 전송해요. `.gitignore`를 따르며 `.env`는 전송하지 않아요.
 
-    `box: upload: 70 files checked, 3 new (12 KB), .gitignore respected, .env never sent`
+    `box: upload: 70 files checked, 3 new (12 KB), .gitignore respected, secrets never sent`
   </Step>
   <Step title="Mac">
     잡은 요금이 청구되지 않는 동안 빈 Mac을 기다려요. Mac은 소스를 프로젝트의 이전 빌드 옆에 풀어요.
@@ -118,7 +120,7 @@ plan (nothing is sent or billed by --dry-run):
 box build --device-build
 ```
 
-실제 iPhone용 Release 빌드를 서명 없이 만들어요. 앱이 들어 있는 `device-build.zip`으로 저장돼요. 내 컴퓨터에서 서명하세요. box는 인증서나 프로파일을 보관하지 않아요.
+실제 iPhone용 Release 빌드를 서명 없이 만들어요. 앱이 들어 있는 `device-build.zip`으로 저장돼요. 내 컴퓨터에서 서명하세요. App Store Connect API 키가 있으면 `box sign`이 배포 인증서와 App Store 프로파일을 만들어 `.box/signing`에 두고, 인증서의 개인 키는 계정 키로 봉인해 보관해요.
 
 ```text
 box: build: xcodebuild build for a device (Release, unsigned)
@@ -138,7 +140,7 @@ box: bj_uhnY5KdXm3RW3HOv succeeded, 60s billed, $0.03
 
 ## IPA 돌려받기
 
-box에는 자체 IPA 명령이 없어요. [`box exec`](/ios/exec)로 자체 아카이브 스크립트를 실행하고 IPA를 `$BOX_OUT`에 복사하세요. 결과는 `.box/out/<job>/`에 돌아와요. [Exec](/ios/exec) 페이지의 예제가 이 작업을 보여줘요.
+TestFlight에 올리려면 [`box ship`](/guides/ship-ios-from-linux)이 Release 빌드를 아카이브하고 서명해 업로드해요. IPA 파일을 직접 받으려면 [`box exec`](/ios/exec)로 자체 아카이브 스크립트를 실행하고 IPA를 `$BOX_OUT`에 복사하세요. 결과는 `.box/out/<job>/`에 돌아와요. [Exec](/ios/exec) 페이지의 예제가 이 작업을 보여줘요.
 
 ## 다음 단계
 

@@ -43,7 +43,7 @@ security find-identity -v -p codesigning
 
 ## box를 사용하는 경우
 
-box는 Xcode 빌드나 직접 작성한 아카이브 스크립트를 Mac에서 실행하고 파일을 돌려줘요. 인증서나 프로파일을 만들어주지는 않아요. box 잡에서 하나의 신원으로 서명하려면 `box secrets set`으로 `.p12`와 비밀번호를 저장하세요. 업로드 전에 컴퓨터에서 봉인되어 봉인된 채로 저장되고, 잡은 실행되는 동안에만 열린 값을 받아요. `box build --device-build`는 직접 서명할 수 있는 서명되지 않은 Release 빌드를 만들어요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
+box는 Xcode 빌드나 직접 작성한 아카이브 스크립트를 Mac에서 실행하고 파일을 돌려줘요. `box sign`과 `box ship`은 App Store Connect API 키로 배포 인증서를 만들 수 있으니, 한도에 걸렸다면 먼저 `box apple certificates --org <login>`으로 팀의 배포 인증서 두 개와 box가 개인 키를 가진 것을 확인하세요. 이미 있는 인증서를 쓰려면 `box apple certificates import <id> --org <login> --p12 <file>`로 넘기면 box가 새로 만들지 않아요. box 잡에서 하나의 신원으로 서명하려면 `box secrets set`으로 `.p12`와 비밀번호를 저장하세요. 업로드 전에 컴퓨터에서 봉인되어 봉인된 채로 저장되고, 잡은 실행되는 동안에만 열린 값을 받아요. `box build --device-build`는 직접 서명할 수 있는 서명되지 않은 Release 빌드를 만들어요. [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
 
 관련 문서: [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux), [프로비저닝 프로파일에 서명 인증서가 포함되지 않은 경우](/guides/provisioning-profile-missing-certificate), [Xcode 없이 IPA 업로드하기](/guides/upload-ipa-without-xcode).
 

@@ -21,6 +21,7 @@ XenoBox는 프로젝트를 빌드할 수 있도록 프로젝트 폴더를 Mac으
 
 - `.gitignore` 또는 `.boxignore` 파일에서 제외한 항목
 - `.env`와 `.env.*` 파일. `.env.example`, `.env.sample`, `.env.template`은 유지돼요. `.gitignore`에 있어도 전송하지 않아요
+- 서명 키(`.p8`, `.p12`, `.pfx`, `.jks`, `.keystore`), SSH 개인 키(`id_rsa`, `id_ed25519` 등, `.pub`는 전송), `.netrc`와 `_netrc`, 개인 키가 든 `.pem`과 `.key` 파일
 - `.git`, `node_modules`, `Pods`, `DerivedData`, `.build`, `.swiftpm`, `xcuserdata`, `.DS_Store`, `.box`(잡 결과), `box-out`
 - 환경 변수, 키체인, 폴더 밖의 서명 파일과 컴퓨터의 그 밖의 항목
 
@@ -28,7 +29,7 @@ XenoBox는 프로젝트를 빌드할 수 있도록 프로젝트 폴더를 Mac으
 
 ## `.gitignore`에서 제외된 파일 전송하기
 
-빌드에 필요한 생성 파일(생성된 API 클라이언트, 로컬 `.xcconfig` 등)은 `.boxignore`에 `!`로 시작하는 줄을 넣어 전송할 수 있어요. 이 줄은 box에서만 `.gitignore`보다 우선하며, git은 계속 해당 파일을 무시해요. `.env` 파일은 이렇게 지정해도 전송되지 않아요
+빌드에 필요한 생성 파일(생성된 API 클라이언트, 로컬 `.xcconfig` 등)은 `.boxignore`에 `!`로 시작하는 줄을 넣어 전송할 수 있어요. 이 줄은 box에서만 `.gitignore`보다 우선하며, git은 계속 해당 파일을 무시해요. 위의 `.env`와 키 파일도 `.boxignore`에 `!.env`처럼 그 파일을 가리키는 줄이 있을 때만 전송해요. 그런 줄이 없으면 전송하지 않아요
 
 ```text
 # .boxignore
@@ -63,7 +64,7 @@ box: 5 files, 2318 bytes would be sent (only the changed ones are uploaded)
 실제 잡에서는 업로드 줄에 같은 내용이 표시돼요
 
 ```text
-box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, .env never sent (snapshot snap_VTGWj0R2Esc7IrfQ)
+box: upload: 5 files checked, 1 new (7 bytes), .gitignore respected, secrets never sent (snapshot snap_VTGWj0R2Esc7IrfQ)
 ```
 
 <span id="kept" />
