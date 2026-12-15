@@ -1,0 +1,24 @@
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 23,54
+guides/frameworks.mdx
+  h_e90f0321dd544b 26,28,32
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 21,24-25,28
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 54
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 26
+ios/a11y.mdx
+  h_e90f0321dd544b 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f5ad1ea7690f611826865b57f783f8fc58be2fd0",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
