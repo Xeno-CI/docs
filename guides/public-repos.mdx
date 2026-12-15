@@ -1,0 +1,35 @@
+---
+title: "공개 저장소와 포크 풀 리퀘스트"
+description: "공개 저장소도 분당 $0.025 로 같게 청구돼요. 포크에서 연 풀 리퀘스트가 크레딧을 쓰지 않게 하는 예시예요"
+icon: "code-branch"
+sidebarTitle: "공개 저장소와 포크"
+---
+
+공개 저장소와 비공개 저장소의 요금은 같아요. 분당 $0.025, 초 단위이고 최소 1분 요금은 없어요. 공개 저장소라고 무료가 되거나 할인되지 않아요. 오픈소스 지원 프로그램은 없어요.
+
+<span id="fork" />
+
+## 포크 풀 리퀘스트가 크레딧을 쓰지 않게
+
+포크에서 연 풀 리퀘스트는 `pull_request` 이벤트로 들어와요. 그 이벤트에서 macOS 잡을 돌리면 저장소 주인의 잔액에서 나가요. 같은 저장소 안의 풀 리퀘스트만 돌리려면 조건을 거세요.
+
+```yaml
+on:
+  pull_request:
+
+jobs:
+  build:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
+```
+
+`pull_request_target` 은 포크의 코드를 저장소 시크릿과 함께 실행할 수 있어서 쓰지 마세요. 포크 실행은 캐시도 읽기만 해요. [캐시](/ios/mac-runner#cache)를 참고하세요.
+
+<span id="price" />
+
+## 요금
+
+5분 잡은 $0.125 예요. 계산과 충전은 [요금](/reference/pricing)에 있어요.
