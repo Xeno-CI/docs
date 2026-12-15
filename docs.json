@@ -62,7 +62,8 @@
                   "index",
                   "quickstart",
                   "ios/mac-runner",
-                  "runner-setup"
+                  "runner-setup",
+                  "apple-signing"
                 ]
               },
               {
