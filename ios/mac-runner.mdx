@@ -48,7 +48,7 @@ jobs:
 | `runs-on` 라벨 | 기계 |
 |---|---|
 | `xenobox-macos-latest` | Apple silicon macOS, 최신 Xcode(공식 라벨, 새 워크플로는 이것만 쓰세요) |
-| 옛 이름 `xenobox`, `xenobox`, `xenobox-macos`, `xenobox-macos-latest`, `xenobox-standard`, `xenobox-standard` | 같은 Mac(기존 워크플로가 멈추지 않도록 받기만 해요) |
+| `xenobox`, `xenobox-macos`, `xenobox-standard` | 같은 Mac(기존 워크플로가 멈추지 않도록 받기만 해요) |
 
 라벨이 기계 크기나 이미지를 고르지는 않아요. 라벨마다 운영 중인 어느 Mac 에서든 돌 수 있어요. Apple M4 VM 은 vCPU 10개에 메모리 14 GB 나 22 GB, Apple M5 Pro VM 은 vCPU 7개에 메모리 11 GB 이고 코어 하나가 더 빨라요. 요금은 같아요. 잡 로그 첫 줄들에 그 잡이 받은 기계가 나와요. [운영 중인 기계](/reference/hardware)를 참고하세요.
 
@@ -77,7 +77,7 @@ jobs:
 
 1. 저장소 주인에 맞는 앱을 설치하고 저장소를 고르세요. 개인 계정은 [XenoBox Personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직은 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)예요.
 2. macOS 잡의 `runs-on` 을 `xenobox-macos-latest` 로 바꾸세요. Cirrus 전용 컨테이너나 이미지 지정은 빼세요.
-3. push 하거나 PR을 여세요. 잔액이 $0이면 잡은 시작하지 않고 기다려요. [사용량 페이지](https://xenobox.dev/usage)에서 $5부터 충전하면 다음 확인 때 시작해요.
+3. push 하거나 PR을 여세요. 잔액이 $0이면 잡은 시작하지 않고 기다려요. [xenobox.dev](https://xenobox.dev)에서 $5부터 충전하면 다음 확인 때 시작해요.
 
 
 <span id="pricing" />
@@ -137,7 +137,7 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 
 ### Xcode 컴파일 캐시
 
-운영 맥은 macOS 26.6.2이고 Xcode 27.0과 26.6이 있어요(기본 26.6). Xcode 26 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 xenobox 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `XENOBOX_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
+운영 맥은 macOS 26.6.2이고 Xcode 27.0과 26.6이 있어요(기본 26.6). Xcode 26.6 이상에서 단계가 `xcodebuild` 를 실행하면 xenobox 가 `XCODE_XCCONFIG_FILE` 을 자동으로 만든 설정 파일로 지정해요. 이 파일이 xenobox 캐시 서버를 쓰는 Xcode 컴파일 캐시를 켜요. 워크플로가 `XCODE_XCCONFIG_FILE` 을 직접 지정했거나, Xcode 가 그보다 오래됐거나, 단계 환경에 `XENOBOX_XCODE_CACHE_ENABLED=0` 이 있으면 붙지 않아요.
 
 `[xenobox] Xcode compilation cache` 줄은 잡이 끝날 때 나와요.
 

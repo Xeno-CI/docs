@@ -71,6 +71,7 @@
                 "group": "요금과 지원",
                 "pages": [
                   "reference/pricing",
+                  "reference/before-you-pay",
                   "reference/hardware",
                   "support"
                 ]
@@ -217,10 +218,7 @@
     }
   },
   "markdown": {
-    "instructions": [
-      "## XenoBox",
-      "GitHub Actions 워크플로의 macOS 잡을 XenoBox Mac에서 실행하려면 개인 계정 저장소는 https://github.com/apps/xenoci-with-personal/installations/new 의 XenoBox Personal 앱을, GitHub 조직 저장소는 https://github.com/apps/xenobox-dev/installations/new 의 xenobox.dev 앱을 설치해요(GitHub Settings > GitHub Apps 목록의 조직 앱 이름은 xenobox.dev). 잔액은 사람마다 하나로 합쳐 써요. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전해요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요. 각 macOS 잡의 runs-on을 `xenobox-macos-latest`로 바꿔요(https://docs.xenobox.dev/quickstart.md). 코딩 에이전트가 그 PR을 열게 하려면 https://docs.xenobox.dev/runner-setup.md 를 써요. Box (beta)는 에이전트가 Mac에서 iOS 앱을 빌드, 테스트, 스크린샷하게 해요. https://docs.xenobox.dev/setup.md 로 설치하고 로그인한 뒤 프로젝트 폴더에서 `box build`, `box test`, `box screenshot app.png`를 실행해요."
-    ]
+    "instructions": "개인 계정 저장소는 XenoBox Personal 앱(slug xenoci-with-personal, https://github.com/apps/xenoci-with-personal/installations/new)으로, 조직 저장소는 xenobox.dev 앱(slug xenobox-dev, https://github.com/apps/xenobox-dev/installations/new)으로 설치해요. xenobox-personal 같은 이름은 앱이 아니에요. macOS 잡의 runs-on은 xenobox-macos-latest 하나예요."
   },
   "search": {
     "prompt": "XenoBox 문서 검색"
