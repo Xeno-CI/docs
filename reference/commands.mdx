@@ -145,6 +145,7 @@ stdio를 통해 box를 로컬 MCP 서버로 실행해요. `box setup`이 등록�
 | option | 기능 |
 |---|---|
 | `--path PATH` | 도구가 사용할 프로젝트 폴더(기본값: 현재 폴더) |
+| `--code` | 모든 box 도구 대신 `box_search`, `box_execute` 와 `build`, `test`, `ship` 만 나열해요 |
 
 ### `box connector`
 
@@ -230,7 +231,7 @@ Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` �
 
 ### `box sync`
 
-이 폴더에서 변경된 파일을 열려 있는 Mac 세션으로 보내요. 비밀 파일, `.gitignore`, `.boxignore`는 보내지 않아요. `--watch`는 변경될 때마다 동기화하고, `--delete`는 이전에 `box sync`가 보냈지만 여기서 삭제된 파일을 제거하며, `--force`는 Mac에서 변경된 파일을 덮어써요.
+이 폴더에서 변경된 파일을 열려 있는 Mac 세션으로 보내요. 비밀 파일, `.gitignore`, `.boxignore`는 보내지 않아요. `--watch`는 변경될 때마다 동기화하고, `--delete`는 이전에 `box sync`가 보냈지만 여기서 삭제된 파일을 제거하며, `--force`는 Mac에서 변경된 파일을 덮어써요. `--session`으로 보낼 세션을 정해요(기본값: 이 폴더의 열린 세션).
 
 ### `box sign`
 
@@ -256,6 +257,15 @@ App Store Connect API 키를 사용해 Release 빌드를 아카이브하고 서�
 | `--upload ID` | 앞에서 보낸 업로드(이전 실행이 출력한 id)를 이어서 확인해요 |
 | `--org LOGIN` | `--upload`와 함께, 내 키 없이 GitHub 조직의 App Store Connect 키로 `box ship`한 업로드를 마쳐요. Apple 처리가 끝나면 box가 노트와 그룹을 설정해요 |
 | `--group NAME` | `--upload`, `--org`와 함께, Apple 처리가 끝나면 빌드를 이 TestFlight 그룹에 넣어요 |
+| `--wait SECONDS` | Apple 처리를 이 시간만큼 따라간 뒤 업로드 id와 함께 끝나요(기본값 1500) |
+
+| 하위 명령 | 기능 |
+|---|---|
+| `builds` | App Store Connect에 올라간 앱 빌드를 최신 순으로 보여 줘요(버전, 빌드 번호, Apple 처리 상태, 올린 시각) |
+| `wait` | Apple이 빌드 처리를 마칠 때까지 기다려요. 유효하면 0, 실패나 무효면 1, `--timeout`까지 처리 중이면 75로 끝나요(다시 실행하세요) |
+| `testers`, `remove` | 앱의 TestFlight 테스터(이메일, 이름, 상태, 그룹)를 보거나, 테스터를 빼요(`--group`이면 그 그룹에서만) |
+| `groups`, `group` | 앱의 TestFlight 그룹(내부 또는 외부, 테스터와 빌드, 공개 링크)을 보거나, 그룹을 만들고 지워요 |
+| `invite`, `add`, `ls`, `rm` | `--app`과 `--group`으로 테스터를 초대하고, 넣고, 보고, 빼요 |
 
 ### `box devices`
 
@@ -420,7 +430,7 @@ App Store Connect 키를 연결하고, 조직의 서명과 빌드와 배포 권�
 
 ### `box cancel [JOB]`
 
-현재 실행 중인 잡을 취소해요(기본값: 마지막 잡). 잡을 따라가던 명령어는 종료 코드 130으로 끝나요
+현재 실행 중인 잡을 취소해요(기본값: 마지막 잡). 잡을 따라가던 명령어는 종료 코드 130으로 끝나요. `--any-project`는 이 계정의 다른 프로젝트 잡도 취소해요
 
 ### `box why [JOB]`
 
@@ -477,6 +487,8 @@ box 팀에 보낼 오류 보고를 설정해요. `BOX_TELEMETRY=0` 또는 `DO_NO
 | option | 기능 |
 |---|---|
 | `--job JOB` | 마지막 잡 대신 첨부할 잡을 지정해요 |
+| `--session SESSION` | 열린 세션(예: `box run` 세션)을 첨부해요 |
+| `--list` | 내가 보낸 의견과 답을 보여 줘요. ID를 주면 그 의견 하나를 읽어요 |
 
 ### `box report-issue "TEXT"`
 
