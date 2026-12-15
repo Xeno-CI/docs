@@ -105,7 +105,7 @@ box는 [공식 MCP Registry](https://registry.modelcontextprotocol.io/v0/servers
 | `tool_help` | box 도구 하나(name)의 전체 설명과 모든 인수, 또는 box CLI 명령(command)의 --help 텍스트. |
 | `search_tools` | 이름이나 텍스트에 단어가 포함된 box 도구와 가이드 줄을 찾아요(대소문자 무시, 오프라인, 전송 없음). |
 | `ci_repos` | Actions가 box에서 빌드할 수 있는 GitHub 조직 저장소와 결제 조직(OIDC, API 키 없음), 각 저장소가 쓸 ref와 워크플로 파일. |
-| `ci_connect` | GitHub 조직 저장소 Actions가 OIDC로 box에서 빌드하게 하고 그 조직 잔액에서 결제(개인 저장소 거부). |
+| `ci_connect` | GitHub Actions가 OIDC로 box에서 빌드하게 해요. 개인 계정 저장소는 XenoCI with Personal 앱, 조직 저장소는 XenoBox 앱이 필요하고, 요금은 사람마다 하나인 잔액(통합 잔액)에서 나가요. |
 | `ci_disconnect` | GitHub 저장소 Actions의 box 빌드를 중단(연결한 사람 또는 조직 admin). |
 | `ci_init` | 저장소 폴더용 .github/workflows/box.yml: push와 PR iOS 테스트, testflight 환경 태그 TestFlight, 그곳에서 찾은 앱 폴더, workspace, scheme, Xcode 버전. |
 | `ci_check_signing` | 이 폴더에서 GitHub Actions TestFlight 실행에 App Store Connect 키가 있는지: ready는 폴더가 청구하는 조직 키(Actions ship용); items는 본인 키와 인증서(box ship만). |
