@@ -82,6 +82,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -89,16 +90,19 @@ concurrency:
 
 jobs:
   release:
-    runs-on: xenobox-macos-latest
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: xenobox/actions/testflight@v1
+      - uses: actions/checkout@v4
+      - uses: Xeno-CI/box-build@v1
+        with:
+          account: 조직-이름
+          command: ship
 ```
 
 - `branches` 의 `main` 은 저장소의 기본 브랜치 이름으로 바꾸세요. 다른 브랜치를 적어도 그 브랜치에서는 서명하지 않아요.
-- `runs-on: xenobox-macos-latest` 는 XenoBox Mac 러너예요. `xenobox`, `xenoci-macos`, `xenoci-macos-latest` 도 같은 Mac 이에요. [Mac 러너](/ios/mac-runner#labels)를 참고하세요.
-- `xenobox/actions/testflight@v1` 이 서명, 아카이브, TestFlight 업로드를 한 단계로 해요. 프로젝트 스킴, 번들 ID(위젯 포함), 빌드 번호는 실행할 때 자동으로 맞춰요.
-- 시크릿, `env`, `id-token: write` 는 필요 없어요. XenoBox Mac 러너가 그 잡에만 쓸 수 있는 일회용 서명 권한을 붙여 주고, 액션이 그 권한으로 인증서와 프로파일을 받아요.
+- `runs-on: ubuntu-latest` 는 GitHub 의 무료 Linux 러너예요. 빌드와 서명은 `Xeno-CI/box-build@v1` 이 XenoBox Mac 에서 하고, 이 잡은 결과를 기다려요.
+- `Xeno-CI/box-build@v1` 의 `command: ship` 이 서명, 아카이브, TestFlight 업로드를 한 단계로 해요. `account` 에는 저장소를 가진 GitHub 조직 이름을 적어요. 앱 폴더가 저장소 맨 위가 아니면 `path`, 스킴이 여럿이면 `scheme` 을 더해요.
+- 시크릿과 `env` 는 필요 없어요. `id-token: write` 로 GitHub 이 이 실행을 증명하고, XenoBox 는 콘솔에 올린 조직 .p8 으로 서명해요.
 - `concurrency` 에서 `cancel-in-progress: false` 는 업로드 중인 빌드를 새 push 가 취소하지 않게 해요.
 
 잡 요금은 다른 Mac 러너 잡과 같이 조직 잔액에서 분당 $0.025, 초 단위로 나가요. 서명 자체에는 따로 요금이 없어요. [요금](/reference/pricing)을 참고하세요.
@@ -117,6 +121,10 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   test:
     runs-on: xenobox-macos-latest
@@ -126,10 +134,13 @@ jobs:
   release:
     if: github.event_name != 'pull_request'
     needs: test
-    runs-on: xenobox-macos-latest
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: xenobox/actions/testflight@v1
+      - uses: actions/checkout@v4
+      - uses: Xeno-CI/box-build@v1
+        with:
+          account: 조직-이름
+          command: ship
 ```
 
 <span id="agent" />
@@ -180,7 +191,7 @@ jobs:
   </Step>
   <Step title="새 워크플로 PR 열기">
   1. 기본 브랜치에서 `xenobox-testflight` 브랜치를 만들어요.
-  2. TestFlight 로 올리던 잡을 찾아 [워크플로 추가하기](#workflow)의 모양으로 바꿔요. `runs-on` 을 `xenobox-macos-latest` 로, 서명과 업로드 단계(fastlane `match`, `gym`, `pilot`, 인증서 가져오기, 키체인 만들기, `xcodebuild archive`, `altool`, 업로드 액션)를 `xenobox/actions/testflight@v1` 한 단계로 바꿔요. 그 잡에서 서명 시크릿을 넘기던 `env` 와 `with` 도 지워요.
+  2. TestFlight 로 올리던 잡을 찾아 [워크플로 추가하기](#workflow)의 모양으로 바꿔요. `runs-on` 을 `ubuntu-latest` 로, 서명과 업로드 단계(fastlane `match`, `gym`, `pilot`, 인증서 가져오기, 키체인 만들기, `xcodebuild archive`, `altool`, 업로드 액션)를 `Xeno-CI/box-build@v1`(`account: <조직>`, `command: ship`) 한 단계로 바꾸고, `permissions` 에 `id-token: write` 를 더해요. 그 잡에서 서명 시크릿을 넘기던 `env` 와 `with` 도 지워요.
   3. TestFlight 잡이 없으면 `.github/workflows/release.yml` 을 새로 만들어요.
   4. 실행 조건(`on:`)은 기본 브랜치 push, 태그, 수동 실행 안에서 원래 뜻을 지켜요. pull request 에서 도는 잡에는 서명 단계를 두지 않아요.
   5. 테스트, 린트, 다른 플랫폼 잡은 바꾸지 않아요.
