@@ -1,0 +1,20 @@
+agents/bots.mdx
+  h_e90f0321dd544b 13,46-47,63,69,72
+agents/cloud.mdx
+  h_e90f0321dd544b 42,48-49,53
+agents/connector.mdx
+  h_e90f0321dd544b 40,46,51,53
+agents/mcp.mdx
+  h_e90f0321dd544b 25,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b6fcfaa81b68043b64d4a8e0883099c453af89f6",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

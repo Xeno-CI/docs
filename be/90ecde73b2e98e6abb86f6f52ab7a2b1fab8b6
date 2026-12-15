@@ -1,0 +1,24 @@
+box/index.mdx
+  h_e90f0321dd544b 67
+box/quickstart.mdx
+  h_e90f0321dd544b 96,121
+guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 17,41
+ios/build.mdx
+  h_e90f0321dd544b 35,73-74,81,91
+ios/environments.mdx
+  h_e90f0321dd544b 22,28
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be90ecde73b2e98e6abb86f6f52ab7a2b1fab8b6",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

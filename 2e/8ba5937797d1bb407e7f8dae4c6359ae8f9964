@@ -1,0 +1,22 @@
+apple-signing.mdx
+  h_e90f0321dd544b 136,249
+ios/mac-runner.mdx
+  h_e90f0321dd544b 25,31,39-40
+quickstart.mdx
+  h_e90f0321dd544b 41,43-44
+reference/hardware.mdx
+  h_e90f0321dd544b 37
+runner-setup.mdx
+  h_e90f0321dd544b 49,64,67-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2e8ba5937797d1bb407e7f8dae4c6359ae8f9964",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

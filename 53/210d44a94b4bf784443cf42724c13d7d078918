@@ -1,0 +1,22 @@
+agents/codex.mdx
+  h_e90f0321dd544b 61
+ios/screenshot.mdx
+  h_e90f0321dd544b 51
+ios/test.mdx
+  h_e90f0321dd544b 40,44,60,66
+ios/why.mdx
+  h_e90f0321dd544b 26
+reference/exit-codes.mdx
+  h_e90f0321dd544b 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "53210d44a94b4bf784443cf42724c13d7d078918",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

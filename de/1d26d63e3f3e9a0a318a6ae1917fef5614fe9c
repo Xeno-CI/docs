@@ -1,0 +1,22 @@
+agents/mcp.mdx
+  h_e90f0321dd544b 76,108
+agents/team.mdx
+  h_e90f0321dd544b 75,77-78,87
+box/quickstart.mdx
+  h_e90f0321dd544b 9
+reference/commands.mdx
+  h_e90f0321dd544b 294
+reference/pricing.mdx
+  h_e90f0321dd544b 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de1d26d63e3f3e9a0a318a6ae1917fef5614fe9c",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
