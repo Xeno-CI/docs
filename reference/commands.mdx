@@ -5,7 +5,7 @@ icon: "square-terminal"
 sidebarTitle: "명령어"
 ---
 
-XenoBox CLI인 `box`의 모든 명령어와 옵션이에요. 아래 내용은 box 0.1.46에서 `box --help`와 `box <command> --help`를 실행하면 출력돼요. `box --version`은 현재 버전을 출력해요
+XenoBox CLI인 `box`의 모든 명령어와 옵션이에요. 아래 내용은 box 0.2.18에서 `box --help`와 `box <command> --help`를 실행하면 출력돼요. `box --version`은 현재 버전을 출력해요
 
 <span id="every-job" />
 
@@ -323,6 +323,19 @@ box 팀에 보낼 오류 보고를 설정해요. `BOX_TELEMETRY=0` 또는 `DO_NO
 
 <span id="example" />
 
+<span id="more" />
+
+## 그 밖의 명령어
+
+위 절에 없는 명령어예요. 옵션은 `box <command> --help`로 확인하세요
+
+| 명령어 | 기능 |
+|---|---|
+| `box org` | 잡 요금을 낼 GitHub 조직을 보고, 이 컴퓨터에 쓸 조직을 고르고, 하루 예산을 정해요. [팀](/agents/team)을 참고하세요 |
+| `box team` | GitHub 조직 팀원의 TestFlight, App Store 업로드 요청을 승인해요(조직 소유자). ID 없이 실행하면 기다리는 요청을 보여 줘요 |
+| `box secrets` | 잡에 넘길 계정 비밀값(`set`, `list`, `audit`, `rotate`, `rm`). 이 컴퓨터의 계정 키로 봉인한 뒤 보내요. [계정 키](/ios/account-key)를 참고하세요 |
+| `box input` | 세션 Mac의 데스크톱에서 클릭, 입력, 키 누르기를 해요(`box screenshot --mac` 픽셀 기준) |
+
 ## 예시: Mac의 시뮬레이터
 
 `box devices` 출력의 첫 부분과 마지막 부분만 발췌했어요
@@ -346,6 +359,7 @@ box: bj_ugo_q7pQwtSalUN4 succeeded, 60s billed, $0.03
 |---|---|
 | `BOX_API_KEY` | `box key create`로 만든 API 키예요. 설정하면 `box login` 없이 box를 사용할 수 있어요 |
 | `BOX_TOKEN` | 저장된 홈 폴더가 없는 클라우드 에이전트용 로그인 토큰이에요 |
+| `BOX_CONFIG_DIR` | 로그인 정보를 둘 폴더(기본값: `$XDG_CONFIG_HOME/box`, 없으면 Windows는 `%APPDATA%\box`, 그 밖은 `~/.config/box`). 한 컴퓨터에서 계정 여러 개를 쓸 때 계정마다 다른 폴더를 줘요 |
 | `BOX_API` | 사용할 box 서버(기본값: box를 설치한 서버, 없으면 `https://api.xenobox.dev/api`). 설정, 약관, 충전 페이지에서 이 값을 따라요 |
 | `BOX_TELEMETRY=0` | `box telemetry off`와 같이 오류 보고를 끄며, `DO_NOT_TRACK=1`도 같은 기능을 해요 |
 | `BOX_VERSION` | 설치 프로그램에서 최신 버전 대신 설치할 버전을 지정해요 |

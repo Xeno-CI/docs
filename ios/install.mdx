@@ -43,6 +43,8 @@ XenoBox는 Windows, Linux, macOS(x64 및 arm64)에서 사용할 수 있는 CLI�
     ```powershell
     $env:BOX_VERSION = 'next'; irm https://xenobox.dev/install.ps1 | iex
     ```
+
+    다른 폴더에 설치하려면 `BOX_INSTALL_DIR` 에 그 폴더를 넣으세요(기본값 `~/.local/bin`, Windows 는 `%USERPROFILE%\.local\bin`). npm 레지스트리 미러를 쓰는 회사망에서는 `BOX_NPM_REGISTRY` 에 미러 주소를 넣으면 거기서 받아요.
   </Tab>
   <Tab title="Node" icon="box">
     npm으로 설치하거나 설치 없이 실행할 수 있어요.
