@@ -10,7 +10,7 @@ sidebarTitle: "Mac 러너"
 ## GitHub 앱 설치
 
 1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하세요
-2. 저장소 주인에 맞는 앱을 열어 xenobox Mac에서 돌릴 저장소를 고르세요. 개인 계정 저장소는 [github.com/apps/xenoci-with-personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직 저장소는 [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)예요. 조직에 앱을 설치하려면 조직 오너여야 해요
+2. 저장소 주인에 맞는 앱을 열어 xenobox Mac에서 돌릴 저장소를 고르세요. 개인 계정 저장소는 [github.com/apps/xenoci-with-personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직 저장소는 [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)예요. GitHub Settings > GitHub Apps 목록의 조직 앱 이름은 xenobox.dev예요. 조직에 앱을 설치하려면 조직 오너여야 해요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요
 3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요
 
 <span id="accounts" />
@@ -20,7 +20,7 @@ sidebarTitle: "Mac 러너"
 | 저장소 주인 | 앱 | 잡 요금이 나가는 곳 |
 |---|---|---|
 | 내 개인 계정 | [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new) | 내 잔액 |
-| GitHub 조직 | [XenoBox](https://github.com/apps/xenobox-dev/installations/new) | 그 조직이 쓰는 잔액 |
+| GitHub 조직 | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)(GitHub 화면 이름은 xenobox.dev) | 그 조직이 쓰는 잔액 |
 
 잔액은 사람마다 하나로 합쳐 써요(통합 지갑). 개인 계정 잡은 내 잔액에서 나가요. 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 쓰고, 이미 자기 잔액이 있던 조직은 그 잔액을 그대로 써요. 두 앱의 `runs-on` 라벨과 요금은 같아요
 
@@ -82,7 +82,7 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 
 <span id="cache-limits" />
 
-조직마다 저장소 디스크 25GB와 캐시(`actions/cache`, Xcode 컴파일 캐시) 25GB를 따로 두고 추가 요금은 없어요. 한쪽이 25GB를 넘으면 그쪽에서 가장 오래 쓰지 않은 것부터 지워요. 마지막으로 쓴 뒤 7일 동안 쓰지 않은 것도 지워요. 캐시는 장비 고장 등으로 비워질 수 있으니 중요한 파일은 저장소나 아티팩트에 두세요.
+조직마다, 그리고 개인 계정마다 저장소 디스크 25GB와 캐시(`actions/cache`, Xcode 컴파일 캐시) 25GB를 따로 두고 추가 요금은 없어요. 개인 계정 저장소의 몫은 그 계정의 통합 잔액에 붙어요. 한쪽이 25GB를 넘으면 그쪽에서 가장 오래 쓰지 않은 것부터 지워요. 마지막으로 쓴 뒤 7일 동안 쓰지 않은 것도 지워요. 캐시는 장비 고장 등으로 비워질 수 있으니 중요한 파일은 저장소나 아티팩트에 두세요.
 
 지금 얼마나 쓰고 있는지와 다음에 지워질 항목은 `box storage --org <조직>`으로 볼 수 있어요(읽기만 해요).
 

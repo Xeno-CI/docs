@@ -1,11 +1,11 @@
 ---
 title: "XenoBox 문서"
-description: "GitHub Actions용 Mac 러너예요. 개인 계정이나 GitHub 조직에 XenoBox 앱을 설치하고 runs-on을 바꾸면 macOS 잡이 XenoBox Mac에서 분당 $0.025, 초 단위로 돌아요"
+description: "GitHub Actions용 Mac 러너예요. 개인 계정은 XenoCI with Personal, GitHub 조직은 xenobox.dev 앱을 설치하고 runs-on을 바꾸면 macOS 잡이 XenoBox Mac에서 분당 $0.025, 초 단위로 돌아요"
 icon: "house"
 sidebarTitle: "소개"
 ---
 
-XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개인 계정이나 GitHub 조직에 XenoBox 앱을 설치하고 macOS 잡의 `runs-on` 한 줄을 바꾸면, 다음 실행부터 XenoBox Mac에서 시작해요. 워크플로의 단계는 그대로예요.
+XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개인 계정은 XenoCI with Personal 앱을, GitHub 조직은 xenobox.dev 앱(GitHub 화면 이름은 xenobox.dev)을 설치하고 macOS 잡의 `runs-on` 한 줄을 바꾸면, 다음 실행부터 XenoBox Mac에서 시작해요. 워크플로의 단계는 그대로예요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요.
 
 <span id="start" />
 
@@ -30,7 +30,7 @@ XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개�
 
 <Steps>
   <Step title="GitHub 앱 설치">
-    [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 앱을 설치하세요. 개인 계정은 [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직은 [XenoBox](https://github.com/apps/xenobox-dev/installations/new) 앱이에요
+    [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 앱을 설치하세요. 개인 계정은 [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new), 조직은 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) 앱(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)이에요. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전하세요
   </Step>
   <Step title="runs-on 바꾸기">
     macOS 잡의 `runs-on`을 `xenobox-macos-latest`로 바꾸세요. Linux와 Windows 잡은 그대로 둬요
@@ -51,10 +51,10 @@ jobs:
 
 ## 요금
 
-- 잡 1분에 $0.025, 실행한 초만큼 청구하고 1분 최소 요금은 없어요. 잔액은 센트 단위로 보관하고, 1센트 미만은 버리지 않고 같은 잔액의 다음 잡으로 넘겨요
+- 잡 1분에 $0.025, 실행한 초만큼 청구하고 1분 최소 요금은 없어요. 잔액은 센트 단위로 보관하고, 1센트 미만은 버리지 않고 같은 잔액의 다음 잡으로 넘겨요. 개인 계정의 통합 잔액도 같아요
 - 선불이에요. $5부터 충전하고 구독, 수수료, 무료 크레딧은 없어요
 - 잡 요금은 잔액 하나에서 나가요. 개인 계정과 조직 잡을 같은 잔액으로 쓸 수 있어요. 우리 쪽 문제로 실패한 잡은 청구하지 않아요
-- 캐시와 저장소 디스크는 설정이 필요 없고 조직마다 각각 25GB예요
+- 캐시와 저장소 디스크는 설정이 필요 없고 각각 25GB예요. 조직 저장소는 그 조직 몫이고, 개인 계정 저장소는 그 개인 계정의 통합 잔액 몫으로 같아요
 
 [요금](/reference/pricing)을 참고하세요.
 

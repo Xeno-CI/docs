@@ -1,12 +1,12 @@
 ---
 title: "빠른 시작"
-description: "macOS GitHub Actions 잡을 XenoBox Mac에서 돌려요. 개인 계정이나 조직에 앱을 설치하고 runs-on을 바꾸고 실행해요"
+description: "macOS GitHub Actions 잡을 XenoBox Mac에서 돌려요. 개인 계정은 XenoCI with Personal, 조직은 xenobox.dev 앱을 설치하고 runs-on을 바꾸고 실행해요"
 icon: "rocket"
 sidebarTitle: "빠른 시작"
 ---
 
 <Steps>
-<Step title="XenoBox 앱 설치">
+<Step title="앱 설치">
 <span id="install" />
 
 [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인한 다음, 저장소 주인에 맞는 앱을 설치하고 macOS 잡을 XenoBox에서 돌릴 저장소를 고르세요.
@@ -14,9 +14,9 @@ sidebarTitle: "빠른 시작"
 | 저장소 주인 | 설치할 앱 |
 |---|---|
 | 내 개인 계정 | [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new) |
-| GitHub 조직 | [XenoBox](https://github.com/apps/xenobox-dev/installations/new)(조직 오너가 설치해요) |
+| GitHub 조직 | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev, 조직 오너가 설치해요) |
 
-[사용량 페이지](https://xenobox.dev/usage)에서 잔액을 $5부터 충전하세요. 잔액이 없을 때 시작한 잡은 대기열에서 기다려요.
+[사용량 페이지](https://xenobox.dev/usage)에서 잔액을 $5부터 충전하세요. 잔액이 $0이면 잡은 시작하지 않고 대기열에서 기다려요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요.
 
 <Note>
   개인 계정과 조직은 앱이 달라요. 개인 저장소를 조직으로 옮기지 않아도 돼요. 잔액은 사람마다 하나로 합쳐 쓰고, 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 써요. [개인 계정과 조직](/ios/mac-runner#accounts)을 참고하세요.
@@ -26,7 +26,7 @@ sidebarTitle: "빠른 시작"
   이런 이유일 수 있어요.
 
   1. 조직에 XenoBox 앱이 설치되지 않았어요. [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)에서 설치하고 페이지를 새로 고치세요. 개인 계정 저장소는 [github.com/apps/xenoci-with-personal](https://github.com/apps/xenoci-with-personal/installations/new)에 설치해요.
-  2. 조직이 외부 앱을 제한해요. 조직 오너가 조직의 Settings > Third-party access에서 XenoBox를 승인한 뒤 페이지를 새로 고치세요.
+  2. 조직이 외부 앱을 제한해요. 조직 오너가 조직의 Settings > Third-party access에서 xenobox.dev를 승인한 뒤 페이지를 새로 고치세요.
   3. 조직이 SAML 싱글 사인온을 쓰는데 GitHub 세션이 아직 그 조직에 로그인하지 않았어요. GitHub에서 ID 공급자로 로그인한 뒤 페이지를 새로 고치세요.
   4. 그 조직의 멤버가 아니에요. 조직 오너에게 초대를 부탁하세요.
 
@@ -90,7 +90,7 @@ jobs:
 <Step title="캐시는 단계 추가 없이">
 <span id="cache" />
 
-잡마다 새 macOS VM에서 시작하고, 첫 단계 전에 저장소 디스크(체크아웃, 의존성, `DerivedData`)를 되돌려 받아요. `actions/cache`는 XenoBox 캐시 서버에 저장하고, Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져요. 어느 것도 단계를 추가할 필요가 없고, 조직마다 캐시 25GB와 저장소 디스크 25GB를 써요.
+잡마다 새 macOS VM에서 시작하고, 첫 단계 전에 저장소 디스크(체크아웃, 의존성, `DerivedData`)를 되돌려 받아요. `actions/cache`는 XenoBox 캐시 서버에 저장하고, Xcode 26 이상의 `xcodebuild`에서는 Xcode 컴파일 캐시가 켜져요. 어느 것도 단계를 추가할 필요가 없고, 캐시 25GB와 저장소 디스크 25GB를 써요. 조직 저장소는 그 조직 몫이고, 개인 계정 저장소는 그 개인 계정의 통합 잔액 몫으로 같아요.
 
 [캐시](/ios/mac-runner#cache)를 참고하세요.
 </Step>
