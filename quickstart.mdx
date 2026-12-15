@@ -1,6 +1,6 @@
 ---
 title: "빠른 시작"
-description: "macOS GitHub Actions 잡을 XenoBox Mac에서 돌려요. 개인 계정은 XenoCI with Personal, 조직은 xenobox.dev 앱을 설치하고 runs-on을 바꾸고 실행해요"
+description: "macOS GitHub Actions 잡을 XenoBox Mac에서 돌려요. 개인 계정은 XenoBox Personal, 조직은 xenobox.dev 앱을 설치하고 runs-on을 바꾸고 실행해요"
 icon: "rocket"
 sidebarTitle: "빠른 시작"
 ---
@@ -13,7 +13,7 @@ sidebarTitle: "빠른 시작"
 
 | 저장소 주인 | 설치할 앱 |
 |---|---|
-| 내 개인 계정 | [XenoCI with Personal](https://github.com/apps/xenoci-with-personal/installations/new) |
+| 내 개인 계정 | [XenoBox Personal](https://github.com/apps/xenoci-with-personal/installations/new) |
 | GitHub 조직 | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev, 조직 오너가 설치해요) |
 
 [사용량 페이지](https://xenobox.dev/usage)에서 잔액을 $5부터 충전하세요. 잔액이 $0이면 잡은 시작하지 않고 대기열에서 기다려요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요. 각 앱이 요청하는 권한은 [GitHub 앱 권한](/ios/github-app)에 있어요.
@@ -62,7 +62,7 @@ jobs:
   워크플로에는 잡이 여러 개 있을 수 있고, matrix에 `runs-on` 값이 여러 개 있을 수도 있어요. macOS 값은 모두 바꾸고 `ubuntu-…`, `windows-…` 잡은 GitHub 러너에 그대로 두세요.
 </Note>
 
-옛 이름 `xenobox`, `xenoci`, `xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`, `xenoci-standard`도 `xenobox-macos-latest`와 같은 Mac에서 돌아요. [라벨](/ios/mac-runner#labels)을 참고하세요.
+옛 이름 `xenobox`, `xenobox`, `xenobox-macos`, `xenobox-macos-latest`, `xenobox-standard`, `xenobox-standard`도 `xenobox-macos-latest`와 같은 Mac에서 돌아요. [라벨](/ios/mac-runner#labels)을 참고하세요.
 
 <Accordion title="코딩 에이전트에게 맡기기">
   Claude Code, Codex 또는 Cursor에 조직 이름(저장소 하나면 `owner/repo`), 대시, 이 주소를 붙여 넣으세요.

@@ -14,7 +14,7 @@ Set up XenoBox with https://docs.xenobox.dev/setup
 XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
 </Note>
 
-React Native iOS 빌드에는 Mac이 필요해요. GitHub Actions에서 macOS 잡을 쓰는 대신 코딩 에이전트가 box를 이용해 Mac에서 앱 설치, CocoaPods, Xcode 단계를 실행할 수 있어요. 예제 프로젝트: [Xeno-CI/react-native-ios-without-mac](https://github.com/Xeno-CI/react-native-ios-without-mac).
+React Native iOS 빌드에는 Mac이 필요해요. GitHub Actions에서 macOS 잡을 쓰는 대신 코딩 에이전트가 box를 이용해 Mac에서 앱 설치, CocoaPods, Xcode 단계를 실행할 수 있어요. 예제 프로젝트: [xenobox-dev/react-native-ios-without-mac](https://github.com/xenobox-dev/react-native-ios-without-mac).
 
 ## iOS 빌드 실행하기
 
@@ -37,7 +37,7 @@ jobs:
     runs-on: xenobox-macos-latest
 ```
 
-저장소가 조직에 있으면 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)을, 개인 계정에 있으면 [XenoCI with Personal 앱](https://github.com/apps/xenoci-with-personal/installations/new)을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.
+저장소가 조직에 있으면 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)을, 개인 계정에 있으면 [XenoBox Personal 앱](https://github.com/apps/xenoci-with-personal/installations/new)을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.
 
 ## 결과 확인하기
 
