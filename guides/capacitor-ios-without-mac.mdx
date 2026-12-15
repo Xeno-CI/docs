@@ -20,7 +20,7 @@ Capacitor의 iOS 앱은 macOS에서 실행되는 Apple Xcode 도구 체인을 �
 
 ## 시작하기 전에
 
-`capacitor.config.ts`, `.js` 또는 `.json` 파일이 있는 Capacitor 프로젝트를 준비하고 `@capacitor/cli`가 프로젝트 의존성에 포함되어 있는지 확인하세요. 프로젝트에 iOS 타깃도 있어야 해요. box에 로그인할 GitHub 계정도 필요해요. 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요.
+`capacitor.config.ts`, `.js` 또는 `.json` 파일이 있는 Capacitor 프로젝트를 준비하고 `@capacitor/cli`가 프로젝트 의존성에 포함되어 있는지 확인하세요. 올린 폴더에 `ios/` 가 없으면 box가 Mac에서 `npx cap add ios`로 만들어요. box에 로그인할 GitHub 계정도 필요해요. 요금은 GitHub 조직에 청구되므로 개인 저장소는 조직에 넣어야 해요.
 
 ## 설치하고 로그인하기
 
@@ -51,7 +51,7 @@ box test --platform ios
 
 ## 문제 해결
 
-`@capacitor/cli`를 의존성에 포함하고 프로젝트에 iOS 타깃이 있는지 확인하세요. 네이티브 빌드 단계를 직접 구성했다면 `.box/setup` 스크립트를 사용하거나 `box exec`로 Mac 명령을 실행하세요. [Exec](/ios/exec)를 참고하세요. 패키지 설치, 동기화 또는 Xcode 빌드 오류는 `build.log`에서 확인하세요.
+`@capacitor/cli`가 의존성에 있는지 확인하세요. `ios/`를 올리지 않았다면 로그의 `npx cap add ios` 줄부터 보세요. 네이티브 빌드 단계를 직접 구성했다면 `.box/setup` 스크립트를 사용하거나 `box exec`로 Mac 명령을 실행하세요. [Exec](/ios/exec)를 참고하세요. 패키지 설치, 동기화 또는 Xcode 빌드 오류는 `build.log`에서 확인하세요.
 
 관련 문서: [프레임워크 빌드](/guides/frameworks), [Windows에서 iOS 앱 빌드하기](/guides/build-ios-app-on-windows), [Windows에서 Xcode 사용하기](/guides/xcode-on-windows), [빌드](/ios/build).
 

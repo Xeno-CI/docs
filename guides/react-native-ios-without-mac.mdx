@@ -51,7 +51,7 @@ box test --platform ios
 
 ## 문제 해결
 
-프로젝트에 생성된 `ios/` 폴더가 없다면 빌드 전에 프레임워크 문서에 나온 네이티브 프로젝트 생성 단계를 실행하세요. Box는 Flutter와 Capacitor 등 문서화된 프레임워크를 감지하지만 React Native는 자동 감지 대상에 없어요. React Native 프로젝트는 자체 설정과 빌드 안내를 따르고 Mac 빌드에 필요한 Xcode 프로젝트, 워크스페이스 및 의존성이 있는지 확인하세요.
+box는 `package.json`의 `react-native`를 보고 Mac에서 JavaScript 패키지와 CocoaPods를 설치한 뒤 `ios/`에서 빌드해요. Expo 앱에 `ios/` Xcode 프로젝트가 없으면 `npx expo prebuild --platform ios`로 만들어요. 일반 React Native 앱에 `ios/` 폴더가 없다면 먼저 React Native 문서대로 만드세요. 직접 정한 단계가 필요하면 `.box/setup` 스크립트에 넣으면 box가 그 스크립트를 대신 실행해요.
 
 Xcode가 빌드 오류를 보고하면 잡의 `build.log`를 확인하세요. 직접 작성한 Mac 명령을 실행하는 방법은 [빌드](/ios/build)와 [실행](/ios/exec)을 참고하세요.
 
