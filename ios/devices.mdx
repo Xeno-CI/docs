@@ -24,7 +24,7 @@ iPad (A16)                  iOS 27.2  passed              3       0        0    
 
 - 쉼표로 구분해 기기를 1개에서 6개까지 지정하세요. `box devices`를 실행하면 Mac에 있는 시뮬레이터를 볼 수 있어요. Mac에서 알고 있지만 시뮬레이터가 없는 기기 유형(예: iPhone SE (3rd generation))은 이 잡에서 최신 iOS 런타임으로 생성한 뒤 삭제해요.
 - Mac에서 제공할 수 없는 기기는 `not_available` 행으로 표시돼요. 나머지 기기는 계속 실행돼요.
-- 잡 결과는 가장 나쁜 행을 따라요. 테스트 실패는 잡을 실패시키고(종료 코드 1), 그다음은 기기를 사용할 수 없는 경우예요(종료 코드 2). 기기를 시작할 수 없으면 box 머신 문제이며(종료 코드 75), 요금은 청구되지 않아요.
+- 잡 결과는 가장 나쁜 행을 따라요. 테스트가 실패하거나 Mac 에 없는 기기가 있으면 잡이 실패하고 `box` 는 종료 코드 1 로 끝나요(잡의 `exit_code` 는 테스트 실패면 그 코드, 없는 기기만이면 2). 기기를 시작할 수 없으면 box 머신 문제라 `box` 는 종료 코드 3 으로 끝나고(잡의 `exit_code` 75), 요금은 청구되지 않아요.
 - `--devices`는 `--only-testing`, `--locale`, `--dark`, `--text-size`, `--location`, `--network`와 함께 사용할 수 있어요. 이 옵션은 모든 기기에 적용돼요. `--device` 또는 `--screenshot`과는 함께 사용할 수 없어요.
 - `--json`을 사용하면 표가 `{"t": "matrix", "devices": [...]}` 한 줄로 출력돼요. 각 행에는 `device`, `runtime`, `result`, `passed`, `failed`, `skipped`, `seconds`, `failures`가 있어요.
 - 각 기기의 결과 번들은 `test-<n>.xcresult.zip`으로 저장되고, 행은 `matrix.json`에 저장돼요.
