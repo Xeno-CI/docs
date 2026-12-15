@@ -1,0 +1,34 @@
+agents/bots.mdx
+  h_e90f0321dd544b 47
+apple-signing.mdx
+  h_e90f0321dd544b 136,249
+guides/compare.mdx
+  h_e90f0321dd544b 55
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 32,37
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 44,50
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 32,37
+index.mdx
+  h_e90f0321dd544b 36,47
+ios/mac-runner.mdx
+  h_e90f0321dd544b 36,42,50-51
+quickstart.mdx
+  h_e90f0321dd544b 40,44-47,55,65
+reference/hardware.mdx
+  h_e90f0321dd544b 37
+runner-setup.mdx
+  h_e90f0321dd544b 66,73,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "19f00f8c1d99d2774747fdc055c6e9ca6947c9fc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
