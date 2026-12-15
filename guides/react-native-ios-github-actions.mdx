@@ -29,12 +29,12 @@ box는 `package.json`의 `react-native`를 보고 Mac에서 잠금 파일에 맞
 
 ## GitHub Actions 워크플로 그대로 쓰기
 
-이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox`로 바꿔요. Linux와 Windows 잡은 그대로 둬요.
+이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox-macos-latest`로 바꿔요. Linux와 Windows 잡은 그대로 둬요.
 
 ```yaml
 jobs:
   ios:
-    runs-on: xenobox
+    runs-on: xenobox-macos-latest
 ```
 
 저장소가 조직에 있으면 [XenoBox 앱](https://github.com/apps/xenobox-dev/installations/new)을, 개인 계정에 있으면 [XenoCI with Personal 앱](https://github.com/apps/xenoci-with-personal/installations/new)을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.

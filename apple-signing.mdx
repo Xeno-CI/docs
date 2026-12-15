@@ -133,7 +133,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: xenobox
+    runs-on: xenobox-macos-latest
     steps:
       - uses: actions/checkout@v5
       - run: xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'
@@ -246,7 +246,7 @@ jobs:
     서명은 허용한 저장소의 기본 브랜치나 태그에서, `push`, `workflow_dispatch`, `release`, `schedule` 실행으로만 해요. pull request, 포크, 다른 브랜치의 실행은 서명 없이 돌아요. [워크플로 추가하기](#workflow)처럼 `on:` 과 `if:` 를 맞추세요. 저장소의 기본 브랜치를 바꿨다면 콘솔에서 저장소를 빼고 다시 추가하세요.
   </Accordion>
   <Accordion title="permissions 에 id-token: write 를 넣어야 하나요?">
-    아니요. XenoBox Mac 러너(`runs-on: xenobox`)에서 도는 잡은 OIDC 토큰 없이 서명 권한을 받아요. 서명이 안 되는데 `runs-on` 이 `macos-latest` 같은 GitHub 호스트 라벨이면 XenoBox Mac 에서 돈 게 아니에요. `runs-on` 을 바꾸고, 조직에 XenoBox 앱이 설치돼 있고 이 저장소에 접근 권한이 있는지 확인하세요.
+    아니요. XenoBox Mac 러너(`runs-on: xenobox-macos-latest`)에서 도는 잡은 OIDC 토큰 없이 서명 권한을 받아요. 서명이 안 되는데 `runs-on` 이 `macos-latest` 같은 GitHub 호스트 라벨이면 XenoBox Mac 에서 돈 게 아니에요. `runs-on` 을 바꾸고, 조직에 XenoBox 앱이 설치돼 있고 이 저장소에 접근 권한이 있는지 확인하세요.
   </Accordion>
   <Accordion title="sign_job_used: 이 잡은 이미 서명을 받았어요">
     서명은 러너 잡 하나에 한 번만 받아요. 같은 잡에서 서명 단계를 두 번 두지 말고, 앱이 여러 개면 앱마다 잡을 나누세요. 실패한 잡은 GitHub 에서 다시 실행하면 새 잡으로 서명을 받아요.
