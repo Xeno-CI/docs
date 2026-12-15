@@ -38,9 +38,10 @@ sidebarTitle: "빠른 시작"
 |---|---|
 | `macos-latest` | `xenobox` |
 | `macos-15` | `xenobox` |
-| `macos-14` | `xenobox` |
-| `macos-13` | `xenobox` |
+| `macos-26` | `xenobox` |
 | `macos-15-xlarge` 등 다른 `macos-…` 라벨 | `xenobox` |
+| `macos-14`, `macos-13` | 그대로 두기(XenoBox Mac은 macOS 15 이상만 돌려요. 먼저 `macos-15` 이상으로 옮기세요) |
+| `macos-15-intel` 등 `-intel`, `-large` 라벨 | 그대로 두기(XenoBox Mac은 Apple silicon이에요) |
 
 ```yaml .github/workflows/ci.yml
 jobs:
