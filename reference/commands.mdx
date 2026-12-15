@@ -102,6 +102,18 @@ API 키를 삭제해요. 해당 키를 사용 중인 항목은 더 이상 작동
 
 계정, 잔액(사용할 수 있는 대략적인 빌드 시간 포함), 보류 금액, 오늘 사용한 시간, 실행 중인 잡과 마지막 잡을 보여줘요
 
+### `box doctor`
+
+잡을 시작하지 않고 설치, 로그인, 조직 결제 선택, 에이전트 연결, 서버와 Mac 연결을 확인해요. `--job`은 요금을 먼저 보여 준 뒤 실제 `true` 잡 하나를 보내요
+
+### `box storage`
+
+GitHub 조직의 저장소 디스크와 캐시 사용량을 보여줘요(읽기만 해요). 둘은 따로 25GB씩이고, 마지막으로 쓴 뒤 7일 동안 쓰지 않은 것과 25GB를 넘을 때 가장 오래 쓰지 않은 것부터 지워요. 별도 요금은 없어요. `--org LOGIN`으로 조직을 고를 수 있어요(기본값: 이 폴더가 결제하는 조직)
+
+### `box ci`
+
+GitHub Actions가 API 키 없이 GitHub OIDC 토큰으로 box에서 iOS 단계를 실행하게 해요. `connect`, `repos`, `disconnect`, `init`, `check-signing`이 있어요. [GitHub Actions](/ios/github-actions)를 참고하세요
+
 ## 에이전트 설정
 
 ### `box setup`
@@ -122,6 +134,10 @@ stdio를 통해 box를 로컬 MCP 서버로 실행해요. `box setup`이 등록�
 | option | 기능 |
 |---|---|
 | `--path PATH` | 도구가 사용할 프로젝트 폴더(기본값: 현재 폴더) |
+
+### `box connector`
+
+채팅 앱(Claude, ChatGPT)의 커스텀 커넥터에 붙여 넣을 주소를 출력해요. [채팅 앱 커넥터](/agents/connector)를 참고하세요
 
 ### `box xcodes`
 
@@ -166,6 +182,18 @@ Mac에서 사용할 수 있는 Xcode 버전을 표시해요. `--xcode VERSION` �
 
 이 폴더의 Mac 세션을 열거나 기존 세션을 재사용해요. `box exec`는 `box stop`을 실행하거나 제한 시간에 도달할 때까지 세션 안에서 실행돼요.
 
+### `box wait [JOB]`
+
+세션 안에서 돌고 있는 명령을 기다리고 남은 출력을 보여줘요. 명령의 종료 코드로 끝나고, 아직 돌고 있으면 75로 끝나요. `--wait SECONDS`로 기다릴 시간을 정해요(기본값 300초)
+
+### `box pull --from MAC_PATH`
+
+세션의 Mac 폴더에 있는 파일이나 폴더를 이 컴퓨터로 가져와요. `--from`은 세션 폴더 안의 경로(예: `build/out`, `Logs/run.txt`), `--to`는 받을 폴더(기본값: 현재 폴더), `--session`은 가져올 세션(기본값: 이 폴더의 열린 세션)이에요
+
+### `box attach SESSION`
+
+이 폴더의 `box exec`가 지정한 세션(`box status`에 보이는 것)을 쓰게 해요
+
 ### `box sync`
 
 이 폴더에서 변경된 파일을 열려 있는 Mac 세션으로 보내요. 비밀 파일, `.gitignore`, `.boxignore`는 보내지 않아요. `--watch`는 변경될 때마다 동기화하고, `--delete`는 이전에 `box sync`가 보냈지만 여기서 삭제된 파일을 제거하며, `--force`는 Mac에서 변경된 파일을 덮어써요.
@@ -186,6 +214,10 @@ App Store Connect API 키를 사용해 Release 빌드를 아카이브하고 서�
 
 `--device`에 지정할 수 있는 시뮬레이터의 이름, 런타임, udid를 표시해요. 다른 잡과 마찬가지로 요금이 청구되는 짧은 잡이에요
 
+### `box web URL`
+
+공개 웹 페이지를 Mac Safari와 iPhone 시뮬레이터 Safari에서 열어요. 두 화면 사진(`safari-mac.png`, `safari-ios.png`)과 페이지의 JavaScript 오류, 실패한 요청을 담은 `web.json`이 `.box/out/<job>/`으로 돌아와요. 주소는 `https://example.com`처럼 `http` 또는 `https`로 시작해야 해요. `--dark`는 다크 모드로 열어요. 다른 잡과 마찬가지로 실행 시간만큼 청구돼요
+
 ### `box exec -- COMMAND`
 
 Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` 또는 `box-out/`에 만든 파일은 `.box/out/<job>/`으로 돌아와요
@@ -195,6 +227,10 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 이 프로젝트의 작업 공간(빌드 캐시와 소스 복사본)을 비워요. `--yes` 없이는 아무것도 삭제하지 않아요
 
 ## 실행 중인 앱 조작하기
+
+### `box signing`
+
+`box sign`이 만든 Apple 서명 파일(`.box/signing`)이 언제 만료되는지 보여 줘요. 파일 이름과 날짜만 이 컴퓨터 밖으로 나가고, `box status`와 메일이 만료 30일 전에 알려 줘요. `--asc`는 App Store Connect API 키(`BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`)로 팀의 모든 인증서와 프로파일도 읽어요. `box signing renew`는 새 App Store 프로파일을 만들어 써요(`--bundle-id`, `--certificate ID`).
 
 ### `box ui describe`
 
@@ -232,7 +268,36 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 
 앱 화면에서 빠진 레이블, 작은 터치 영역, 낮은 명암비 텍스트와 중복 레이블을 확인하고 문제별 수정 내용을 출력해요. `--screen LABEL`은 컨트롤을 탭하고 다음 화면을 확인해요. `--json`은 보고서를 출력하며, 오류가 있으면 종료 코드 1로 끝나요. [접근성 감사](/ios/a11y)를 참고하세요
 
+## 이 컴퓨터에서 하는 검사
+
+아래 두 명령은 잡을 보내지 않고 요금도 없어요.
+
+### `box preflight`
+
+App Store와 Google Play에서 가장 자주 돌아오는 거절 사유를 이 컴퓨터에서 확인해요(아무것도 보내지 않아요). `--rejection FILE`(또는 `-`)에 심사 거절 메시지를 넣으면 box는 읽지 않고 내 AI 에이전트가 읽어 어디를 왜 고칠지 알려줘요. `--store`는 App Store Connect API 키(`BOX_ASC_KEY_ID`, `BOX_ASC_ISSUER_ID`, `BOX_ASC_KEY_PATH`)로 TestFlight에 아직 필요한 것을 확인해요
+
+### `box audit`
+
+앱 의존성(npm, Flutter, SwiftPM, CocoaPods, Gradle 잠금 파일과 Gradle 버전 카탈로그)의 알려진 취약점을 OSV에서 찾아 고쳐진 버전과 CISA의 악용 목록 여부를 보여줘요. 패키지 이름과 버전만 api.osv.dev로 가고 box로는 아무것도 가지 않아요. `--sbom`은 CycloneDX 1.5 SBOM(JSON)을 출력해요
+
 ## 잡 확인 및 중지
+
+### `box apple`
+
+App Store Connect 키를 연결하고, 조직의 서명과 빌드와 배포 권한을 봐요. box는 Apple 비밀번호를 묻지 않아요.
+
+| 하위 명령 | 기능 |
+|---|---|
+| `connect --key-id ID --issuer-id ISSUER --key-file AuthKey_ID.p8` | App Store Connect 팀 키를 연결해요(Users and Access > Integrations > Team Keys, 권한 Admin 또는 App Manager). 키는 내 계정 키로 봉인해 보관하고, 내 컴퓨터의 box 명령이 Apple을 부를 때 열어요. `.p8` 파일은 Apple이 한 번만 내려받게 해 줘요 |
+| `status` | 이 폴더에서 배포할 때 쓰는 키를 보여 줘요. 결제하는 조직의 키(없으면 없다고)와 내 키예요 |
+| `disconnect` | 연결한 키를 지워요. `--revoke`는 box가 이 계정에 만든 Apple Distribution 인증서도 Apple에서 취소해요 |
+| `signing` | 조직의 배포 인증서와 프로비저닝 프로파일을 만료 순으로, 할 일과 갱신할 사람과 함께 보여 줘요 |
+| `certificates` | Apple 팀의 배포 인증서(Apple은 두 개까지 허용)와 box가 개인 키를 가진 인증서를 보여 줘요 |
+| `builds` | App Store Connect에 올라간 빌드를 보여 줘요 |
+| `key set\|show\|rm --org LOGIN` | GitHub 조직의 App Store Connect 키를 넣고(`--key-id`, `--issuer-id`, `--p8`), 보고, 지워요. 조직 멤버가 이 키로 배포해요 |
+| `settings --ship-by owner\|admin\|member` | 조직 키로 TestFlight와 App Store에 올릴 수 있는 사람을 정해요(기본값 owner) |
+
+`status`, `signing`, `certificates`, `builds`, `settings`는 `--org LOGIN`으로 조직을 고를 수 있어요.
 
 ### `box jobs`
 
@@ -242,6 +307,32 @@ Mac의 프로젝트 폴더에서 셸 명령 하나를 실행해요. `$BOX_OUT` �
 |---|---|
 | `--limit N` | 표시할 잡 수(기본값 10) |
 | `--project NAME` | 이 프로젝트의 잡만 표시해요 |
+
+### `box fan`
+
+같은 폴더의 Mac 세션을 한 번에 여러 개 열고, 명령 하나를 모두에 보내요. 칸마다 한 줄로 결과를 봐요.
+
+| 하위 명령 | 기능 |
+|---|---|
+| `open N` | Mac 세션 N개(1~20, `box config fan-max` 이하)를 한 번 올려서 열어요. fan id와 실시간 화면 주소를 보여 줘요. `--max-duration`(기본 1시간, 최대 6시간), `--max-cost USD`, `--idle`(기본 5분)로 칸마다 끝낼 조건을 정해요 |
+| `exec COMMAND` | 모든 칸에 셸 명령을 보내고 기다린 뒤 칸마다 종료 코드와 마지막 줄을 보여 줘요. 한 칸이라도 실패하면 종료 코드 1이에요. `--cell 2,5`는 그 칸만 |
+| `retry` | 마지막 명령이 실패한 칸에만 다시 보내요 |
+| `status` | 칸마다 상태, 마지막 명령과 종료 코드, 지금까지 쓴 금액 |
+| `close` | 모든 칸을 닫아요. 청구가 끝나요 |
+
+### `box usertest`
+
+앱을 한 번 빌드해 시뮬레이터 VM 여러 개를 열고, 에이전트가 각 VM에서 페르소나로 앱을 써 보게 해요.
+
+| 하위 명령 | 기능 |
+|---|---|
+| `start --goal "..."` | VM을 열고 VM마다 페르소나를 보여 줘요. 명령이 도는 동안 VM이 열려 있어요(Ctrl-C로 닫혀요). `--personas 1~5`(기본 3) 또는 `--persona`를 최대 5번, `--max-vms`(`box config max-vms` 이하), `--max-cost USD`, `--minutes`(5~30, 기본 30) |
+| `finish ID --result FILE` | 에이전트가 찾은 것을 저장하고 VM을 모두 닫아요 |
+| `result ID` | 저장한 결과, 청구 줄, 화면과 영상 링크(`--full`이 아니면 2 KB) |
+
+### `box config`
+
+계정 설정이에요. `box config max-vms 1~5|off`는 usertest 하나가 한 번에 여는 VM 수, `box config fan-max 1~20|off`는 fan 하나가 한 번에 여는 Mac 수예요.
 
 ### `box logs [JOB]`
 
@@ -320,6 +411,15 @@ box 팀에 보낼 오류 보고를 설정해요. `BOX_TELEMETRY=0` 또는 `DO_NO
 | option | 기능 |
 |---|---|
 | `--job JOB` | 마지막 잡 대신 첨부할 잡을 지정해요 |
+
+### `box report-issue "TEXT"`
+
+box 자체의 문제를 팀에 알려요(사람이 읽어요). 메모와 함께 이 계정의 잡과 세션 상태(id, 상태, 시간, 잡 로그 마지막 200줄, CLI 버전과 OS)를 서버가 붙여요. 메모 없이 실행하면 보낸 문의와 팀의 답을 보여줘요. `box feedback`과 같은 도구예요
+
+| option | 기능 |
+|---|---|
+| `--job JOB` | 로그와 상태를 붙일 잡(빼면 붙이지 않아요) |
+| `--session SESSION` | 상태를 붙일 세션(예: 열려 있는 `box run` 세션) |
 
 <span id="example" />
 
