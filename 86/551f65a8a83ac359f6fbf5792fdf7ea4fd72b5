@@ -1,0 +1,14 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 55-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "86551f65a8a83ac359f6fbf5792fdf7ea4fd72b5",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
