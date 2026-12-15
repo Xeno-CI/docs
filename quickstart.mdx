@@ -38,9 +38,10 @@ sidebarTitle: "빠른 시작"
 |---|---|
 | `macos-latest` | `xenobox` |
 | `macos-15` | `xenobox` |
-| `macos-14` | `xenobox` |
-| `macos-13` | `xenobox` |
+| `macos-26` | `xenobox` |
 | `macos-15-xlarge` 등 다른 `macos-…` 라벨 | `xenobox` |
+| `macos-14`, `macos-13` | 그대로 두기(XenoBox Mac은 macOS 15 이상만 돌려요. 먼저 `macos-15` 이상으로 옮기세요) |
+| `macos-15-intel` 등 `-intel`, `-large` 라벨 | 그대로 두기(XenoBox Mac은 Apple silicon이에요) |
 
 ```yaml .github/workflows/ci.yml
 jobs:
@@ -56,7 +57,7 @@ jobs:
   워크플로에는 잡이 여러 개 있을 수 있고, matrix에 `runs-on` 값이 여러 개 있을 수도 있어요. macOS 값은 모두 바꾸고 `ubuntu-…`, `windows-…` 잡은 GitHub 러너에 그대로 두세요.
 </Note>
 
-`xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`도 `xenobox`와 같은 Mac에서 돌아요. [라벨](/ios/mac-runner#labels)을 참고하세요.
+`xenoci`, `xenoci-macos`, `xenoci-macos-latest`, `xenobox-standard`, `xenoci-standard`도 `xenobox`와 같은 Mac에서 돌아요. [라벨](/ios/mac-runner#labels)을 참고하세요.
 
 <Accordion title="코딩 에이전트에게 맡기기">
   Claude Code, Codex 또는 Cursor에 조직 이름(저장소 하나면 `owner/repo`), 대시, 이 주소를 붙여 넣으세요.
