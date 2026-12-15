@@ -1,0 +1,104 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 5,23,25,27,47,53-55,87,89
+about/privacy-policy.mdx
+  h_e90f0321dd544b 5
+about/refund-policy.mdx
+  h_e90f0321dd544b 5
+about/terms-of-service.mdx
+  h_e90f0321dd544b 5,31,33
+agents/bots.mdx
+  h_e90f0321dd544b 13,46-47,63,69,72
+agents/cloud.mdx
+  h_e90f0321dd544b 42,48-49,53
+agents/connector.mdx
+  h_e90f0321dd544b 40,46,51,53
+agents/mcp.mdx
+  h_e90f0321dd544b 25,27,76,108
+agents/team.mdx
+  h_e90f0321dd544b 22-25,62,75,77-78,87,96
+box/index.mdx
+  h_e90f0321dd544b 49-55,73
+box/quickstart.mdx
+  h_e90f0321dd544b 9,60-61,88,98,123,155
+guides/app-store-screenshots-automation.mdx
+  h_e90f0321dd544b 17,41
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 23,54
+guides/codemagic-bitrise-alternative.mdx
+  h_e90f0321dd544b 33
+guides/compare.mdx
+  h_e90f0321dd544b 14,55
+guides/eas-build-queue.mdx
+  h_e90f0321dd544b 29
+guides/frameworks.mdx
+  h_e90f0321dd544b 26,28,32
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 44-53
+guides/maximum-number-of-certificates.mdx
+  h_e90f0321dd544b 46
+guides/provisioning-profile-missing-certificate.mdx
+  h_e90f0321dd544b 46
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 21,24-25,28
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 54
+guides/rotate-mobile-ci-secrets.mdx
+  h_e90f0321dd544b 26,65
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 17,21
+guides/upload-ipa-without-xcode.mdx
+  h_e90f0321dd544b 38
+guides/xcode-cloud-alternative.mdx
+  h_e90f0321dd544b 32
+guides/xcode-cloud-without-mac.mdx
+  h_e90f0321dd544b 34
+ios/a11y.mdx
+  h_e90f0321dd544b 22
+ios/build.mdx
+  h_e90f0321dd544b 35,73-74,81,91,123,143
+ios/devices.mdx
+  h_e90f0321dd544b 27
+ios/environments.mdx
+  h_e90f0321dd544b 22,28
+ios/github-actions.mdx
+  h_e90f0321dd544b 74,80,107,113,131-139
+ios/install.mdx
+  h_e90f0321dd544b 23,29-30,48-49,86-87,102,105
+ios/mac-app.mdx
+  h_e90f0321dd544b 16
+ios/mac-runner.mdx
+  h_e90f0321dd544b 42-43,70,75-81,85,87,95,111-124
+ios/run.mdx
+  h_e90f0321dd544b 52-53
+ios/ui.mdx
+  h_e90f0321dd544b 74-77
+ios/why.mdx
+  h_e90f0321dd544b 89-90
+quickstart.mdx
+  h_e90f0321dd544b 41,43-44,60
+reference/commands.mdx
+  h_e90f0321dd544b 8,14,25-27,30,40,83-84,106-109,114-125,130,138-139,149-152,167-168,179-184,194-195,200-204,208-229,243-249,254-259,264-267,272-280,287-290,327-338,341-357,366-393,416-420,427,441-442,450,454,481-489,492-504,528
+reference/exit-codes.mdx
+  h_e90f0321dd544b 16
+reference/hardware.mdx
+  h_e90f0321dd544b 37
+reference/pricing.mdx
+  h_e90f0321dd544b 60,73
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 24,32,67
+runner-setup.mdx
+  h_e90f0321dd544b 64,66-68,102,104
+setup.mdx
+  h_e90f0321dd544b 44,46,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cbf957cd4c9afcdaef784fd89d4a3a2d208b97b5",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
