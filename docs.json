@@ -224,7 +224,7 @@
     }
   },
   "markdown": {
-    "instructions": "개인 계정 저장소는 XenoBox Personal 앱(slug xenoci-with-personal, https://github.com/apps/xenoci-with-personal/installations/new)으로, 조직 저장소는 xenobox.dev 앱(slug xenobox-dev, https://github.com/apps/xenobox-dev/installations/new)으로 설치해요. xenobox-personal 같은 이름은 앱이 아니에요. macOS 잡의 runs-on은 xenobox-macos-latest 하나예요."
+    "instructions": "개인 계정 저장소는 XenoBox Personal 앱(slug xenobox-personal, https://github.com/apps/xenobox-personal/installations/new)으로, 조직 저장소는 xenobox.dev 앱(slug xenobox-dev, https://github.com/apps/xenobox-dev/installations/new)으로 설치해요. macOS 잡의 runs-on은 xenobox-macos-latest 하나예요."
   },
   "search": {
     "prompt": "XenoBox 문서 검색"
