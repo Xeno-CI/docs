@@ -132,6 +132,43 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 
 캐시는 장비 고장 등으로 비워질 수 있으니 중요한 파일은 저장소나 아티팩트에 두세요.
 
+<span id="cache-steps" />
+
+### `actions/cache` 단계 남길까 뺄까
+
+저장소 디스크는 홈 폴더의 정해진 경로와 체크아웃 폴더를 잡이 끝날 때 저장하고 다음 잡 첫 단계 전에 되돌려줘요. 아래 경로는 이미 저장소 디스크에 남아요. `actions/cache` 단계를 남겨도 실패하지 않지만, 같은 파일을 캐시 25GB 에 한 번 더 저장하고 내려받느라 잡 시간이 늘어요.
+
+| 대상 | 경로 | 저장소 디스크에 남음 | `actions/cache` 단계 |
+|---|---|---|---|
+| SPM(SwiftPM) 내려받은 패키지 | `~/Library/Caches/org.swift.swiftpm` | 남아요 | 빼도 돼요 |
+| SPM 체크아웃 | `-clonedSourcePackagesDirPath` 를 안 쓰면 `DerivedData` 안 | 남아요 | 빼도 돼요 |
+| SPM 체크아웃(경로 직접 지정) | 저장소 체크아웃 폴더 안(예: `SourcePackages`) | 남아요 | 빼도 돼요 |
+| CocoaPods 내려받은 패키지 | `~/Library/Caches/CocoaPods` | 남아요 | 빼도 돼요 |
+| CocoaPods 스펙 저장소 | `~/.cocoapods/repos` | 남아요 | 빼도 돼요 |
+| CocoaPods `Pods` 폴더 | 저장소 체크아웃 폴더 안 | 남아요 | 빼도 돼요 |
+| `DerivedData`(기본 경로) | `~/Library/Developer/Xcode/DerivedData` | 남아요 | 빼도 돼요 |
+| `DerivedData`(`-derivedDataPath` 로 직접 지정) | 지정한 경로 | 체크아웃 폴더 안이면 남고, 밖이면 안 남아요 | 아래 [커스텀 derivedDataPath](#derived-data-path)를 보세요 |
+| Homebrew | `~/Library/Caches/Homebrew`, `/opt/homebrew` | 안 남아요 | 그대로 두세요 |
+| 그 밖의 경로(npm, Ruby gem, Carthage 등) | 홈 폴더나 시스템 폴더 | 체크아웃 폴더 밖이면 안 남아요 | 그대로 두세요 |
+
+Homebrew 는 저장소 디스크가 보관하지 않아요. Mac 이미지에 들어 있는 도구는 바로 쓸 수 있고, 잡에서 `brew install` 로 설치하는 도구는 잡마다 다시 설치해요. 이미 `actions/cache` 로 Homebrew 를 보관하고 있다면 그 단계는 그대로 두세요.
+
+저장소 디스크는 잡이 성공했을 때만 저장해요. 실패하거나 취소된 잡, 포크에서 연 풀 리퀘스트는 읽기만 해요.
+
+<span id="derived-data-path" />
+
+### 커스텀 derivedDataPath
+
+`xcodebuild -derivedDataPath <경로>` 나 fastlane `derived_data_path` 로 기본 경로가 아닌 곳을 지정하면, 그 경로가 어디인지에 따라 다음 잡에 남는지가 갈려요.
+
+| 지정한 경로 | 다음 잡에 남음 | 할 일 |
+|---|---|---|
+| 저장소 체크아웃 폴더 안(예: `build/DerivedData`, `$GITHUB_WORKSPACE/DerivedData`) | 남아요 | `actions/cache` 단계를 빼도 돼요. `.gitignore` 에 넣어 두세요 |
+| 기본 경로 `~/Library/Developer/Xcode/DerivedData` 안 | 남아요 | `actions/cache` 단계를 빼도 돼요 |
+| 그 밖(`$RUNNER_TEMP`, `/tmp`, `~/dd` 등) | 안 남아요. 잡마다 처음부터 빌드해요 | 경로를 체크아웃 폴더 안이나 기본 경로로 옮기거나, 그 경로의 `actions/cache` 단계를 남겨요 |
+
+저장소 디스크가 차면 기본 경로 `DerivedData` 안의 프로젝트 폴더를 가장 오래 쓰지 않은 것부터 지워요. 체크아웃 폴더 안에 둔 `DerivedData` 는 체크아웃 트리의 일부로 남아요.
+
 <span id="lfs" />
 
 ### Git LFS, 서브모듈, fetch-depth
