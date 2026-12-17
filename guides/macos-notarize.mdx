@@ -1,6 +1,6 @@
 ---
 title: "Mac 앱 공증을 GitHub Actions 에서 직접"
-description: "XenoBox 는 Developer ID 서명과 공증을 하지 않아요. 본인 인증서로 notarytool, stapler, DMG 를 워크플로에서 직접 돌려요"
+description: "XenoBox 는 Developer ID 서명과 공증을 하지 않아요. 본인 인증서로 notarytool, stapler, DMG 를 워크플로에서 직접 돌리고, 공증이 거절되면 notarytool log 로 원인을 찾아요"
 icon: "stamp"
 sidebarTitle: "Mac 앱 공증 직접 하기"
 ---
@@ -64,4 +64,105 @@ jobs:
 
 키체인은 `$RUNNER_TEMP` 에만 만들고 .p12 파일은 가져온 뒤 바로 지워요. 잡은 끝날 때 VM 이 지워지지만, 시크릿 값을 `echo` 하거나 `set -x` 로 찍지 마세요. [시크릿이 로그에 남지 않게](/guides/private-packages#logs)를 참고하세요.
 
-공증은 Apple 이 처리하는 동안 그 단계가 기다려요. 기다리는 시간도 잡이 Mac 에서 실행 중인 시간이라 초 단위로 청구돼요. 잡 하나의 최대 시간은 360분이에요.
+공증은 Apple 이 처리하는 동안 그 단계가 기다려요. 기다리는 시간도 잡이 Mac 에서 실행 중인 시간이라 초 단위로 청구돼요. 잡 하나의 최대 시간은 360분이에요. 거절되면 [공증이 거절될 때 원인 찾기](#why-rejected)로 원인을 찾아요.
+
+<span id="why-rejected" />
+
+## 공증이 거절될 때 원인 찾기
+
+공증이 거절되면 Apple 은 "The software is not properly signed" 나 "The signature of the binary is invalid" 처럼 한 줄만 돌려줘요. 어떤 파일이 어떻게 문제인지는 제출 ID 로 로그를 받아서 봐요.
+
+```bash
+xcrun notarytool submit "$RUNNER_TEMP/MyMacApp.dmg" \
+  --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" \
+  --wait --output-format json > notary.json
+cat notary.json
+```
+
+결과 JSON 에 `id` 와 `status` 가 들어 있어요. `status` 가 `Invalid` 면 그 `id` 로 상세 로그를 내려받아요.
+
+```bash
+xcrun notarytool log <ID> --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" notary-log.json
+```
+
+로그 JSON 의 `issues` 배열에 거절 사유가 항목마다 있어요. `path` 에 문제 파일이, `message` 에 사유가, `status` 에 `invalid` 가 들어 있어요. 아래 표의 문자열로 원인을 찾아요.
+
+<span id="rejections" />
+
+## 거절 원인과 고치는 법
+
+| 로그 문자열 | 원인 | 고치는 법 |
+|---|---|---|
+| `The executable does not have the hardened runtime enabled` | Hardened Runtime 없이 서명함 | 서명할 때 `codesign --options runtime` 을 넣어요. Xcode 로 서명하면 Signing & Capabilities 의 Hardened Runtime 을 켜요 |
+| `The timestamp service is not available` 또는 `code object is not signed at all` | 타임스탬프 없이 서명함 | `codesign --timestamp` 를 넣어요. `--timestamp` 가 없으면 `--options runtime` 만으로도 공증을 통과하지 못해요 |
+| `The binary is not signed with a valid Developer ID certificate` | Apple Development 나 임시(ad-hoc) 인증서로 서명함 | Developer ID Application 인증서로 다시 서명하고, `security find-identity -v -p codesigning` 에 그 이름이 보이는지 먼저 확인해요 |
+| `The binary is not signed` 와 함께 `.app/Contents/Frameworks/...` 또는 `Contents/Resources` 안의 파일 경로 | 앱 안에 서명되지 않은 프레임워크, dylib, 헬퍼, 실행 스크립트가 들어 있음 | 안쪽부터 서명해요. 프레임워크와 dylib, 헬퍼를 먼저 `codesign --force --options runtime --timestamp --sign "Developer ID Application" <파일>` 로 서명하고 마지막에 `.app` 을 서명해요 |
+| `The signature of the binary is invalid` | 서명한 뒤에 파일을 바꿈, 또는 묶은 뒤 안쪽 서명이 깨짐 | 앱을 고치거나 리소스를 넣은 뒤 다시 서명하고, DMG 는 서명이 끝난 앱으로 새로 만들어요 |
+| `A sealed resource is missing or invalid` | 서명 뒤에 리소스를 넣거나 지움 | 빌드와 리소스 복사를 모두 끝낸 뒤에 서명해요 |
+| `The executable requests the com.apple.security.get-task-allow entitlement` | 개발용 디버그 entitlement 가 들어 있음 | Release 빌드로 다시 만들고, `codesign -d --entitlements :- <파일>` 로 `get-task-allow` 가 없는지 확인해요 |
+| `The bundle identifier ... is not consistent` | 프로파일, Info.plist, 서명한 앱의 Bundle ID 가 서로 다름 | 프로비저닝 프로파일의 App ID 와 `Info.plist` 의 `CFBundleIdentifier` 를 같은 값으로 맞춰요 |
+
+서명이 되었는지 공증을 제출하기 전에 확인해요.
+
+```bash
+codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/MyMacApp.app"
+spctl --assess --type execute --verbose=4 "$RUNNER_TEMP/MyMacApp.app"
+```
+
+<span id="order" />
+
+## 서명 순서
+
+공증 거절의 절반은 서명 순서 때문이에요. 안쪽부터 바깥으로 서명해요.
+
+1. `Contents/Frameworks` 안의 프레임워크와 dylib, `Contents/MacOS` 안의 헬퍼 실행 파일을 서명해요
+2. 앱 번들 `.app` 을 `--options runtime --timestamp` 로 서명해요
+3. 서명한 앱으로 DMG 를 만들어요
+4. DMG 를 공증하고 `stapler staple` 로 도장을 찍어요
+
+DMG 자체도 서명하려면 앱을 넣은 뒤에 DMG 에 `codesign --timestamp` 로 서명해요. 서명한 DMG 안의 앱을 다시 바꾸면 DMG 서명이 깨져요.
+
+<span id="workflow-reject" />
+
+## 거절 로그를 잡 산출물로 남기기
+
+공증이 `Invalid` 를 돌려줄 때 로그 JSON 을 잡 산출물로 올려 두면, 잡이 끝난 뒤에도 원인을 볼 수 있어요. 공증 단계 앞뒤를 아래처럼 바꿔요.
+
+```yaml
+      - name: 공증
+        id: notary
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set +e
+          xcrun notarytool submit "$RUNNER_TEMP/MyMacApp.dmg" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait --output-format json > "$RUNNER_TEMP/notary.json"
+          status=$?
+          cat "$RUNNER_TEMP/notary.json"
+          id=$(jq -r '.id // empty' "$RUNNER_TEMP/notary.json")
+          if [ -n "$id" ]; then
+            xcrun notarytool log "$id" --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID" "$RUNNER_TEMP/notary-log.json" || true
+          fi
+          exit $status
+      - name: 공증 로그
+        if: failure() && hashFiles(format('{0}/notary.json', runner.temp)) != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: notary-log
+          path: |
+            ${{ runner.temp }}/notary.json
+            ${{ runner.temp }}/notary-log.json
+      - name: 스테이플
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcrun stapler staple "$RUNNER_TEMP/MyMacApp.dmg"
+```
+
+`jq` 가 없는 Mac 이면 `python3 -c "import json,sys;print(json.load(open(sys.argv[1]))["id"])" "$RUNNER_TEMP/notary.json"` 로 제출 ID 를 꺼내요. XenoBox Mac 에는 `jq` 가 들어 있어요. 로그 파일에는 비밀값이 찍히지 않아요. 제출 ID 와 파일 경로, 사유만 들어 있어요.
+
+대부분의 거절은 그 한 줄과 파일 경로를 읽으면 바로 고칠 수 있어요. 고친 뒤에는 같은 커밋으로 잡을 다시 돌려요. 공증을 기다린 시간도 청구되니, 원인을 찾기 전에 반복해서 다시 돌리지 마세요.
+
