@@ -8,6 +8,10 @@ title: "쿠키"
 |---|---|---|
 | `box_live` | 쿠키(xenobox.dev 퍼스트 파티, HttpOnly) | box 잡의 라이브 화면을 해당 잡에 한해 열어요. 1일간 유지돼요 |
 | `box_login_state` | 쿠키(xenobox.dev 퍼스트 파티, HttpOnly) | xenobox.dev에서 GitHub 로그인 중 사용하는 단기 상태 값이에요. 15분간 유지되고 로그인이 끝나면 삭제돼요 |
+| `xci_hub_sess` | 쿠키(xenobox.dev 퍼스트 파티, HttpOnly, Secure) | xenobox.dev 웹 로그인(GitHub)을 유지해요. 7일간 유지되고 로그아웃하면 삭제돼요 |
+| `xci_hub_login`, `xci_hub_req` | 쿠키(xenobox.dev 퍼스트 파티, HttpOnly, Secure, 경로 `/login`) | 웹 로그인 중 GitHub 승인과 로그인 요청을 잇는 단기 값이에요. 10분간 유지되고 로그인이 끝나면 삭제돼요 |
+| `box_apple_key` | 쿠키(xenobox.dev 퍼스트 파티, HttpOnly, 경로 `/live/apple-key`) | App Store Connect 키를 브라우저에서 넣는 화면을 그 한 번에 한해 열어요. 10분간 유지돼요 |
+| `box-ref` | 쿠키(xenobox.dev 퍼스트 파티) | 설정 안내를 연 링크의 출처 표시(예: `docs`)를 기억해 가입 경로를 셀 때 써요. 30일간 유지돼요 |
 | `box-theme` | localStorage (xenobox.dev) | box 사이트의 밝은 테마 또는 어두운 테마를 표시해요. 표시 환경설정이며 쿠키는 아니에요 |
 
 광고 또는 방문자 분석 도구는 사용하지 않아요.
