@@ -1,6 +1,6 @@
 ---
 title: "개인 계정 vs 조직 계정, XenoBox 1분 시작"
-description: "내 저장소가 개인 계정에 있는지 GitHub 조직에 있는지에 따라 설치할 앱이 달라요. 두 앱은 같은 runs-on 라벨, 같은 요금, 사람마다 하나인 잔액(통합 지갑)을 써요."
+description: "내 저장소가 개인 계정에 있든 GitHub 조직에 있든 앱 하나(xenobox.dev)와 같은 runs-on 라벨, 같은 요금, 사람마다 하나인 잔액(통합 지갑)을 써요. 개인 저장소는 무료 GitHub 조직을 만들면 돼요."
 icon: "user-group"
 sidebarTitle: "개인 vs 조직 1분 시작"
 ---
@@ -11,24 +11,30 @@ sidebarTitle: "개인 vs 조직 1분 시작"
 
 | | 개인 계정 | GitHub 조직 |
 |---|---|---|
-| 설치할 앱 | [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new) | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) |
-| 설치할 수 있는 사람 | 계정 주인 | 조직 오너 |
+| 설치할 앱 | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)(저장소를 조직으로 옮긴 뒤) | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) |
+| 설치할 수 있는 사람 | 옮긴 조직의 오너 | 조직 오너 |
 | `runs-on` 라벨 | `xenobox-macos-latest` | `xenobox-macos-latest` |
 | 요금 | 분당 $0.025, 초 단위 | 분당 $0.025, 초 단위 |
-| 잡 요금이 나가는 곳 | 내 잔액 | 사람마다 하나인 잔액(통합 지갑). 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 써요. 이미 자기 잔액이 있던 조직만 그 잔액을 그대로 써요 |
+| 잡 요금이 나가는 곳 | 옮긴 조직을 처음 설치한 사람의 잔액 | 사람마다 하나인 잔액(통합 지갑). 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 써요. 이미 자기 잔액이 있던 조직만 그 잔액을 그대로 써요 |
 | 캐시와 저장소 디스크 | 25GB + 25GB, 추가 요금 없음 | 25GB + 25GB, 추가 요금 없음 |
 | Apple 서명과 TestFlight | 조직에서 써요 | 콘솔 Apple 탭에서 .p8 키를 한 번 올려요 |
 
-개인 저장소를 조직으로 옮기지 않아도 돼요. GitHub Actions 러너만 쓸 거면 개인 계정 앱 하나로 충분해요.
+개인 저장소는 무료 GitHub 조직을 만들어 그 조직으로 옮기면 돼요. 한 번 옮기면 개인 저장소와 조직 저장소가 같은 앱, 같은 라벨로 돌아요.
 
-## 개인 계정 1분 시작
+## 개인 저장소 1분 시작
 
 <Steps>
+  <Step title="무료 조직 만들기">
+  [github.com/organizations/plan](https://github.com/organizations/plan)에서 Free 플랜으로 조직을 만들어요.
+  </Step>
+  <Step title="저장소 옮기기">
+  개인 저장소의 Settings > General > Transfer ownership에서 새 조직을 골라요.
+  </Step>
   <Step title="로그인">
   [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인해요.
   </Step>
   <Step title="앱 설치">
-  [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new)을 열어 쓸 저장소를 고르세요.
+  [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 옮긴 조직에 설치하고 쓸 저장소를 고르세요.
   </Step>
   <Step title="충전">
   [xenobox.dev/usage](https://xenobox.dev/usage)에서 $5부터 충전해요. 국내 카드나 간편 결제(Toss Payments)로 원화 결제하고 수수료는 없어요.
@@ -57,7 +63,7 @@ sidebarTitle: "개인 vs 조직 1분 시작"
 
 ## 잡이 계속 대기하면
 
-1. 앱을 "Only select repositories"로 설치했다면 그 저장소가 앱의 Repository access에 있는지 확인하세요. 개인 계정은 Settings > Applications > XenoBox Personal > Configure, 조직은 Settings > GitHub Apps > xenobox.dev > Configure예요.
+1. 앱을 "Only select repositories"로 설치했다면 그 저장소가 앱의 Repository access에 있는지 확인하세요. Settings > GitHub Apps > xenobox.dev > Configure에서 봐요.
 2. 잔액이 $0이면 잡은 시작하지 않고 기다려요. 충전하면 다음 확인 때 시작하고, 대기 시간은 청구하지 않아요.
 
 <span id="roles" />

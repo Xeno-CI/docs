@@ -1,27 +1,13 @@
 ---
 title: "GitHub 앱 권한"
-description: "개인 계정 앱 XenoBox Personal과 조직 앱 xenobox.dev가 GitHub에 요청하는 권한과, 저장소 내용을 읽고 쓰는 범위"
+description: "xenobox.dev 앱이 GitHub에 요청하는 권한과, 저장소 내용을 읽고 쓰는 범위"
 icon: "shield"
 sidebarTitle: "GitHub 앱 권한"
 ---
 
 <span id="which" />
 
-저장소 주인에 따라 앱이 달라요. 개인 계정 저장소는 [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new), 조직 저장소는 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)예요. GitHub Settings의 조직 앱 이름은 xenobox.dev예요. 설치 화면의 권한 목록이 아래 표와 같아요.
-
-<span id="personal" />
-
-## 개인 계정 앱
-
-앱 슬러그는 `xenobox-personal`이고 구독 이벤트는 `workflow_job` 하나예요.
-
-| 권한 | 수준 | 쓰는 이유 |
-|---|---|---|
-| Actions | 읽기 | 워크플로 잡 이벤트를 받아 Mac에서 실행 |
-| Administration | 쓰기 | 저장소에 잡은 러너를 등록하고 잡이 끝나면 제거 |
-| Metadata | 읽기 | 저장소 기본 정보 (GitHub 앱이 항상 가지는 권한) |
-
-이 앱은 Contents 권한이 없어요. 개인 계정 저장소의 소스 파일을 앱이 읽거나 쓰지 않아요.
+저장소 주인과 상관없이 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) 앱 하나를 설치해요. GitHub Settings의 앱 이름은 xenobox.dev예요. 개인 저장소는 무료 GitHub 조직으로 옮긴 뒤 그 조직에 앱을 설치해요. 설치 화면의 권한 목록이 아래 표와 같아요.
 
 <span id="org" />
 
@@ -59,7 +45,7 @@ sidebarTitle: "GitHub 앱 권한"
 - `.github/workflows` 아래 워크플로 파일 (runs-on 이전)
 - 루트의 `Package.swift`, `Podfile`
 
-그 밖 소스 경로의 읽기와 쓰기는 거부해요. 개인 계정 앱은 이 목록 자체가 없어요.
+그 밖 소스 경로의 읽기와 쓰기는 거부해요.
 
 설치와 `runs-on` 변경은 [Mac 러너](/mac-runner)와 [빠른 시작](/quickstart)을 참고하세요.
 
@@ -71,9 +57,8 @@ sidebarTitle: "GitHub 앱 권한"
 
 설치한 뒤 권한을 바꾸는 곳:
 
-1. 조직: GitHub에서 Settings, GitHub Apps, xenobox.dev, Configure.
-2. 개인 계정: Settings, Applications, XenoBox Personal, Configure.
-3. 저장소를 일부만 허용했다면 Repository access에 그 저장소를 넣으세요. 목록에 없는 저장소의 macOS 잡은 오류 없이 대기해요.
+1. GitHub에서 Settings, GitHub Apps, xenobox.dev, Configure.
+2. 저장소를 일부만 허용했다면 Repository access에 그 저장소를 넣으세요. 목록에 없는 저장소의 macOS 잡은 오류 없이 대기해요.
 
 고정 출구 IP는 제공하지 않아요. 회사 방화벽 허용 목록에 넣을 XenoBox 주소는 없어요. 잡이 호출하는 외부 주소는 그 잡의 네트워크로 나가고, 허용할 고정 주소는 없어요.
 
@@ -83,7 +68,7 @@ sidebarTitle: "GitHub 앱 권한"
 
 | 대상 | 내용 |
 |---|---|
-| GitHub | 위 권한표의 API만. 조직 앱의 Contents는 [읽고 쓰는 파일](#contents)에 적은 경로만 |
+| GitHub | 위 권한표의 API만. Contents는 [읽고 쓰는 파일](#contents)에 적은 경로만 |
 | 잡은 Mac | 워크플로가 받는 체크아웃과, 그 잡이 스스로 호출하는 주소 |
 | XenoBox | 이제 CLI 가 없어요. 워크플로가 받는 체크아웃만 Mac 에 있고, 환경 변수, 키체인, `.env` 는 Git 에 올리지 않은 한 전송되지 않아요 |
 | 결제 | 결제 페이지로 가는 금액. 카드 번호는 XenoBox에 저장하지 않아요 |

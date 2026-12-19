@@ -154,7 +154,7 @@
     }
   },
   "markdown": {
-    "instructions": "개인 계정 저장소는 XenoBox Personal 앱(slug xenobox-personal, https://github.com/apps/xenobox-personal/installations/new)으로, 조직 저장소는 xenobox.dev 앱(slug xenobox-dev, https://github.com/apps/xenobox-dev/installations/new)으로 설치해요. macOS 잡의 runs-on은 xenobox-macos-latest 하나예요."
+    "instructions": "저장소가 있는 GitHub 조직에 xenobox.dev 앱(slug xenobox-dev, https://github.com/apps/xenobox-dev/installations/new)을 설치해요. 개인 저장소는 무료 GitHub 조직을 만들어 그 조직으로 저장소를 옮긴 뒤 설치해요. macOS 잡의 runs-on은 xenobox-macos-latest 하나예요."
   },
   "search": {
     "prompt": "XenoBox 문서 검색"
@@ -183,17 +183,17 @@
   "redirects": [
     {
       "source": "/ko/ios/web",
-      "destination": "/reference/commands",
+      "destination": "/mac-runner",
       "permanent": true
     },
     {
       "source": "/ko/ios/debug",
-      "destination": "/reference/commands",
+      "destination": "/mac-runner",
       "permanent": true
     },
     {
       "source": "/ko/ios/metrics",
-      "destination": "/reference/commands",
+      "destination": "/mac-runner",
       "permanent": true
     },
     {
@@ -624,6 +624,176 @@
     {
       "source": "/ko/ios/a11y",
       "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/reference/commands",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/reference/exit-codes",
+      "destination": "/mac-runner#test-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/reference/what-gets-sent",
+      "destination": "/mac-runner/github-app#sent",
+      "permanent": true
+    },
+    {
+      "source": "/reference/not-available-yet",
+      "destination": "/reference/hardware",
+      "permanent": true
+    },
+    {
+      "source": "/agents",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/bots",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/claude-code",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/cloud",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/codex",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/connector",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/cursor",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/free-ios-skills",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/mcp",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/runbook",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/skills",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/agents/team",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/ios/install",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/install",
+      "destination": "/runner-setup",
+      "permanent": true
+    },
+    {
+      "source": "/ios/build",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/build",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/ios/screenshot",
+      "destination": "/quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/screenshot",
+      "destination": "/quickstart",
+      "permanent": true
+    },
+    {
+      "source": "/ios/run",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/run",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/ios/ui",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/ui",
+      "destination": "/mac-runner",
+      "permanent": true
+    },
+    {
+      "source": "/ios/test",
+      "destination": "/mac-runner#test-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/test",
+      "destination": "/mac-runner#test-diagnostics",
+      "permanent": true
+    },
+    {
+      "source": "/ios/pre-push",
+      "destination": "/guides/cut-macos-minutes",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/pre-push",
+      "destination": "/guides/cut-macos-minutes",
+      "permanent": true
+    },
+    {
+      "source": "/ios/why",
+      "destination": "/support#errors",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/why",
+      "destination": "/support#errors",
+      "permanent": true
+    },
+    {
+      "source": "/ios/exec",
+      "destination": "/mac-runner#cache",
+      "permanent": true
+    },
+    {
+      "source": "/ko/ios/exec",
+      "destination": "/mac-runner#cache",
       "permanent": true
     }
   ],

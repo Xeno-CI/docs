@@ -42,12 +42,12 @@ match 저장소는 XenoBox 가 지우지 않아요. 옮긴 뒤에도 그 저장�
 |---|---|---|
 | `box-build` 의 `command: ship` | 안 돼요(`personal_repo_not_supported`) | 돼요 |
 | 콘솔 Apple 탭 .p8 | 올릴 곳 없음 | 조직 오너가 한 번 올려요 |
-| `runs-on: xenobox-macos-latest` 러너 | 돼요(XenoBox Personal 앱) | 돼요(xenobox.dev 앱) |
+| `runs-on: xenobox-macos-latest` 러너 | 돼요(저장소를 무료 GitHub 조직으로 옮기고 xenobox.dev 앱 설치) | 돼요(xenobox.dev 앱) |
 | 러너에서 서명 | 지금 쓰는 fastlane match, `.p12` 시크릿 단계를 그대로 둬요. XenoBox 가 서명 자료를 넘기지 않아요 | 위 두 방법 중 하나 |
 
 혼자 개발해도 XenoBox 서명을 쓰려면 무료 GitHub 조직을 만들고 저장소를 옮기면 돼요.
 
-1. [github.com/account/organizations/new?plan=free](https://github.com/account/organizations/new?plan=free) 에서 무료 조직을 만들어요. 만든 사람이 조직 오너예요.
+1. [github.com/organizations/plan](https://github.com/organizations/plan) 에서 Free 플랜을 골라 무료 조직을 만들어요. 만든 사람이 조직 오너예요.
 2. 저장소 **Settings > General > Transfer ownership** 으로 저장소를 그 조직에 옮기거나, 조직 안에 새로 만들어요.
 3. 조직에 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하고 이 저장소에 접근 권한을 주세요. 아래 1, 2, 3 단계를 따라요. `account` 자리에는 새 조직 이름을 적어요.
 

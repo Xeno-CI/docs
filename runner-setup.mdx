@@ -12,13 +12,13 @@ icon: "github"
 my-org - https://docs.xenobox.dev/runner-setup
 ```
 
-에이전트가 저장소마다 PR을 하나씩 열어요. 각 PR은 macOS 잡을 XenoBox로 옮기기만 하고 워크플로의 다른 부분은 바꾸지 않아요. 먼저 앱을 설치하세요: 조직은 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev), 개인 계정은 [XenoBox Personal 앱](https://github.com/apps/xenobox-personal/installations/new)이에요. 잡 요금은 XenoBox 잔액에서 분당 $0.025, 초 단위로 나가요. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전하세요. 러너 안내는 [Mac 러너](/mac-runner)를 참고하세요.
+에이전트가 저장소마다 PR을 하나씩 열어요. 각 PR은 macOS 잡을 XenoBox로 옮기기만 하고 워크플로의 다른 부분은 바꾸지 않아요. 먼저 앱을 설치하세요: [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)이에요. 개인 계정 저장소는 무료 GitHub 조직을 만들어 그 조직으로 저장소를 옮긴 뒤 설치해야 해요. 잡 요금은 XenoBox 잔액에서 분당 $0.025, 초 단위로 나가요. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전하세요. 러너 안내는 [Mac 러너](/mac-runner)를 참고하세요.
 </Note>
 
 사용자 메시지는 `<name> - https://docs.xenobox.dev/runner-setup` 이에요. 대시 앞의 `<name>`이 옮길 대상을 정해요.
 
 - `owner/repo`: 그 저장소 하나.
-- 이름만 있으면: 그 GitHub 조직의 모든 저장소, 또는 그 개인 계정의 모든 저장소. 슬래시 없는 이름은 조직일 수도 있고 개인 계정 로그인일 수도 있어요. `gh api user/<name>` 의 `type` 이 `User` 면 개인 계정, `Organization` 이면 조직이에요.
+- 이름만 있으면: 그 GitHub 조직의 모든 저장소예요. 개인 저장소는 조직으로 옮긴 뒤 그 조직 이름을 써요. `gh api user/<name>` 의 `type` 이 `Organization` 이면 조직이고, `User` 면 먼저 무료 GitHub 조직을 만들라고 안내해요.
 
 아래 단계는 모두 `gh` 명령이에요. 실행하는 명령을 사용자에게 보여 주세요. 출력이 여기 적힌 것과 맞지 않으면 사용자에게 보여 주고 멈추세요.
 
@@ -101,7 +101,7 @@ LFS(`lfs: true`), 서브모듈, `fetch-depth` 는 워크플로에 적은 대로 
 
   - PR 링크마다 옮긴 잡
   - 건너뛴 저장소와 이유
-  - 한 줄: 앱을 "Only select repositories"로 설치했다면 위 저장소를 모두 앱의 Repository access 에 넣어 주세요(조직은 Settings > GitHub Apps > xenobox.dev > Configure, 개인 계정은 내 Settings > Applications > XenoBox Personal > Configure). GitHub 화면의 조직 앱 이름은 xenobox.dev예요. 그 목록에 없는 저장소는 XenoBox에 닿지 않아 macOS 체크가 오류 없이 계속 대기해요.
+  - 한 줄: 앱을 "Only select repositories"로 설치했다면 위 저장소를 모두 앱의 Repository access 에 넣어 주세요(Settings > GitHub Apps > xenobox.dev > Configure). GitHub 화면의 조직 앱 이름은 xenobox.dev예요. 그 목록에 없는 저장소는 XenoBox에 닿지 않아 macOS 체크가 오류 없이 계속 대기해요.
 
   PR 체크는 XenoBox Mac에서 돌아요. `gh pr checks <number> --repo <owner>/<repo>`로 볼 수 있어요. 체크가 계속 대기 중이면 둘 중 하나예요: 앱에 그 저장소가 없거나(위 줄), 잔액이 $0이에요(https://xenobox.dev/usage 에서 충전).
   </Step>
