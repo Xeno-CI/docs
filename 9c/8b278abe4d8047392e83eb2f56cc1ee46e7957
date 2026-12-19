@@ -1,0 +1,18 @@
+docs.json
+  h_e90f0321dd544b 65,154,557,562
+runner-setup.mdx
+  h_e90f0321dd544b 8-15,31-41,50,72-87,105-108,111-113,119,149-150,153-166
+start.mdx
+  h_e90f0321dd544b 1-344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9c8b278abe4d8047392e83eb2f56cc1ee46e7957",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
