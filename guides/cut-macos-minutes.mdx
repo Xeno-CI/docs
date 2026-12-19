@@ -1,42 +1,39 @@
 ---
 title: "푸시 전에 테스트해 GitHub Actions macOS 분 줄이기"
-description: "GitHub는 macOS 분 요금을 Linux 요금의 10배로 청구해요(https://docs.github.com/billing/managing-billing-for-github-actions). 변경할 때마다 푸시하는 에이전트는 실패하는 빌드에도 이 시간을 써요. 푸시 전에 테스트하면 실패한 변경 사항이 CI에 도달하지 않아요."
+description: "변경마다 푸시하면 실패하는 빌드에도 CI Mac 시간을 씁니다. pull_request에서 XenoBox Mac으로 테스트하면 merge 전에 실패를 걸러요."
 icon: "book-open"
 ---
 
 ## 실행하기
 
-```text
-box setup --pre-push
+저장소에 pull_request용 iOS 테스트 잡을 추가하세요. merge 전에 같은 Mac에서 XCTest가 돌아가요.
+
+```yaml title=".github/workflows/ios-pr.yml"
+name: iOS before merge
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
 ```
 
-저장소에 `.git/hooks/pre-push`를 작성해요. 이 훅은 `box test`를 실행하고 테스트가 실패하면 푸시를 중단해요. CLI 출력은 다음과 같아요.
-
-```text
-box: pre-push: running box test before the push (skip once: git push --no-verify)
-box: pre-push: the tests failed, so the push was stopped. Fix them and push again, or push anyway with: git push --no-verify
-```
-
-잡 bj_FsKyhQhqbroz8BoM의 테스트 출력 예시예요.
-
-```text
-Test Suite 'All tests' passed at 2026-11-28 03:05:14.925.
-** TEST EXECUTE SUCCEEDED **
-box: tests 1 passed, 0 failed
-box: bj_FsKyhQhqbroz8BoM succeeded, 120s billed, $0.05 (2분 × $0.025)
-```
+로컬에서 Linux 단위 테스트만 돌리고 iOS는 이 잡에 맡겨도 돼요. main에 merge되기 전에 실패하면 GitHub 호스트 macOS나 추가 잡을 덜 씁니다.
 
 ## 비용
 
-iOS 빌드와 테스트 시간은 푸시할 때 테스트가 실행되는 경우에만 초 단위로 청구하며 분당 $0.025예요.
+XenoBox Mac 잡은 초 단위로 분당 $0.025예요. PR이 열릴 때만 테스트가 도는 설정이면 그때만 청구돼요.
 
 ## 다른 방법
 
-GitHub Actions의 macOS 머신은 Linux 분당 요금의 10배예요([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)). 푸시 전 테스트는 CI를 대체하지 않아요. 실패한 푸시가 CI 시간을 쓰지 않도록 막아 줘요.
+GitHub 호스트 macOS 분 요금은 Linux의 10배이에요. 이 워크플로는 CI를 없애지 않고 실패 변경이 먼저 막히게 도와줘요.
 
-사용하려면 Claude Code, Codex 또는 Cursor에 `Set up XenoBox with https://docs.xenobox.dev/setup`을 붙여 넣거나 [빠른 시작](/box/quickstart)을 따라 하세요. [XenoBox 설정하기](https://xenobox.dev/?ref=docs-cut-macos-minutes).
+[빠른 시작](/quickstart) 또는 `owner/repo - https://docs.xenobox.dev/runner-setup`.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. XenoBox는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
 
 
-Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
-
-
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-cut-macos-minutes).

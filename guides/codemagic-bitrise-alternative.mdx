@@ -1,43 +1,54 @@
 ---
 title: "iOS 빌드용 Codemagic 및 Bitrise 대안"
-description: "Linux, Windows 또는 에이전트에서 iOS 빌드가 필요할 때 사용할 호스팅 CI 옵션을 비교해요. 코딩 에이전트가 실행하는 분 단위 Mac 잡을 알아보세요."
+description: "Linux, Windows 또는 에이전트에서 iOS 빌드가 필요할 때 GitHub Actions와 XenoBox Mac 러너로 호스팅 CI를 대신할 수 있어요."
 icon: "book-open"
 ---
 
-Codemagic과 Bitrise는 모바일 프로젝트용 호스팅 CI를 제공해요. Linux 또는 Windows 프로젝트에서 빠르게 iOS를 빌드하려면 box를 사용할 수 있어요. Mac에서 문서화된 빌드, 테스트, 스크린샷 명령을 실행하고 결과를 프로젝트로 가져와요.
+Codemagic과 Bitrise는 모바일 프로젝트용 호스팅 CI를 제공해요. Linux 또는 Windows에서 개발하면서 iOS를 빠르게 확인하려면 GitHub에 워크플로를 두고 `runs-on: xenobox-macos-latest`로 Mac에서 빌드, 테스트, 스크린샷 단계를 실행할 수 있어요.
 
-이 페이지는 기능 비교가 아니라 워크플로 옵션을 소개해요. 전체 릴리스 파이프라인을 어디서 실행할지 결정하기 전에 각 제공업체의 최신 요금제와 프로젝트 요구사항을 확인하세요.
+이 페이지는 기능 비교가 아니라 워크플로 옵션을 소개해요. 릴리스 파이프라인을 정하기 전에 각 제공업체 요금과 프로젝트 요구사항을 확인하세요.
 
 ## Linux에서 iOS 빌드하기
 
-box를 설치하고 로그인한 다음 프로젝트 폴더에서 명령을 실행하세요.
+[빠른 시작](/quickstart)으로 GitHub 앱을 설치하고 저장소에 워크플로를 push하세요.
 
-```bash
-curl -fsSL https://xenobox.dev/install.sh | sh
-box login
-box build
-box test
+```yaml title=".github/workflows/ios.yml"
+name: iOS
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
 ```
 
-Windows에서는 [설치](/ios/install) 페이지의 명령을 PowerShell에서 실행해 설치하세요. Box는 로그와 잡 출력을 `.box/out/<job>/`에 반환해요.
+```yaml title=".github/workflows/ios-test.yml"
+name: iOS test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' test
+```
+
+Windows에서도 같은 YAML을 쓰면 돼요. 로그와 아티팩트는 GitHub 잡 화면에 남아요.
 
 ## 에이전트가 빌드하고 결과를 가져오게 하기
 
-코딩 에이전트는 프로젝트 폴더에서 같은 명령을 실행하고 결과를 확인해요. 빌드나 테스트가 실패하면 코드를 수정할 수도 있어요.
+코딩 에이전트는 `gh workflow run`으로 잡을 시작하거나 PR을 열어 워크플로를 돌릴 수 있어요. 실패하면 로그를 읽고 코드를 수정한 뒤 다시 push하세요.
 
-```bash
-box build
-box test
-```
-
-로그, 테스트 결과와 직접 작성한 스크립트가 `$BOX_OUT`에 저장하는 파일(예: `box exec`로 만든 IPA)은 `.box/out/<job>/`에 반환돼요. [Exec](/ios/exec)를 참고하세요. TestFlight에 올리려면 App Store Connect API 키와 함께 `box ship`을 실행하세요. Release 빌드를 아카이브하고 서명해 업로드해요. [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux)를 참고하세요.
+IPA는 Mac 잡에서 아카이브 스크립트를 실행하고 `actions/upload-artifact`로 올리면 돼요. TestFlight에 올리려면 조직 저장소에서 [Apple 서명](/apple-signing)의 `xenobox-dev/box-build@v1` `command: ship` 워크플로를 참고하세요. [Linux에서 iOS 앱 출시하기](/guides/ship-ios-from-linux)를 참고하세요.
 
 ## 비용과 동시 실행 확인하기
 
-Box는 구독 없이 선불로 사용해요. iOS 잡은 초 단위로 청구하며 분당 $0.025예요.
+XenoBox는 구독 없이 선불이에요. iOS 잡은 초 단위로 분당 $0.025예요. [요금](/reference/pricing)을 참고하세요.
 
-관련 문서: [Linux에서 iOS 빌드하기](/guides/build-ios-from-linux), [Exec](/ios/exec), [요금](/reference/pricing).
+관련 문서: [Linux에서 iOS 빌드하기](/guides/build-ios-from-linux), [Mac 러너](/mac-runner#cache), [요금](/reference/pricing).
 
 [XenoBox 설정하기](https://xenobox.dev/?ref=docs-codemagic-bitrise-alternative).
-
-

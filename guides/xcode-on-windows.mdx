@@ -1,52 +1,46 @@
 ---
 title: "Windows에서 Xcode로 할 수 있는 작업"
-description: "Xcode는 Windows에서 실행되지 않아요. Windows에서 계속 편집하면서 XenoBox를 통해 실제 Mac에서 iOS 빌드, 시뮬레이터 테스트, 스크린샷을 실행하세요."
+description: "Xcode는 Windows에서 실행되지 않아요. Windows에서 편집하면서 GitHub Actions의 XenoBox Mac 러너에서 iOS 빌드, 시뮬레이터 테스트, 스크린샷을 실행하세요."
 icon: "book-open"
 ---
 
 <Note>
-**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 조직 이름(저장소 하나면 `owner/repo`), 대시, 이 주소를 붙여 넣으세요.
 
 ```text
-Set up XenoBox with https://docs.xenobox.dev/setup
+my-org - https://docs.xenobox.dev/runner-setup
 ```
 
-XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
+또는 [빠른 시작](/quickstart)을 따라 GitHub 앱을 설치하고 `runs-on: xenobox-macos-latest`로 macOS 잡을 돌려 보세요.
 </Note>
 
-Xcode는 iOS 앱 개발을 위한 Apple 개발 환경이며 macOS에서 실행돼요. Windows에는 Xcode를 설치하거나 실행할 수 없어요. 가상 머신이나 호환성 계층을 사용해도 Windows PC가 지원되는 Xcode 환경으로 바뀌지는 않아요.
-
-Windows에서 앱을 작성하고 프로젝트를 실제 Mac으로 보내 Xcode 빌드, 테스트, 시뮬레이터 스크린샷을 실행하는 방법은 있어요. XenoBox가 원격으로 잡을 실행하고 결과를 프로젝트에 돌려줘요.
+Xcode는 macOS 전용이에요. Windows에서는 소스를 편집하고 저장소에 push하면 `runs-on: xenobox-macos-latest` 잡이 Mac에서 `xcodebuild`를 실행해요.
 
 ## 시작하기 전에
 
-Windows에서 iOS 프로젝트와 PowerShell을 준비하세요. box를 설치하고 GitHub로 로그인하세요. 잡 요금은 사람마다 하나인 잔액(통합 잔액)에서 나가요. 개인 계정 저장소는 [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new) 앱으로, 조직 저장소는 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) 앱(GitHub 화면 이름은 xenobox.dev)으로 돌려요. 개인 저장소를 조직에 넣지 않아도 돼요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전하세요.
+Windows, GitHub에 올린 iOS 프로젝트, PowerShell 또는 터미널이 필요해요. 잡 요금은 통합 잔액에서 나가요. 개인 저장소는 [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new), 조직 저장소는 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하세요. 잔액이 $0이면 대기하니 [사용량](https://xenobox.dev/usage)에서 충전하세요.
 
-```powershell
-irm https://xenobox.dev/install.ps1 | iex
-box login
-```
+[빠른 시작](/quickstart)을 따라 앱을 설치하세요.
 
 ## Windows에서 빌드하고 테스트하기
 
-PowerShell에서 프로젝트 폴더로 이동한 뒤 빌드하세요:
-
-```powershell
-box build
+```yaml title=".github/workflows/ios.yml"
+name: iOS
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build test
 ```
 
-시뮬레이터에서 테스트하려면 다음을 실행하세요:
-
-```powershell
-box test
-```
-
-시뮬레이터에서 앱 화면을 캡처하려면 `box screenshot app.png`를 사용하세요. 성공한 잡은 상태를 출력하고 로그와 스크린샷을 `.box/out/<job>/`에 저장해요.
+스크린샷은 [시뮬레이터 스크린샷](/guides/agent-simulator-screenshots)을 참고하세요. 로그는 GitHub Actions에 남아요.
 
 ## 문제 해결
 
-일반 Windows 셸에서는 Xcode가 설치되어 있지 않아 `xcodebuild`를 사용할 수 없어요. 대신 프로젝트 루트에서 `box build`를 실행하세요. box가 프로젝트를 찾지 못하면 폴더에 `.xcodeproj`, `.xcworkspace` 또는 지원되는 프로젝트 파일이 있는지 확인하세요. 컴파일 오류는 저장된 빌드 로그에서 확인하세요.
+Windows 셸에는 `xcodebuild`가 없어요. Mac 잡 로그에서 컴파일 오류를 확인하세요. 프로젝트 루트에 `.xcodeproj` 또는 `.xcworkspace`가 있는지 확인하세요.
 
-관련 문서: [Windows에서 iOS 앱 빌드하기](/guides/build-ios-app-on-windows), [Linux에서 iOS 빌드하기](/guides/build-ios-from-linux), [빌드](/ios/build), [테스트](/ios/test).
+관련: [Windows에서 iOS 앱 빌드하기](/guides/build-ios-app-on-windows), [Mac 러너](/mac-runner#migrate).
 
 [XenoBox 설정하기](https://xenobox.dev/?ref=docs-xcode-on-windows).

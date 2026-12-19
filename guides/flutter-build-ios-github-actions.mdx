@@ -1,35 +1,47 @@
 ---
 title: "GitHub Actions macOS 러너 없이 Flutter iOS 빌드하기"
-description: "macOS 러너나 Flutter SDK를 설정하지 않아도 코딩 에이전트가 box를 사용해 Mac에서 Flutter iOS 앱을 빌드하고 테스트할 수 있어요."
+description: "코딩 에이전트가 GitHub Actions의 XenoBox Mac 러너에서 Flutter iOS 앱을 빌드하고 테스트할 수 있어요."
 icon: "book-open"
 ---
 
 <Note>
-**지금 사용해 보기:** 이 문장을 Claude Code, Codex 또는 Cursor에 붙여 넣으세요. box를 설치하고 GitHub 로그인을 진행한 뒤 첫 빌드를 실행해요.
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 조직 이름(저장소 하나면 `owner/repo`), 대시, 이 주소를 붙여 넣으세요.
 
 ```text
-Set up XenoBox with https://docs.xenobox.dev/setup
+my-org - https://docs.xenobox.dev/runner-setup
 ```
 
-XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
+또는 [빠른 시작](/quickstart)을 따라 GitHub 앱을 설치하고 `runs-on: xenobox-macos-latest`로 macOS 잡을 돌려 보세요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상 충전해요.
 </Note>
 
-Flutter iOS 빌드에는 Mac이 필요해요. GitHub Actions에서 macOS 잡을 사용하는 대신 프로젝트 폴더에서 box를 통해 코딩 에이전트가 Mac에서 앱을 빌드하고 테스트할 수 있어요. 예제 프로젝트: [xenobox-dev/flutter-ios-without-mac](https://github.com/xenobox-dev/flutter-ios-without-mac).
+Flutter iOS 빌드에는 Mac이 필요해요. GitHub 호스트 `macos-latest` 대신 `runs-on: xenobox-macos-latest`로 같은 워크플로를 XenoBox Mac에서 돌릴 수 있어요. 예제: [xenobox-dev/flutter-ios-without-mac](https://github.com/xenobox-dev/flutter-ios-without-mac).
 
 ## 빌드하고 테스트하기
 
-[설치](/ios/install)에 나온 방법으로 box를 설치하고 로그인한 다음 프로젝트 폴더에서 실행하세요.
+[빠른 시작](/quickstart) 후 저장소에 아래를 넣고 push하세요.
 
-```bash
-box build
-box test
+```yaml title=".github/workflows/flutter-ios.yml"
+name: Flutter iOS
+on: [push, pull_request]
+jobs:
+  ios:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+      - run: |
+          flutter pub get
+          flutter precache --ios
+          cd ios && pod install && cd ..
+          flutter build ios --no-codesign
+          flutter test
 ```
 
-box는 `pubspec.yaml`에서 Flutter를 감지해요. 첫 iOS 잡은 프로젝트 디스크에 약 2 GB 크기의 Flutter SDK를 설치하며, 처음 한 번 2~3분이 걸려요. 이후 잡은 설치된 SDK를 다시 사용해요. 그런 다음 `flutter pub get`, `flutter precache --ios`, `pod install`을 실행해요. [Flutter, Capacitor, Kotlin Multiplatform](/guides/frameworks)을 참고하세요.
+첫 잡은 Flutter SDK 설치로 2~3분 더 걸릴 수 있고 이후는 [캐시](/mac-runner#cache)로 빨라져요. [Flutter, Capacitor, KMP](/guides/frameworks)를 참고하세요.
 
 ## GitHub Actions 워크플로 그대로 쓰기
 
-이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox-macos-latest`로 바꿔요. Linux와 Windows 잡은 그대로 둬요.
+이미 GitHub Actions에서 빌드한다면 macOS 잡의 `runs-on`만 `xenobox-macos-latest`로 바꿔요.
 
 ```yaml
 jobs:
@@ -37,14 +49,12 @@ jobs:
     runs-on: xenobox-macos-latest
 ```
 
-저장소가 조직에 있으면 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)을, 개인 계정에 있으면 [XenoBox Personal 앱](https://github.com/apps/xenobox-personal/installations/new)을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.
+잡 요금은 사람마다 하나인 잔액(통합 잔액)에서 나가요. 개인 계정 저장소는 [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new) 앱으로, 조직 저장소는 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) 앱(GitHub 화면 이름은 xenobox.dev)으로 돌려요. 개인 저장소를 조직에 넣지 않아도 돼요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요. 잔액이 $0이면 잡은 대기열에서 기다리니 [사용량](https://xenobox.dev/usage)에서 먼저 충전하세요. [Mac 러너 설정](/runner-setup)을 참고하세요.
 
 ## 결과 확인하기
 
-로그와 테스트 결과는 `.box/out/<job>/`에 반환돼요. 빌드나 테스트가 실패하면 종료 코드 1을 반환하고 각 오류의 `file:line:col`과 `why.txt`를 제공해요. 에이전트는 코드를 수정한 뒤 다시 실행할 수 있어요. [종료 코드](/reference/exit-codes)를 참고하세요.
+로그와 테스트 결과는 GitHub 잡 화면에 남아요. 실패 원인은 [실패 원인](/mac-runner#test-diagnostics)을 참고하세요.
 
-iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. [요금](/reference/pricing)을 참고하세요.
+iOS 빌드와 테스트는 초 단위로 분당 $0.025예요. [요금](/reference/pricing)을 참고하세요.
 
 [XenoBox 설정하기](https://xenobox.dev/?ref=docs-flutter-build-ios-github-actions).
-
-

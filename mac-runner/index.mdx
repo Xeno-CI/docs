@@ -2,8 +2,7 @@
 title: "GitHub Actions용 Mac 러너"
 description: "runs-on 한 줄만 바꾸면 macOS GitHub Actions 잡이 xenobox Mac에서 돌아요. box 잔액에서 초 단위로 청구돼요"
 icon: "github"
-sidebarTitle: "Mac 러너"
----
+sidebarTitle: "Mac 러너"---
 
 <span id="install" />
 
@@ -11,7 +10,7 @@ sidebarTitle: "Mac 러너"
 
 1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하세요
 2. 저장소 주인에 맞는 앱을 열어 xenobox Mac에서 돌릴 저장소를 고르세요. 개인 계정 저장소는 [github.com/apps/xenobox-personal](https://github.com/apps/xenobox-personal/installations/new), 조직 저장소는 [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)예요. GitHub Settings > GitHub Apps 목록의 조직 앱 이름은 xenobox.dev예요. 조직에 앱을 설치하려면 조직 오너여야 해요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요
-3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요. 각 앱이 요청하는 권한과 저장소 내용을 읽고 쓰는 범위는 [GitHub 앱 권한](/ios/github-app)에 있어요
+3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요. 각 앱이 요청하는 권한과 저장소 내용을 읽고 쓰는 범위는 [GitHub 앱 권한](/mac-runner/github-app)에 있어요
 
 <span id="accounts" />
 
@@ -69,7 +68,7 @@ jobs:
 | Xcode 전환 | `maxim-lobanov/setup-xcode` 의 `xcode-version` 으로 그 Mac에 있는 Xcode를 고름. `xcode-select -s` 와 `DEVELOPER_DIR=/Applications/Xcode_….app` 직접 지정은 쓰지 않음 |
 | Intel, x86 macOS (`macos-*-intel`, `macos-*-large`) | 미지원. Apple silicon만 |
 | 리눅스 러너, 안드로이드 러너 | 미지원. 그 잡은 `ubuntu-latest` 에 둠 |
-| 고정 아웃바운드 IP | 제공하지 않음. 방화벽 허용 목록에 넣을 고정 주소도 없어요. [보안과 권한](/ios/github-app#security) |
+| 고정 아웃바운드 IP | 제공하지 않음. 방화벽 허용 목록에 넣을 고정 주소도 없어요. [보안과 권한](/mac-runner/github-app) |
 
 <span id="cirrus" />
 

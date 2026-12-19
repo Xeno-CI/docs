@@ -27,7 +27,7 @@ sidebarTitle: "Apple 서명과 TestFlight"
 
 match 저장소는 XenoBox 가 지우지 않아요. 옮긴 뒤에도 그 저장소는 그대로예요.
 
-- Apple 서명은 GitHub 조직 단위로 관리해요. 먼저 [Mac 러너](/ios/mac-runner#install)처럼 조직에 XenoBox 앱을 설치하세요. 개인 계정 저장소라면 아래 [개인 계정 인디 개발자](#personal)를 먼저 보세요.
+- Apple 서명은 GitHub 조직 단위로 관리해요. 먼저 [Mac 러너](/mac-runner#install)처럼 조직에 XenoBox 앱을 설치하세요. 개인 계정 저장소라면 아래 [개인 계정 인디 개발자](#personal)를 먼저 보세요.
 - `.p8` 키는 암호화해서 보관하고 러너 Mac 에는 복사하지 않아요. 잡이 받는 것은 서명에 쓸 인증서와 프로파일뿐이에요.
 - 잡이 끝나면 임시 키체인을 바로 지우고, 잡마다 새 macOS VM 에서 시작해요.
 - XenoBox 는 이 키로 앱 출시, 가격, 판매 지역을 바꾸지 않아요. 심사 제출 뒤 출시는 App Store Connect 에서 직접 해요.
@@ -49,7 +49,7 @@ match 저장소는 XenoBox 가 지우지 않아요. 옮긴 뒤에도 그 저장�
 
 1. [github.com/account/organizations/new?plan=free](https://github.com/account/organizations/new?plan=free) 에서 무료 조직을 만들어요. 만든 사람이 조직 오너예요.
 2. 저장소 **Settings > General > Transfer ownership** 으로 저장소를 그 조직에 옮기거나, 조직 안에 새로 만들어요.
-3. 조직에 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하고 아래 1, 2, 3 단계를 따라요. `box ci connect 조직/저장소` 의 `조직` 자리에 새 조직 이름을 적어요.
+3. 조직에 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하고 이 저장소에 접근 권한을 주세요. 아래 1, 2, 3 단계를 따라요. `account` 자리에는 새 조직 이름을 적어요.
 
 개인 저장소를 옮기기 싫다면 러너만 쓰고 서명은 지금 방식 그대로 두세요. 비교는 [개인 계정 vs 조직 계정](/guides/personal-vs-org-start)에 있어요.
 
@@ -115,13 +115,9 @@ pull request 실행(`pull_request`, `pull_request_target` 포함)은 서명하�
 
 ## 3. 워크플로 추가하기
 
-먼저 저장소를 XenoBox 에 연결해요. 저장소에 push 할 수 있는 사람이 한 번 실행하면 돼요([GitHub Actions](/ios/github-actions) 참고).
+조직 저장소에 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하고 이 저장소를 허용하세요([Mac 러너](/mac-runner) 참고).
 
-```bash
-box ci connect 조직/저장소
-```
-
-그다음 `.github/workflows/box.yml` 을 만들어요. `box ci connect` 는 기본으로 이 파일 이름만 허용해요. 콘솔 **쓰는 법** 칸의 **YAML 복사**와 같은 내용에 실행 조건을 더한 예시예요.
+그다음 `.github/workflows/box.yml` 을 만들어요. 콘솔 **쓰는 법** 칸의 **YAML 복사**와 같은 내용에 실행 조건을 더한 예시예요.
 
 ```yaml
 name: release
@@ -167,13 +163,13 @@ jobs:
 | 기본(번호를 주지 않음) | 그 시각의 UTC 초 14자리를 써요. 예: `20261216093015`. 둘이 동시에 올려도 겹치지 않아요 |
 | 같은 번호를 이미 썼음 | 같은 조직(또는 같은 계정)의 ship 잡이 그 번호를 쓰고 있으면 1씩 올려 비어 있는 번호를 써요 |
 | 번호 넣는 곳 | `xcodebuild archive` 에 `CURRENT_PROJECT_VERSION` 으로 넘기고, 서명할 때 앱과 확장 타깃의 `Info.plist` 에 있는 `CFBundleVersion` 을 모두 그 번호로 맞춰요 |
-| 번호 직접 고정 | 터미널의 `box ship --build-number 42` 로만 정해요. 숫자 1개에서 3개를 점으로 이어요(예: `42`, `1.2.3`). 18자까지예요. `xenobox-dev/box-build@v1` 에는 빌드 번호 입력이 없어서 GitHub Actions 에서는 늘 자동 번호예요 |
-| 고정한 번호를 이미 썼음 | `build_number_taken` 으로 거절하고 아무것도 보내지 않아요. 다른 번호를 주거나 `--build-number` 를 빼고 다시 실행하세요 |
+| 번호 직접 고정 | GitHub Actions 의 `xenobox-dev/box-build@v1`(`command: ship`)에는 빌드 번호 입력이 없어서 워크플로에서는 늘 자동 번호예요 |
+| 고정한 번호를 이미 썼음 | 같은 조직의 ship 잡이 그 번호를 쓰고 있으면 1씩 올려 비어 있는 번호를 써요 |
 | 잡이 실패하거나 취소됨 | 그 잡이 잡았던 번호는 다시 쓸 수 있어요 |
 | 업로드 직전 확인 | 내보낸 IPA 의 `CFBundleVersion` 이 정한 번호와 다르면 올리지 않고 잡을 실패로 끝내요 |
 | 버전(`CFBundleShortVersionString`) | 프로젝트의 `MARKETING_VERSION` 그대로예요. 비어 있으면 잡이 실패해요. 예: `1.0` 을 넣으세요 |
 
-자동 번호는 14자리라 큰 수예요. App Store Connect 는 같은 버전에서 이미 올린 빌드보다 높은 번호를 받아요. 한 번 자동 번호로 올린 버전에 `--build-number 43` 처럼 작은 번호를 주면 Apple 이 받지 않을 수 있으니, 직접 번호를 쓰려면 버전을 올린 뒤부터 쓰세요.
+자동 번호는 14자리라 큰 수예요. App Store Connect 는 같은 버전에서 이미 올린 빌드보다 높은 번호를 받아요. 한 번 자동 번호로 올린 버전에 App Store Connect 에서 이미 쓴 번호보다 작은 번호를 쓰면 Apple 이 받지 않을 수 있으니, 직접 번호를 고정하려면 버전을 올린 뒤부터 맞추세요.
 
 잡 요금은 다른 Mac 러너 잡과 같이 사람마다 하나인 잔액(통합 지갑)에서 분당 $0.025, 초 단위로 나가요. 이미 자기 잔액이 있던 조직만 그 잔액에서 나가요. 서명 자체에는 따로 요금이 없어요. [요금](/reference/pricing)을 참고하세요.
 
@@ -262,7 +258,7 @@ jobs:
   <Step title="새 워크플로 PR 열기">
   1. 기본 브랜치에서 `xenobox-testflight` 브랜치를 만들어요.
   2. TestFlight 로 올리던 잡을 찾아 [워크플로 추가하기](#workflow)의 모양으로 바꿔요. `runs-on` 을 `ubuntu-latest` 로, 서명과 업로드 단계(fastlane `match`, `gym`, `pilot`, 인증서 가져오기, 키체인 만들기, `xcodebuild archive`, `altool`, 업로드 액션)를 `xenobox-dev/box-build@v1`(`account: <조직>`, `command: ship`) 한 단계로 바꾸고, `permissions` 에 `id-token: write` 를 더해요. 그 잡에서 서명 시크릿을 넘기던 `env` 와 `with` 도 지워요.
-  3. TestFlight 잡이 없으면 `.github/workflows/box.yml` 을 새로 만들어요. 다른 파일 이름을 쓰면 `box ci connect 조직/저장소 --workflow <그 파일>` 로 허용해요.
+  3. TestFlight 잡이 없으면 `.github/workflows/box.yml` 을 새로 만들어요.
   4. 실행 조건(`on:`)은 기본 브랜치 push, 태그, 수동 실행 안에서 원래 뜻을 지켜요. pull request 에서 도는 잡에는 서명 단계를 두지 않아요.
   5. 테스트, 린트, 다른 플랫폼 잡은 바꾸지 않아요.
   6. `Ship to TestFlight with XenoBox Apple signing` 으로 커밋하고 `gh pr create --base <기본 브랜치> --head xenobox-testflight` 로 PR 을 열어요. 본문에 바꾼 잡과, 다음 단계에서 정리할 시크릿 이름 목록을 적어요.
