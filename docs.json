@@ -462,11 +462,6 @@
       "permanent": true
     },
     {
-      "source": "/guides/",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
       "source": "/about/terms-of-service/:slug*",
       "destination": "/about/terms-of-service",
       "permanent": true
@@ -527,7 +522,17 @@
       "permanent": true
     },
     {
+      "source": "/box",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/box/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/box",
       "destination": "/",
       "permanent": true
     },
