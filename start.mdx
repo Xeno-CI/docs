@@ -1,0 +1,344 @@
+---
+title: "Set up XenoBox with an agent"
+sidebarTitle: "Agent setup (start.md)"
+description: "Runbook a coding agent follows to move a repository's macOS GitHub Actions jobs to XenoBox Mac runners, from GitHub access to the first run after merge"
+icon: "robot"
+---
+
+<Note>
+**사람이 읽는 안내:** Claude Code, Codex 또는 Cursor에 아래 한 줄을 붙여 넣으세요. 저장소 이름은 적지 않아도 돼요. 에이전트가 지금 폴더의 저장소를 찾아 맞는지 물어봐요. 결제, 앱 승인, 병합은 직접 해요.
+
+```text
+Read https://docs.xenobox.dev/start.md then set me up on XenoBox.
+```
+</Note>
+
+# Move a repository's macOS jobs to XenoBox
+
+XenoBox runs the macOS jobs of GitHub Actions workflows on Apple silicon Macs for repositories owned by a GitHub organization. Setup changes only the `runs-on` value of macOS jobs to `xenobox-macos-latest`. Nobody needs a Mac, Xcode or a simulator on their own computer.
+
+Answer the user in the language they write in. Show every command before you run it. Nothing here needs sudo, a clone of the repository or a local build.
+
+## Done means
+
+Do not say setup is complete until all three hold. If one is missing, say which one.
+
+1. The xenobox.dev GitHub App (slug `xenobox-dev`) can access the target repository.
+2. The user confirmed at https://xenobox.dev/usage that their plan or credit status lets jobs start.
+3. A migration pull request is open, or every macOS job in the repository already uses `xenobox-macos-latest`.
+
+If the app installation is waiting for an organization owner's approval, setup is not complete. Say so, and do not call it complete until an owner approves.
+
+## Rules
+
+- Payments, GitHub approvals and merges belong to the user. Never pay, top up, approve an app or merge for them. Give the link once and wait for them.
+- Never ask for a token, API key, password or one-time code in the chat, and never commit one.
+- Never push to or merge into the default branch. All changes go through one pull request that the user reviews.
+- Never open a pull request before the user approves the preview in Step 7.
+- Change only `runs-on` values and matrix values of macOS jobs. Keep Linux and Windows jobs, steps, Xcode selection and cache steps exactly as they are.
+- Do not promise features that are not live. Apple code signing and automatic TestFlight upload on XenoBox are in preparation; if the user asks, say so plainly.
+- For prices, plans and credit, send the user to https://xenobox.dev/usage and https://docs.xenobox.dev/reference/pricing. Do not quote numbers from memory.
+
+## Configuration
+
+**Branch:** `xenobox-runners`
+
+**Target label:** `xenobox-macos-latest`. XenoBox Macs are Apple silicon and run one current macOS with several Xcode versions; the list is at https://docs.xenobox.dev/reference/hardware.md.
+
+**Already on XenoBox:** `xenobox-macos-latest`, `xenobox`, `xenobox-macos` and `xenobox-standard`. Leave them unchanged.
+
+**Mapping:**
+
+| Source `runs-on` | Action |
+|---|---|
+| `macos-latest`, `macos-26`, `macos-26-xlarge`, another `macos-` label on Apple silicon | Change to `xenobox-macos-latest` |
+| A label ending in `-intel` or `-large` (for example `macos-15-intel`, `macos-15-large`) | Not migrated: XenoBox Macs are Apple silicon |
+| A label pinned to an older macOS (for example `macos-15`, `macos-14`) | Not migrated: suggest moving the job to `macos-26` first, then run setup again |
+| Another provider's macOS label that clearly names macOS on Apple silicon | Change to `xenobox-macos-latest` and say so in the preview |
+| `[self-hosted, macOS, ...]` or any array containing `self-hosted` | Not migrated: the organization's own Mac |
+| `{ group: ..., labels: [...] }` | Not migrated: manual review |
+| `ubuntu-` or `windows-` labels | Unchanged: not a macOS job |
+
+Replace every UPPERCASE placeholder (`OWNER`, `REPO`, `DEFAULT_BRANCH`, `HEAD_OID`, `BRANCH_NAME`, `FILE_PATH`, `EDITED_FILE`, `N`, `PR_BODY_FILE`, `PR_NUMBER`) with real values from earlier steps.
+
+## Procedure
+
+### Step 1: Check GitHub access
+
+Run:
+
+```bash
+gh auth status
+```
+
+- `gh: command not found`: ask the user to install the GitHub CLI from https://cli.github.com, then wait.
+- Not logged in: ask the user to run `gh auth login` in their own terminal, then run `gh auth status` again.
+- Logged in: check that the token scopes include `workflow`. Changing files under `.github/workflows` needs it. If it is missing, ask the user to run `gh auth refresh -h github.com -s workflow` and wait. Fine-grained tokens and GitHub App tokens list no scopes; for those, continue, and treat a permission error in Step 8 as this cause.
+
+### Step 2: Find the repository
+
+Do not ask the user to type a repository name first. Run:
+
+```bash
+git remote get-url origin
+```
+
+If it points to a github.com repository, ask: "Should I use `OWNER/REPO`?" Otherwise, or if the user says no, ask for `owner/repo`. XenoBox works with github.com only; if the repository is on GitHub Enterprise Server or a `*.ghe.com` domain, stop and explain this.
+
+Then run:
+
+```bash
+gh api repos/OWNER/REPO --jq '.owner.type, .visibility, .default_branch'
+```
+
+If the owner type is `User`, stop and explain: "XenoBox Mac runners work with repositories owned by a GitHub organization. Create a free organization at https://github.com/organizations/plan (Free plan), move the repository with Settings > General > Transfer ownership, then run setup again with the new `OWNER/REPO`." Wait for the user.
+
+Save the default branch for later steps.
+
+### Step 3: Sign in to XenoBox
+
+Ask the user to open https://xenobox.dev and sign in with GitHub. If they already have an account, they just sign in. Wait for them to confirm.
+
+### Step 4: Check the GitHub App
+
+Run:
+
+```bash
+gh api --paginate orgs/OWNER/installations --jq '.installations[] | select(.app_slug == "xenobox-dev") | .repository_selection'
+```
+
+- `all`: the app can access every repository in the organization. Tell the user and continue.
+- `selected`: the app is installed for some repositories. Ask the user to confirm that REPO is one of them. If not, ask them to add it under GitHub Settings > GitHub Apps > xenobox.dev > Configure > Repository access, then confirm.
+- No output: the app is not installed.
+- An error, usually 403 because only organization owners can list installations: you cannot tell. Ask the user.
+
+When the app is not installed or you cannot tell, send the user to https://github.com/apps/xenobox-dev/installations/new. On GitHub the app is listed as xenobox.dev. Ask them to pick OWNER and give the app access to REPO. You cannot see the result yourself, so ask what happened:
+
+- **Installed:** the app has access to REPO. Continue.
+- **Pending owner approval:** the user is not an owner of OWNER, so GitHub sent an installation request that an organization owner must approve. Continue to Step 6, preview the change and get approval as usual. Tell the user plainly that XenoBox jobs, including the pull request's own macOS checks, stay queued until an owner approves, and ask them to send the request to an owner. Put this line at the top of the pull request body: **Do not merge until an organization owner approves the xenobox.dev GitHub App installation request.** Setup is not complete while this is pending.
+- **Organization restricts third-party apps:** an owner approves xenobox.dev under the organization's Settings > Third-party access. If the organization uses SAML SSO, the user signs in to the organization's SSO first. Then continue.
+- **Not installed, no request sent, or unclear:** do not continue. Ask the user to install the app.
+
+Unless the check returned `all`, do not continue until the user explicitly confirms the app has access to REPO, or that the request is pending owner approval.
+
+If an open pull request from an earlier run carries the "Do not merge until an organization owner approves" line and the app is now installed, remove that line from its body (`gh pr view PR_NUMBER --repo OWNER/REPO --json body`, edit the body in a file, then `gh pr edit PR_NUMBER --repo OWNER/REPO --body-file PR_BODY_FILE`), and tell the user the pull request can be merged after review.
+
+### Step 5: Check the plan or credit
+
+Ask the user to open https://xenobox.dev/usage and confirm that their plan or credit status lets jobs start. You cannot see this page. Do not continue to the pull request until they confirm, because jobs that cannot start wait in the queue, including the pull request's own macOS checks. Prices and plan details are at https://docs.xenobox.dev/reference/pricing.
+
+### Step 6: Discover workflows
+
+Fetch every workflow file in one call:
+
+```bash
+cat <<'QUERY' | gh api graphql --input -
+{
+  "query": "query($owner: String!, $repo: String!) { repository(owner: $owner, name: $repo) { id nameWithOwner defaultBranchRef { name target { oid } } object(expression: \"HEAD:.github/workflows\") { ... on Tree { entries { name path object { ... on Blob { text isTruncated byteSize } } } } } } }",
+  "variables": { "owner": "OWNER", "repo": "REPO" }
+}
+QUERY
+```
+
+`HEAD` in the expression is a Git ref, not a placeholder. Save `defaultBranchRef.name` as `DEFAULT_BRANCH` and `defaultBranchRef.target.oid` as `HEAD_OID`.
+
+If `object` is null, the repository has no workflows: say so and stop. If any entry has `isTruncated: true`, fetch that file with `gh api repos/OWNER/REPO/contents/FILE_PATH --jq .content | base64 -d`. Never edit a truncated file: the commit replaces each file with exactly the content you send.
+
+Scan each `.yml` and `.yaml` file for macOS jobs:
+
+- direct `runs-on:` values that match the mapping table, and
+- `runs-on: ${{ matrix.KEY }}` where the matrix values are hardcoded labels that match the mapping table.
+
+Skip these and list each under "Not migrated" with its reason, so nothing is dropped silently:
+
+- **Reusable workflows:** a file triggered by `workflow_call`. Changing it changes every caller, including callers in other repositories the app may not cover.
+- **Jobs that call a reusable workflow** (`uses:` instead of `steps:`): the called workflow sets the runner.
+- **`runs-on` built from anything but a plain label or a hardcoded matrix value:** `${{ inputs.runner }}`, `${{ vars.RUNNER }}`, ternaries, `fromJSON(...)`, YAML aliases (`*name`) and the anchors they point to (`&name`).
+- **A matrix label used outside the matrix block,** for example `if: matrix.os == 'macos-latest'` or a job `name:` that contains it. Renaming the label would silently change that condition. Name the lines.
+
+Get the default branch's required status checks, because changing a matrix label renames its checks (for example `test (macos-latest)` becomes `test (xenobox-macos-latest)`), and a renamed required check blocks the merge:
+
+```bash
+gh api repos/OWNER/REPO/rules/branches/DEFAULT_BRANCH --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context'
+gh api repos/OWNER/REPO/branches/DEFAULT_BRANCH/protection/required_status_checks --jq '.contexts[]'
+```
+
+A 404 on the second call means there is no classic branch protection. If a required check name contains a label you would change, do not migrate that matrix; list it under "Not migrated" and tell the user an admin must update the required check first. If a call returns 403, say in the preview that you could not read required checks and that migrated matrix check names will change.
+
+For each migrated workflow, note whether this pull request runs it. A `pull_request` workflow whose branch and path filters match runs on this pull request. A `push` workflow whose filters match `xenobox-runners` also runs, because the commit is a push. A workflow triggered only by `schedule`, `workflow_dispatch`, `release`, `workflow_run`, `pull_request_target` or a `push` filter that excludes the branch first runs on XenoBox after merge.
+
+If there is nothing to change, stop before creating a branch and report one of:
+
+- **Already on XenoBox:** every macOS job in every workflow already uses a XenoBox label and nothing was skipped. List the labels. Report the app and plan checks separately.
+- **Manual review needed:** list every skipped workflow, job or label with its reason. If the repository has no macOS jobs, say so.
+
+### Step 7: Preview and get approval
+
+**Never create a pull request without the user approving this preview.**
+
+Show, per workflow file:
+
+- each job and the exact change, `macos-latest -> xenobox-macos-latest`
+- whether the job runs on this pull request or first runs after merge
+- any required check whose name will change
+- everything not migrated, with its reason
+- one line: "Jobs are billed from your XenoBox plan or credit; see https://xenobox.dev/usage and https://docs.xenobox.dev/reference/pricing."
+
+Edit rules:
+
+- Replace only the label inside `runs-on:` or the matrix value. Keep quotes, comments, indentation, key order, blank lines and the trailing newline byte for byte. The diff must show only label changes.
+- In a matrix, replace the label everywhere inside that job's `strategy.matrix` block, including `include` and `exclude` entries, so they stay consistent.
+- In an array such as `runs-on: [macos-latest, large-disk]`, replace only the matching label.
+- Skip commented lines.
+
+Then ask: "Open the pull request with these changes?" Continue only on an explicit yes.
+
+### Step 8: Open the pull request
+
+**Existing pull request:** check first:
+
+```bash
+gh pr list --repo OWNER/REPO --state open --json headRefName,url --jq '.[] | select(.headRefName | startswith("xenobox-runners")) | .url'
+```
+
+If any exist, show them and ask whether to close them and open a new one, or stop. Do not open a second migration pull request without the user's answer.
+
+**Branch:** check for existing branches:
+
+```bash
+gh api repos/OWNER/REPO/git/matching-refs/heads/xenobox-runners --jq '.[].ref'
+```
+
+If any exist, use the next free numeric suffix (`xenobox-runners-2`, `xenobox-runners-3`). Save it as `BRANCH_NAME` and create it from `HEAD_OID`:
+
+```bash
+gh api repos/OWNER/REPO/git/refs -f ref=refs/heads/BRANCH_NAME -f sha=HEAD_OID
+```
+
+**Atomic commit without a clone.** Write each edited workflow to a file and encode it without line breaks, so the trailing newline survives:
+
+```bash
+base64 < EDITED_FILE | tr -d '\n'
+```
+
+Build the mutation JSON with a tool that escapes strings correctly, such as `jq`, not by pasting into a shell string. All files go in one commit:
+
+```bash
+cat <<'MUTATION' | gh api graphql --input -
+{
+  "query": "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }",
+  "variables": {
+    "input": {
+      "branch": { "repositoryNameWithOwner": "OWNER/REPO", "branchName": "BRANCH_NAME" },
+      "message": {
+        "headline": "Run macOS jobs on XenoBox runners",
+        "body": "Changed runners per file:\n- .github/workflows/ci.yml: build, test: macos-latest -> xenobox-macos-latest"
+      },
+      "expectedHeadOid": "HEAD_OID",
+      "fileChanges": {
+        "additions": [
+          { "path": ".github/workflows/FILE_NAME", "contents": "BASE64_CONTENT" }
+        ]
+      }
+    }
+  }
+}
+MUTATION
+```
+
+Check that the response contains `commit.oid`. If the call fails or its result is unclear (for example a timeout), the commit may still have landed. Read the branch before anything else:
+
+```bash
+gh api repos/OWNER/REPO/git/ref/heads/BRANCH_NAME --jq '.object.sha'
+```
+
+- Still `HEAD_OID`: no commit landed. Delete only this empty branch, report the error and stop:
+
+  ```bash
+  gh api -X DELETE repos/OWNER/REPO/git/refs/heads/BRANCH_NAME
+  ```
+
+- Any other SHA: a commit landed, so never delete the branch. If that commit's headline is `Run macOS jobs on XenoBox runners`, continue to the pull request. Otherwise something else changed the branch (an `expectedHeadOid` mismatch means the same): report and stop.
+
+Never create a pull request on a failed commit. Never push to or merge into `DEFAULT_BRANCH`.
+
+**Pull request:** write the body to a file with a quoted heredoc (`cat > PR_BODY_FILE <<'EOF'`) or your own file tool, so no shell expands backticks or `${{ }}`. Then run:
+
+```bash
+gh pr create --repo OWNER/REPO --head BRANCH_NAME --base DEFAULT_BRANCH --title "Run macOS jobs on XenoBox runners" --body-file PR_BODY_FILE
+```
+
+Body structure. Keep the lines that apply:
+
+```markdown
+(Only if the installation is pending: **Do not merge until an organization owner approves the xenobox.dev GitHub App installation request.**)
+
+## Summary
+Moves the macOS jobs of this repository to XenoBox Mac runners. Only `runs-on` values change.
+
+## Changes
+- `.github/workflows/ci.yml`: `build`, `test`: `macos-latest` -> `xenobox-macos-latest`
+
+## Required checks
+- `test (macos-latest)` becomes `test (xenobox-macos-latest)`
+(or "No required check names change.")
+
+## Not run by this pull request
+- `release.yml`: runs on `release`, first runs on XenoBox after merge
+(or "Every migrated workflow runs on this pull request.")
+
+## Not migrated
+- `nightly.yml`: `macos-15-intel` is an Intel label; XenoBox Macs are Apple silicon
+(or "Every macOS job was migrated.")
+
+## On XenoBox with no other change
+- `actions/cache` saves to the XenoBox cache server
+- The checkout, dependencies and DerivedData come back before the first step
+- Xcode compilation cache for `xcodebuild` on Xcode 26.6 and later
+
+## Billing
+Jobs are billed from the XenoBox plan or credit of the account that installed the app. See https://xenobox.dev/usage and https://docs.xenobox.dev/reference/pricing.
+```
+
+Give the user the pull request link.
+
+### Step 9: Watch the first run
+
+Watch this pull request's checks once:
+
+```bash
+gh pr checks PR_NUMBER --repo OWNER/REPO
+```
+
+Then ask the user whether they want help after merge. If yes, after they merge, check:
+
+```bash
+gh run list --repo OWNER/REPO --branch DEFAULT_BRANCH --limit 5 --json status,conclusion,name,createdAt
+```
+
+Look at runs created after the merge. If a macOS job stays `queued` for more than 2 minutes, it is one of three things: the repository is not in the app's repository access, an owner has not approved the installation request, or the plan or credit at https://xenobox.dev/usage does not let jobs start. GitHub cancels jobs queued for 24 hours.
+
+## Errors
+
+| Error | What to do |
+|---|---|
+| `gh` not found or not logged in | Install from https://cli.github.com, run `gh auth login` |
+| Token lacks the `workflow` scope, or a permission error on `.github/workflows` | If the branch still points to `HEAD_OID`, delete it. Ask the user to run `gh auth refresh -h github.com -s workflow`, then retry Step 8 |
+| Repository owner type is `User` | Create a free organization at https://github.com/organizations/plan, transfer the repository, then start again |
+| Repository not on github.com | XenoBox supports github.com only; stop |
+| App not installed | https://github.com/apps/xenobox-dev/installations/new, pick the organization and the repository |
+| App installed with `selected`, repository missing | Settings > GitHub Apps > xenobox.dev > Configure > Repository access, add the repository |
+| Installation pending owner approval | Continue with preview and approval, put the do-not-merge line at the top of the pull request body, and say setup is not complete until an owner approves |
+| Organization restricts third-party apps | An owner approves xenobox.dev under Settings > Third-party access, then reload |
+| SAML SSO not authorized | The user signs in to the organization's SSO, or runs `gh auth refresh -h github.com` and authorizes the token for the organization |
+| Jobs queued because the plan or credit does not let jobs start | The user checks https://xenobox.dev/usage; you never pay for them |
+| Intel macOS label (`-intel`, `-large`) | Not migrated; explain that XenoBox Macs are Apple silicon |
+| Older macOS label (`macos-15`, `macos-14`) | Not migrated; suggest `macos-26` first |
+| Matrix label in a required check or outside the matrix block | Not migrated; name the check or lines for manual review |
+| Open migration pull request already exists | Show it and ask the user before opening another |
+| 422 on branch creation | The branch exists; use the next numeric suffix |
+| `expectedHeadOid` mismatch | The new branch changed after you created it; do not delete it, report and stop |
+| GraphQL response or file truncated (`isTruncated`) | Fetch that file through the REST contents API |
+| Repository not found or 403 | Check the name and that the user has write access |
+| Rate limit exceeded | Wait a few minutes and retry |
+| Anything else | Email help@xenobox.dev with the GitHub user name, organization and job link |
