@@ -2,27 +2,26 @@
 title: "GitHub Actions용 Mac 러너"
 description: "runs-on 한 줄만 바꾸면 macOS GitHub Actions 잡이 xenobox Mac에서 돌아요. box 잔액에서 초 단위로 청구돼요"
 icon: "github"
-sidebarTitle: "Mac 러너"
----
+sidebarTitle: "Mac 러너"---
 
 <span id="install" />
 
 ## GitHub 앱 설치
 
 1. [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하세요
-2. 저장소 주인에 맞는 앱을 열어 xenobox Mac에서 돌릴 저장소를 고르세요. 개인 계정 저장소는 [github.com/apps/xenobox-personal](https://github.com/apps/xenobox-personal/installations/new), 조직 저장소는 [github.com/apps/xenobox-dev](https://github.com/apps/xenobox-dev/installations/new)예요. GitHub Settings > GitHub Apps 목록의 조직 앱 이름은 xenobox.dev예요. 조직에 앱을 설치하려면 조직 오너여야 해요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요
-3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요. 각 앱이 요청하는 권한과 저장소 내용을 읽고 쓰는 범위는 [GitHub 앱 권한](/ios/github-app)에 있어요
+2. [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 열어 xenobox Mac에서 돌릴 저장소를 고르세요. GitHub Settings > GitHub Apps 목록의 앱 이름은 xenobox.dev예요. 조직에 앱을 설치하려면 조직 오너여야 해요. 개인 저장소는 무료 GitHub 조직을 만들어 그 조직으로 저장소를 옮긴 뒤 앱을 설치하면 됩니다.
+3. OIDC, 시크릿, 토큰 설정은 없어요. 계정 화면에서 설치 상태와 최근 러너 잡, 잡마다 든 금액을 볼 수 있어요. 각 앱이 요청하는 권한과 저장소 내용을 읽고 쓰는 범위는 [GitHub 앱 권한](/mac-runner/github-app)에 있어요
 
 <span id="accounts" />
 
-### 개인 계정과 조직
+### 저장소 주인과 잔액
 
 | 저장소 주인 | 앱 | 잡 요금이 나가는 곳 |
 |---|---|---|
-| 내 개인 계정 | [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new) | 내 잔액 |
 | GitHub 조직 | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)(GitHub 화면 이름은 xenobox.dev) | 사람마다 하나인 잔액(통합 지갑). 이미 자기 잔액이 있던 조직만 그 잔액 |
+| 내 개인 계정(저장소를 무료 GitHub 조직으로 옮긴 뒤) | [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) | 그 조직을 처음 설치한 사람의 통합 잔액 |
 
-잔액은 사람마다 하나로 합쳐 써요(통합 지갑). 개인 계정 잡은 내 잔액에서 나가요. 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 쓰고, 이미 자기 잔액이 있던 조직은 그 잔액을 그대로 써요. 두 앱의 `runs-on` 라벨과 요금은 같아요
+잔액은 사람마다 하나로 합쳐 써요(통합 지갑). 처음 설치한 조직은 앱을 설치한 사람의 잔액을 같이 쓰고, 이미 자기 잔액이 있던 조직은 그 잔액을 그대로 써요. 모든 저장소의 `runs-on` 라벨과 요금은 같아요
 
 <span id="runs-on" />
 
@@ -69,13 +68,13 @@ jobs:
 | Xcode 전환 | `maxim-lobanov/setup-xcode` 의 `xcode-version` 으로 그 Mac에 있는 Xcode를 고름. `xcode-select -s` 와 `DEVELOPER_DIR=/Applications/Xcode_….app` 직접 지정은 쓰지 않음 |
 | Intel, x86 macOS (`macos-*-intel`, `macos-*-large`) | 미지원. Apple silicon만 |
 | 리눅스 러너, 안드로이드 러너 | 미지원. 그 잡은 `ubuntu-latest` 에 둠 |
-| 고정 아웃바운드 IP | 제공하지 않음. 방화벽 허용 목록에 넣을 고정 주소도 없어요. [보안과 권한](/ios/github-app#security) |
+| 고정 아웃바운드 IP | 제공하지 않음. 방화벽 허용 목록에 넣을 고정 주소도 없어요. [보안과 권한](/mac-runner/github-app) |
 
 <span id="cirrus" />
 
 ### Cirrus 맥 러너에서 옮기기
 
-1. 저장소 주인에 맞는 앱을 설치하고 저장소를 고르세요. 개인 계정은 [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new), 조직은 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new)예요.
+1. [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하고 저장소를 고르세요. 개인 저장소는 무료 GitHub 조직으로 옮긴 뒤 그 조직에 설치해요.
 2. macOS 잡의 `runs-on` 을 `xenobox-macos-latest` 로 바꾸세요. Cirrus 전용 컨테이너나 이미지 지정은 빼세요.
 3. push 하거나 PR을 여세요. 잔액이 $0이면 잡은 시작하지 않고 기다려요. [xenobox.dev](https://xenobox.dev)에서 $5부터 충전하면 다음 확인 때 시작해요.
 
@@ -119,7 +118,7 @@ Mac 러너 잡은 box와 같은 잔액, 같은 요금을 써요. 분당 $0.025�
 | Xcode 컴파일 캐시 | 저장소의 모든 잡 | 기본 가지의 `push`, `schedule`, `workflow_dispatch` 실행만 |
 | `actions/cache` | GitHub 와 같아요 | GitHub 와 같아요. xenobox 캐시 서버에 저장돼요 |
 
-캐시는 고객 설정 없이 붙어요. 개인 계정과 조직 모두 저장소 디스크(스티키) 25GB와 캐시(`actions/cache`, Xcode 컴파일 캐시) 25GB를 따로 두고 추가 요금은 없어요. 개인 계정 저장소의 몫은 그 계정의 통합 잔액에 붙어요.
+캐시는 고객 설정 없이 붙어요. 조직 저장소마다 저장소 디스크(스티키) 25GB와 캐시(`actions/cache`, Xcode 컴파일 캐시) 25GB를 따로 두고 추가 요금은 없어요.
 
 | 규칙 | 동작 |
 |---|---|

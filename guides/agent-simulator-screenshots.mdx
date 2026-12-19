@@ -1,36 +1,48 @@
 ---
 title: "Claude Code, Codex 또는 Cursor에서 iOS 시뮬레이터 스크린샷 찍기"
-description: "Claude Code, Codex와 Cursor는 iOS 시뮬레이터가 없어 스크린샷을 찍을 수 없는 Linux에서 실행되는 경우가 많아요. box는 실제 Mac의 시뮬레이터에서 앱을 실행하고 프로젝트 옆에 스크린샷을 저장해요."
+description: "코딩 에이전트 환경에는 iOS 시뮬레이터가 없어요. GitHub Actions의 XenoBox Mac 러너에서 앱을 실행하고 스크린샷을 아티팩트로 받을 수 있어요."
 icon: "book-open"
 ---
 
 ## 실행하기
 
-```text
-box screenshot
+저장소에 workflow_dispatch 잡을 두고 에이전트가 `gh workflow run ios-screenshot`으로 시작하게 하세요.
+
+```yaml title=".github/workflows/ios-screenshot.yml"
+name: iOS screenshot
+on: workflow_dispatch
+jobs:
+  shot:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' build
+          APP=$(find "$HOME/Library/Developer/Xcode/DerivedData" -name '*.app' -path '*iphonesimulator*' | head -1)
+          xcrun simctl boot "iPhone 16" 2>/dev/null || true
+          xcrun simctl install booted "$APP"
+          xcrun simctl launch booted com.example.App || true
+          sleep 2
+          xcrun simctl io booted screenshot screen.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshot
+          path: screen.png
 ```
 
-실제 실행 예시, 잡 bj_FPl9JQhoF98_IT2E:
-
-```text
-[box] 03:07:16 screenshot box-out/screen.png
-box: saved ./.box/out/bj_FPl9JQhoF98_IT2E/screen.png
-box: bj_FPl9JQhoF98_IT2E succeeded, 120s billed, $0.05 (2분 × $0.025)
-```
-
-PNG에는 앱을 실행한 모습이 담겨요. 어두운 화면을 원하면 `--dark`를, 다른 언어를 원하면 `--locale ko_KR`을 추가하세요.
+PNG는 잡 아티팩트 `screenshot`에 들어 있어요. 어두운 모드나 locale은 `xcrun simctl ui booted appearance dark` 같은 단계를 추가하면 돼요.
 
 ## 비용
 
-iOS 빌드와 테스트 시간은 초 단위로 청구하며 분당 $0.025예요. 위 실행은 2분이 걸렸어요.
+iOS 빌드와 테스트 시간은 초 단위로 분당 $0.025예요.
 
 ## 다른 방법
 
-Xcode에서 스크린샷을 찍으려면 Mac이 필요해요. GitHub Actions의 macOS 머신은 Linux 분당 요금의 10배이고([GitHub Actions 요금](https://docs.github.com/billing/managing-billing-for-github-actions)), 워크플로 파일을 실행하도록 만들어졌어요. 스크린샷 한 장이 필요한 에이전트용은 아니에요.
+Xcode 스크린샷에는 로컬 Mac이 필요해요. GitHub 호스트 macOS는 분당 요금이 높고 에이전트 한 장용으로는 workflow_dispatch와 XenoBox가 맞아요.
 
-사용하려면 Claude Code, Codex 또는 Cursor에 `Set up XenoBox with https://docs.xenobox.dev/setup`을 붙여 넣거나 [빠른 시작](/box/quickstart)을 따라 하세요. [XenoBox 설정하기](https://xenobox.dev/?ref=docs-agent-simulator-screenshots).
+[빠른 시작](/quickstart) 또는 `owner/repo - https://docs.xenobox.dev/runner-setup`.
+
+Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. XenoBox는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
 
 
-Apple, Mac, macOS, iPhone, Xcode, Swift와 SwiftUI는 미국 및 기타 국가와 지역에 등록된 Apple Inc.의 상표예요. box는 독립 서비스이며 Apple Inc.와 제휴하거나 후원 또는 보증 관계에 있지 않아요.
-
-
+[XenoBox 설정하기](https://xenobox.dev/?ref=docs-agent-simulator-screenshots).

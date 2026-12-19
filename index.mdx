@@ -1,11 +1,11 @@
 ---
 title: "XenoBox 문서"
-description: "GitHub Actions용 Mac 러너예요. 개인 계정은 XenoBox Personal, GitHub 조직은 xenobox.dev 앱을 설치하고 runs-on을 바꾸면 macOS 잡이 XenoBox Mac에서 분당 $0.025, 초 단위로 돌아요"
+description: "GitHub Actions용 Mac 러너예요. GitHub 조직에 xenobox.dev 앱을 설치하고 runs-on을 바꾸면 macOS 잡이 XenoBox Mac에서 분당 $0.025, 초 단위로 돌아요. 개인 저장소도 무료 GitHub 조직을 만들면 그대로 쓸 수 있어요"
 icon: "house"
 sidebarTitle: "소개"
 ---
 
-XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개인 계정은 XenoBox Personal 앱을, GitHub 조직은 xenobox.dev 앱(GitHub 화면 이름은 xenobox.dev)을 설치하고 macOS 잡의 `runs-on` 한 줄을 바꾸면, 다음 실행부터 XenoBox Mac에서 시작해요. 워크플로의 단계는 그대로예요. GitHub Actions 러너만 쓸 거면 개인 계정 앱만 있으면 되고 조직은 필요 없어요.
+XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. GitHub 조직에 xenobox.dev 앱(GitHub 화면 이름은 xenobox.dev)을 설치하고 macOS 잡의 `runs-on` 한 줄을 바꾸면, 다음 실행부터 XenoBox Mac에서 시작해요. 워크플로의 단계는 그대로예요. 개인 저장소도 무료 GitHub 조직을 만들어 그 조직으로 저장소를 옮긴 뒤 앱을 설치하면 됩니다.
 
 <span id="start" />
 
@@ -13,7 +13,7 @@ XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개�
   <Card title="빠른 시작" icon="rocket" href="/quickstart">
     앱 설치, runs-on 바꾸기, 실행. 5분쯤 걸려요
   </Card>
-  <Card title="Mac 러너" icon="github" href="/ios/mac-runner">
+  <Card title="Mac 러너" icon="github" href="/mac-runner">
     라벨, 캐시, 요금, 잔액이 0일 때
   </Card>
   <Card title="에이전트로 옮기기" icon="robot" href="/runner-setup">
@@ -30,7 +30,7 @@ XenoBox는 GitHub Actions 워크플로의 macOS 잡을 Mac에서 돌려요. 개�
 
 <Steps>
   <Step title="GitHub 앱 설치">
-    [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 앱을 설치하세요. 개인 계정은 [XenoBox Personal](https://github.com/apps/xenobox-personal/installations/new), 조직은 [xenobox.dev](https://github.com/apps/xenobox-dev/installations/new) 앱(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)이에요. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전하세요
+    [xenobox.dev](https://xenobox.dev)에 GitHub로 로그인하고 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)을 설치하세요(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev). 개인 저장소도 무료 GitHub 조직을 만들어 그 조직에 저장소를 두고 앱을 설치하면 됩니다. 잔액이 $0이면 잡은 대기열에서 기다리니 먼저 충전하세요
   </Step>
   <Step title="runs-on 바꾸기">
     macOS 잡의 `runs-on`을 `xenobox-macos-latest`로 바꾸세요. Linux와 Windows 잡은 그대로 둬요
@@ -51,15 +51,15 @@ jobs:
 
 ## 요금
 
-- 잡 1분에 $0.025, 실행한 초만큼 청구하고 1분 최소 요금은 없어요. 잔액은 센트 단위로 보관하고, 1센트 미만은 버리지 않고 같은 잔액의 다음 잡으로 넘겨요. 개인 계정의 통합 잔액도 같아요
+- 잡 1분에 $0.025, 실행한 초만큼 청구하고 1분 최소 요금은 없어요. 잔액은 센트 단위로 보관하고, 1센트 미만은 버리지 않고 같은 잔액의 다음 잡으로 넘겨요
 - 선불이에요. $5부터 충전하고 구독, 수수료, 무료 크레딧은 없어요
-- 잡 요금은 잔액 하나에서 나가요. 개인 계정과 조직 잡을 같은 잔액으로 쓸 수 있어요. 우리 쪽 문제로 실패한 잡은 청구하지 않아요
-- 캐시와 저장소 디스크는 설정이 필요 없고 각각 25GB예요. 조직 저장소는 그 조직 몫이고, 개인 계정 저장소는 그 개인 계정의 통합 잔액 몫으로 같아요
+- 잡 요금은 잔액 하나에서 나가요. 같은 사람이 여러 조직에서 쓴 잡도 사람마다 하나인 통합 잔액으로 합쳐 써요. 우리 쪽 문제로 실패한 잡은 청구하지 않아요
+- 캐시와 저장소 디스크는 설정이 필요 없고 각각 25GB예요. 조직 저장소는 그 조직 몫이에요
 
 [요금](/reference/pricing)과 [결제 전에 확인할 것](/reference/before-you-pay)을 참고하세요.
 
-<span id="box" />
+<span id="guides" />
 
 <Note>
-  Windows나 Linux에서 코딩 에이전트가 iOS 앱을 빌드하고 테스트하고 스크린샷을 찍게 하려면 [Box (beta)](/box/index)를 보세요.
+  Windows나 Linux에서 iOS를 빌드하려면 저장소에 `.github/workflows/`를 두고 `runs-on: xenobox-macos-latest`를 쓰세요. [가이드](/guides)와 [Mac 러너](/mac-runner)를 참고하세요.
 </Note>

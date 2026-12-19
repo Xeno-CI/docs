@@ -1,31 +1,42 @@
 ---
 title: "GitHub Actions macOS 러너 없이 React Native iOS 빌드하기"
-description: "코딩 에이전트가 box를 통해 Mac에서 npm, CocoaPods, xcodebuild로 React Native iOS 빌드를 실행하고 결과물을 가져오도록 설정해요."
+description: "코딩 에이전트가 GitHub Actions의 XenoBox Mac 러너에서 npm, CocoaPods, xcodebuild로 React Native iOS 빌드를 실행하도록 설정해요."
 icon: "book-open"
 ---
 
 <Note>
-**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 이 줄을 붙여넣으세요. box를 설치하고 GitHub로 로그인한 뒤 첫 빌드를 실행해요:
+**지금 사용해 보기:** Claude Code, Codex 또는 Cursor에 저장소 주소(`owner/repo`)와 이 줄을 붙여넣으세요:
 
 ```text
-Set up XenoBox with https://docs.xenobox.dev/setup
+owner/repo - https://docs.xenobox.dev/runner-setup
 ```
 
-XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요.
+XenoBox는 선불 방식이에요. iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상 충전해요. [빠른 시작](/quickstart)을 참고하세요.
 </Note>
 
-React Native iOS 빌드에는 Mac이 필요해요. GitHub Actions에서 macOS 잡을 쓰는 대신 코딩 에이전트가 box를 이용해 Mac에서 앱 설치, CocoaPods, Xcode 단계를 실행할 수 있어요. 예제 프로젝트: [xenobox-dev/react-native-ios-without-mac](https://github.com/xenobox-dev/react-native-ios-without-mac).
+React Native iOS 빌드에는 Mac이 필요해요. GitHub 호스팅 macOS 잡 대신 `runs-on: xenobox-macos-latest` 워크플로로 Mac에서 앱 설치, CocoaPods, Xcode 단계를 실행할 수 있어요. 예제 프로젝트: [xenobox-dev/react-native-ios-without-mac](https://github.com/xenobox-dev/react-native-ios-without-mac).
 
 ## iOS 빌드 실행하기
 
-[설치](/ios/install)에 나온 대로 box를 설치하고 로그인하세요. 그런 다음 프로젝트 루트에서 실행하세요:
+저장소에 워크플로를 추가하고 push하세요.
 
-```bash
-box build --platform ios
-box test --platform ios
+```yaml title=".github/workflows/react-native-ios.yml"
+name: React Native iOS
+on: [push, pull_request]
+jobs:
+  ios:
+    runs-on: xenobox-macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: |
+          npm ci
+          if [ ! -d ios ]; then npx expo prebuild --platform ios; fi
+          cd ios && pod install && cd ..
+          xcodebuild -workspace ios/*.xcworkspace -scheme $(ls ios | grep xcworkspace | sed 's/.xcworkspace//') -destination 'platform=iOS Simulator,name=iPhone 16' build test
 ```
 
-box는 `package.json`의 `react-native`를 보고 Mac에서 잠금 파일에 맞는 패키지 설치(`npm ci`, `yarn install`, `pnpm install`, `bun install`)와 `pod install`을 실행한 뒤 `ios/`에서 빌드해요. Expo 앱에 `ios/` Xcode 프로젝트가 없으면 `npx expo prebuild --platform ios`도 실행해요. `node_modules`와 Pods는 올리지 않아요. 직접 정한 단계가 필요하면 `.box/setup` 스크립트에 넣으세요. 그러면 box는 위 단계 대신 그 스크립트를 실행해요. [실행](/ios/exec)과 [빌드](/ios/build)를 참고하세요.
+스킴과 워크스페이스 경로는 저장소에 맞게 바꾸세요. `package.json`의 잠금 파일에 맞게 `npm ci`, `yarn install`, `pnpm install`, `bun install`을 쓰면 돼요. `node_modules`와 Pods는 git에 올리지 않아도 체크아웃 뒤 잡에서 설치해요. 단계를 직접 정했다면 `run`에 저장소 스크립트를 호출하세요. [캐시](/mac-runner#cache)와 [빌드](/mac-runner#migrate)를 참고하세요.
 
 ## GitHub Actions 워크플로 그대로 쓰기
 
@@ -37,11 +48,11 @@ jobs:
     runs-on: xenobox-macos-latest
 ```
 
-저장소가 조직에 있으면 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)을, 개인 계정에 있으면 [XenoBox Personal 앱](https://github.com/apps/xenobox-personal/installations/new)을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 충전해요. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.
+저장소에 [xenobox.dev 앱](https://github.com/apps/xenobox-dev/installations/new)(GitHub Settings > GitHub Apps 목록의 이름은 xenobox.dev)을 설치하고 [xenobox.dev/usage](https://xenobox.dev/usage)에서 충전해요. 개인 저장소도 무료 GitHub 조직을 만들어 그 조직으로 저장소를 옮긴 뒤 앱을 설치하면 됩니다. 잔액이 $0이면 잡은 대기열에서 기다려요. [Mac 러너 설정](/runner-setup)을 참고하세요.
 
 ## 결과 확인하기
 
-로그와 테스트 결과는 `.box/out/<job>/`에 돌아와요. 빌드나 테스트가 실패하면 종료 코드 1을 반환하고, 각 오류는 `file:line:col` 형식과 `why.txt`에 기록돼 에이전트가 코드를 수정하고 다시 실행할 수 있어요. [종료 코드](/reference/exit-codes)를 참고하세요.
+로그와 테스트 결과는 GitHub Actions 탭에 남아요. 빌드나 테스트가 실패하면 잡이 실패 상태로 끝나고 로그에 오류가 나와 에이전트가 코드를 수정하고 다시 push할 수 있어요. [종료 코드](/mac-runner#test-diagnostics)를 참고하세요.
 
 iOS 빌드와 테스트는 초 단위로 청구하며 분당 $0.025예요. $5 이상을 $1 단위로 충전해요. [요금](/reference/pricing)을 참고하세요.
 
