@@ -62,6 +62,7 @@
                   "index",
                   "quickstart",
                   "mac-runner/github-app",
+                  "start",
                   "runner-setup",
                   "apple-signing",
                   "mac-runner/index"
@@ -150,7 +151,7 @@
     "primary": {
       "type": "button",
       "label": "에이전트 설정",
-      "href": "/setup"
+      "href": "/start"
     }
   },
   "markdown": {
@@ -553,12 +554,12 @@
     },
     {
       "source": "/setup",
-      "destination": "/runner-setup",
+      "destination": "/start",
       "permanent": true
     },
     {
       "source": "/ko/setup",
-      "destination": "/runner-setup",
+      "destination": "/start",
       "permanent": true
     },
     {
