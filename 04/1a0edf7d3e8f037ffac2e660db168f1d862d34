@@ -1,0 +1,22 @@
+docs.json
+  h_e90f0321dd544b 65
+ios/github-app.mdx
+  h_e90f0321dd544b 1-64
+ios/mac-runner.mdx
+  h_e90f0321dd544b 14,57-82,87,89-91,93-103,118-129
+quickstart.mdx
+  h_e90f0321dd544b 19
+reference/pricing.mdx
+  h_e90f0321dd544b 10-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "041a0edf7d3e8f037ffac2e660db168f1d862d34",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 5-7,33
+about/terms-of-service.mdx
+  h_e90f0321dd544b 15,117-118,123
+agents/bots.mdx
+  h_e90f0321dd544b 51
+agents/mcp.mdx
+  h_e90f0321dd544b 108
+ios/mac-runner.mdx
+  h_e90f0321dd544b 23,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "082a2b804b9aac12622f272b1a0239209edeb75e",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

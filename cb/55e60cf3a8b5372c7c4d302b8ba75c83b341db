@@ -1,0 +1,26 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 5-7,13,23,25,75-77
+about/privacy-policy.mdx
+  h_e90f0321dd544b 23,43,61,85,115,141,151-153,165
+about/sub-processors.mdx
+  h_e90f0321dd544b 5,17-18
+about/terms-of-service.mdx
+  h_e90f0321dd544b 115
+guides/personal-vs-org-start.mdx
+  h_e90f0321dd544b 24-35
+quickstart.mdx
+  h_e90f0321dd544b 109-119
+reference/what-gets-sent.mdx
+  h_e90f0321dd544b 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cb55e60cf3a8b5372c7c4d302b8ba75c83b341db",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

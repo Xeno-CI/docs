@@ -1,0 +1,28 @@
+about/terms-of-service.mdx
+  h_e90f0321dd544b 107,119-120
+docs.json
+  h_e90f0321dd544b 74,221
+index.mdx
+  h_e90f0321dd544b 59,64
+ios/mac-runner.mdx
+  h_e90f0321dd544b 51,80,140
+quickstart.mdx
+  h_e90f0321dd544b 93
+reference/before-you-pay.mdx
+  h_e90f0321dd544b 1-44
+reference/pricing.mdx
+  h_e90f0321dd544b 107-108
+runner-setup.mdx
+  h_e90f0321dd544b 40,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "68accfb3c177c7486459a8fe9993567fde9b96cc",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+agents.mdx
+  h_e90f0321dd544b 72
+agents/bots.mdx
+  h_e90f0321dd544b 47
+agents/claude-code.mdx
+  h_e90f0321dd544b 75
+agents/cloud.mdx
+  h_e90f0321dd544b 90
+agents/cursor.mdx
+  h_e90f0321dd544b 57
+agents/mcp.mdx
+  h_e90f0321dd544b 76
+agents/team.mdx
+  h_e90f0321dd544b 3,8,18,33,38,48,87,90
+apple-signing.mdx
+  h_e90f0321dd544b 114,260-261
+box/quickstart.mdx
+  h_e90f0321dd544b 128
+guides/agent-simulator-screenshots.mdx
+  h_e90f0321dd544b 18
+guides/cut-macos-minutes.mdx
+  h_e90f0321dd544b 26
+guides/flutter-ios-from-windows.mdx
+  h_e90f0321dd544b 33
+guides/xcodebuild-not-found.mdx
+  h_e90f0321dd544b 42-43
+guides/xctest-without-a-mac.mdx
+  h_e90f0321dd544b 30
+ios/build.mdx
+  h_e90f0321dd544b 111
+ios/environments.mdx
+  h_e90f0321dd544b 26
+ios/github-actions.mdx
+  h_e90f0321dd544b 97
+ios/mac-runner.mdx
+  h_e90f0321dd544b 140
+ios/screenshot.mdx
+  h_e90f0321dd544b 32,51
+quickstart.mdx
+  h_e90f0321dd544b 48,93
+reference/pricing.mdx
+  h_e90f0321dd544b 40
+runner-setup.mdx
+  h_e90f0321dd544b 40,68,92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "807139002e04fc1937702781c3fe8f019e93c715",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+about/refund-policy.mdx
+  h_e90f0321dd544b 7-25
+docs.json
+  h_e90f0321dd544b 160-161
+guides/github-actions-macos-cost-cut.mdx
+  h_e90f0321dd544b 1-128
+guides/personal-vs-org-start.mdx
+  h_e90f0321dd544b 1-65
+reference/before-you-pay.mdx
+  h_e90f0321dd544b 10-24,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "102c98fde8722643b39887d6d5ba644f62365814",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

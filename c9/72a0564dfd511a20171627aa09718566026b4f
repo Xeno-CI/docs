@@ -1,0 +1,42 @@
+about/box-terms.mdx
+  h_e90f0321dd544b 40
+about/terms-of-service.mdx
+  h_e90f0321dd544b 25
+agents/mcp.mdx
+  h_e90f0321dd544b 108
+box/index.mdx
+  h_e90f0321dd544b 3,9
+box/quickstart.mdx
+  h_e90f0321dd544b 9,72
+guides/build-ios-app-on-windows.mdx
+  h_e90f0321dd544b 21
+guides/capacitor-ios-without-mac.mdx
+  h_e90f0321dd544b 23
+guides/react-native-ios-without-mac.mdx
+  h_e90f0321dd544b 23
+guides/ship-ios-from-linux.mdx
+  h_e90f0321dd544b 21
+guides/xcode-on-windows.mdx
+  h_e90f0321dd544b 23
+index.mdx
+  h_e90f0321dd544b 54
+ios/github-actions.mdx
+  h_e90f0321dd544b 27
+ios/install.mdx
+  h_e90f0321dd544b 89
+reference/pricing.mdx
+  h_e90f0321dd544b 23
+setup.mdx
+  h_e90f0321dd544b 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c972a0564dfd511a20171627aa09718566026b4f",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}

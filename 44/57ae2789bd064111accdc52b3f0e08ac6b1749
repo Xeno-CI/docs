@@ -1,0 +1,34 @@
+about/privacy-policy.mdx
+  h_e90f0321dd544b 107,111,113,115
+box/quickstart.mdx
+  h_e90f0321dd544b 9
+docs.json
+  h_e90f0321dd544b 5,221
+guides/flutter-build-ios-github-actions.mdx
+  h_e90f0321dd544b 40
+guides/macos-job-not-acquired.mdx
+  h_e90f0321dd544b 44
+guides/react-native-ios-github-actions.mdx
+  h_e90f0321dd544b 40
+index.mdx
+  h_e90f0321dd544b 3,8,33,56
+ios/mac-runner.mdx
+  h_e90f0321dd544b 12-13,16-26,70
+quickstart.mdx
+  h_e90f0321dd544b 3,9,12,14-19,22,28,83,86
+runner-setup.mdx
+  h_e90f0321dd544b 15,21,49,102,104
+setup.mdx
+  h_e90f0321dd544b 67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4457ae2789bd064111accdc52b3f0e08ac6b1749",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
